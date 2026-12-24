@@ -169,7 +169,7 @@ reading-show-images = Näytä kuvat
 reading-images-shown = Kuvat näytetään lukunäkymässä.
 reading-hide-images = Piilota kuvat
 reading-images-always-from = Aina lähettäjältä { $sender }
-reading-images-unverified = Postal ei voinut vahvistaa tätä lähettäjää.
+reading-images-unverified = Tegami ei voinut vahvistaa tätä lähettäjää.
 reading-images-failed = Tämä sähköposti ei läpäissyt lähettäjänsä tarkistusta, joten sen kuvia ei ladata automaattisesti.
 # An image that is not shown, with its description.
 reading-image-alt = Kuva: { $alt }
@@ -194,7 +194,7 @@ reading-still-loading = Viesti latautuu vielä. Yritä hetken päästä uudellee
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Tulostettu Postalista { $date }
+reading-printed-on = Tulostettu Tegamista { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

@@ -34,7 +34,7 @@ settings-search-empty = Ingen samsvarende innstillinger
 
 # Settings › Diagnostics
 
-settings-diagnostics-detail = En rapport om hvordan Postal har det, til hjelp med et problem, for eksempel en konto som ikke blir ferdig med å laste inn. Den lages på denne datamaskinen og går ingen steder før du sender eller kopierer den. Adresser, passord og pålogginger er skjult, og ingen av e-postene dine er med.
+settings-diagnostics-detail = En rapport om hvordan Tegami har det, til hjelp med et problem, for eksempel en konto som ikke blir ferdig med å laste inn. Den lages på denne datamaskinen og går ingen steder før du sender eller kopierer den. Adresser, passord og pålogginger er skjult, og ingen av e-postene dine er med.
 settings-diagnostics-making = Lager rapporten…
 settings-diagnostics-email = Send e-post til brukerstøtte
 # { $address } is support's email address.
@@ -45,7 +45,7 @@ settings-diagnostics-log = Vis loggfil
 settings-diagnostics-refresh = Oppdater
 # The page's explanation, and under it, beside a lock, what is never in the report
 # (settings-diagnostics-detail, in two).
-settings-diagnostics-intro = En rapport om hvordan Postal har det, til hjelp med et problem, for eksempel en konto som ikke blir ferdig med å laste inn. Den lages på denne datamaskinen og går ingen steder før du sender eller kopierer den.
+settings-diagnostics-intro = En rapport om hvordan Tegami har det, til hjelp med et problem, for eksempel en konto som ikke blir ferdig med å laste inn. Den lages på denne datamaskinen og går ingen steder før du sender eller kopierer den.
 settings-diagnostics-private = Adresser, passord og pålogginger er skjult, og ingen av e-postene dine er med.
 # The summary card: when the report was made, and the mailbox shown with its state.
 settings-diagnostics-made = Rapport laget
@@ -110,7 +110,7 @@ settings-diagnostics-wrap = Bryt linjer
 # Clear log, in the log's title, and the question it asks first.
 settings-diagnostics-clear = Tøm logg
 settings-diagnostics-clear-title = Tømme loggen?
-settings-diagnostics-clear-detail = Postals logg på denne datamaskinen tømmes, og nye linjer starter fra nå. Dette kan ikke angres.
+settings-diagnostics-clear-detail = Tegamis logg på denne datamaskinen tømmes, og nye linjer starter fra nå. Dette kan ikke angres.
 settings-diagnostics-clear-confirm = Tøm
 settings-diagnostics-clear-failed = Loggen kunne ikke tømmes.
 
@@ -127,16 +127,16 @@ settings-blocked-count-none = Ingen
 # A notice when the system refused to make Nimbra the default mail app.
 settings-mail-app-not-made =
     { $os ->
-        [macos] macOS gjorde ikke Postal til standard e-postprogram. Prøv igjen om et øyeblikk.
-        [windows] Windows gjorde ikke Postal til standard e-postprogram. Prøv igjen om et øyeblikk.
-       *[linux] Systemet ditt gjorde ikke Postal til standard e-postprogram. Prøv igjen om et øyeblikk.
+        [macos] macOS gjorde ikke Tegami til standard e-postprogram. Prøv igjen om et øyeblikk.
+        [windows] Windows gjorde ikke Tegami til standard e-postprogram. Prøv igjen om et øyeblikk.
+       *[linux] Systemet ditt gjorde ikke Tegami til standard e-postprogram. Prøv igjen om et øyeblikk.
     }
 
 # The dialog before removing an account.
 settings-sign-out = Logg av
 # { $email } is the account's address.
 settings-sign-out-title = Vil du logge av { $email }?
-settings-sign-out-detail = Postal logger av kontoen og sletter e-posten og notatene dine til den fra denne { -device }. E-posten på tjeneren og de andre kontoene dine forblir som de er.
+settings-sign-out-detail = Tegami logger av kontoen og sletter e-posten og notatene dine til den fra denne { -device }. E-posten på tjeneren og de andre kontoene dine forblir som de er.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Slå av konto
@@ -146,7 +146,7 @@ settings-account-last-on = Minst én konto forblir slått på
 
 # Settings › General
 
-settings-login = Åpne Postal ved pålogging
+settings-login = Åpne Tegami ved pålogging
 settings-check-every = Se etter ny e-post
 # The choices of how often to check: "10 s", "1 min".
 settings-seconds = { $n } s
@@ -163,28 +163,28 @@ settings-save-ask-detail = Spør for hver fil, med start i { $folder }.
 # Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
-        [macos] Vis Postal i menylinjen
-       *[other] Behold Postal i systemstatusfeltet
+        [macos] Vis Tegami i menylinjen
+       *[other] Behold Tegami i systemstatusfeltet
     }
 settings-tray-detail =
     { $os ->
-        [macos] Åpne Postal, se etter e-post eller avslutt fra symbolet i menylinjen.
-       *[other] Når du lukker vinduet, kjører Postal videre i systemstatusfeltet, ser etter e-post og varsler deg. Avslutt fra symbolets meny.
+        [macos] Åpne Tegami, se etter e-post eller avslutt fra symbolet i menylinjen.
+       *[other] Når du lukker vinduet, kjører Tegami videre i systemstatusfeltet, ser etter e-post og varsler deg. Avslutt fra symbolets meny.
     }
 # Linux, on a desktop with no tray (GNOME without an extension).
-settings-tray-none = Skrivebordet ditt har ikke noe systemstatusfelt Postal kan ligge i, så Postal avsluttes når du lukker vinduet.
+settings-tray-none = Skrivebordet ditt har ikke noe systemstatusfelt Tegami kan ligge i, så Tegami avsluttes når du lukker vinduet.
 settings-auto-update = Oppdater automatisk
 # What the update check does: where it looks differs (the Mac's feed is on nimbra.me,
 # Windows' on Nimbra's GitHub releases, Linux's package source).
 settings-auto-update-detail =
     { $os ->
         [macos] Ser etter en ny versjon på nimbra.me med noen timers mellomrom, laster den ned i bakgrunnen og ber deg starte på nytt. Sjekken sender ikke noe annet enn forespørselen.
-        [windows] Ser etter en ny versjon blant Postals utgivelser på GitHub med noen timers mellomrom, laster den ned i bakgrunnen og ber deg starte på nytt. Sjekken sender ikke noe annet enn forespørselen.
-       *[linux] Ser etter en ny versjon på nimbra.me med noen timers mellomrom og tilbyr den. Systemet ditt installerer den fra Postals pakkekilde, og så starter du på nytt. Sjekken sender ikke noe annet enn forespørselen.
+        [windows] Ser etter en ny versjon blant Tegamis utgivelser på GitHub med noen timers mellomrom, laster den ned i bakgrunnen og ber deg starte på nytt. Sjekken sender ikke noe annet enn forespørselen.
+       *[linux] Ser etter en ny versjon på nimbra.me med noen timers mellomrom og tilbyr den. Systemet ditt installerer den fra Tegamis pakkekilde, og så starter du på nytt. Sjekken sender ikke noe annet enn forespørselen.
     }
 settings-mail-app = Standard e-postprogram
 settings-mail-app-make-default = Gjør til standard
-settings-mail-app-windows = Åpner Innstillinger i Windows, der du velger Postal for e-post.
+settings-mail-app-windows = Åpner Innstillinger i Windows, der du velger Tegami for e-post.
 
 # Settings › Accounts
 
@@ -206,7 +206,7 @@ settings-account-photo-google = Vis Google-bildet ditt
 settings-account-photo-google-detail = Gi tilgang til den grunnleggende profilen din én gang i nettleseren, med den samme kontoen.
 settings-account-photo-allow = Tillat
 settings-account-photo-letter = En bokstav i stedet for bildet ditt?
-settings-account-photo-letter-detail = Google gir alle apper dette bildet. Ditt eget krever at People API er på i Postals Google Cloud-prosjekt.
+settings-account-photo-letter-detail = Google gir alle apper dette bildet. Ditt eget krever at People API er på i Tegamis Google Cloud-prosjekt.
 settings-account-photo-check-again = Sjekk igjen
 settings-account-photo-none = Google har ikke noe bilde for denne kontoen
 settings-account-photo-none-detail = Hvis du har valgt et, kan det hende Workspace-administratoren din holder det skjult for apper.
@@ -219,7 +219,7 @@ settings-theme-light = Lyst
 settings-theme-dark = Mørkt
 settings-colors = Farger
 # The sets of colours' names.
-settings-colors-nimbra = Postal
+settings-colors-nimbra = Tegami
 settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -248,7 +248,7 @@ settings-custom-hex-detail = En hex-farge, eller en av disse
 settings-custom-low-contrast = Noe tekst kan være vanskelig å lese på bakgrunnen
 settings-custom-send = Send
 settings-interface-size = Grensesnittstørrelse
-settings-interface-size-detail = Alt i vinduene til Postal ({ -alt }{ -mod }+ og { -alt }{ -mod }−)
+settings-interface-size-detail = Alt i vinduene til Tegami ({ -alt }{ -mod }+ og { -alt }{ -mod }−)
 settings-follow-text-size = Følg systemets tekststørrelse
 settings-follow-text-size-detail = Grensesnittstørrelsen vokser med tekststørrelsen som er valgt i systemets tilgjengelighetsinnstillinger
 settings-text-size = Tekststørrelse i e-post
@@ -320,8 +320,8 @@ settings-text-size-back-to-default = Tilbake til standard
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = Automatisk
-settings-app-icon-nimbra-light = Postal lys
-settings-app-icon-nimbra-dark = Postal mørk
+settings-app-icon-nimbra-light = Tegami lys
+settings-app-icon-nimbra-dark = Tegami mørk
 settings-app-icon-daybreak = Daggry
 settings-app-icon-borealis = Nordlys
 settings-app-icon-ember = Glød
@@ -336,7 +336,7 @@ settings-app-icon-luxe = Luksus
 settings-app-icon-blue-moon = Blåmåne
 settings-app-icon-lunar-tide = Månetidevann
 settings-app-icon-starlight = Stjernelys
-settings-app-icon-detail = Vises i { -dock }, også når Postal er lukket.
+settings-app-icon-detail = Vises i { -dock }, også når Tegami er lukket.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -415,13 +415,13 @@ settings-addresses-default-detail = Nye meldinger starter fra den, i denne konto
 settings-addresses-remove = Fjern adresse
 settings-addresses-unaligned = Gmail sender den fra sine egne tjenere, så noen mottakere kan behandle den som søppelpost. I Gmail kan du sende den via SMTP-tjeneren til adressen, eller legge Gmail til i SPF og DKIM for domenet.
 settings-addresses-add-gmail = Legg til en adresse
-settings-addresses-add-gmail-detail = Gmail sjekker først at den er din. Postal henter den når den er klar.
+settings-addresses-add-gmail-detail = Gmail sjekker først at den er din. Tegami henter den når den er klar.
 settings-addresses-open-gmail = Åpne innstillingene i Gmail
 settings-addresses-add = Legg til
 # Under the card of addresses.
 settings-addresses-caption-gmail = Disse kommer fra Send e-post som i Gmail og holdes i takt med den. Gmail sender fra en adresse først når den er bekreftet der.
-settings-addresses-caption-jmap = Legg først til adressen som en identitet i innstillingene hos leverandøren din. Postal henter den når den er klar, og sender fra en innskrevet adresse bare når en identitet dekker den.
-settings-addresses-caption-other = Sett først opp adressen hos e-postleverandøren din. Postal sender fra den via tjeneren til denne kontoen, og en tjener som ikke kjenner den, kan avvise meldingen eller sende den fra din egen adresse.
+settings-addresses-caption-jmap = Legg først til adressen som en identitet i innstillingene hos leverandøren din. Tegami henter den når den er klar, og sender fra en innskrevet adresse bare når en identitet dekker den.
+settings-addresses-caption-other = Sett først opp adressen hos e-postleverandøren din. Tegami sender fra den via tjeneren til denne kontoen, og en tjener som ikke kjenner den, kan avvise meldingen eller sende den fra din egen adresse.
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = Det er ikke en e-postadresse.
 settings-addresses-own-address = Det er kontoens egen adresse.
@@ -441,7 +441,7 @@ settings-signatures-account = Hver konto har sine signaturer, pluss de som deles
 # A notice: { $n } is how many signatures an account can have.
 settings-signature-limit = En konto kan ha { $n } signaturer.
 settings-signature-new = Ny signatur
-settings-signature-sent-with = Sendt med Postal
+settings-signature-sent-with = Sendt med Tegami
 # Beside the default signature, and its badge.
 settings-signature-default = Standard
 settings-signature-make-default = Gjør til standard
@@ -489,7 +489,7 @@ settings-signature-picture-prompt = Velg
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Filen kunne ikke leses.
 settings-signature-picture-too-large = Filen er over 10 MB. Velg en mindre.
-settings-signature-picture-not-picture = Postal kan ikke bruke den filen. Velg et PNG-, JPEG-, GIF- eller WebP-bilde.
+settings-signature-picture-not-picture = Tegami kan ikke bruke den filen. Velg et PNG-, JPEG-, GIF- eller WebP-bilde.
 settings-signature-picture-too-detailed = Bildet er for detaljert for en signatur. En enklere logo fungerer best.
 settings-signature-picture-not-saved = Bildet kunne ikke lagres på denne { -device }.
 
@@ -538,37 +538,37 @@ settings-notify = Varsle meg om ny e-post
 settings-mute-new-mail = Slå av varsler om ny e-post
 settings-mute-spaces = Demp områder
 # Under a switch the system's settings keep from working.
-settings-notifications-blocked = Slått av for Postal i { -notification-settings }.
+settings-notifications-blocked = Slått av for Tegami i { -notification-settings }.
 # Setup in the macOS Notifications pane. Allow Notifications is the system switch.
 settings-notification-send-test = Send test
 settings-notification-testing = Venter på systemet …
 settings-notification-failed = Kunne ikke sende et varsel. Sjekk systeminnstillingene.
 settings-guide-ask = Tillat varsler om ny e-post
-settings-guide-ask-detail = Din { -device } spør om Postal kan sende deg varslinger.
+settings-guide-ask-detail = Din { -device } spør om Tegami kan sende deg varslinger.
 settings-guide-allow = Be om tillatelse
 settings-guide-prompt = Venter på tillatelse
 settings-guide-prompt-detail = Velg «Tillat» i forespørselen fra { -os }.
 settings-guide-checking = Sjekker varslingsinnstillingene …
-settings-guide-bundle = Åpne Postal.app for å konfigurere varslinger.
+settings-guide-bundle = Åpne Tegami.app for å konfigurere varslinger.
 settings-guide-unavailable = Fikk ikke tilgang til varslingsinnstillingene
-settings-guide-manual = Åpne Systeminnstillinger › Varslinger › Postal, og kom så tilbake hit.
-settings-guide-blocked = Varslinger er slått av for Postal på denne { -device }
+settings-guide-manual = Åpne Systeminnstillinger › Varslinger › Tegami, og kom så tilbake hit.
+settings-guide-blocked = Varslinger er slått av for Tegami på denne { -device }
 settings-guide-still-blocked = Varslinger er fortsatt slått av i Systeminnstillinger
 settings-guide-still-quiet = Bannere er fortsatt slått av i Systeminnstillinger
-settings-guide-allow-detail = Slå på «Tillat varslinger» i Systeminnstillinger › Varslinger › Postal. Kom tilbake hit for å teste.
+settings-guide-allow-detail = Slå på «Tillat varslinger» i Systeminnstillinger › Varslinger › Tegami. Kom tilbake hit for å teste.
 settings-guide-quiet = Bannere er slått av
-settings-guide-banner-detail = Velg «Bannere» eller «Varsler» i Systeminnstillinger › Varslinger › Postal. Kom tilbake hit for å teste.
+settings-guide-banner-detail = Velg «Bannere» eller «Varsler» i Systeminnstillinger › Varslinger › Tegami. Kom tilbake hit for å teste.
 settings-guide-open = Åpne Systeminnstillinger
 settings-guide-check = Sjekk igjen
 settings-guide-ready = Varslinger er tillatt
-settings-guide-sample = Dette er et testvarsel fra Postal.
+settings-guide-sample = Dette er et testvarsel fra Tegami.
 settings-guide-test-detail = Send et testbanner uten å bruke e-posten din.
 settings-guide-confirm = Så du testbanneret?
 settings-guide-seen = Ja, jeg så det
 settings-guide-not-seen = Nei
 settings-guide-done = Varslinger fungerer
 settings-guide-missing = Sjekk Fokus og bannere
-settings-guide-focus = Sjekk i Kontrollsenter om en fokusmodus demper Postal. Velg «Bannere» eller «Varsler» i Systeminnstillinger › Varslinger › Postal. Prøv så igjen.
+settings-guide-focus = Sjekk i Kontrollsenter om en fokusmodus demper Tegami. Velg «Bannere» eller «Varsler» i Systeminnstillinger › Varslinger › Tegami. Prøv så igjen.
 settings-notify-about = Varsle om
 settings-notify-inbox = Innboks
 settings-notify-all-folders = Alle mapper
@@ -581,7 +581,7 @@ settings-badge = Merke på appsymbolet
 # macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = Vis antall uleste i menylinjen
-settings-menu-bar-count-off = Slå på Vis Postal i menylinjen under Generelt for å bruke dette.
+settings-menu-bar-count-off = Slå på Vis Tegami i menylinjen under Generelt for å bruke dette.
 settings-badge-counts = Tall i merket
 settings-badge-spaces = Områder i merket
 
@@ -609,7 +609,7 @@ settings-keep-years =
 settings-keep-everything = Alt
 settings-clear = Slett e-post lagret på denne { -device }
 settings-clear-detail = E-posten din blir på tjeneren og lastes ned igjen ved behov.
-settings-clear-detail-contacts = E-posten din blir på tjeneren og lastes ned igjen ved behov. Det Postal har lagret fra Apple Kontakter, slettes også, og Apple Kontakter slås av.
+settings-clear-detail-contacts = E-posten din blir på tjeneren og lastes ned igjen ved behov. Det Tegami har lagret fra Apple Kontakter, slettes også, og Apple Kontakter slås av.
 settings-clear-button = Slett
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = Slett alt
@@ -630,13 +630,13 @@ settings-messages =
        *[other] { $count } meldinger
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Postal · { $size }
+settings-storage-nimbra = Tegami · { $size }
 settings-storage-this-account = Denne kontoen · { $size }
 settings-storage-other-accounts = Andre kontoer · { $size }
 settings-storage-other-apps = Andre apper · { $size }
 settings-storage-free = Ledig · { $free } av { $total }
 settings-usage-counts = Anonym brukstelling
-settings-usage-counts-detail = Hver oppstart sender én telling med versjonen av appen og { -os }: ingen ID, ingen adresse, ingenting om e-posten din. Den forteller oss hvor mange som bruker Postal.
+settings-usage-counts-detail = Hver oppstart sender én telling med versjonen av appen og { -os }: ingen ID, ingen adresse, ingenting om e-posten din. Den forteller oss hvor mange som bruker Tegami.
 # What Nimbra does to keep mail private, under the settings.
 settings-fact-encrypted = Kryptert på disken
 settings-fact-encrypted-detail =
@@ -653,7 +653,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = Passord og pålogginger skrives aldri til en fil.
 settings-fact-scopes = Bare det som trengs
-settings-fact-scopes-detail = Postal ber om å lese, organisere og sende. Permanent sletting spør én gang.
+settings-fact-scopes-detail = Tegami ber om å lese, organisere og sende. Permanent sletting spør én gang.
 settings-fact-safe = E-post vises trygt
 settings-fact-safe-detail = Skript kjøres aldri, og lenker åpnes i nettleseren. Eksterne bilder, som kan fortelle avsendere at du har åpnet e-posten deres, velger du selv i Innstillinger › Lesing.
 settings-shortcuts-how = Klikk på en snarvei for å endre den. Esc avbryter.
@@ -696,7 +696,7 @@ settings-about-check = Se etter oppdateringer
 settings-about-checking = Sjekker…
 settings-about-website = Besøk nettstedet
 # Opens the newsletter question again.
-settings-about-news = Få nytt fra Postal
+settings-about-news = Få nytt fra Tegami
 settings-about-privacy = Personvern
 settings-about-terms = Vilkår
 
@@ -751,7 +751,7 @@ settings-mailbox-use-spam = Bruk som Søppelpost
 settings-account-sign-in = Pålogging
 settings-account-change-servers = Endre tjenere
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = Innkommende { $incoming }, utgående { $outgoing }. Endre dem eller passordet: Postal sjekker dem før de lagres.
+settings-account-servers-detail = Innkommende { $incoming }, utgående { $outgoing }. Endre dem eller passordet: Tegami sjekker dem før de lagres.
 settings-account-token-detail = Logger på med et API-token fra Fastmail. Lag et nytt hvis det gamle sluttet å virke.
 settings-account-password-detail = Logger på med passordet sitt eller en API-nøkkel.
 settings-account-sign-in-microsoft = Logger på med Microsoft i nettleseren din.
@@ -777,10 +777,10 @@ settings-account-clear-detail = Frigjør omtrent { $size }. E-posten blir på tj
 ## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
 
 settings-assistants-loading = Laster inn…
-settings-assistants-on = La assistenter bruke Postal
+settings-assistants-on = La assistenter bruke Tegami
 settings-assistants-on-detail = Claude, Cursor og andre apper som snakker MCP, kan nå kontoene du tillater nedenfor. Ingenting deles før du velger et nivå for en konto.
 settings-assistants-accounts = Kontoer
-settings-assistants-live = Bruker Postal nå
+settings-assistants-live = Bruker Tegami nå
 settings-assistants-off = Av
 settings-assistants-read = Lese
 settings-assistants-triage = Sortere
@@ -790,7 +790,7 @@ settings-assistants-off-detail = Assistenter kan ikke se denne kontoen.
 settings-assistants-read-detail = Assistenter kan søke i og lese e-posten og vedleggene i kontoen.
 settings-assistants-triage-detail = Kan også arkivere, kaste, stjernemerke, gi etiketter og markere e-post som lest eller ulest.
 settings-assistants-drafts-detail = Kan også skrive utkast. De lagres bare i Utkast.
-settings-assistants-send-detail = Kan også be om å sende et utkast. Postal viser deg hver melding, og bare ditt ja sender den.
+settings-assistants-send-detail = Kan også be om å sende et utkast. Tegami viser deg hver melding, og bare ditt ja sender den.
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = Filer på denne { -device }
 settings-assistants-files-label = Legg ved i utkast
@@ -806,15 +806,15 @@ settings-assistants-files-any-warning = En assistent kan legge ved hvilken som h
 # The button of the system's folder picker.
 settings-assistants-files-choose = Tillat
 settings-assistants-connect-title = Koble til en assistent
-settings-assistants-claude-code = Kjør dette én gang i en terminal for å legge til Postal i Claude Code.
+settings-assistants-claude-code = Kjør dette én gang i en terminal for å legge til Tegami i Claude Code.
 settings-assistants-copy = Kopier
 settings-assistants-copied = Kopiert. Lim det inn der assistenten ber om det.
 settings-assistants-connect = Koble til
 settings-assistants-disconnect = Koble fra
-settings-assistants-connected = { $name } er koblet til Postal.
-settings-assistants-not-connected = Legger til Postal i innstillingene til { $name }.
+settings-assistants-connected = { $name } er koblet til Tegami.
+settings-assistants-not-connected = Legger til Tegami i innstillingene til { $name }.
 settings-assistants-not-installed = { $name } er ikke satt opp på denne datamaskinen ennå.
-settings-assistants-restart-app = Koblet til. Start appen på nytt for å se Postal i den.
+settings-assistants-restart-app = Koblet til. Start appen på nytt for å se Tegami i den.
 settings-assistants-removed = Koblet fra.
 settings-assistants-status-connected = Tilkoblet
 settings-assistants-status-ready = Ikke tilkoblet
@@ -849,9 +849,9 @@ settings-assistants-was-refused = Avvist
 settings-assistants-failed = Mislyktes
 settings-assistants-facts = Personvern og sikkerhet
 settings-assistants-fact-provider-title = E-posten din går til assistentens leverandør
-settings-assistants-fact-provider = E-post som en assistent leser, behandles etter leverandørens vilkår. Postal trener aldri på e-posten din.
+settings-assistants-fact-provider = E-post som en assistent leser, behandles etter leverandørens vilkår. Tegami trener aldri på e-posten din.
 settings-assistants-fact-send-title = Du godkjenner hver melding
-settings-assistants-fact-send = Ingenting sendes uten ditt ja i Postal, og du kan fortsatt angre det i noen sekunder etterpå.
+settings-assistants-fact-send = Ingenting sendes uten ditt ja i Tegami, og du kan fortsatt angre det i noen sekunder etterpå.
 settings-assistants-fact-never-title = Noe er alltid utenfor rekkevidde
 settings-assistants-fact-never = Assistenter kan aldri slette e-post for godt, endre filtre eller innstillinger eller se påloggingene dine.
 settings-assistants-fact-injection-title = E-post kan inneholde instrukser
@@ -868,7 +868,7 @@ settings-smime-import-prompt = Importer
 settings-smime-import-button = Importer
 settings-smime-cancel = Avbryt
 settings-smime-password = Passord for { $file }
-settings-smime-password-detail = Passordet filen ble eksportert med. Postal oppbevarer sertifikatet i { -secrets }, aldri filen eller passordet.
+settings-smime-password-detail = Passordet filen ble eksportert med. Tegami oppbevarer sertifikatet i { -secrets }, aldri filen eller passordet.
 settings-smime-password-placeholder = Passord
 settings-smime-issued = Utstedt av { $issuer }, gyldig til { $date }
 settings-smime-remove = Fjern
@@ -877,7 +877,7 @@ settings-smime-remove-detail = E-post som er kryptert for det, kan ikke åpnes p
 settings-smime-sign = Signer nye meldinger
 settings-smime-sign-detail = Mottakerne kan se at meldingen er fra deg og ikke er endret.
 settings-smime-encrypt = Krypter nye meldinger
-settings-smime-encrypt-detail = Bare mottakere med et sertifikat kan lese dem. Postal får sertifikatet til en mottaker når vedkommende sender deg signert e-post.
+settings-smime-encrypt-detail = Bare mottakere med et sertifikat kan lese dem. Tegami får sertifikatet til en mottaker når vedkommende sender deg signert e-post.
 settings-smime-unreadable = Filen kunne ikke leses.
 settings-smime-wrong-password = Passordet åpner ikke filen.
 settings-smime-no-key = Filen har et sertifikat, men ingen privat nøkkel. Eksporter den på nytt med nøkkelen.
@@ -895,7 +895,7 @@ settings-openpgp-import-prompt = Importer
 settings-openpgp-import-button = Importer
 settings-openpgp-cancel = Avbryt
 settings-openpgp-passphrase = Passordfrase for { $file }
-settings-openpgp-passphrase-detail = Denne nøkkelen er beskyttet med en passordfrase. Postal spør om den én gang og oppbevarer nøkkelen i { -secrets }, aldri filen eller passordfrasen.
+settings-openpgp-passphrase-detail = Denne nøkkelen er beskyttet med en passordfrase. Tegami spør om den én gang og oppbevarer nøkkelen i { -secrets }, aldri filen eller passordfrasen.
 settings-openpgp-passphrase-placeholder = Passordfrase
 settings-openpgp-fingerprint = Fingeravtrykk { $fingerprint }
 settings-openpgp-details = { $algorithm }, opprettet { $created }
@@ -920,7 +920,7 @@ settings-openpgp-scheme-detail = Denne kontoen har både et S/MIME-sertifikat og
 settings-openpgp-sign = Signer nye meldinger med OpenPGP
 settings-openpgp-sign-detail = Mottakerne kan se at meldingen er fra deg og ikke er endret.
 settings-openpgp-encrypt = Krypter nye meldinger med OpenPGP
-settings-openpgp-encrypt-detail = Bare mottakere som Postal har OpenPGP-nøkkelen til, kan lese dem.
+settings-openpgp-encrypt-detail = Bare mottakere som Tegami har OpenPGP-nøkkelen til, kan lese dem.
 settings-openpgp-unreadable = Den filen er ikke en OpenPGP-nøkkel.
 settings-openpgp-wrong-passphrase = Passordfrasen låser ikke opp nøkkelen.
 settings-openpgp-no-secret = Dette er en offentlig nøkkel. Importer den hemmelige nøkkelen for å signere og lese kryptert e-post.
@@ -929,10 +929,10 @@ settings-openpgp-unusable = Denne nøkkelen har utløpt, er trukket tilbake elle
 settings-openpgp-keychain = Nøkkelen kunne ikke lagres i { -secrets }.
 settings-openpgp-not-created = Nøkkelen kunne ikke opprettes: { $error }
 settings-openpgp-people = Andres OpenPGP-nøkler
-settings-openpgp-people-detail = Nøklene Postal krypterer e-post til andre med, og sjekker signaturene deres med.
+settings-openpgp-people-detail = Nøklene Tegami krypterer e-post til andre med, og sjekker signaturene deres med.
 settings-openpgp-people-import-title = Importer en offentlig nøkkel
 settings-openpgp-people-empty = Ingen nøkler ennå
-settings-openpgp-people-empty-detail = Postal legger til en når du importerer den, finner den mens du skriver, eller legger den til fra en melding.
+settings-openpgp-people-empty-detail = Tegami legger til en når du importerer den, finner den mens du skriver, eller legger den til fra en melding.
 settings-openpgp-people-added =
     { $count ->
         [one] La til { $count } nøkkel.
@@ -952,7 +952,7 @@ settings-openpgp-verify-ask = Sammenlign dette fingeravtrykket med { $address }
 settings-openpgp-verify-detail = Be vedkommende lese opp sitt for deg, ansikt til ansikt eller i en samtale. Merk det som bekreftet bare hvis hver gruppe stemmer.
 settings-openpgp-mark-verified = Merk som bekreftet
 settings-openpgp-remove-key-ask = Vil du fjerne nøkkelen for { $address }?
-settings-openpgp-remove-key-detail = E-post til { $address } kan ikke krypteres før Postal har en nøkkel for adressen igjen.
+settings-openpgp-remove-key-detail = E-post til { $address } kan ikke krypteres før Tegami har en nøkkel for adressen igjen.
 settings-notes = Notater
 settings-row-notes = Vis notater i listevisning
 settings-row-notes-detail = Viser hvert notat under e-posten i listen.

@@ -22,4 +22,4 @@ widgets-gallery-sample-lunch = 木曜日にランチはどう？
 widgets-gallery-sample-photos = 週末の写真
 widgets-gallery-sample-notes = 今朝のメモ
 # What a widget says while Nimbra is closed.
-widgets-closed = メールを見るにはPostalを開いてください。
+widgets-closed = メールを見るにはTegamiを開いてください。

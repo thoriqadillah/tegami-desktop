@@ -66,12 +66,12 @@ sidebar-demo-accounts = 업무 · 계정 3개
 sidebar-update-restart = 재시작
 sidebar-update-install = 업데이트
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Postal { $version } 준비됨
-sidebar-update-available = Postal { $version } 사용 가능
-sidebar-update-restart-detail = 업데이트하려면 Postal 재시작
+sidebar-update-ready = Tegami { $version } 준비됨
+sidebar-update-available = Tegami { $version } 사용 가능
+sidebar-update-restart-detail = 업데이트하려면 Tegami 재시작
 sidebar-update-install-detail = 업데이트 설치
 # $version is the version just installed.
-sidebar-just-updated = Postal { $version }(으)로 업데이트됨
+sidebar-just-updated = Tegami { $version }(으)로 업데이트됨
 sidebar-read-changelog = 변경 사항 읽기
 sidebar-open-release-notes = 릴리스 노트 열기
 sidebar-dismiss = 닫기

@@ -66,12 +66,12 @@ sidebar-demo-accounts = 工作 · 3 個帳號
 sidebar-update-restart = 重新啟動
 sidebar-update-install = 更新
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Postal { $version } 已準備就緒
-sidebar-update-available = 有可用的 Postal { $version }
-sidebar-update-restart-detail = 重新啟動 Postal 以更新
+sidebar-update-ready = Tegami { $version } 已準備就緒
+sidebar-update-available = 有可用的 Tegami { $version }
+sidebar-update-restart-detail = 重新啟動 Tegami 以更新
 sidebar-update-install-detail = 安裝更新
 # $version is the version just installed.
-sidebar-just-updated = Postal 剛更新至 { $version }
+sidebar-just-updated = Tegami 剛更新至 { $version }
 sidebar-read-changelog = 閱讀更新紀錄
 sidebar-open-release-notes = 打開版本說明
 sidebar-dismiss = 關閉

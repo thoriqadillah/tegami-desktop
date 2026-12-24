@@ -55,7 +55,7 @@ keyboard-zoom = Μέγεθος κειμένου των email (προσθέστε
 keyboard-full-view = Ανάγνωση σε πλήρη προβολή / πίσω στη λίστα
 keyboard-settings = Ρυθμίσεις / αυτές οι συντομεύσεις
 keyboard-close = Κλείσιμο του παραθύρου / τερματισμός
-keyboard-minimise = Ελαχιστοποίηση / απόκρυψη του Postal
+keyboard-minimise = Ελαχιστοποίηση / απόκρυψη του Tegami
 # Between keys: "G then I".
 keyboard-then = και μετά
 # An action with no key set.

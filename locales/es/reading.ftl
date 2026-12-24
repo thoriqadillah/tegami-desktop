@@ -169,7 +169,7 @@ reading-show-images = Mostrar imágenes
 reading-images-shown = Las imágenes se muestran en la vista de lectura.
 reading-hide-images = Ocultar imágenes
 reading-images-always-from = Siempre de { $sender }
-reading-images-unverified = Postal no pudo verificar este remitente.
+reading-images-unverified = Tegami no pudo verificar este remitente.
 reading-images-failed = Este correo no superó la comprobación de su remitente, así que sus imágenes no se cargarán automáticamente.
 # An image that is not shown, with its description.
 reading-image-alt = Imagen: { $alt }
@@ -194,7 +194,7 @@ reading-still-loading = El mensaje aún se está cargando. Vuelve a intentarlo e
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Impreso desde Postal el { $date }
+reading-printed-on = Impreso desde Tegami el { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

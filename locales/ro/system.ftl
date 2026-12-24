@@ -1,49 +1,49 @@
 # Updates: what Settings and the update's card say while checking or installing, and after.
 system-update-not-here = Această versiune nu se actualizează singură.
-system-update-not-here-notice = Această versiune nu se actualizează singură. Descărcați Postal de pe nimbra.me pentru actualizări.
+system-update-not-here-notice = Această versiune nu se actualizează singură. Descărcați Tegami de pe nimbra.me pentru actualizări.
 system-update-checking = Se caută actualizări…
 # Linux: while the system installs the newer version.
 system-update-installing = Se actualizează…
 # $version is the new version's number, as "1.4.0".
-system-update-ready = Postal { $version } este gata.
-system-update-available = Postal { $version } este disponibilă.
-system-update-current = Postal este la zi.
+system-update-ready = Tegami { $version } este gata.
+system-update-available = Tegami { $version } este disponibilă.
+system-update-current = Tegami este la zi.
 system-update-check-failed = Nu s-au putut căuta actualizări.
 # $error is one of the system-update-error messages below, or the system's own words.
 system-update-check-failed-notice = Nu s-au putut căuta actualizări: { $error }.
 system-update-install-failed = Actualizarea nu a reușit.
-system-update-install-failed-notice = Postal nu a putut fi actualizată: { $error }.
+system-update-install-failed-notice = Tegami nu a putut fi actualizată: { $error }.
 # The update's card.
 system-update-card-checking = Se caută actualizări…
 system-update-card-current = Deja la zi
-system-update-card-ready = Postal { $version } este gata. Reporniți pentru actualizare.
+system-update-card-ready = Tegami { $version } este gata. Reporniți pentru actualizare.
 
 # Why an update could not be checked or installed, after "Couldn’t check for updates: ".
 system-update-error-bad-version = versiunea actualizării nu este o versiune validă
-system-update-error-not-ours = actualizarea nu provine din lansările Postal
+system-update-error-not-ours = actualizarea nu provine din lansările Tegami
 system-update-error-no-checksum = actualizarea nu are o sumă de control validă
 system-update-error-not-here = această versiune nu se actualizează singură
-system-update-error-not-bundle = aplicația nu rulează din Postal.app
+system-update-error-not-bundle = aplicația nu rulează din Tegami.app
 system-update-error-asking = la cererea celei mai noi versiuni
 system-update-error-reading = la citirea celei mai noi versiuni
 system-update-error-no-folder = niciun dosar
-system-update-error-folder = Postal nu se poate actualiza singură în { $folder }
+system-update-error-folder = Tegami nu se poate actualiza singură în { $folder }
 system-update-error-no-home = niciun dosar de pornire
 system-update-error-making-folder = la crearea dosarului de actualizare
 system-update-error-too-large = actualizarea este prea mare
 system-update-error-damaged = actualizarea este deteriorată (suma de control nu corespunde)
-system-update-error-not-signed = actualizarea nu este semnată de Postal
+system-update-error-not-signed = actualizarea nu este semnată de Tegami
 system-update-error-not-notarized = actualizarea nu este notarizată
 system-update-error-wrong-version = actualizarea nu este versiunea { $version }
 system-update-error-quarantine = la eliminarea carantinei actualizării
 system-update-error-system-installs = acest sistem instalează singur actualizările
 system-update-error-downloading = la descărcarea actualizării
 system-update-error-saving = la salvarea actualizării
-system-update-error-not-deb = doar Postal instalată din .deb poate instala actualizări
+system-update-error-not-deb = doar Tegami instalată din .deb poate instala actualizări
 system-update-error-reaching-system = la contactarea sistemului
-system-update-error-not-in-source = Postal { $version } nu este încă în sursa de pachete. Încercați din nou peste câteva minute
-system-update-error-not-installed = sistemul nu a instalat Postal { $version }
-system-update-error-no-packagekit = PackageKit nu este disponibil ({ $error }). Actualizați Postal din Software Updater
+system-update-error-not-in-source = Tegami { $version } nu este încă în sursa de pachete. Încercați din nou peste câteva minute
+system-update-error-not-installed = sistemul nu a instalat Tegami { $version }
+system-update-error-no-packagekit = PackageKit nu este disponibil ({ $error }). Actualizați Tegami din Software Updater
 system-update-error-asking-packagekit = la interogarea PackageKit
 system-update-error-listening-packagekit = la ascultarea PackageKit
 system-update-error-asking-packagekit-to = la cererea către PackageKit: { $method }
@@ -55,9 +55,9 @@ system-update-error-reaching-packagekit = la contactarea PackageKit
 # A mailto: link opened from another app.
 system-mailto-invalid = Acest link de e-mail nu este valid.
 system-mailto-busy = Terminați sau închideți mesajul pe care îl scrieți, apoi deschideți din nou linkul.
-system-link-not-found = Postal nu a găsit acest e-mail în conturile dvs.
-system-link-not-understood = Postal nu poate deschide acest link.
-system-eml-unreadable = Postal nu poate deschide { $name }: nu este un e-mail pe care Postal îl poate citi.
+system-link-not-found = Tegami nu a găsit acest e-mail în conturile dvs.
+system-link-not-understood = Tegami nu poate deschide acest link.
+system-eml-unreadable = Tegami nu poate deschide { $name }: nu este un e-mail pe care Tegami îl poate citi.
 system-eml-too-big = { $name } este prea mare pentru a fi deschis ca e-mail.
 
 # The buttons of a new mail's notification, and what is said when one could not be done.
@@ -72,32 +72,32 @@ system-notification-trash-failed = Mesajul nu a putut fi șters.
 # Quitting when the unsent mail cannot be saved, because the key it is locked with cannot be read.
 system-quit-would-lose =
     { $os ->
-        [macos] Postal nu poate păstra mesajele netrimise: nu poate citi cheia din portchei. Ieșiți din nou pentru a închide și a le pierde.
-        [windows] Postal nu poate păstra mesajele netrimise: nu poate citi cheia din Managerul de acreditări. Ieșiți din nou pentru a închide și a le pierde.
-       *[linux] Postal nu poate păstra mesajele netrimise: nu poate citi cheia din inelul de chei. Ieșiți din nou pentru a închide și a le pierde.
+        [macos] Tegami nu poate păstra mesajele netrimise: nu poate citi cheia din portchei. Ieșiți din nou pentru a închide și a le pierde.
+        [windows] Tegami nu poate păstra mesajele netrimise: nu poate citi cheia din Managerul de acreditări. Ieșiți din nou pentru a închide și a le pierde.
+       *[linux] Tegami nu poate păstra mesajele netrimise: nu poate citi cheia din inelul de chei. Ieșiți din nou pentru a închide și a le pierde.
     }
 
 # Settings › General › Open at login: why it could not be turned on or off.
-system-login-item-needs-app = Deschiderea la autentificare funcționează din Postal.app.
+system-login-item-needs-app = Deschiderea la autentificare funcționează din Tegami.app.
 system-login-item-needs-macos-13 = Deschiderea la autentificare necesită macOS 13 sau o versiune ulterioară.
 system-login-item-unavailable = Deschiderea la autentificare nu este disponibilă.
-system-login-item-refused-macos = macOS nu a permis deschiderea Postal la autentificare. Verificați Configurări sistem › General › Articole de autentificare.
+system-login-item-refused-macos = macOS nu a permis deschiderea Tegami la autentificare. Verificați Configurări sistem › General › Articole de autentificare.
 system-login-item-off-failed = Deschiderea la autentificare nu a putut fi dezactivată.
 system-login-item-macos-only = Deschiderea la autentificare este disponibilă deocamdată doar pe macOS.
 # Linux.
 system-login-item-no-settings-folder = Dosarul de setări nu a fost găsit.
-system-login-item-no-program = Fișierul programului Postal nu a fost găsit.
+system-login-item-no-program = Fișierul programului Tegami nu a fost găsit.
 system-login-item-save-failed = Elementul de pornire nu a putut fi salvat.
 
 # Linux: making Nimbra the app for email links.
-system-mail-app-not-installed = Postal nu este instalată pentru acest desktop.
-system-mail-app-failed = Postal nu a putut fi setată ca aplicație de e-mail implicită.
+system-mail-app-not-installed = Tegami nu este instalată pentru acest desktop.
+system-mail-app-failed = Tegami nu a putut fi setată ca aplicație de e-mail implicită.
 
 # Windows: what the taskbar button's badge says to a screen reader; macOS: the menu bar icon's tooltip, under Nimbra. $n is the unread count.
 system-taskbar-unread = Necitite: { $n }
 
 # Nimbra › About Nimbra: the paragraph under the version, and the links after it.
-system-about-credits = © 2026 Luan Gjokaj. Postal este software liber sub licența GNU General Public License v3.0 sau ulterioară, FĂRĂ NICIO GARANȚIE. Codul sursă se află la linkul de mai jos. Este construită pe GPUI și alte biblioteci open-source, fiecare sub propria licență.
+system-about-credits = © 2026 Luan Gjokaj. Tegami este software liber sub licența GNU General Public License v3.0 sau ulterioară, FĂRĂ NICIO GARANȚIE. Codul sursă se află la linkul de mai jos. Este construită pe GPUI și alte biblioteci open-source, fiecare sub propria licență.
 system-about-source-code = Cod sursă
 system-about-license = Licență
 system-about-changelog = Noutăți
@@ -106,6 +106,6 @@ system-about-changelog = Noutăți
 system-checking-too-slow = Serverul de e-mail a răspuns prea greu. Reîncărcați pentru a încerca din nou.
 
 ## The tray icon's menu (Windows, Linux) and the menu bar icon's (macOS).
-tray-open = Deschide Postal
+tray-open = Deschide Tegami
 tray-check = Verifică mesajele noi
-tray-quit = Ieși din Postal
+tray-quit = Ieși din Tegami

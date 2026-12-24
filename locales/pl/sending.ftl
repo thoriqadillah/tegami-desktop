@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Wysyłanie…
-sending-recovery-incomplete = Postal nie mogła sprawdzić wszystkich oczekujących wiadomości. Zanim wyślesz ponownie, zajrzyj do folderów Wysłane i Wersje robocze.
+sending-recovery-incomplete = Tegami nie mogła sprawdzić wszystkich oczekujących wiadomości. Zanim wyślesz ponownie, zajrzyj do folderów Wysłane i Wersje robocze.
 sending-sent = Wiadomość wysłana.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Wysłano oczekującą wiadomość „{ $subject }”.
@@ -66,5 +66,5 @@ sending-why-lost = { $why } Nie udało się jej nigdzie zapisać, więc zamknię
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Wiadomość
 sending-quoted-subject = Wiadomość „{ $subject }”
-sending-quit-writing = { $what } była w trakcie pisania, gdy Postal została zamknięta.
-sending-quit-unscheduled = { $what } nie została zaplanowana przed zamknięciem Postala.
+sending-quit-writing = { $what } była w trakcie pisania, gdy Tegami została zamknięta.
+sending-quit-unscheduled = { $what } nie została zaplanowana przed zamknięciem Tegami.

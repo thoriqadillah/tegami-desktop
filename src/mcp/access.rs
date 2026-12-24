@@ -275,7 +275,7 @@ pub fn log(entry: Entry) {
         })
     });
     if let Err(error) = saved {
-        eprintln!("postal: assistants' log: {error:#}");
+        eprintln!("tegami: assistants' log: {error:#}");
     }
 }
 

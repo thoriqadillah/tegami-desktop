@@ -293,7 +293,7 @@ impl SettingsWindow {
                     Err(error) => {
                         if error != AiError::Cancelled {
                             // The log says which and how (`ai::log`); never the words.
-                            eprintln!("postal: writing help made no signature: {error:?}");
+                            eprintln!("tegami: writing help made no signature: {error:?}");
                         }
                         if let Some(chat) = &mut this.sig_ai {
                             chat.state = SigAiState::Failed(error);

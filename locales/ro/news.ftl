@@ -4,7 +4,7 @@
 
 news-overline = O întrebare, o singură dată
 news-title = Vreți noutăți despre funcțiile noi?
-news-body = Înțelegem e-mailul. Și noi trăim în căsuțele noastre de e-mail, așa că știm cât de repede un buletin informativ devine zgomot. Spuneți da și vă vom scrie doar când apare ceva nou în Postal.
+news-body = Înțelegem e-mailul. Și noi trăim în căsuțele noastre de e-mail, așa că știm cât de repede un buletin informativ devine zgomot. Spuneți da și vă vom scrie doar când apare ceva nou în Tegami.
 news-promise-rare = Câteva mesaje pe an, niciodată un rezumat săptămânal
 news-promise-private = Niciodată distribuită, niciodată vândută
 news-promise-leave = Dezabonare dintr-un clic, din oricare dintre ele
@@ -22,5 +22,5 @@ news-failed = Nu s-a putut contacta nimbra.me. Verificați conexiunea și încer
 # After subscribing.
 news-done-overline = Sunteți pe listă
 news-done-title = Mulțumim. Vom fi scurți.
-news-done-body = Așteptați un mesaj scurt când apare ceva nou în Postal, și nimic între timp. Fiecare are un link de dezabonare.
+news-done-body = Așteptați un mesaj scurt când apare ceva nou în Tegami, și nimic între timp. Fiecare are un link de dezabonare.
 news-done = Gata

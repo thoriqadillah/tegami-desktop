@@ -55,7 +55,7 @@ keyboard-zoom = Mărimea textului din e-mailuri (adăugați { $os ->
 keyboard-full-view = Citire pe tot ecranul / înapoi la listă
 keyboard-settings = Setări / aceste scurtături
 keyboard-close = Închide fereastra / ieși
-keyboard-minimise = Minimizează / ascunde Postal
+keyboard-minimise = Minimizează / ascunde Tegami
 # Between keys: "G then I".
 keyboard-then = apoi
 # An action with no key set.

@@ -1059,7 +1059,7 @@ impl Preset {
 
     pub fn name(self) -> &'static str {
         match self {
-            Preset::Nimbra => "Postal",
+            Preset::Nimbra => "Tegami",
             Preset::Gmail => "Gmail",
             Preset::AppleMail => "Apple Mail",
             Preset::Outlook => "Outlook",
@@ -1258,12 +1258,12 @@ pub fn load() -> Overrides {
     match parse(&bytes) {
         Some(overrides) => {
             if !overrides.is_empty() {
-                eprintln!("postal: {} changed shortcuts", overrides.len());
+                eprintln!("tegami: {} changed shortcuts", overrides.len());
             }
             overrides
         }
         None => {
-            eprintln!("postal: the shortcuts file could not be read, using the defaults");
+            eprintln!("tegami: the shortcuts file could not be read, using the defaults");
             Overrides::new()
         }
     }
@@ -1286,7 +1286,7 @@ pub fn save() {
         .map_err(std::io::Error::other)
         .and_then(|json| crate::folders::write_whole(&path, &json));
     if written.is_err() {
-        eprintln!("postal: could not save the shortcuts");
+        eprintln!("tegami: could not save the shortcuts");
     }
 }
 

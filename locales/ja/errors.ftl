@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = オフラインです。接続が戻るとPostalが同期します。
+errors-offline = オフラインです。接続が戻るとTegamiが同期します。
 errors-signed-out = サインインの有効期限が切れました
 errors-rate-limited = Gmailが混み合っています（リクエストが多すぎます）。1分後にもう一度お試しください。
 errors-busy = メールサーバーが混み合っています。しばらくしてからもう一度お試しください。
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = その共有メールボックスはすで
 errors-shared-mailbox-not-microsoft = この方法で共有メールボックスを開けるのは Microsoft アカウントだけです。
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = 1 つのアカウントで開ける共有メールボックスは最大 { $most } 個です。
-errors-shared-mailbox-no-id = Postal は追加できませんでした。もう一度お試しください。
+errors-shared-mailbox-no-id = Tegami は追加できませんでした。もう一度お試しください。
 errors-may-have-arrived = Gmailからの応答が届きませんでした。接続を確認してください。
 errors-draft-gone = その下書きはGmailにもうありません。
 # A password was refused where the provider takes only an app password. { $provider } is

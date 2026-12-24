@@ -169,7 +169,7 @@ reading-show-images = Resimleri göster
 reading-images-shown = Okuyucu görünümünde resimler gösteriliyor.
 reading-hide-images = Resimleri gizle
 reading-images-always-from = Her zaman: { $sender }
-reading-images-unverified = Postal bu göndereni doğrulayamadı.
+reading-images-unverified = Tegami bu göndereni doğrulayamadı.
 reading-images-failed = Bu e-posta göndereninin denetiminden geçemedi, bu yüzden görselleri otomatik olarak yüklenmeyecek.
 # An image that is not shown, with its description.
 reading-image-alt = Resim: { $alt }
@@ -194,7 +194,7 @@ reading-still-loading = İleti hâlâ yükleniyor. Birazdan yeniden deneyin.
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Postal’dan yazdırıldı: { $date }
+reading-printed-on = Tegami’dan yazdırıldı: { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

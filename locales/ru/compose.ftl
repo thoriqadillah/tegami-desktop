@@ -58,7 +58,7 @@ compose-status-sample = Деморежим: ничего не отправляе
 compose-status-drop = Перетащите файлы сюда, чтобы вложить их.
 compose-discard-draft = Удалить черновик
 compose-send-later = Отправить позже
-compose-send-later-tip = Отправляется с этого { -device }, пока Postal запущена
+compose-send-later-tip = Отправляется с этого { -device }, пока Tegami запущена
 compose-send = Отправить
 
 # Asked when a composer with something written is closed.

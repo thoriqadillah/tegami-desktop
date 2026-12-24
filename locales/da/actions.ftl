@@ -26,13 +26,13 @@ actions-menu-first-sync-count =
     }
 
 # The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Postal { $version }
+actions-menu-version = Tegami { $version }
 actions-menu-restart = Genstart
 actions-menu-update = Opdater
-actions-menu-updating = Opdaterer til Postal { $version }…
+actions-menu-updating = Opdaterer til Tegami { $version }…
 # How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
 actions-menu-downloaded = { $size } MB
-actions-menu-checking = Tjekker Postal { $version }…
+actions-menu-checking = Tjekker Tegami { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Luk
@@ -61,7 +61,7 @@ actions-menu-nowhere = Der er ikke noget sted at flytte dette til endnu.
 actions-menu-copy = Kopiér
 actions-menu-open-link = Åbn link
 actions-menu-copy-link = Kopiér link
-actions-menu-copy-nimbra-link = Kopiér Postal-link
+actions-menu-copy-nimbra-link = Kopiér Tegami-link
 actions-link-copied = Link kopieret
 actions-address-copied = Adresse kopieret
 

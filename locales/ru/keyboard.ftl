@@ -55,7 +55,7 @@ keyboard-zoom = Размер текста писем (добавьте { $os ->
 keyboard-full-view = Читать во весь экран / назад к списку
 keyboard-settings = Настройки / эти сочетания клавиш
 keyboard-close = Закрыть окно / выйти
-keyboard-minimise = Свернуть / скрыть Postal
+keyboard-minimise = Свернуть / скрыть Tegami
 # Between keys: "G then I".
 keyboard-then = затем
 # An action with no key set.

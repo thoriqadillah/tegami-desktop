@@ -88,7 +88,7 @@ async fn serve(labels: Labels) -> zbus::Result<Connection> {
     Ok(connection)
 }
 
-/// The icon: Postal's envelope alone, no tile behind it, as a 64 pixel ARGB picture (the
+/// The icon: Tegami's envelope alone, no tile behind it, as a 64 pixel ARGB picture (the
 /// tray scales it), so it shows the same from the AppImage or a build, whatever icon theme
 /// is installed.
 fn pixmap() -> Vec<(i32, i32, Vec<u8>)> {
@@ -140,7 +140,7 @@ impl Item {
 
     #[zbus(property)]
     fn title(&self) -> &str {
-        "Postal"
+        "Tegami"
     }
 
     #[zbus(property)]
@@ -165,7 +165,7 @@ impl Item {
 
     #[zbus(property)]
     fn tool_tip(&self) -> ToolTip {
-        (String::new(), Vec::new(), "Postal".into(), String::new())
+        (String::new(), Vec::new(), "Tegami".into(), String::new())
     }
 
     #[zbus(property)]

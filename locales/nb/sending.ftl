@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Sender…
-sending-recovery-incomplete = Postal kunne ikke sjekke alle ventende meldinger. Se i Sendt og Utkast før du sender på nytt.
+sending-recovery-incomplete = Tegami kunne ikke sjekke alle ventende meldinger. Se i Sendt og Utkast før du sender på nytt.
 sending-sent = Meldingen er sendt.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Sendte «{ $subject }», som ventet.
-sending-copy-later = Postal tar vare på en kopi og legger den i Sendt når serveren tillater det.
-sending-copy-unconfirmed = Postal kunne ikke sjekke at Sendt har en kopi.
-sending-copy-no-sent = Denne kontoen har ingen Sendt-mappe, så Postal tar vare på en kopi. Velg en i Innstillinger › Kontoer, så legger Postal den der.
+sending-copy-later = Tegami tar vare på en kopi og legger den i Sendt når serveren tillater det.
+sending-copy-unconfirmed = Tegami kunne ikke sjekke at Sendt har en kopi.
+sending-copy-no-sent = Denne kontoen har ingen Sendt-mappe, så Tegami tar vare på en kopi. Velg en i Innstillinger › Kontoer, så legger Tegami den der.
 sending-choose-sent = Velg Sendt-mappe
 
 # Send, while the From address is changing and the files are still being moved.
@@ -62,5 +62,5 @@ sending-why-lost = { $why } Den kunne ikke lagres noe sted, så den går tapt hv
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = En melding
 sending-quoted-subject = «{ $subject }»
-sending-quit-writing = { $what } var under arbeid da Postal ble avsluttet.
-sending-quit-unscheduled = { $what } ble ikke planlagt før Postal ble avsluttet.
+sending-quit-writing = { $what } var under arbeid da Tegami ble avsluttet.
+sending-quit-unscheduled = { $what } ble ikke planlagt før Tegami ble avsluttet.

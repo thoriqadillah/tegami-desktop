@@ -5,7 +5,7 @@ accounts-convert-wait = Termine primeiro os rascunhos e as alterações pendente
 accounts-convert-later = Remova primeiro os envios programados e os adiados.
 accounts-convert-failed = Não foi possível mudar. O IMAP continua igual.
 accounts-convert-busy = A mudança anterior ainda está terminando. Tente de novo em instantes.
-accounts-convert-restart = Reinicie o Postal para concluir a mudança anterior e tente de novo.
+accounts-convert-restart = Reinicie o Tegami para concluir a mudança anterior e tente de novo.
 accounts-convert-save = Mudança interrompida. Os dados do IMAP foram mantidos.
 accounts-check-jmap = Procurar JMAP
 accounts-checking-jmap = Procurando JMAP…
@@ -19,11 +19,11 @@ accounts-google-not-set-up = Para adicionar uma conta do Gmail, é preciso confi
 accounts-sign-in-other = Entre na outra conta no seu navegador.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = Nenhuma conta foi adicionada: { $error }
-accounts-already-there = Essa conta já está no Postal.
-accounts-picture-not-yet = O Postal ainda não consegue guardar uma foto para esta conta. Tente de novo daqui a pouco.
+accounts-already-there = Essa conta já está no Tegami.
+accounts-picture-not-yet = O Tegami ainda não consegue guardar uma foto para esta conta. Tente de novo daqui a pouco.
 # The button of the file picker for an account’s picture.
 accounts-choose = Escolher
-accounts-continues-in-browser = O Postal continua na janela principal e no seu navegador.
+accounts-continues-in-browser = O Tegami continua na janela principal e no seu navegador.
 accounts-allow-profile = Permita o acesso ao seu perfil no navegador e depois volte.
 accounts-photo-not-added = A foto não foi adicionada: { $error }
 accounts-allow-deletion = Permita a exclusão permanente no navegador e depois volte.
@@ -37,8 +37,8 @@ accounts-turned-off = { $email } foi desativada. Ative de novo em Ajustes › Co
 accounts-still-sending-off = Uma mensagem desta conta ainda está sendo enviada. Tente desativar de novo daqui a pouco.
 accounts-signed-out-other = Você saiu dessa conta. Os e-mails dela foram removidos deste { -device }.
 accounts-signed-out = Você saiu. Os e-mails guardados neste { -device } foram removidos.
-accounts-picture-not-opened = O Postal não conseguiu abrir esse arquivo. Escolha outra imagem.
-accounts-picture-not-read = O Postal não conseguiu ler esse arquivo. Escolha outra imagem.
+accounts-picture-not-opened = O Tegami não conseguiu abrir esse arquivo. Escolha outra imagem.
+accounts-picture-not-read = O Tegami não conseguiu ler esse arquivo. Escolha outra imagem.
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -53,14 +53,14 @@ accounts-add-account = Adicionar conta
 accounts-card-google = Gmail e Google Workspace. Entre na página do Google.
 accounts-card-google-app-password = Gmail, com uma senha de app da sua Conta do Google.
 accounts-card-microsoft = Outlook.com, Hotmail e Microsoft 365. Entre na página da Microsoft.
-accounts-card-other = Fastmail, iCloud, Zoho ou seu próprio domínio. O Postal encontra os servidores.
+accounts-card-other = Fastmail, iCloud, Zoho ou seu próprio domínio. O Tegami encontra os servidores.
 accounts-fastmail-title = O Fastmail entra com um token de API
-accounts-fastmail-body = Crie um nos ajustes do Fastmail com acesso a Mail e a Email submission, para que o Postal possa enviar. Sua senha fica com o Fastmail.
+accounts-fastmail-body = Crie um nos ajustes do Fastmail com acesso a Mail e a Email submission, para que o Tegami possa enviar. Sua senha fica com o Fastmail.
 accounts-jmap-title = Este servidor tem JMAP
 accounts-jmap-body = Entre com sua senha. Se o seu provedor oferece senhas de app ou chaves de API, uma delas também funciona.
 accounts-jmap-foreign = O servidor JMAP indicado para { $asked } é { $name }, que pertence a outra organização. Alguém pode estar se passando pelo seu provedor para obter sua senha. Continue com esse servidor só se o seu provedor o tiver informado.
 accounts-make-api-token = Criar um token de API
-accounts-google-review-title = O Google ainda está analisando o Postal
+accounts-google-review-title = O Google ainda está analisando o Tegami
 accounts-google-review-body = Até lá, adicione o Gmail com uma senha de app. Leva um minuto e exige a verificação em duas etapas ativada.
 accounts-make-app-password = Criar uma senha de app
 accounts-make-app-specific-password = Criar uma senha específica de app
@@ -124,22 +124,22 @@ accounts-kept-password = Guardada { $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = O Postal não encontrou os servidores desta conta. Verifique-os acima.
+accounts-servers-not-found = O Tegami não encontrou os servidores desta conta. Verifique-os acima.
 accounts-whole-address = Digite seu endereço de e-mail completo.
 accounts-paste-token = Cole o token de API.
 accounts-type-password = Digite a senha da conta.
 accounts-smtp-login-missing = Digite o nome de usuário e a senha do servidor de saída.
 accounts-smtp-login-refused = O servidor de saída (SMTP) não aceitou seu nome de usuário e sua senha.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = Contas do { $provider } precisam do login próprio do { $provider }, que o Postal ainda não tem.
+accounts-oauth-missing = Contas do { $provider } precisam do login próprio do { $provider }, que o Tegami ainda não tem.
 accounts-microsoft-off = O login com a Microsoft está desativado nesta cópia de prévia.
 accounts-microsoft-unreachable = Não foi possível acessar o servidor de e-mail da Microsoft. Verifique a conexão e tente de novo.
-accounts-no-jmap = O Postal não encontrou um servidor JMAP para este endereço. Verifique o endereço ou adicione-o em Outro endereço, com uma senha.
-accounts-jmap-not-found = O Postal não encontrou um servidor JMAP para este endereço. Digite o endereço dele acima ou mude para IMAP.
+accounts-no-jmap = O Tegami não encontrou um servidor JMAP para este endereço. Verifique o endereço ou adicione-o em Outro endereço, com uma senha.
+accounts-jmap-not-found = O Tegami não encontrou um servidor JMAP para este endereço. Digite o endereço dele acima ou mude para IMAP.
 accounts-jmap-server-missing = Digite o endereço do servidor JMAP.
 accounts-jmap-server-https = O servidor JMAP precisa usar HTTPS.
 accounts-jmap-server-invalid = Esse não é um endereço de servidor JMAP válido.
-accounts-google-app-password-only = Digite uma senha de app da sua Conta do Google. O Postal ainda não pode usar o login do Google para contas novas.
+accounts-google-app-password-only = Digite uma senha de app da sua Conta do Google. O Tegami ainda não pode usar o login do Google para contas novas.
 accounts-server-unreachable = Não foi possível acessar o servidor. Verifique a conexão e tente de novo.
 accounts-icloud-custom-domain = O iCloud entra com um endereço do seu próprio domínio usando seu endereço do iCloud, não este. Digite-o em Nome de usuário abaixo (termina em @icloud.com, @me.com ou @mac.com) e use uma senha específica de app de account.apple.com.
 accounts-use-app-password-google = Use uma senha de app da sua Conta do Google, não sua senha do Google.
@@ -166,11 +166,11 @@ accounts-port-number = { $which ->
         [incoming] A porta de entrada é um número, como 993 ou 465.
        *[outgoing] A porta de saída é um número, como 993 ou 465.
     }
-accounts-already-with-google = Esse endereço já está no Postal, com o Google.
+accounts-already-with-google = Esse endereço já está no Tegami, com o Google.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] O certificado do servidor de entrada (IMAP) é para outro nome: { $name }. O Postal pode usar esse nome e verifica o certificado como sempre.
-       *[outgoing] O certificado do servidor de saída (SMTP) é para outro nome: { $name }. O Postal pode usar esse nome e verifica o certificado como sempre.
+        [incoming] O certificado do servidor de entrada (IMAP) é para outro nome: { $name }. O Tegami pode usar esse nome e verifica o certificado como sempre.
+       *[outgoing] O certificado do servidor de saída (SMTP) é para outro nome: { $name }. O Tegami pode usar esse nome e verifica o certificado como sempre.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

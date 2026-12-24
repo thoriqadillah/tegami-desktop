@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = Nesër në mëngjes
 scheduling-monday-morning = Të hënën në mëngjes
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Planifikuar për { $when }. Mbajeni Postal të hapur që të dërgohet.
+scheduling-notice = Planifikuar për { $when }. Mbajeni Tegami të hapur që të dërgohet.
 scheduling-sample-mode = Modalitet shembull: asgjë nuk planifikohet.
 scheduling-sample-mode-send = Modalitet shembull: asgjë nuk dërgohet.
 # { $subject } is the message's subject, shortened.

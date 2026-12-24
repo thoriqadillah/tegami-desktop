@@ -405,7 +405,7 @@ fn save_to(path: &std::path::Path) {
         .map_err(std::io::Error::other)
         .and_then(|json| crate::folders::write_whole(path, &json));
     if written.is_err() {
-        eprintln!("postal: could not save the Apple Contacts switch");
+        eprintln!("tegami: could not save the Apple Contacts switch");
     }
 }
 
@@ -491,7 +491,7 @@ impl Nimbra {
                     this.apply_apple(step, cx);
                 }
                 Err(error) => {
-                    eprintln!("postal: Apple Contacts not opened ({error})");
+                    eprintln!("tegami: Apple Contacts not opened ({error})");
                     this.apple.open_failed();
                     cx.notify();
                 }
@@ -602,7 +602,7 @@ impl Nimbra {
                     Ok(Some((taken, me))) => (Some(taken.contacts), taken.changed, Some(me)),
                     Ok(None) => (None, false, None),
                     Err(error) => {
-                        eprintln!("postal: Apple Contacts not read ({error})");
+                        eprintln!("tegami: Apple Contacts not read ({error})");
                         (None, false, None)
                     }
                 };

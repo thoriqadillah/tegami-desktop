@@ -273,7 +273,7 @@ pub fn install_on_quit(relaunch: bool) {
             let started_as = std::env::current_exe().ok();
             if let Err(error) = replace_portable(&work, &exe) {
                 // The old programs are back in place: tried again at the next quit.
-                eprintln!("postal: the update was not put in place: {error}");
+                eprintln!("tegami: the update was not put in place: {error}");
             }
             if let (true, Some(program)) = (relaunch, started_as) {
                 start_after_this(&program);

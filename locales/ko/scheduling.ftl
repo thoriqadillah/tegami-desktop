@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = 내일 아침
 scheduling-monday-morning = 월요일 아침
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = { $when }에 보내도록 예약했습니다. 보내려면 Postal을 열어 두십시오.
+scheduling-notice = { $when }에 보내도록 예약했습니다. 보내려면 Tegami를 열어 두십시오.
 scheduling-sample-mode = 샘플 모드: 아무것도 예약되지 않습니다.
 scheduling-sample-mode-send = 샘플 모드: 아무것도 보내지 않습니다.
 # { $subject } is the message's subject, shortened.

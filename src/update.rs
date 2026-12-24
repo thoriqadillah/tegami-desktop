@@ -90,8 +90,8 @@ fn translated() -> bool {
     found == 0 && value == 1
 }
 
-/// Where each version's release notes are: Postal's GitHub release, tagged `v<version>`.
-const RELEASE_NOTES: &str = "https://github.com/thoriqadillah/postal-desktop/releases/tag/v";
+/// Where each version's release notes are: Tegami's GitHub release, tagged `v<version>`.
+const RELEASE_NOTES: &str = "https://github.com/thoriqadillah/tegami-desktop/releases/tag/v";
 
 /// The page of `version`'s release notes (its GitHub release).
 pub fn release_notes(version: &str) -> String {
@@ -217,20 +217,20 @@ pub fn enabled() -> bool {
         return true;
     }
     #[cfg(target_os = "linux")]
-    if bundle().is_some_and(|exe| linux::postal(&exe)) {
+    if bundle().is_some_and(|exe| linux::tegami(&exe)) {
         return true;
     }
     FEED.is_some() && bundle().is_some()
 }
 
-/// Where a copy that can't update itself is sent for the newest version: Postal's newest
+/// Where a copy that can't update itself is sent for the newest version: Tegami's newest
 /// release.
-pub const DOWNLOAD_PAGE: &str = "https://github.com/thoriqadillah/postal-desktop/releases/latest";
-/// Postal's newest release, as GitHub's API gives it (its tag is the version).
-const POSTAL_LATEST: &str =
-    "https://api.github.com/repos/thoriqadillah/postal-desktop/releases/latest";
+pub const DOWNLOAD_PAGE: &str = "https://github.com/thoriqadillah/tegami-desktop/releases/latest";
+/// Tegami's newest release, as GitHub's API gives it (its tag is the version).
+const TEGAMI_LATEST: &str =
+    "https://api.github.com/repos/thoriqadillah/tegami-desktop/releases/latest";
 
-/// Postal on macOS and Windows: a release build tells of a newer release, and its Update
+/// Tegami on macOS and Windows: a release build tells of a newer release, and its Update
 /// opens the release page (`DOWNLOAD_PAGE`); it never installs one itself (upstream's
 /// updater takes only upstream's signed builds). Not with upstream's own feed built in.
 pub fn notify_only() -> bool {
@@ -239,16 +239,16 @@ pub fn notify_only() -> bool {
         && FEED.is_none()
 }
 
-/// The newest Postal release's version (its tag without the `v`).
-pub(crate) fn postal_latest(agent: &ureq::Agent) -> Result<String> {
+/// The newest Tegami release's version (its tag without the `v`).
+pub(crate) fn tegami_latest(agent: &ureq::Agent) -> Result<String> {
     #[derive(serde::Deserialize)]
     struct Release {
         tag_name: String,
     }
     let release: Release = agent
-        .get(POSTAL_LATEST)
+        .get(TEGAMI_LATEST)
         .header("Accept", "application/vnd.github+json")
-        .header("User-Agent", "postal-updater")
+        .header("User-Agent", "tegami-updater")
         .call()
         .with_context(|| t!("system-update-error-asking"))?
         .body_mut()
@@ -330,15 +330,15 @@ fn signed(app: &Path) -> Result<()> {
 
 /// Whether `a` is a newer `x.y.z` than `b`.
 pub fn newer(a: &str, b: &str) -> bool {
-    // Postal follows upstream's version and counts its own releases on top of it:
+    // Tegami follows upstream's version and counts its own releases on top of it:
     // 0.1.85 < 0.1.85-p1 < 0.1.85-p2 < 0.1.86.
     let parse = |v: &str| -> Option<(u64, u64, u64, u64)> {
-        let (base, postal) = match v.trim().split_once('-') {
+        let (base, tegami) = match v.trim().split_once('-') {
             Some((base, suffix)) => (base, suffix.strip_prefix('p')?.parse::<u64>().ok()?),
             None => (v.trim(), 0),
         };
         let mut parts = base.split('.').map(|p| p.parse::<u64>().ok());
-        let version = (parts.next()??, parts.next()??, parts.next()??, postal);
+        let version = (parts.next()??, parts.next()??, parts.next()??, tegami);
         parts.next().is_none().then_some(version)
     };
     matches!((parse(a), parse(b)), (Some(a), Some(b)) if a > b)
@@ -383,18 +383,18 @@ pub fn check(reporter: &Reporter) -> Result<Found> {
 }
 
 fn check_reporting(reporter: &Reporter) -> Result<Found> {
-    // Postal: my fork's newest release. On Linux install.sh installs it (`update_linux.rs`);
+    // Tegami: my fork's newest release. On Linux install.sh installs it (`update_linux.rs`);
     // on macOS and Windows the Update opens its page (`notify_only`).
-    let postal = notify_only();
+    let tegami = notify_only();
     #[cfg(target_os = "linux")]
-    let postal = postal || bundle().is_some_and(|exe| linux::postal(&exe));
-    if postal {
+    let tegami = tegami || bundle().is_some_and(|exe| linux::tegami(&exe));
+    if tegami {
         let agent = crate::http::agent(
             crate::http::settings()
                 .timeout_global(Some(Duration::from_secs(30)))
                 .build(),
         );
-        let latest = postal_latest(&agent)?;
+        let latest = tegami_latest(&agent)?;
         return Ok(if newer(&latest, env!("CARGO_PKG_VERSION")) {
             Found::Available(latest)
         } else {
@@ -934,11 +934,11 @@ mod tests {
         assert!(!first_run_after_update("", "0.1.4", false));
         assert_eq!(
             release_notes("0.1.3"),
-            "https://github.com/thoriqadillah/postal-desktop/releases/tag/v0.1.3"
+            "https://github.com/thoriqadillah/tegami-desktop/releases/tag/v0.1.3"
         );
         assert_eq!(
             release_notes("v0.1.3"),
-            "https://github.com/thoriqadillah/postal-desktop/releases/tag/v0.1.3"
+            "https://github.com/thoriqadillah/tegami-desktop/releases/tag/v0.1.3"
         );
     }
 
@@ -950,7 +950,7 @@ mod tests {
         assert!(!newer("0.1.0", "0.2.0"));
         assert!(!newer("0.1", "0.0.1"));
         assert!(!newer("x.y.z", "0.0.1"));
-        // Postal's own releases on upstream's version.
+        // Tegami's own releases on upstream's version.
         assert!(newer("0.1.85-p1", "0.1.85"));
         assert!(newer("0.1.85-p2", "0.1.85-p1"));
         assert!(newer("0.1.86", "0.1.85-p9"));

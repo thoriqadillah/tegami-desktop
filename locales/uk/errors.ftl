@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Ви офлайн. Postal наздожене, щойно з’єднання відновиться.
+errors-offline = Ви офлайн. Tegami наздожене, щойно з’єднання відновиться.
 errors-signed-out = Термін дії входу минув
 errors-rate-limited = Gmail зараз зайнятий (забагато запитів). Спробуйте ще раз за хвилину.
 errors-busy = Поштовий сервер зараз зайнятий. Спробуйте ще раз трохи згодом.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Ця спільна поштова скр�
 errors-shared-mailbox-not-microsoft = Відкрити спільну поштову скриньку так може лише обліковий запис Microsoft.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Обліковий запис може відкрити не більше { $most } спільних поштових скриньок.
-errors-shared-mailbox-no-id = Postal не вдалося її додати. Спробуйте ще раз.
+errors-shared-mailbox-no-id = Tegami не вдалося її додати. Спробуйте ще раз.
 errors-may-have-arrived = Відповідь від Gmail не надійшла. Перевірте з’єднання.
 errors-draft-gone = Цієї чернетки вже немає в Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is

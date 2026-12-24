@@ -54,7 +54,7 @@ pub fn save(prefs: SidebarPrefs) {
     SAVING.set(prefs);
     std::thread::spawn(move || {
         if SAVING.write(&path, serde_json::to_vec).is_err() {
-            eprintln!("postal: could not save the sidebar's preferences");
+            eprintln!("tegami: could not save the sidebar's preferences");
         }
     });
 }

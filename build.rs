@@ -23,8 +23,8 @@ fn windows_icon() {
     let mut resource = winresource::WindowsResource::new();
     resource
         .set_icon("assets/windows/nimbra.ico")
-        .set("ProductName", "Postal")
-        .set("FileDescription", "Postal")
+        .set("ProductName", "Tegami")
+        .set("FileDescription", "Tegami")
         .set("InternalName", "nimbra")
         .set("OriginalFilename", "nimbra.exe");
     if let Err(error) = resource.compile() {

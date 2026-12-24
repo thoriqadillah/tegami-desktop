@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Küldés…
-sending-recovery-incomplete = A Postal nem tudta ellenőrizni az összes várakozó üzenetet. Újraküldés előtt nézze meg az Elküldött és a Piszkozatok mappát.
+sending-recovery-incomplete = A Tegami nem tudta ellenőrizni az összes várakozó üzenetet. Újraküldés előtt nézze meg az Elküldött és a Piszkozatok mappát.
 sending-sent = Üzenet elküldve.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Elküldve a várakozó üzenet: „{ $subject }”.
-sending-copy-later = A Postal megőriz egy másolatot, és az Elküldött mappába teszi, amint a szerver engedi.
-sending-copy-unconfirmed = A Postal nem tudta ellenőrizni, hogy van-e másolat az Elküldött mappában.
-sending-copy-no-sent = Ennek a fióknak nincs Elküldött mappája, ezért a Postal megőriz egy másolatot. Válasszon egyet a Beállítások › Fiókok részben, és a Postal oda teszi.
+sending-copy-later = A Tegami megőriz egy másolatot, és az Elküldött mappába teszi, amint a szerver engedi.
+sending-copy-unconfirmed = A Tegami nem tudta ellenőrizni, hogy van-e másolat az Elküldött mappában.
+sending-copy-no-sent = Ennek a fióknak nincs Elküldött mappája, ezért a Tegami megőriz egy másolatot. Válasszon egyet a Beállítások › Fiókok részben, és a Tegami oda teszi.
 sending-choose-sent = Elküldött mappa kiválasztása
 
 # Send, while the From address is changing and the files are still being moved.
@@ -62,5 +62,5 @@ sending-why-lost = { $why } Sehová sem sikerült menteni, így kilépéskor elv
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Egy üzenet
 sending-quoted-subject = „{ $subject }”
-sending-quit-writing = A Postal kilépett, miközben ez íródott: { $what }.
-sending-quit-unscheduled = A Postal kilépett, mielőtt ez ütemezve lett volna: { $what }.
+sending-quit-writing = A Tegami kilépett, miközben ez íródott: { $what }.
+sending-quit-unscheduled = A Tegami kilépett, mielőtt ez ütemezve lett volna: { $what }.

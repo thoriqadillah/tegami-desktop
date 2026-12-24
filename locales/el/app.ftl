@@ -8,20 +8,20 @@ app-settings-window = Ρυθμίσεις
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Το Postal δεν μπόρεσε να διαβάσει τη σύνδεσή σας από { -secrets }. Δεν διαγράφηκε τίποτα και παραμένετε συνδεδεμένοι. Δοκιμάστε ξανά και επιτρέψτε την πρόσβαση αν τη ζητήσει { $os ->
+app-keychain-refused = Το Tegami δεν μπόρεσε να διαβάσει τη σύνδεσή σας από { -secrets }. Δεν διαγράφηκε τίποτα και παραμένετε συνδεδεμένοι. Δοκιμάστε ξανά και επιτρέψτε την πρόσβαση αν τη ζητήσει { $os ->
         [linux] η επιφάνεια εργασίας σας
        *[other] το σύστημα { -os }
     }.
 app-keychain-waiting = { $os ->
         [linux] Η επιφάνεια εργασίας σας
        *[other] Το σύστημα { -os }
-    } ίσως ζητά το συνθηματικό ή την άδειά σας, πιθανόν πίσω από άλλο παράθυρο. Το Postal συνεχίζει μόλις λάβει απάντηση.
-app-store-unavailable = Το Postal δεν μπόρεσε να ανοίξει όσα φυλάσσει σε αυτόν τον { -device }. Δεν διαγράφηκε τίποτα. Επιτρέψτε την πρόσβαση { $os ->
+    } ίσως ζητά το συνθηματικό ή την άδειά σας, πιθανόν πίσω από άλλο παράθυρο. Το Tegami συνεχίζει μόλις λάβει απάντηση.
+app-store-unavailable = Το Tegami δεν μπόρεσε να ανοίξει όσα φυλάσσει σε αυτόν τον { -device }. Δεν διαγράφηκε τίποτα. Επιτρέψτε την πρόσβαση { $os ->
         [macos] στην Κλειδοθήκη
         [windows] στη Διαχείριση διαπιστευτηρίων
        *[linux] στην κλειδοθήκη
-    } και ανοίξτε ξανά το Postal.
-app-keyring-unavailable = Το Postal δεν μπορεί να αποθηκεύσει ή να διαβάσει τη σύνδεσή σας: η κλειδοθήκη δεν ξεκίνησε. Εγκαταστήστε ή ξεκινήστε μία που προσφέρει το Secret Service, όπως GNOME Keyring, KWallet ή KeePassXC, και δοκιμάστε ξανά.
+    } και ανοίξτε ξανά το Tegami.
+app-keyring-unavailable = Το Tegami δεν μπορεί να αποθηκεύσει ή να διαβάσει τη σύνδεσή σας: η κλειδοθήκη δεν ξεκίνησε. Εγκαταστήστε ή ξεκινήστε μία που προσφέρει το Secret Service, όπως GNOME Keyring, KWallet ή KeePassXC, και δοκιμάστε ξανά.
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = Η λίστα άλλαξε στο μεταξύ, οπότε δ
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Η σύνδεση για το { $whose } έληξε. Μεταβείτε σε αυτόν τον λογαριασμό για να συνδεθείτε ξανά.
 app-another-sign-in-expired = Η σύνδεση ενός άλλου λογαριασμού έληξε. Μεταβείτε σε αυτόν για να συνδεθείτε ξανά.
-app-portable-unguarded = Το Postal δεν μπόρεσε να κάνει ιδιωτικούς τους φακέλους του σε αυτή τη μονάδα δίσκου. Άλλα άτομα που χρησιμοποιούν αυτόν τον υπολογιστή μπορούν να τους ανοίξουν και να τους αλλάξουν.
+app-portable-unguarded = Το Tegami δεν μπόρεσε να κάνει ιδιωτικούς τους φακέλους του σε αυτή τη μονάδα δίσκου. Άλλα άτομα που χρησιμοποιούν αυτόν τον υπολογιστή μπορούν να τους ανοίξουν και να τους αλλάξουν.
 app-microsoft-expired = Η σύνδεσή σας στη Microsoft έληξε. Συνδεθείτε ξανά για να συνεχίσετε.
 app-password-refused = Ο διακομιστής δεν δέχεται πια το συνθηματικό αυτού του λογαριασμού. Συνδεθείτε ξανά για να συνεχίσετε.
 app-token-refused = Ο διακομιστής δεν δέχεται πια το διακριτικό API αυτού του λογαριασμού. Συνδεθείτε ξανά για να συνεχίσετε.
@@ -78,7 +78,7 @@ app-delete-forever-body = Διαγράφονται οριστικά από το�
 app-delete-forever = Οριστική διαγραφή
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Να επιτραπεί το { $name };
-app-allow-assistant-body = Το { $name } θέλει να χρησιμοποιήσει τα εργαλεία βοηθών του Postal. Έχει πρόσβαση μόνο στους λογαριασμούς που ενεργοποιείτε στις Ρυθμίσεις › Βοηθοί MCP, και το Postal σάς ρωτά πριν σταλεί οτιδήποτε. Τα μηνύματα που διαβάζει πηγαίνουν στον πάροχο αυτού του βοηθού.
+app-allow-assistant-body = Το { $name } θέλει να χρησιμοποιήσει τα εργαλεία βοηθών του Tegami. Έχει πρόσβαση μόνο στους λογαριασμούς που ενεργοποιείτε στις Ρυθμίσεις › Βοηθοί MCP, και το Tegami σάς ρωτά πριν σταλεί οτιδήποτε. Τα μηνύματα που διαβάζει πηγαίνουν στον πάροχο αυτού του βοηθού.
 app-allow-assistant = Να επιτρέπεται
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Αποστολή για το { $name };
@@ -95,7 +95,7 @@ app-assistant-send-files = Αρχεία
 app-assistant-sending = Αποστολή για το { $name }…
 app-assistant-unsent = Δεν στάλθηκε. Το πρόχειρο είναι ακόμη στα Πρόχειρα.
 app-full-access-title = Μία ακόμη άδεια
-app-full-access-body = Η οριστική διαγραφή χρειάζεται πλήρη πρόσβαση στην αλληλογραφία Google, την οποία το Postal δεν ζητά μέχρι να χρειαστεί. Η Google ανοίγει στο πρόγραμμα περιήγησης για να την επιτρέψετε· τίποτα δεν διαγράφεται μέχρι να το κάνετε.
+app-full-access-body = Η οριστική διαγραφή χρειάζεται πλήρη πρόσβαση στην αλληλογραφία Google, την οποία το Tegami δεν ζητά μέχρι να χρειαστεί. Η Google ανοίγει στο πρόγραμμα περιήγησης για να την επιτρέψετε· τίποτα δεν διαγράφεται μέχρι να το κάνετε.
 app-full-access-continue = Συνέχεια στο πρόγραμμα περιήγησης
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -138,7 +138,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Συνδεθείτε ξανά
 app-status-sign-in = Σύνδεση
-app-status-microsoft-ended = Η Microsoft τερμάτισε τη σύνδεση αυτού του λογαριασμού. Το Postal ανοίγει τη Microsoft στο πρόγραμμα περιήγησης για να συνδεθείτε ξανά.
+app-status-microsoft-ended = Η Microsoft τερμάτισε τη σύνδεση αυτού του λογαριασμού. Το Tegami ανοίγει τη Microsoft στο πρόγραμμα περιήγησης για να συνδεθείτε ξανά.
 app-status-waiting-microsoft = Αναμονή για τη Microsoft
 app-status-waiting-google = Αναμονή για την Google
 app-status-finish-in-browser = Ολοκληρώστε τη σύνδεση στο πρόγραμμα περιήγησης και επιστρέψτε εδώ.
@@ -149,7 +149,7 @@ app-status-own-servers = Ο διακομιστής αλληλογραφίας δ
 app-status-connect = Συνδέστε τα εισερχόμενά σας
 app-status-first-gmail = Προσθέστε το Gmail με συνθηματικό εφαρμογής από τον Λογαριασμό Google σας ή οποιαδήποτε άλλη διεύθυνση. Τα μηνύματά σας μένουν σε αυτόν τον { -device }, κρυπτογραφημένα.
 app-status-add-gmail = Προσθήκη Gmail
-app-status-google = Το Postal ανοίγει την Google στο πρόγραμμα περιήγησης για σύνδεση. Μπορεί να διαβάζει και να αρχειοθετεί τα μηνύματά σας και να στέλνει ό,τι γράφετε. Για οριστική διαγραφή ζητά πρώτα την άδειά σας από την Google.
+app-status-google = Το Tegami ανοίγει την Google στο πρόγραμμα περιήγησης για σύνδεση. Μπορεί να διαβάζει και να αρχειοθετεί τα μηνύματά σας και να στέλνει ό,τι γράφετε. Για οριστική διαγραφή ζητά πρώτα την άδειά σας από την Google.
 app-status-connect-gmail = Σύνδεση Gmail
 app-status-failed = Κάτι πήγε στραβά
 app-status-try-again = Δοκιμάστε ξανά
@@ -160,7 +160,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Λήψη των εισερχομένων σας
 app-status-few-seconds = Χρειάζεται λίγα δευτερόλεπτα.
-app-welcome-private = Το Postal συνδέεται μέσω του παρόχου σας. Τα μηνύματά σας μένουν σε αυτόν τον { -device }, κρυπτογραφημένα.
+app-welcome-private = Το Tegami συνδέεται μέσω του παρόχου σας. Τα μηνύματά σας μένουν σε αυτόν τον { -device }, κρυπτογραφημένα.
 app-status-other-address = Χρήση άλλης διεύθυνσης
 app-google-before = Είχατε συνδεθεί με Google στο παρελθόν;
 app-use-google-sign-in = Χρήση σύνδεσης Google
@@ -201,8 +201,8 @@ app-diagnostics-body =
 
 app-contacts-about = Προτείνει διευθύνσεις, βρίσκει άτομα στην αναζήτηση και δείχνει τις φωτογραφίες τους, από τις επαφές αυτού του Mac. Δεν στέλνεται τίποτα πουθενά.
 app-contacts-restricted = Οι Επαφές Apple δεν είναι διαθέσιμες σε αυτόν τον Mac.
-app-contacts-denied = Το Postal δεν έχει άδεια να διαβάζει τις επαφές σας. Μπορείτε να την επιτρέψετε στις Ρυθμίσεις συστήματος.
-app-contacts-not-asked = Το Postal χρειάζεται την άδειά σας για να διαβάζει τις επαφές σας.
+app-contacts-denied = Το Tegami δεν έχει άδεια να διαβάζει τις επαφές σας. Μπορείτε να την επιτρέψετε στις Ρυθμίσεις συστήματος.
+app-contacts-not-asked = Το Tegami χρειάζεται την άδειά σας για να διαβάζει τις επαφές σας.
 app-contacts-waiting = Αναμονή για το macOS να σας ζητήσει πρόσβαση.
 app-contacts-not-read = Δεν ήταν δυνατή η ανάγνωση των επαφών σας.
 app-contacts-reading = Ανάγνωση των επαφών σας.
@@ -250,8 +250,8 @@ app-downloads = Λήψεις
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Ο διακομιστής αλληλογραφίας αργεί να απαντήσει: ένα μεγάλο γραμματοκιβώτιο μπορεί να χρειαστεί μερικά λεπτά την πρώτη φορά. Το Postal συνεχίζει να προσπαθεί μόνο του· δεν χρειάζεται να κάνετε τίποτα.
-app-loading-rate-limited = Η υπηρεσία αλληλογραφίας ζήτησε από το Postal να επιβραδύνει για λίγο. Συνεχίζει να προσπαθεί μόνο του· δεν χρειάζεται να κάνετε τίποτα.
+app-loading-slow = Ο διακομιστής αλληλογραφίας αργεί να απαντήσει: ένα μεγάλο γραμματοκιβώτιο μπορεί να χρειαστεί μερικά λεπτά την πρώτη φορά. Το Tegami συνεχίζει να προσπαθεί μόνο του· δεν χρειάζεται να κάνετε τίποτα.
+app-loading-rate-limited = Η υπηρεσία αλληλογραφίας ζήτησε από το Tegami να επιβραδύνει για λίγο. Συνεχίζει να προσπαθεί μόνο του· δεν χρειάζεται να κάνετε τίποτα.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -262,7 +262,7 @@ app-cooldown-left = Νέα προσπάθεια σε { $time }
 app-cooldown-now = Νέα προσπάθεια…
 # The notification when that starts.
 app-cooldown-title = Ο συγχρονισμός σε παύση
-app-cooldown-body = Ο λογαριασμός { $account } έφτασε το όριο της υπηρεσίας αλληλογραφίας του. Το Postal θα ξαναπροσπαθήσει μόνο του σε { $time }.
+app-cooldown-body = Ο λογαριασμός { $account } έφτασε το όριο της υπηρεσίας αλληλογραφίας του. Το Tegami θα ξαναπροσπαθήσει μόνο του σε { $time }.
 
 ## For screen readers: the main window's panes.
 

@@ -4,7 +4,7 @@
 
 news-overline = Yksi kysymys, vain kerran
 news-title = Haluatko tietää uusista ominaisuuksista?
-news-body = Sähköposti on meille tuttu. Mekin elämme postilaatikoissamme, joten tiedämme, kuinka nopeasti uutiskirjeestä tulee pelkkää melua. Vastaa kyllä, niin kirjoitamme vain, kun Postaliin tulee jotain uutta.
+news-body = Sähköposti on meille tuttu. Mekin elämme postilaatikoissamme, joten tiedämme, kuinka nopeasti uutiskirjeestä tulee pelkkää melua. Vastaa kyllä, niin kirjoitamme vain, kun Tegamiin tulee jotain uutta.
 news-promise-rare = Muutama viesti vuodessa, ei koskaan viikkokoostetta
 news-promise-private = Ei koskaan jaeta, ei koskaan myydä
 news-promise-leave = Peru tilaus yhdellä napsautuksella mistä tahansa viestistä
@@ -22,5 +22,5 @@ news-failed = Yhteyttä nimbra.me-palveluun ei saatu. Tarkista yhteys ja yritä 
 # After subscribing.
 news-done-overline = Olet listalla
 news-done-title = Kiitos. Pidämme sen lyhyenä.
-news-done-body = Saat lyhyen viestin, kun Postaliin tulee jotain uutta, etkä mitään siltä väliltä. Jokaisessa on linkki tilauksen perumiseen.
+news-done-body = Saat lyhyen viestin, kun Tegamiin tulee jotain uutta, etkä mitään siltä väliltä. Jokaisessa on linkki tilauksen perumiseen.
 news-done = Valmis

@@ -59,7 +59,7 @@ pub struct SetNoteOut {
 #[tool_router(router = notes_router, vis = "pub(super)")]
 impl Tools {
     #[tool(
-        description = "Finds the user's private notes on conversations (one per conversation, kept in Postal on this computer) by words in the note or the subject, or lists them all. Newest first; read_thread reads a note's conversation.",
+        description = "Finds the user's private notes on conversations (one per conversation, kept in Tegami on this computer) by words in the note or the subject, or lists them all. Newest first; read_thread reads a note's conversation.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn search_notes(
@@ -102,7 +102,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Writes the user's private note on a conversation (one per conversation, replacing any note there), or removes it with blank text. Kept in Postal on this computer only: nobody else sees it.",
+        description = "Writes the user's private note on a conversation (one per conversation, replacing any note there), or removes it with blank text. Kept in Tegami on this computer only: nobody else sees it.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,

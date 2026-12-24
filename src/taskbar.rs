@@ -94,7 +94,7 @@ fn taskbar() -> Option<ITaskbarList3> {
 fn main_window() -> Option<HWND> {
     // SAFETY: plain Win32 lookups.
     unsafe {
-        let window = FindWindowW(w!("Zed::Window"), w!("Postal")).ok()?;
+        let window = FindWindowW(w!("Zed::Window"), w!("Tegami")).ok()?;
         let mut process = 0u32;
         GetWindowThreadProcessId(window, Some(&mut process));
         (process == GetCurrentProcessId()).then_some(window)

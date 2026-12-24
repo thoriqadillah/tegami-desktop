@@ -4,7 +4,7 @@
 
 news-overline = Une seule question, une seule fois
 news-title = Envie d’en savoir plus sur les nouveautés ?
-news-body = Nous connaissons l’e-mail. Nous aussi, nous vivons dans nos boîtes de réception, alors nous savons à quelle vitesse une newsletter devient du bruit. Dites oui, et nous n’écrirons que lorsque quelque chose de nouveau arrive dans Postal.
+news-body = Nous connaissons l’e-mail. Nous aussi, nous vivons dans nos boîtes de réception, alors nous savons à quelle vitesse une newsletter devient du bruit. Dites oui, et nous n’écrirons que lorsque quelque chose de nouveau arrive dans Tegami.
 news-promise-rare = Quelques messages par an, jamais de résumé hebdomadaire
 news-promise-private = Jamais partagée, jamais vendue
 news-promise-leave = Désabonnement en un clic, depuis n’importe lequel
@@ -22,5 +22,5 @@ news-failed = Impossible de joindre nimbra.me. Vérifiez votre connexion et rée
 # After subscribing.
 news-done-overline = Inscription confirmée
 news-done-title = Merci. Nous ferons court.
-news-done-body = Attendez-vous à un petit mot quand quelque chose de nouveau arrive dans Postal, et à rien entre-temps. Chacun contient un lien de désabonnement.
+news-done-body = Attendez-vous à un petit mot quand quelque chose de nouveau arrive dans Tegami, et à rien entre-temps. Chacun contient un lien de désabonnement.
 news-done = Terminé

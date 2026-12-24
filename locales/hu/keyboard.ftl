@@ -55,7 +55,7 @@ keyboard-zoom = Az e-mailek betűmérete (a { $os ->
 keyboard-full-view = Olvasás teljes nézetben / vissza a listához
 keyboard-settings = Beállítások / ezek a billentyűparancsok
 keyboard-close = Az ablak bezárása / kilépés
-keyboard-minimise = Kis méret / a Postal elrejtése
+keyboard-minimise = Kis méret / a Tegami elrejtése
 # Between keys: "G then I".
 keyboard-then = majd
 # An action with no key set.

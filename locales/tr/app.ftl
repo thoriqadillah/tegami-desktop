@@ -8,20 +8,20 @@ app-settings-window = Ayarlar
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Postal, oturum bilginizi { -secrets } üzerinden okuyamadı. Hiçbir şey silinmedi ve oturumunuz hâlâ açık. Yeniden deneyin ve { $os ->
+app-keychain-refused = Tegami, oturum bilginizi { -secrets } üzerinden okuyamadı. Hiçbir şey silinmedi ve oturumunuz hâlâ açık. Yeniden deneyin ve { $os ->
         [linux] masaüstünüz
        *[other] { -os }
     } sorarsa erişime izin verin.
 app-keychain-waiting = { $os ->
         [linux] Masaüstünüz
        *[other] { -os }
-    } parolanızı veya izninizi istiyor olabilir; belki başka bir pencerenin arkasında. Postal yanıt alır almaz devam eder.
-app-store-unavailable = Postal bu { -device } üzerinde tuttuklarını açamadı. Hiçbir şey silinmedi. { $os ->
+    } parolanızı veya izninizi istiyor olabilir; belki başka bir pencerenin arkasında. Tegami yanıt alır almaz devam eder.
+app-store-unavailable = Tegami bu { -device } üzerinde tuttuklarını açamadı. Hiçbir şey silinmedi. { $os ->
         [macos] Anahtar Zinciri’ne
         [windows] Kimlik Bilgileri Yöneticisi’ne
        *[linux] Anahtarlığa
-    } erişime izin verin ve Postal’ı yeniden açın.
-app-keyring-unavailable = Postal oturum açma bilgilerinizi saklayamıyor veya okuyamıyor: anahtarlık başlamadı. GNOME Keyring, KWallet ya da KeePassXC gibi Secret Service sunan bir anahtarlık kurun veya başlatın, sonra yeniden deneyin.
+    } erişime izin verin ve Tegami’yi yeniden açın.
+app-keyring-unavailable = Tegami oturum açma bilgilerinizi saklayamıyor veya okuyamıyor: anahtarlık başlamadı. GNOME Keyring, KWallet ya da KeePassXC gibi Secret Service sunan bir anahtarlık kurun veya başlatın, sonra yeniden deneyin.
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = Liste bu arada değişti, bu yüzden hiçbir şey yapılmadı
 # { $whose } is the account’s address.
 app-other-sign-in-expired = { $whose } hesabının oturumu sona erdi. Yeniden bağlanmak için o hesaba geçin.
 app-another-sign-in-expired = Başka bir hesabın oturumu sona erdi. Yeniden bağlanmak için o hesaba geçin.
-app-portable-unguarded = Postal bu sürücüdeki klasörlerini yalnızca size özel yapamadı. Bu bilgisayarı kullanan diğer kişiler onları açıp değiştirebilir.
+app-portable-unguarded = Tegami bu sürücüdeki klasörlerini yalnızca size özel yapamadı. Bu bilgisayarı kullanan diğer kişiler onları açıp değiştirebilir.
 app-microsoft-expired = Microsoft oturumunuz sona erdi. Devam etmek için yeniden oturum açın.
 app-password-refused = Sunucu artık bu hesabın parolasını kabul etmiyor. Devam etmek için yeniden oturum açın.
 app-token-refused = Sunucu artık bu hesabın API belirtecini kabul etmiyor. Devam etmek için yeniden oturum açın.
@@ -78,7 +78,7 @@ app-delete-forever-body = Sunucudan kalıcı olarak silinirler. Bu işlem geri a
 app-delete-forever = Kalıcı olarak sil
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = { $name } uygulamasına izin verilsin mi?
-app-allow-assistant-body = { $name }, Postal’ın asistan araçlarını kullanmak istiyor. Yalnızca Ayarlar › Asistanlar MCP bölümünde açtığınız hesaplara erişebilir ve bir şey gönderilmeden önce Postal size sorar. Okuduğu postalar o asistanın sağlayıcısına gider.
+app-allow-assistant-body = { $name }, Tegami’nin asistan araçlarını kullanmak istiyor. Yalnızca Ayarlar › Asistanlar MCP bölümünde açtığınız hesaplara erişebilir ve bir şey gönderilmeden önce Tegami size sorar. Okuduğu postalar o asistanın sağlayıcısına gider.
 app-allow-assistant = İzin ver
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = { $name } adına gönderilsin mi?
@@ -95,7 +95,7 @@ app-assistant-send-files = Dosyalar
 app-assistant-sending = { $name } adına gönderiliyor…
 app-assistant-unsent = Gönderilmedi. Taslak hâlâ Taslaklar’da.
 app-full-access-title = Bir izin daha
-app-full-access-body = Kalıcı olarak silmek için Google’ın tam posta erişimi gerekir; Postal bunu gerekene kadar istemez. İzin vermeniz için Google tarayıcınızda açılır; siz izin verene kadar hiçbir şey silinmez.
+app-full-access-body = Kalıcı olarak silmek için Google’ın tam posta erişimi gerekir; Tegami bunu gerekene kadar istemez. İzin vermeniz için Google tarayıcınızda açılır; siz izin verene kadar hiçbir şey silinmez.
 app-full-access-continue = Tarayıcıda devam et
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -138,7 +138,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Yeniden oturum aç
 app-status-sign-in = Oturum aç
-app-status-microsoft-ended = Microsoft bu hesabın oturumunu sonlandırdı. Yeniden oturum açmanız için Postal, Microsoft’u tarayıcınızda açar.
+app-status-microsoft-ended = Microsoft bu hesabın oturumunu sonlandırdı. Yeniden oturum açmanız için Tegami, Microsoft’u tarayıcınızda açar.
 app-status-waiting-microsoft = Microsoft bekleniyor
 app-status-waiting-google = Google bekleniyor
 app-status-finish-in-browser = Oturum açmayı tarayıcınızda tamamlayın, sonra buraya dönün.
@@ -149,7 +149,7 @@ app-status-own-servers = Posta sunucusu artık bu hesabın parolasını kabul et
 app-status-connect = Gelen kutunuzu bağlayın
 app-status-first-gmail = Gmail’i Google Hesabınızdan bir uygulama parolasıyla ya da başka herhangi bir adresi ekleyin. Postalarınız bu { -device } üzerinde, şifrelenmiş olarak kalır.
 app-status-add-gmail = Gmail ekle
-app-status-google = Postal, oturum açmanız için Google’ı tarayıcınızda açar. Postalarınızı okuyabilir, arşivleyebilir ve yazdıklarınızı gönderebilir. Postaları kalıcı olarak silmek için önce Google’dan izniniz istenir.
+app-status-google = Tegami, oturum açmanız için Google’ı tarayıcınızda açar. Postalarınızı okuyabilir, arşivleyebilir ve yazdıklarınızı gönderebilir. Postaları kalıcı olarak silmek için önce Google’dan izniniz istenir.
 app-status-connect-gmail = Gmail’i bağla
 app-status-failed = Bir sorun oluştu
 app-status-try-again = Yeniden dene
@@ -160,7 +160,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Gelen kutunuz alınıyor
 app-status-few-seconds = Bu birkaç saniye sürer.
-app-welcome-private = Postal, sağlayıcınızla oturum açar. Postalarınız bu { -device } üzerinde, şifrelenmiş olarak kalır.
+app-welcome-private = Tegami, sağlayıcınızla oturum açar. Postalarınız bu { -device } üzerinde, şifrelenmiş olarak kalır.
 app-status-other-address = Başka bir adres kullan
 app-google-before = Daha önce Google ile oturum açtınız mı?
 app-use-google-sign-in = Google ile oturum aç
@@ -201,8 +201,8 @@ app-diagnostics-body =
 
 app-contacts-about = Bu Mac’teki kişilerden adres önerir, aramada kişileri bulur ve fotoğraflarını gösterir. Hiçbir yere bir şey gönderilmez.
 app-contacts-restricted = Apple Kişiler bu Mac’te kullanılamıyor.
-app-contacts-denied = Postal’ın kişilerinizi okumasına izin verilmiyor. Sistem Ayarları’ndan izin verebilirsiniz.
-app-contacts-not-asked = Postal’ın kişilerinizi okumak için izninize ihtiyacı var.
+app-contacts-denied = Tegami’nin kişilerinizi okumasına izin verilmiyor. Sistem Ayarları’ndan izin verebilirsiniz.
+app-contacts-not-asked = Tegami’nin kişilerinizi okumak için izninize ihtiyacı var.
 app-contacts-waiting = macOS’in sizden erişim istemesi bekleniyor.
 app-contacts-not-read = Kişileriniz okunamadı.
 app-contacts-reading = Kişileriniz okunuyor.
@@ -250,8 +250,8 @@ app-downloads = İndirilenler
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Posta sunucusunun yanıtı biraz zaman alıyor: büyük bir posta kutusu ilk seferde birkaç dakika sürebilir. Postal kendiliğinden denemeye devam eder; sizin bir şey yapmanız gerekmez.
-app-loading-rate-limited = Posta hizmeti, Postal’dan bir süre yavaşlamasını istedi. Kendiliğinden denemeye devam eder; sizin bir şey yapmanız gerekmez.
+app-loading-slow = Posta sunucusunun yanıtı biraz zaman alıyor: büyük bir posta kutusu ilk seferde birkaç dakika sürebilir. Tegami kendiliğinden denemeye devam eder; sizin bir şey yapmanız gerekmez.
+app-loading-rate-limited = Posta hizmeti, Tegami’dan bir süre yavaşlamasını istedi. Kendiliğinden denemeye devam eder; sizin bir şey yapmanız gerekmez.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -262,7 +262,7 @@ app-cooldown-left = { $time } sonra yeniden denenecek
 app-cooldown-now = Yeniden deneniyor…
 # The notification when that starts.
 app-cooldown-title = Eşitleme duraklatıldı
-app-cooldown-body = { $account } posta hizmetinin sınırına ulaştı. Postal { $time } sonra kendiliğinden yeniden dener.
+app-cooldown-body = { $account } posta hizmetinin sınırına ulaştı. Tegami { $time } sonra kendiliğinden yeniden dener.
 
 ## For screen readers: the main window's panes.
 

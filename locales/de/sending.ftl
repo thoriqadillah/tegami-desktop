@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Wird gesendet …
-sending-recovery-incomplete = Postal konnte nicht alle wartenden Nachrichten prüfen. Sieh in Gesendet und Entwürfe nach, bevor du erneut sendest.
+sending-recovery-incomplete = Tegami konnte nicht alle wartenden Nachrichten prüfen. Sieh in Gesendet und Entwürfe nach, bevor du erneut sendest.
 sending-sent = Nachricht gesendet.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Wartende Nachricht „{ $subject }“ gesendet.
-sending-copy-later = Postal behält eine Kopie und legt sie unter „Gesendet“ ab, sobald der Server es zulässt.
-sending-copy-unconfirmed = Postal konnte nicht prüfen, ob „Gesendet“ eine Kopie hat.
-sending-copy-no-sent = Dieses Konto hat keinen Ordner „Gesendet“, daher behält Postal eine Kopie. Wähle einen in Einstellungen › Konten, dann legt Postal sie dort ab.
+sending-copy-later = Tegami behält eine Kopie und legt sie unter „Gesendet“ ab, sobald der Server es zulässt.
+sending-copy-unconfirmed = Tegami konnte nicht prüfen, ob „Gesendet“ eine Kopie hat.
+sending-copy-no-sent = Dieses Konto hat keinen Ordner „Gesendet“, daher behält Tegami eine Kopie. Wähle einen in Einstellungen › Konten, dann legt Tegami sie dort ab.
 sending-choose-sent = Ordner für „Gesendet“ wählen
 
 # Send, while the From address is changing and the files are still being moved.
@@ -23,7 +23,7 @@ sending-not-sent-error = Nicht gesendet: { $error }
 
 # Offline
 sending-offline-queued = Du bist offline. Die Nachricht wird gesendet, sobald die Verbindung wieder da ist.
-sending-offline-not-kept = Du bist offline, und die Nachricht kann nicht auf diesem { -device } behalten werden. Beende Postal nicht, bevor sie gesendet wurde.
+sending-offline-not-kept = Du bist offline, und die Nachricht kann nicht auf diesem { -device } behalten werden. Beende Tegami nicht, bevor sie gesendet wurde.
 sending-busy-queued = Der Mailserver ist gerade ausgelastet. Die Nachricht wird gleich gesendet.
 sending-when-account-opens = „{ $subject }“ wird gesendet, wenn du ihr Konto das nächste Mal öffnest.
 
@@ -62,5 +62,5 @@ sending-why-lost = { $why } Sie konnte nirgends gespeichert werden, Beenden verw
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Eine Nachricht
 sending-quoted-subject = „{ $subject }“
-sending-quit-writing = { $what } wurde gerade geschrieben, als Postal beendet wurde.
-sending-quit-unscheduled = { $what } wurde nicht geplant, bevor Postal beendet wurde.
+sending-quit-writing = { $what } wurde gerade geschrieben, als Tegami beendet wurde.
+sending-quit-unscheduled = { $what } wurde nicht geplant, bevor Tegami beendet wurde.

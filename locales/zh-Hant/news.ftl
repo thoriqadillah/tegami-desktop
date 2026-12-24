@@ -4,7 +4,7 @@
 
 news-overline = 只問一次
 news-title = 想收到新功能的消息嗎？
-news-body = 我們懂郵件。我們也整天待在收件匣裡，深知電子報多快會變成噪音。選擇訂閱，我們只會在 Postal 有新東西時才寫信給你。
+news-body = 我們懂郵件。我們也整天待在收件匣裡，深知電子報多快會變成噪音。選擇訂閱，我們只會在 Tegami 有新東西時才寫信給你。
 news-promise-rare = 一年只有幾封，絕不每週寄送
 news-promise-private = 絕不分享，絕不出售
 news-promise-leave = 每一封都能一鍵取消訂閱
@@ -22,5 +22,5 @@ news-failed = 無法連線到 nimbra.me。請檢查網路連線後再試一次�
 # After subscribing.
 news-done-overline = 訂閱成功
 news-done-title = 謝謝。我們會長話短說。
-news-done-body = Postal 有新東西時，你會收到一封簡短的郵件，其間不會打擾你。每封郵件都附有取消訂閱連結。
+news-done-body = Tegami 有新東西時，你會收到一封簡短的郵件，其間不會打擾你。每封郵件都附有取消訂閱連結。
 news-done = 完成

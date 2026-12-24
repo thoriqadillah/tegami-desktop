@@ -82,7 +82,7 @@ shortcuts-action-print = Drukuj wątek
 shortcuts-action-print-message = Drukuj tę wiadomość
 shortcuts-action-close-window = Zamknij okno
 shortcuts-action-minimise = Minimalizuj
-shortcuts-action-hide-app = Ukryj Postala
+shortcuts-action-hide-app = Ukryj Tegami
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -100,7 +100,7 @@ shortcuts-fixed-text-bigger = Większy tekst
 shortcuts-fixed-text-smaller = Mniejszy tekst
 shortcuts-fixed-text-default = Domyślny rozmiar tekstu
 shortcuts-fixed-quit = Zakończ
-shortcuts-fixed-hide-app = Ukryj Postala
+shortcuts-fixed-hide-app = Ukryj Tegami
 shortcuts-fixed-hide-others = Ukryj pozostałe
 shortcuts-fixed-minimize = Minimalizuj
 shortcuts-fixed-open-settings = Ustawienia

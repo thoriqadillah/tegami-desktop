@@ -26,4 +26,4 @@ widgets-gallery-sample-lunch = Lunsj på torsdag?
 widgets-gallery-sample-photos = Bilder fra helgen
 widgets-gallery-sample-notes = Notater fra i morges
 # What a widget says while Nimbra is closed.
-widgets-closed = Åpne Postal for å se e-posten din.
+widgets-closed = Åpne Tegami for å se e-posten din.

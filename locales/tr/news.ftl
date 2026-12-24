@@ -4,7 +4,7 @@
 
 news-overline = Tek soru, yalnızca bir kez
 news-title = Yeni özelliklerden haberdar olmak ister misiniz?
-news-body = E-postayı iyi biliriz. Biz de gelen kutularımızda yaşıyoruz, bu yüzden bir bültenin ne kadar çabuk gürültüye dönüştüğünü biliyoruz. Evet derseniz yalnızca Postal’a yeni bir şey geldiğinde yazarız.
+news-body = E-postayı iyi biliriz. Biz de gelen kutularımızda yaşıyoruz, bu yüzden bir bültenin ne kadar çabuk gürültüye dönüştüğünü biliyoruz. Evet derseniz yalnızca Tegami’ye yeni bir şey geldiğinde yazarız.
 news-promise-rare = Yılda birkaç not, haftalık özet asla
 news-promise-private = Asla paylaşılmaz, asla satılmaz
 news-promise-leave = Herhangi birinden tek tıkla abonelikten çıkın
@@ -22,5 +22,5 @@ news-failed = nimbra.me adresine ulaşılamadı. Bağlantınızı kontrol edip y
 # After subscribing.
 news-done-overline = Listedesiniz
 news-done-title = Teşekkürler. Kısa tutacağız.
-news-done-body = Postal’a yeni bir şey geldiğinde kısa bir not bekleyin, arada hiçbir şey gelmez. Her birinde abonelikten çıkma bağlantısı var.
+news-done-body = Tegami’ye yeni bir şey geldiğinde kısa bir not bekleyin, arada hiçbir şey gelmez. Her birinde abonelikten çıkma bağlantısı var.
 news-done = Bitti

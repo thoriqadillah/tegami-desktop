@@ -5,7 +5,7 @@ accounts-convert-wait = 請先處理完草稿和待處理的變更。
 accounts-convert-later = 請先取消已排程的傳送和延後。
 accounts-convert-failed = 無法切換。IMAP 維持不變。
 accounts-convert-busy = 上一次切換仍在完成中。請稍後再試。
-accounts-convert-restart = 請重新啟動 Postal 以完成上一次切換，然後再試一次。
+accounts-convert-restart = 請重新啟動 Tegami 以完成上一次切換，然後再試一次。
 accounts-convert-save = 切換已中斷。IMAP 資料已保留。
 accounts-check-jmap = 檢查 JMAP
 accounts-checking-jmap = 正在檢查 JMAP…
@@ -19,11 +19,11 @@ accounts-google-not-set-up = 加入 Gmail 帳號前，需要先設定 Google 登
 accounts-sign-in-other = 請在瀏覽器中登入另一個帳號。
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = 未加入任何帳號：{ $error }
-accounts-already-there = 該帳號已在 Postal 中。
-accounts-picture-not-yet = Postal 目前還無法保存此帳號的圖片。請稍後再試一次。
+accounts-already-there = 該帳號已在 Tegami 中。
+accounts-picture-not-yet = Tegami 目前還無法保存此帳號的圖片。請稍後再試一次。
 # The button of the file picker for an account’s picture.
 accounts-choose = 選擇
-accounts-continues-in-browser = Postal 會在主視窗和你的瀏覽器中繼續。
+accounts-continues-in-browser = Tegami 會在主視窗和你的瀏覽器中繼續。
 accounts-allow-profile = 請在瀏覽器中允許存取你的個人資料，然後再回來。
 accounts-photo-not-added = 未加入照片：{ $error }
 accounts-allow-deletion = 請在瀏覽器中允許永久刪除，然後再回來。
@@ -37,8 +37,8 @@ accounts-turned-off = 已停用 { $email }。可在「設定 › 帳號」中重
 accounts-still-sending-off = 此帳號仍有郵件正在寄出。請稍後再停用一次。
 accounts-signed-out-other = 已登出該帳號。其郵件已從這部{ -device }移除。
 accounts-signed-out = 已登出。保存在這部{ -device }上的郵件已移除。
-accounts-picture-not-opened = Postal 無法打開該檔案。請選擇其他圖片。
-accounts-picture-not-read = Postal 無法讀取該檔案。請選擇其他圖片。
+accounts-picture-not-opened = Tegami 無法打開該檔案。請選擇其他圖片。
+accounts-picture-not-read = Tegami 無法讀取該檔案。請選擇其他圖片。
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -53,14 +53,14 @@ accounts-add-account = 加入帳號
 accounts-card-google = Gmail 和 Google Workspace。在 Google 的頁面上登入。
 accounts-card-google-app-password = Gmail，使用你 Google 帳戶的應用程式密碼。
 accounts-card-microsoft = Outlook.com、Hotmail 和 Microsoft 365。在 Microsoft 的頁面上登入。
-accounts-card-other = Fastmail、iCloud、Zoho 或你自己的網域。Postal 會自動找到伺服器。
+accounts-card-other = Fastmail、iCloud、Zoho 或你自己的網域。Tegami 會自動找到伺服器。
 accounts-fastmail-title = Fastmail 使用 API 權杖登入
-accounts-fastmail-body = 在 Fastmail 的設定中建立一個權杖，授予「郵件」存取權，以及「電子郵件提交」權限讓 Postal 能寄信。你的密碼會留在 Fastmail。
+accounts-fastmail-body = 在 Fastmail 的設定中建立一個權杖，授予「郵件」存取權，以及「電子郵件提交」權限讓 Tegami 能寄信。你的密碼會留在 Fastmail。
 accounts-jmap-title = 此伺服器支援 JMAP
 accounts-jmap-body = 使用你的密碼登入。如果你的服務供應商提供應用程式密碼或 API 金鑰，也可以使用。
 accounts-jmap-foreign = { $asked } 所列的 JMAP 伺服器是 { $name }，它屬於另一個組織。可能有人冒充你的服務供應商來取得你的密碼。只有在服務供應商告訴過你這個伺服器時，才用它繼續。
 accounts-make-api-token = 建立 API 權杖
-accounts-google-review-title = Google 仍在審查 Postal
+accounts-google-review-title = Google 仍在審查 Tegami
 accounts-google-review-body = 在此之前，請使用應用程式密碼加入 Gmail。只需要一分鐘，但必須開啟兩步驟驗證。
 accounts-make-app-password = 建立應用程式密碼
 accounts-make-app-specific-password = 建立 App 專用密碼
@@ -124,22 +124,22 @@ accounts-kept-password = 保存在{ $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = Postal 找不到此帳號的伺服器。請檢查上方的設定。
+accounts-servers-not-found = Tegami 找不到此帳號的伺服器。請檢查上方的設定。
 accounts-whole-address = 請輸入完整的電子郵件地址。
 accounts-paste-token = 請貼上 API 權杖。
 accounts-type-password = 請輸入帳號的密碼。
 accounts-smtp-login-missing = 請輸入寄件伺服器的使用者名稱和密碼。
 accounts-smtp-login-refused = 寄件（SMTP）伺服器不接受它的使用者名稱和密碼。
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = { $provider } 帳號需要使用 { $provider } 自己的登入方式，Postal 目前尚未支援。
+accounts-oauth-missing = { $provider } 帳號需要使用 { $provider } 自己的登入方式，Tegami 目前尚未支援。
 accounts-microsoft-off = 此預覽版已關閉 Microsoft 登入。
 accounts-microsoft-unreachable = 無法連線到 Microsoft 的郵件伺服器。請檢查連線後再試一次。
-accounts-no-jmap = Postal 找不到此地址的 JMAP 伺服器。請檢查地址，或在「其他地址」下使用密碼加入。
-accounts-jmap-not-found = Postal 找不到此地址的 JMAP 伺服器。請在上方輸入伺服器地址，或切換到 IMAP。
+accounts-no-jmap = Tegami 找不到此地址的 JMAP 伺服器。請檢查地址，或在「其他地址」下使用密碼加入。
+accounts-jmap-not-found = Tegami 找不到此地址的 JMAP 伺服器。請在上方輸入伺服器地址，或切換到 IMAP。
 accounts-jmap-server-missing = 請輸入 JMAP 伺服器的地址。
 accounts-jmap-server-https = JMAP 伺服器必須使用 HTTPS。
 accounts-jmap-server-invalid = 這不是有效的 JMAP 伺服器地址。
-accounts-google-app-password-only = 請輸入你 Google 帳戶的應用程式密碼。Postal 目前還無法為新帳號使用 Google 登入。
+accounts-google-app-password-only = 請輸入你 Google 帳戶的應用程式密碼。Tegami 目前還無法為新帳號使用 Google 登入。
 accounts-server-unreachable = 無法連線到伺服器。請檢查連線後再試一次。
 accounts-icloud-custom-domain = 使用你自己網域的地址時，iCloud 需要以你的 iCloud 地址登入，而不是此地址。請將它輸入到下方的「使用者名稱」（結尾為 @icloud.com、@me.com 或 @mac.com），並使用在 account.apple.com 建立的 App 專用密碼。
 accounts-use-app-password-google = 請使用你 Google 帳戶的應用程式密碼，而不是你的 Google 密碼。
@@ -166,11 +166,11 @@ accounts-port-number = { $which ->
         [incoming] 收件埠必須是數字，例如 993 或 465。
        *[outgoing] 寄件埠必須是數字，例如 993 或 465。
     }
-accounts-already-with-google = 該地址已透過 Google 加入 Postal。
+accounts-already-with-google = 該地址已透過 Google 加入 Tegami。
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] 收件（IMAP）伺服器的憑證屬於另一個名稱：{ $name }。Postal 可以改用該名稱，並照常檢查憑證。
-       *[outgoing] 寄件（SMTP）伺服器的憑證屬於另一個名稱：{ $name }。Postal 可以改用該名稱，並照常檢查憑證。
+        [incoming] 收件（IMAP）伺服器的憑證屬於另一個名稱：{ $name }。Tegami 可以改用該名稱，並照常檢查憑證。
+       *[outgoing] 寄件（SMTP）伺服器的憑證屬於另一個名稱：{ $name }。Tegami 可以改用該名稱，並照常檢查憑證。
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

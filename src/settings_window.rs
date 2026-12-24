@@ -685,7 +685,7 @@ impl SettingsWindow {
         let ai_base = field(cx, || crate::ai::settings::OLLAMA.into());
         let ai_key = field(cx, || t!("settings-ai-key-placeholder"));
         ai_key.update(cx, |input, _| input.set_secret(true));
-        let tracking_server = field(cx, || "https://postal-pixel.example.workers.dev".into());
+        let tracking_server = field(cx, || "https://tegami-pixel.example.workers.dev".into());
         let tracking_secret = field(cx, || t!("settings-tracking-secret-placeholder"));
         tracking_secret.update(cx, |input, _| input.set_secret(true));
         let sidebar_focus = cx.focus_handle().tab_stop(true);
@@ -1165,7 +1165,7 @@ impl SettingsWindow {
                 })
                 .await;
             if !matches!(saved, Ok(true)) {
-                eprintln!("postal: could not save the blocked senders");
+                eprintln!("tegami: could not save the blocked senders");
                 // Show the list as it is kept.
                 this.update(cx, |this, cx| {
                     this.blocked = None;
@@ -3364,7 +3364,7 @@ impl SettingsWindow {
                         .text_size(dp(13.))
                         .font_weight(FontWeight::MEDIUM)
                         .text_color(t.text)
-                        .child("Postal"),
+                        .child("Tegami"),
                 ),
             Some(app) => div()
                 .flex()
@@ -3406,7 +3406,7 @@ impl SettingsWindow {
             .when(ours, |d| {
                 d.role(Role::Label)
                     .aria_label(default_app.label())
-                    .aria_description("Postal")
+                    .aria_description("Tegami")
             })
             .when(self.mail_app.as_ref().is_none_or(|app| app.ours), |d| {
                 d.stop(self.stops.get(default_app.id, cx).tab_stop(false), t)
@@ -11806,7 +11806,7 @@ impl SettingsWindow {
                         .id("about-title")
                         .role(Role::Heading)
                         .aria_level(1)
-                        .aria_label("Postal")
+                        .aria_label("Tegami")
                         .size(dp(ABOUT_ICON))
                         // The glow follows the icon's own shape, which the image brings.
                         .rounded(dp(ABOUT_ICON / 4.))

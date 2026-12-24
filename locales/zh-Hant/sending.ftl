@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = 正在寄出…
-sending-recovery-incomplete = Postal 無法檢查所有等待寄出的郵件。再次寄出前，請查看寄件備份和草稿。
+sending-recovery-incomplete = Tegami 無法檢查所有等待寄出的郵件。再次寄出前，請查看寄件備份和草稿。
 sending-sent = 郵件已寄出。
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = 已寄出等待中的「{ $subject }」。
-sending-copy-later = Postal 會保留一份副本，並在伺服器允許時放入寄件備份。
-sending-copy-unconfirmed = Postal 無法確認寄件備份中是否有副本。
-sending-copy-no-sent = 此帳號沒有寄件備份資料夾，因此 Postal 會保留一份副本。在「設定 › 帳號」中選擇一個，Postal 就會放入其中。
+sending-copy-later = Tegami 會保留一份副本，並在伺服器允許時放入寄件備份。
+sending-copy-unconfirmed = Tegami 無法確認寄件備份中是否有副本。
+sending-copy-no-sent = 此帳號沒有寄件備份資料夾，因此 Tegami 會保留一份副本。在「設定 › 帳號」中選擇一個，Tegami 就會放入其中。
 sending-choose-sent = 選擇寄件備份資料夾
 
 # Send, while the From address is changing and the files are still being moved.
@@ -23,7 +23,7 @@ sending-not-sent-error = 未寄出：{ $error }
 
 # Offline
 sending-offline-queued = 你目前離線。連線恢復後就會寄出郵件。
-sending-offline-not-kept = 你目前離線，而且郵件無法保存在這部{ -device }上。在郵件寄出之前，請勿結束 Postal。
+sending-offline-not-kept = 你目前離線，而且郵件無法保存在這部{ -device }上。在郵件寄出之前，請勿結束 Tegami。
 sending-busy-queued = 郵件伺服器忙碌中。郵件稍後就會寄出。
 sending-when-account-opens = 「{ $subject }」會在你下次打開其帳號時寄出。
 
@@ -56,10 +56,10 @@ sending-forwarded-gone = 「{ $subject }」未寄出：所轉寄的郵件已不�
 # { $why } is one of the sentences above; these say where the message is now.
 sending-why-in-drafts = { $why }它在草稿中。
 sending-why-kept = { $why }它保存在這部{ -device }上。
-sending-why-lost = { $why }它無法儲存在任何地方，結束 Postal 就會遺失。
+sending-why-lost = { $why }它無法儲存在任何地方，結束 Tegami 就會遺失。
 
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = 一封郵件
 sending-quoted-subject = 「{ $subject }」
-sending-quit-writing = Postal 結束時，{ $what }正在撰寫中。
-sending-quit-unscheduled = Postal 結束前，{ $what }尚未排程。
+sending-quit-writing = Tegami 結束時，{ $what }正在撰寫中。
+sending-quit-unscheduled = Tegami 結束前，{ $what }尚未排程。

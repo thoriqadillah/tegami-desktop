@@ -1,4 +1,4 @@
-//! Settings › Privacy › Open tracking: the pixel server's address (postal-pixel) and the
+//! Settings › Privacy › Open tracking: the pixel server's address (tegami-pixel) and the
 //! secret shared with it. The address is saved as it is typed; the secret is saved off the
 //! main thread (`crate::tracking`, the encrypted store) and never shown again.
 

@@ -8,20 +8,20 @@ app-settings-window = 设置
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Postal 无法从{ -secrets }读取你的登录信息。没有删除任何内容，你仍处于登录状态。请重试，如果{ $os ->
+app-keychain-refused = Tegami 无法从{ -secrets }读取你的登录信息。没有删除任何内容，你仍处于登录状态。请重试，如果{ $os ->
         [linux]你的桌面
        *[other] { -os }
     }请求访问，请允许。
 app-keychain-waiting = { $os ->
         [linux] 你的桌面
        *[other] { -os }
-    }可能正在请求你的密码或权限，请求窗口也许被其他窗口挡住了。收到回应后，Postal 会立即继续。
-app-store-unavailable = Postal 无法打开它保存在这台{ -device }上的数据。没有删除任何内容。请允许访问{ $os ->
+    }可能正在请求你的密码或权限，请求窗口也许被其他窗口挡住了。收到回应后，Tegami 会立即继续。
+app-store-unavailable = Tegami 无法打开它保存在这台{ -device }上的数据。没有删除任何内容。请允许访问{ $os ->
         [macos]钥匙串
         [windows]凭据管理器
        *[linux]密钥环
-    }，然后重新打开 Postal。
-app-keyring-unavailable = Postal 无法保存或读取你的登录信息：密钥环没有启动。请安装或启动提供 Secret Service 的密钥环，例如 GNOME Keyring、KWallet 或 KeePassXC，然后重试。
+    }，然后重新打开 Tegami。
+app-keyring-unavailable = Tegami 无法保存或读取你的登录信息：密钥环没有启动。请安装或启动提供 Secret Service 的密钥环，例如 GNOME Keyring、KWallet 或 KeePassXC，然后重试。
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = 列表在此期间已发生变化，因此未执行任何操�
 # { $whose } is the account’s address.
 app-other-sign-in-expired = { $whose } 的登录已过期。切换到该账户以重新连接。
 app-another-sign-in-expired = 另一个账户的登录已过期。切换到该账户以重新连接。
-app-portable-unguarded = Postal 无法将它在此驱动器上的文件夹设为仅你可用。使用这台电脑的其他人可以打开和更改它们。
+app-portable-unguarded = Tegami 无法将它在此驱动器上的文件夹设为仅你可用。使用这台电脑的其他人可以打开和更改它们。
 app-microsoft-expired = 你的 Microsoft 登录已过期。请重新登录以继续。
 app-password-refused = 服务器不再接受此账户的密码。请重新登录以继续。
 app-token-refused = 服务器不再接受此账户的 API 令牌。请重新登录以继续。
@@ -77,7 +77,7 @@ app-delete-forever-body = 它们将从服务器上永久删除。此操作无法
 app-delete-forever = 永久删除
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = 要允许 { $name } 吗？
-app-allow-assistant-body = { $name } 想要使用 Postal 的助手工具。它只能访问你在“设置 › 助手 MCP”中打开的账户，并且在发送任何内容之前，Postal 都会先询问你。它读取的邮件会发送给该助手的提供商。
+app-allow-assistant-body = { $name } 想要使用 Tegami 的助手工具。它只能访问你在“设置 › 助手 MCP”中打开的账户，并且在发送任何内容之前，Tegami 都会先询问你。它读取的邮件会发送给该助手的提供商。
 app-allow-assistant = 允许
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = 要代 { $name } 发送吗？
@@ -94,7 +94,7 @@ app-assistant-send-files = 文件
 app-assistant-sending = 正在代 { $name } 发送…
 app-assistant-unsent = 未发送。草稿仍在“草稿”中。
 app-full-access-title = 还需要一项权限
-app-full-access-body = 永久删除需要 Google 的完整邮件访问权限，Postal 在需要之前不会申请。Google 会在你的浏览器中打开以供你授权；在你授权之前不会删除任何内容。
+app-full-access-body = 永久删除需要 Google 的完整邮件访问权限，Tegami 在需要之前不会申请。Google 会在你的浏览器中打开以供你授权；在你授权之前不会删除任何内容。
 app-full-access-continue = 在浏览器中继续
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -137,7 +137,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = 重新登录
 app-status-sign-in = 登录
-app-status-microsoft-ended = Microsoft 已结束此账户的登录。Postal 会在你的浏览器中打开 Microsoft 以重新登录。
+app-status-microsoft-ended = Microsoft 已结束此账户的登录。Tegami 会在你的浏览器中打开 Microsoft 以重新登录。
 app-status-waiting-microsoft = 正在等待 Microsoft
 app-status-waiting-google = 正在等待 Google
 app-status-finish-in-browser = 请在浏览器中完成登录，然后返回这里。
@@ -148,7 +148,7 @@ app-status-own-servers = 邮件服务器不再接受此账户的密码。请重�
 app-status-connect = 连接你的收件箱
 app-status-first-gmail = 使用 Google 账号中的 App 密码添加 Gmail，或添加任何其他地址。你的邮件会加密保存在这台{ -device }上。
 app-status-add-gmail = 添加 Gmail
-app-status-google = Postal 会在你的浏览器中打开 Google 进行登录。它可以读取和归档你的邮件，并发送你撰写的内容。永久删除邮件前会先征求 Google 的许可。
+app-status-google = Tegami 会在你的浏览器中打开 Google 进行登录。它可以读取和归档你的邮件，并发送你撰写的内容。永久删除邮件前会先征求 Google 的许可。
 app-status-connect-gmail = 连接 Gmail
 app-status-failed = 出现问题
 app-status-try-again = 重试
@@ -159,7 +159,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = 正在获取你的收件箱
 app-status-few-seconds = 这需要几秒钟。
-app-welcome-private = Postal 通过你的服务商登录。你的邮件会加密保存在这台{ -device }上。
+app-welcome-private = Tegami 通过你的服务商登录。你的邮件会加密保存在这台{ -device }上。
 app-status-other-address = 使用其他地址
 app-google-before = 以前用 Google 登录过？
 app-use-google-sign-in = 使用 Google 登录
@@ -198,8 +198,8 @@ app-diagnostics-body =
 
 app-contacts-about = 根据这台 Mac 上的联系人建议地址、在搜索中查找联系人并显示其照片。不会发送任何内容。
 app-contacts-restricted = 这台 Mac 上无法使用 Apple 通讯录。
-app-contacts-denied = Postal 无权读取你的通讯录。你可以在“系统设置”中允许。
-app-contacts-not-asked = Postal 需要你的许可才能读取你的通讯录。
+app-contacts-denied = Tegami 无权读取你的通讯录。你可以在“系统设置”中允许。
+app-contacts-not-asked = Tegami 需要你的许可才能读取你的通讯录。
 app-contacts-waiting = 正在等待 macOS 请求你的访问许可。
 app-contacts-not-read = 无法读取你的通讯录。
 app-contacts-reading = 正在读取你的通讯录。
@@ -243,8 +243,8 @@ app-downloads = 下载
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = 邮件服务器响应较慢：首次载入大型邮箱可能需要几分钟。Postal 会自动重试，你无需进行任何操作。
-app-loading-rate-limited = 邮件服务请求 Postal 暂时放慢速度。它会自动重试，你无需进行任何操作。
+app-loading-slow = 邮件服务器响应较慢：首次载入大型邮箱可能需要几分钟。Tegami 会自动重试，你无需进行任何操作。
+app-loading-rate-limited = 邮件服务请求 Tegami 暂时放慢速度。它会自动重试，你无需进行任何操作。
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -255,7 +255,7 @@ app-cooldown-left = { $time } 后重试
 app-cooldown-now = 正在重试…
 # The notification when that starts.
 app-cooldown-title = 同步已暂停
-app-cooldown-body = { $account } 已达到其邮件服务的限制。Postal 会在 { $time } 后自动重试。
+app-cooldown-body = { $account } 已达到其邮件服务的限制。Tegami 会在 { $time } 后自动重试。
 
 ## For screen readers: the main window's panes.
 

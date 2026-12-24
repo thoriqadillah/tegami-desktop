@@ -494,7 +494,7 @@ pub fn lookup(key: &str, args: Option<&FluentArgs>) -> SharedString {
     if let Ok(mut unknown) = UNKNOWN.lock()
         && unknown.insert(key.to_string())
     {
-        eprintln!("postal: no English for the message {key}");
+        eprintln!("tegami: no English for the message {key}");
     }
     SharedString::from(key.to_string())
 }
@@ -513,7 +513,7 @@ fn format(language: Language, key: &str, args: Option<&FluentArgs>) -> Option<Sh
     let mut errors = Vec::new();
     let text = bundle.format_pattern(pattern, args, &mut errors);
     for error in &errors {
-        eprintln!("postal: the message {key} in {}: {error}", language.id());
+        eprintln!("tegami: the message {key} in {}: {error}", language.id());
     }
     // The bundles live as long as the app: a message without arguments is shared as is.
     Some(match text {
@@ -540,14 +540,14 @@ fn bundle(language: Language, os: Os) -> Bundle {
             Ok(resource) => resource,
             Err((resource, errors)) => {
                 for error in errors {
-                    eprintln!("postal: {}/{name}.ftl: {error}", language.id());
+                    eprintln!("tegami: {}/{name}.ftl: {error}", language.id());
                 }
                 resource
             }
         };
         if let Err(errors) = bundle.add_resource(resource) {
             for error in errors {
-                eprintln!("postal: {}/{name}.ftl: {error}", language.id());
+                eprintln!("tegami: {}/{name}.ftl: {error}", language.id());
             }
         }
     }

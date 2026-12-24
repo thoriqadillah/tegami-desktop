@@ -55,7 +55,7 @@ keyboard-zoom = Madhësia e tekstit të mesazheve (shtoni { $os ->
 keyboard-full-view = Lexo në pamje të plotë / kthehu te lista
 keyboard-settings = Preferencat / këto shkurtore
 keyboard-close = Mbyll dritaren / dil
-keyboard-minimise = Minimizo / fshih Postal
+keyboard-minimise = Minimizo / fshih Tegami
 # Between keys: "G then I".
 keyboard-then = pastaj
 # An action with no key set.

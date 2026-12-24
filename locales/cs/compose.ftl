@@ -62,7 +62,7 @@ compose-send-later-tip = Odešle se z { $os ->
         [macos] tohoto Macu
         [windows] tohoto PC
        *[linux] tohoto počítače
-    }, dokud Postal běží
+    }, dokud Tegami běží
 compose-send = Odeslat
 
 # Asked when a composer with something written is closed.

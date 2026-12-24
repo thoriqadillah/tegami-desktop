@@ -55,7 +55,7 @@ keyboard-zoom = E-postaların metin boyutu (her şeyi büyütmek için { $os ->
 keyboard-full-view = Tam görünümde oku / listeye dön
 keyboard-settings = Ayarlar / bu kısayollar
 keyboard-close = Pencereyi kapat / çık
-keyboard-minimise = Küçült / Postal’ı gizle
+keyboard-minimise = Küçült / Tegami’yi gizle
 # Between keys: "G then I".
 keyboard-then = sonra
 # An action with no key set.

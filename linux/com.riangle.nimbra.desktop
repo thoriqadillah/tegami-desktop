@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Postal
+Name=Tegami
 GenericName=Email Client
 Comment=A calm, fast email client
 Exec=nimbra %u

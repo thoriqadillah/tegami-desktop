@@ -1,49 +1,49 @@
 # Updates: what Settings and the update's card say while checking or installing, and after.
 system-update-not-here = Denne udgave opdaterer ikke sig selv.
-system-update-not-here-notice = Denne udgave opdaterer ikke sig selv. Hent Postal fra nimbra.me for at få opdateringer.
+system-update-not-here-notice = Denne udgave opdaterer ikke sig selv. Hent Tegami fra nimbra.me for at få opdateringer.
 system-update-checking = Søger efter opdateringer…
 # Linux: while the system installs the newer version.
 system-update-installing = Opdaterer…
 # $version is the new version's number, as "1.4.0".
-system-update-ready = Postal { $version } er klar.
-system-update-available = Postal { $version } er tilgængelig.
-system-update-current = Postal er opdateret.
+system-update-ready = Tegami { $version } er klar.
+system-update-available = Tegami { $version } er tilgængelig.
+system-update-current = Tegami er opdateret.
 system-update-check-failed = Kunne ikke søge efter opdateringer.
 # $error is one of the system-update-error messages below, or the system's own words.
 system-update-check-failed-notice = Kunne ikke søge efter opdateringer: { $error }.
 system-update-install-failed = Kunne ikke opdatere.
-system-update-install-failed-notice = Kunne ikke opdatere Postal: { $error }.
+system-update-install-failed-notice = Kunne ikke opdatere Tegami: { $error }.
 # The update's card.
 system-update-card-checking = Søger efter opdateringer…
 system-update-card-current = Allerede opdateret
-system-update-card-ready = Postal { $version } er klar. Genstart for at opdatere.
+system-update-card-ready = Tegami { $version } er klar. Genstart for at opdatere.
 
 # Why an update could not be checked or installed, after "Couldn’t check for updates: ".
 system-update-error-bad-version = opdateringens version er ikke en version
-system-update-error-not-ours = opdateringen kommer ikke fra Postals udgivelser
+system-update-error-not-ours = opdateringen kommer ikke fra Tegamis udgivelser
 system-update-error-no-checksum = opdateringen har ingen gyldig kontrolsum
 system-update-error-not-here = denne udgave opdaterer ikke sig selv
-system-update-error-not-bundle = kører ikke fra Postal.app
+system-update-error-not-bundle = kører ikke fra Tegami.app
 system-update-error-asking = ved forespørgsel om den nyeste version
 system-update-error-reading = ved læsning af den nyeste version
 system-update-error-no-folder = ingen mappe
-system-update-error-folder = Postal kan ikke opdatere sig selv i { $folder }
+system-update-error-folder = Tegami kan ikke opdatere sig selv i { $folder }
 system-update-error-no-home = ingen hjemmemappe
 system-update-error-making-folder = ved oprettelse af opdateringsmappen
 system-update-error-too-large = opdateringen er for stor
 system-update-error-damaged = opdateringen er beskadiget (kontrolsummen passer ikke)
-system-update-error-not-signed = opdateringen er ikke signeret af Postal
+system-update-error-not-signed = opdateringen er ikke signeret af Tegami
 system-update-error-not-notarized = opdateringen er ikke notariseret
 system-update-error-wrong-version = opdateringen er ikke version { $version }
 system-update-error-quarantine = ved fjernelse af opdateringens karantæne
 system-update-error-system-installs = dette system installerer selv opdateringer
 system-update-error-downloading = ved hentning af opdateringen
 system-update-error-saving = ved lagring af opdateringen
-system-update-error-not-deb = kun Postal fra .deb-pakken kan installere opdateringer
+system-update-error-not-deb = kun Tegami fra .deb-pakken kan installere opdateringer
 system-update-error-reaching-system = ved kontakt til systemet
-system-update-error-not-in-source = Postal { $version } er ikke i pakkekilden endnu. Prøv igen om nogle minutter
-system-update-error-not-installed = systemet installerede ikke Postal { $version }
-system-update-error-no-packagekit = PackageKit er ikke tilgængelig ({ $error }). Opdater Postal fra Softwareopdatering
+system-update-error-not-in-source = Tegami { $version } er ikke i pakkekilden endnu. Prøv igen om nogle minutter
+system-update-error-not-installed = systemet installerede ikke Tegami { $version }
+system-update-error-no-packagekit = PackageKit er ikke tilgængelig ({ $error }). Opdater Tegami fra Softwareopdatering
 system-update-error-asking-packagekit = ved forespørgsel til PackageKit
 system-update-error-listening-packagekit = ved lytning til PackageKit
 system-update-error-asking-packagekit-to = ved anmodning til PackageKit om { $method }
@@ -55,9 +55,9 @@ system-update-error-reaching-packagekit = ved kontakt til PackageKit
 # A mailto: link opened from another app.
 system-mailto-invalid = Dette e-maillink er ikke gyldigt.
 system-mailto-busy = Gør den besked, du skriver, færdig, eller luk den, og åbn så linket igen.
-system-link-not-found = Postal kunne ikke finde den e-mail i dine konti.
-system-link-not-understood = Postal kan ikke åbne det link.
-system-eml-unreadable = Postal kan ikke åbne { $name }: det er ikke en e-mail, Postal kan læse.
+system-link-not-found = Tegami kunne ikke finde den e-mail i dine konti.
+system-link-not-understood = Tegami kan ikke åbne det link.
+system-eml-unreadable = Tegami kan ikke åbne { $name }: det er ikke en e-mail, Tegami kan læse.
 system-eml-too-big = { $name } er for stor til at blive åbnet som en e-mail.
 
 # The buttons of a new mail's notification, and what is said when one could not be done.
@@ -72,32 +72,32 @@ system-notification-trash-failed = Kunne ikke slette beskeden.
 # Quitting when the unsent mail cannot be saved, because the key it is locked with cannot be read.
 system-quit-would-lose =
     { $os ->
-        [macos] Postal kan ikke gemme din usendte mail: den kan ikke læse sin nøgle i nøgleringen. Afslut igen for at afslutte og miste den.
-        [windows] Postal kan ikke gemme din usendte mail: den kan ikke læse sin nøgle i Legitimationsstyring. Afslut igen for at afslutte og miste den.
-       *[linux] Postal kan ikke gemme din usendte mail: den kan ikke læse sin nøgle i nøgleringen. Afslut igen for at afslutte og miste den.
+        [macos] Tegami kan ikke gemme din usendte mail: den kan ikke læse sin nøgle i nøgleringen. Afslut igen for at afslutte og miste den.
+        [windows] Tegami kan ikke gemme din usendte mail: den kan ikke læse sin nøgle i Legitimationsstyring. Afslut igen for at afslutte og miste den.
+       *[linux] Tegami kan ikke gemme din usendte mail: den kan ikke læse sin nøgle i nøgleringen. Afslut igen for at afslutte og miste den.
     }
 
 # Settings › General › Open at login: why it could not be turned on or off.
-system-login-item-needs-app = Åbn ved login virker fra Postal.app.
+system-login-item-needs-app = Åbn ved login virker fra Tegami.app.
 system-login-item-needs-macos-13 = Åbn ved login kræver macOS 13 eller nyere.
 system-login-item-unavailable = Åbn ved login er ikke tilgængelig.
-system-login-item-refused-macos = macOS tillod ikke Postal at åbne ved login. Tjek Systemindstillinger › Generelt › Login-emner.
+system-login-item-refused-macos = macOS tillod ikke Tegami at åbne ved login. Tjek Systemindstillinger › Generelt › Login-emner.
 system-login-item-off-failed = Kunne ikke slå åbning ved login fra.
 system-login-item-macos-only = Åbn ved login findes indtil videre kun på macOS.
 # Linux.
 system-login-item-no-settings-folder = Kunne ikke finde din indstillingsmappe.
-system-login-item-no-program = Kunne ikke finde Postals programfil.
+system-login-item-no-program = Kunne ikke finde Tegamis programfil.
 system-login-item-save-failed = Kunne ikke gemme login-emnet.
 
 # Linux: making Nimbra the app for email links.
-system-mail-app-not-installed = Postal er ikke installeret til dette skrivebord.
-system-mail-app-failed = Kunne ikke gøre Postal til standardmailprogram.
+system-mail-app-not-installed = Tegami er ikke installeret til dette skrivebord.
+system-mail-app-failed = Kunne ikke gøre Tegami til standardmailprogram.
 
 # Windows: what the taskbar button's badge says to a screen reader; macOS: the menu bar icon's tooltip, under Nimbra. $n is the unread count.
 system-taskbar-unread = { $n } ulæste
 
 # Nimbra › About Nimbra: the paragraph under the version, and the links after it.
-system-about-credits = © 2026 Luan Gjokaj. Postal er fri software under GNU General Public License v3.0 eller nyere, UDEN NOGEN FORM FOR GARANTI. Kildekoden findes via linket nedenfor. Den er bygget på GPUI og andre open source-biblioteker, hver under sin egen licens.
+system-about-credits = © 2026 Luan Gjokaj. Tegami er fri software under GNU General Public License v3.0 eller nyere, UDEN NOGEN FORM FOR GARANTI. Kildekoden findes via linket nedenfor. Den er bygget på GPUI og andre open source-biblioteker, hver under sin egen licens.
 system-about-source-code = Kildekode
 system-about-license = Licens
 system-about-changelog = Ændringslog
@@ -106,6 +106,6 @@ system-about-changelog = Ændringslog
 system-checking-too-slow = Mailserveren var for længe om at svare. Genindlæs for at prøve igen.
 
 ## The tray icon's menu (Windows, Linux) and the menu bar icon's (macOS).
-tray-open = Åbn Postal
+tray-open = Åbn Tegami
 tray-check = Tjek for ny mail
-tray-quit = Slut Postal
+tray-quit = Slut Tegami

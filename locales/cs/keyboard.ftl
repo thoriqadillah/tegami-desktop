@@ -55,7 +55,7 @@ keyboard-zoom = Velikost textu e-mailů (s { $os ->
 keyboard-full-view = Číst v plném zobrazení / zpět na seznam
 keyboard-settings = Nastavení / tyto zkratky
 keyboard-close = Zavřít okno / ukončit
-keyboard-minimise = Minimalizovat / skrýt Postal
+keyboard-minimise = Minimalizovat / skrýt Tegami
 # Between keys: "G then I".
 keyboard-then = pak
 # An action with no key set.

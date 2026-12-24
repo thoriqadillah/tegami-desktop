@@ -8,20 +8,20 @@ app-settings-window = Settings
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Postal could not read your sign-in from { -secrets }. Nothing was deleted and you are still signed in. Try again, and allow access if { $os ->
+app-keychain-refused = Tegami could not read your sign-in from { -secrets }. Nothing was deleted and you are still signed in. Try again, and allow access if { $os ->
         [linux] your desktop
        *[other] { -os }
     } asks.
 app-keychain-waiting = { $os ->
         [linux] Your desktop
        *[other] { -os }
-    } may be asking for your password or for permission, perhaps behind another window. Postal carries on as soon as it has an answer.
-app-store-unavailable = Postal could not open what it keeps on this { -device }. Nothing was deleted. Allow { $os ->
+    } may be asking for your password or for permission, perhaps behind another window. Tegami carries on as soon as it has an answer.
+app-store-unavailable = Tegami could not open what it keeps on this { -device }. Nothing was deleted. Allow { $os ->
         [macos] Keychain
         [windows] Credential Manager
        *[linux] keyring
-    } access and reopen Postal.
-app-keyring-unavailable = Postal can’t keep or read your sign-in: the keyring didn’t start. Install or start one that offers the Secret Service, such as GNOME Keyring, KWallet or KeePassXC, then try again.
+    } access and reopen Tegami.
+app-keyring-unavailable = Tegami can’t keep or read your sign-in: the keyring didn’t start. Install or start one that offers the Secret Service, such as GNOME Keyring, KWallet or KeePassXC, then try again.
 
 ## Mailbox names, as titles.
 
@@ -64,7 +64,7 @@ app-list-changed = The list changed meanwhile, so nothing was done.
 app-other-sign-in-expired = The sign-in for { $whose } expired. Switch to it to connect again.
 app-another-sign-in-expired = The sign-in for another account expired. Switch to it to connect again.
 # Windows: a portable copy on a drive with no access lists (FAT, exFAT), shown once.
-app-portable-unguarded = Postal couldn’t keep its folders on this drive private to you. Other people who use this PC can open and change them.
+app-portable-unguarded = Tegami couldn’t keep its folders on this drive private to you. Other people who use this PC can open and change them.
 app-microsoft-expired = Your Microsoft sign-in expired. Sign in again to continue.
 app-password-refused = The server stopped taking this account’s password. Sign in again to continue.
 app-token-refused = The server stopped taking this account’s API token. Sign in again to continue.
@@ -81,7 +81,7 @@ app-delete-forever-body = They are deleted from the server for good. This can’
 app-delete-forever = Delete forever
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Allow { $name }?
-app-allow-assistant-body = { $name } wants to use Postal’s assistant tools. It can only reach the accounts you turn on in Settings › Assistants MCP, and Postal asks you before anything is sent. Mail it reads goes to that assistant’s provider.
+app-allow-assistant-body = { $name } wants to use Tegami’s assistant tools. It can only reach the accounts you turn on in Settings › Assistants MCP, and Tegami asks you before anything is sent. Mail it reads goes to that assistant’s provider.
 app-allow-assistant = Allow
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Send for { $name }?
@@ -98,7 +98,7 @@ app-assistant-send-files = Files
 app-assistant-sending = Sending for { $name }…
 app-assistant-unsent = Not sent. The draft is still in Drafts.
 app-full-access-title = One more permission
-app-full-access-body = Deleting permanently needs Google’s full mail access, which Postal does not ask for until it is needed. Google opens in your browser to allow it; nothing is deleted until you do.
+app-full-access-body = Deleting permanently needs Google’s full mail access, which Tegami does not ask for until it is needed. Google opens in your browser to allow it; nothing is deleted until you do.
 app-full-access-continue = Continue in browser
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -143,7 +143,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Sign in again
 app-status-sign-in = Sign in
-app-status-microsoft-ended = Microsoft ended this account’s sign-in. Postal opens Microsoft in your browser to sign in again.
+app-status-microsoft-ended = Microsoft ended this account’s sign-in. Tegami opens Microsoft in your browser to sign in again.
 app-status-waiting-microsoft = Waiting for Microsoft
 app-status-waiting-google = Waiting for Google
 app-status-finish-in-browser = Finish signing in in your browser, then come back here.
@@ -154,7 +154,7 @@ app-status-own-servers = The mail server stopped taking this account’s passwor
 app-status-connect = Connect your inbox
 app-status-first-gmail = Add Gmail with an app password from your Google Account, or any other address. Your mail stays on this { -device }, encrypted.
 app-status-add-gmail = Add Gmail
-app-status-google = Postal opens Google in your browser to sign in. It can read and archive your mail, and send what you write. Deleting mail forever asks Google for your permission first.
+app-status-google = Tegami opens Google in your browser to sign in. It can read and archive your mail, and send what you write. Deleting mail forever asks Google for your permission first.
 app-status-connect-gmail = Connect Gmail
 app-status-failed = Something went wrong
 app-status-try-again = Try again
@@ -165,7 +165,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Fetching your inbox
 app-status-few-seconds = This takes a few seconds.
-app-welcome-private = Postal signs in with your provider. Your mail stays on this { -device }, encrypted.
+app-welcome-private = Tegami signs in with your provider. Your mail stays on this { -device }, encrypted.
 app-status-other-address = Use another address
 app-google-before = Signed in with Google before?
 app-use-google-sign-in = Use Google sign-in
@@ -206,8 +206,8 @@ app-diagnostics-body =
 
 app-contacts-about = Suggests addresses, finds people in search and shows their photos, from the contacts on this Mac. Nothing is sent anywhere.
 app-contacts-restricted = Apple Contacts is not available on this Mac.
-app-contacts-denied = Postal is not allowed to read your contacts. You can allow it in System Settings.
-app-contacts-not-asked = Postal needs your permission to read your contacts.
+app-contacts-denied = Tegami is not allowed to read your contacts. You can allow it in System Settings.
+app-contacts-not-asked = Tegami needs your permission to read your contacts.
 app-contacts-waiting = Waiting for macOS to ask you for access.
 app-contacts-not-read = Your contacts could not be read.
 app-contacts-reading = Reading your contacts.
@@ -261,8 +261,8 @@ app-downloads = Downloads
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = The mail server is taking a while to answer: a large mailbox can take some minutes the first time. Postal keeps trying by itself; nothing is needed from you.
-app-loading-rate-limited = The mail service asked Postal to slow down for a moment. It keeps trying by itself; nothing is needed from you.
+app-loading-slow = The mail server is taking a while to answer: a large mailbox can take some minutes the first time. Tegami keeps trying by itself; nothing is needed from you.
+app-loading-rate-limited = The mail service asked Tegami to slow down for a moment. It keeps trying by itself; nothing is needed from you.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -273,7 +273,7 @@ app-cooldown-left = Retrying in { $time }
 app-cooldown-now = Retrying…
 # The notification when that starts.
 app-cooldown-title = Sync paused
-app-cooldown-body = { $account } reached its mail service's limit. Postal retries by itself in { $time }.
+app-cooldown-body = { $account } reached its mail service's limit. Tegami retries by itself in { $time }.
 
 ## For screen readers: the main window's panes.
 

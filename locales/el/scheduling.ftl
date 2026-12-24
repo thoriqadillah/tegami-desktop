@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = Αύριο το πρωί
 scheduling-monday-morning = Δευτέρα πρωί
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Προγραμματίστηκε για { $when }. Κρατήστε το Postal ανοιχτό για να σταλεί.
+scheduling-notice = Προγραμματίστηκε για { $when }. Κρατήστε το Tegami ανοιχτό για να σταλεί.
 scheduling-sample-mode = Λειτουργία δείγματος: δεν προγραμματίζεται τίποτα.
 scheduling-sample-mode-send = Λειτουργία δείγματος: δεν στέλνεται τίποτα.
 # { $subject } is the message's subject, shortened.

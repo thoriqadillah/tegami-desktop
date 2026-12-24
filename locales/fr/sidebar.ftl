@@ -74,12 +74,12 @@ sidebar-demo-accounts = Travail · 3 comptes
 sidebar-update-restart = Redémarrer
 sidebar-update-install = Mettre à jour
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Postal { $version } est prêt
-sidebar-update-available = Postal { $version } est disponible
-sidebar-update-restart-detail = Redémarrez Postal pour le mettre à jour
+sidebar-update-ready = Tegami { $version } est prêt
+sidebar-update-available = Tegami { $version } est disponible
+sidebar-update-restart-detail = Redémarrez Tegami pour le mettre à jour
 sidebar-update-install-detail = Installer la mise à jour
 # $version is the version just installed.
-sidebar-just-updated = Postal { $version } vient d’être installé
+sidebar-just-updated = Tegami { $version } vient d’être installé
 sidebar-read-changelog = Lire les nouveautés
 sidebar-open-release-notes = Ouvrir les notes de version
 sidebar-dismiss = Fermer

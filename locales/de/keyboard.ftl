@@ -55,7 +55,7 @@ keyboard-zoom = Textgröße der E-Mails (mit { $os ->
 keyboard-full-view = Vollansicht / zurück zur Liste
 keyboard-settings = Einstellungen / diese Kurzbefehle
 keyboard-close = Fenster schließen / beenden
-keyboard-minimise = Minimieren / Postal ausblenden
+keyboard-minimise = Minimieren / Tegami ausblenden
 # Between keys: "G then I".
 keyboard-then = dann
 # An action with no key set.

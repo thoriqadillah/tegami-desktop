@@ -90,7 +90,7 @@ pub fn save(to: SaveTo) {
         .map_err(std::io::Error::other)
         .and_then(|json| crate::folders::write_whole(&path, &json));
     if written.is_err() {
-        eprintln!("postal: could not save where attachments go");
+        eprintln!("tegami: could not save where attachments go");
     }
 }
 

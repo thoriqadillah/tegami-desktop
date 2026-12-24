@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Po dërgohet…
-sending-recovery-incomplete = Postal nuk mundi t’i kontrollonte të gjitha mesazhet në pritje. Shikoni Të dërguarat dhe Skicat para se të dërgoni sërish.
+sending-recovery-incomplete = Tegami nuk mundi t’i kontrollonte të gjitha mesazhet në pritje. Shikoni Të dërguarat dhe Skicat para se të dërgoni sërish.
 sending-sent = Mesazhi u dërgua.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = U dërgua “{ $subject }”, që ishte në pritje.
-sending-copy-later = Postal ruan një kopje dhe e vendos te Të dërguarat kur serveri e lejon.
-sending-copy-unconfirmed = Postal nuk mundi të kontrollonte nëse Të dërguarat kanë një kopje.
-sending-copy-no-sent = Kjo llogari nuk ka dosje Të dërguarat, ndaj Postal ruan një kopje. Zgjidhni një te Preferencat › Llogaritë dhe Postal e vendos atje.
+sending-copy-later = Tegami ruan një kopje dhe e vendos te Të dërguarat kur serveri e lejon.
+sending-copy-unconfirmed = Tegami nuk mundi të kontrollonte nëse Të dërguarat kanë një kopje.
+sending-copy-no-sent = Kjo llogari nuk ka dosje Të dërguarat, ndaj Tegami ruan një kopje. Zgjidhni një te Preferencat › Llogaritë dhe Tegami e vendos atje.
 sending-choose-sent = Zgjidh dosjen Të dërguarat
 
 # Send, while the From address is changing and the files are still being moved.
@@ -23,7 +23,7 @@ sending-not-sent-error = Nuk u dërgua: { $error }
 
 # Offline
 sending-offline-queued = Jeni jashtë linje. Mesazhi do të dërgohet kur të kthehet lidhja.
-sending-offline-not-kept = Jeni jashtë linje dhe mesazhi nuk mund të ruhet në këtë { -device }. Mos e mbyllni Postal-in derisa të dërgohet.
+sending-offline-not-kept = Jeni jashtë linje dhe mesazhi nuk mund të ruhet në këtë { -device }. Mos e mbyllni Tegami-n derisa të dërgohet.
 sending-busy-queued = Serveri i postës është i zënë. Mesazhi do të dërgohet pas pak.
 sending-when-account-opens = “{ $subject }” do të dërgohet herën tjetër që hapni llogarinë e tij.
 
@@ -57,10 +57,10 @@ sending-forwarded-gone = “{ $subject }” nuk u dërgua: mesazhi që përcille
 # { $why } is one of the sentences above; these say where the message is now.
 sending-why-in-drafts = { $why } Është te Skicat.
 sending-why-kept = { $why } Ruhet në këtë { -device }.
-sending-why-lost = { $why } Nuk u ruajt dot askund, ndaj mbyllja e Postal-it e humb.
+sending-why-lost = { $why } Nuk u ruajt dot askund, ndaj mbyllja e Tegami-së e humb.
 
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Një mesazh
 sending-quoted-subject = “{ $subject }”
-sending-quit-writing = { $what } po shkruhej kur Postal u mbyll.
-sending-quit-unscheduled = { $what } nuk u planifikua para se Postal të mbyllej.
+sending-quit-writing = { $what } po shkruhej kur Tegami u mbyll.
+sending-quit-unscheduled = { $what } nuk u planifikua para se Tegami të mbyllej.

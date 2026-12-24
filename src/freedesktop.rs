@@ -186,7 +186,7 @@ fn with_exec(entry: &str, exec: &str) -> Option<String> {
 /// The desktop entry that opens Nimbra at login.
 fn autostart_entry(exe: &str) -> String {
     format!(
-        "[Desktop Entry]\nType=Application\nName=Postal\n{}\nIcon={APP_ID}\n\
+        "[Desktop Entry]\nType=Application\nName=Tegami\n{}\nIcon={APP_ID}\n\
          X-GNOME-Autostart-enabled=true\nNoDisplay=true\n",
         autostart_exec(exe)
     )
@@ -653,7 +653,7 @@ pub mod notifications {
                 Some(NOTIFICATIONS),
                 "Notify",
                 &(
-                    "Postal",
+                    "Tegami",
                     replaces,
                     APP_ID,
                     title.as_str(),

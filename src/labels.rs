@@ -2315,7 +2315,7 @@ impl Nimbra {
             .spawn(async move {
                 let _working = working;
                 if crate::blocking::set(&store, &address, true).is_err() {
-                    eprintln!("postal: could not save the blocked senders");
+                    eprintln!("tegami: could not save the blocked senders");
                 }
             })
             .detach();
@@ -2593,7 +2593,7 @@ impl Nimbra {
             .spawn(async move {
                 let _working = working;
                 if crate::blocking::set(&store, &address, false).is_err() {
-                    eprintln!("postal: could not save the blocked senders");
+                    eprintln!("tegami: could not save the blocked senders");
                 }
             })
             .detach();

@@ -4,7 +4,7 @@
 
 news-overline = Jedna otázka, jen jednou
 news-title = Chceš novinky o nových funkcích?
-news-body = E-mailu rozumíme. I my žijeme ve svých schránkách, takže víme, jak rychle se z newsletteru stane šum. Řekni ano a napíšeme jen tehdy, když v Postalu přibude něco nového.
+news-body = E-mailu rozumíme. I my žijeme ve svých schránkách, takže víme, jak rychle se z newsletteru stane šum. Řekni ano a napíšeme jen tehdy, když v Tegami přibude něco nového.
 news-promise-rare = Pár zpráv za rok, nikdy týdenní souhrn
 news-promise-private = Nikdy nesdílíme, nikdy neprodáváme
 news-promise-leave = Odhlásíš se jedním kliknutím z kterékoli z nich
@@ -22,5 +22,5 @@ news-failed = Nepodařilo se spojit s nimbra.me. Zkontroluj připojení a zkus t
 # After subscribing.
 news-done-overline = Jsi na seznamu
 news-done-title = Díky. Budeme struční.
-news-done-body = Čekej krátkou zprávu, když v Postalu přibude něco nového, a mezitím nic. Každá obsahuje odkaz pro odhlášení.
+news-done-body = Čekej krátkou zprávu, když v Tegami přibude něco nového, a mezitím nic. Každá obsahuje odkaz pro odhlášení.
 news-done = Hotovo

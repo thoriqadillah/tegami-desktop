@@ -55,7 +55,7 @@ keyboard-zoom = Textstorlek i mejl (lägg till { $os ->
 keyboard-full-view = Läs i helvy/tillbaka till listan
 keyboard-settings = Inställningar/de här kortkommandona
 keyboard-close = Stäng fönstret/avsluta
-keyboard-minimise = Minimera/göm Postal
+keyboard-minimise = Minimera/göm Tegami
 # Between keys: "G then I".
 keyboard-then = sedan
 # An action with no key set.

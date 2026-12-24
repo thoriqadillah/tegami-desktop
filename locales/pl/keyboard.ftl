@@ -55,7 +55,7 @@ keyboard-zoom = Rozmiar tekstu wiadomości (dodaj { $os ->
 keyboard-full-view = Czytaj w pełnym widoku / wróć do listy
 keyboard-settings = Ustawienia / te skróty
 keyboard-close = Zamknij okno / zakończ
-keyboard-minimise = Minimalizuj / ukryj Postala
+keyboard-minimise = Minimalizuj / ukryj Tegami
 # Between keys: "G then I".
 keyboard-then = potem
 # An action with no key set.

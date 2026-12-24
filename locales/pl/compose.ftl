@@ -58,7 +58,7 @@ compose-status-sample = Tryb przykładowy: nic nie jest wysyłane.
 compose-status-drop = Upuść tu pliki, aby je załączyć.
 compose-discard-draft = Odrzuć wersję roboczą
 compose-send-later = Wyślij później
-compose-send-later-tip = Wysyłane przez Postala na tym { -device }, gdy jest uruchomiona
+compose-send-later-tip = Wysyłane przez Tegami na tym { -device }, gdy jest uruchomiona
 compose-send = Wyślij
 
 # Asked when a composer with something written is closed.

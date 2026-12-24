@@ -77,7 +77,7 @@ pub fn save(prefs: NewsPrefs) {
             .map_err(std::io::Error::other)
             .and_then(|json| crate::folders::write_whole(&path, &json));
         if written.is_err() {
-            eprintln!("postal: could not save the newsletter question's state");
+            eprintln!("tegami: could not save the newsletter question's state");
         }
     });
 }

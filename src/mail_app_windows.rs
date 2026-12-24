@@ -61,7 +61,7 @@ mod platform {
         Some(MailApp {
             ours,
             name: if ours {
-                "Postal".into()
+                "Tegami".into()
             } else {
                 friendly_name().unwrap_or_default()
             },

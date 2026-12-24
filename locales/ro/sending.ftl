@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Se trimite…
-sending-recovery-incomplete = Postal nu a putut verifica toate mesajele în așteptare. Verificați Trimise și Ciorne înainte de a trimite din nou.
+sending-recovery-incomplete = Tegami nu a putut verifica toate mesajele în așteptare. Verificați Trimise și Ciorne înainte de a trimite din nou.
 sending-sent = Mesaj trimis.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = „{ $subject }”, care aștepta, a fost trimis.
-sending-copy-later = Postal păstrează o copie și o pune în Trimise când serverul permite.
-sending-copy-unconfirmed = Postal nu a putut verifica dacă Trimise are o copie.
-sending-copy-no-sent = Acest cont nu are un dosar Trimise, așa că Postal păstrează o copie. Alegeți unul în Setări › Conturi și Postal o va pune acolo.
+sending-copy-later = Tegami păstrează o copie și o pune în Trimise când serverul permite.
+sending-copy-unconfirmed = Tegami nu a putut verifica dacă Trimise are o copie.
+sending-copy-no-sent = Acest cont nu are un dosar Trimise, așa că Tegami păstrează o copie. Alegeți unul în Setări › Conturi și Tegami o va pune acolo.
 sending-choose-sent = Alege dosarul Trimise
 
 # Send, while the From address is changing and the files are still being moved.
@@ -64,5 +64,5 @@ sending-why-lost = { $why } Nu a putut fi salvat nicăieri, așa că se pierde d
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Un mesaj
 sending-quoted-subject = „{ $subject }”
-sending-quit-writing = { $what } era în curs de scriere când Postal s-a închis.
-sending-quit-unscheduled = { $what } nu fusese programat când Postal s-a închis.
+sending-quit-writing = { $what } era în curs de scriere când Tegami s-a închis.
+sending-quit-unscheduled = { $what } nu fusese programat când Tegami s-a închis.

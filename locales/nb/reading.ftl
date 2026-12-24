@@ -169,7 +169,7 @@ reading-show-images = Vis bilder
 reading-images-shown = Bilder vises i lesevisning.
 reading-hide-images = Skjul bilder
 reading-images-always-from = Alltid fra { $sender }
-reading-images-unverified = Postal kunne ikke bekrefte denne avsenderen.
+reading-images-unverified = Tegami kunne ikke bekrefte denne avsenderen.
 reading-images-failed = Denne e-posten besto ikke avsenderens kontroll, så bildene lastes ikke inn automatisk.
 # An image that is not shown, with its description.
 reading-image-alt = Bilde: { $alt }
@@ -194,7 +194,7 @@ reading-still-loading = Meldingen lastes fortsatt inn. Prøv igjen om et øyebli
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Skrevet ut fra Postal { $date }
+reading-printed-on = Skrevet ut fra Tegami { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

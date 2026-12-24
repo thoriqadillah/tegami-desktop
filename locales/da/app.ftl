@@ -8,20 +8,20 @@ app-settings-window = Indstillinger
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Postal kunne ikke læse dit login fra { -secrets }. Intet blev slettet, og du er stadig logget ind. Prøv igen, og tillad adgang, hvis { $os ->
+app-keychain-refused = Tegami kunne ikke læse dit login fra { -secrets }. Intet blev slettet, og du er stadig logget ind. Prøv igen, og tillad adgang, hvis { $os ->
         [linux] dit skrivebord
        *[other] { -os }
     } spørger.
 app-keychain-waiting = { $os ->
         [linux] Dit skrivebord
        *[other] { -os }
-    } beder måske om din adgangskode eller om tilladelse, måske bag et andet vindue. Postal fortsætter, så snart der kommer et svar.
-app-store-unavailable = Postal kunne ikke åbne det, den gemmer på denne { -device }. Intet blev slettet. Giv adgang til { $os ->
+    } beder måske om din adgangskode eller om tilladelse, måske bag et andet vindue. Tegami fortsætter, så snart der kommer et svar.
+app-store-unavailable = Tegami kunne ikke åbne det, den gemmer på denne { -device }. Intet blev slettet. Giv adgang til { $os ->
         [macos] nøgleringen
         [windows] Legitimationsstyring
        *[linux] nøgleringen
-    }, og åbn Postal igen.
-app-keyring-unavailable = Postal kan ikke gemme eller læse dit login: nøgleringen startede ikke. Installer eller start en, der tilbyder Secret Service, fx GNOME Keyring, KWallet eller KeePassXC, og prøv igen.
+    }, og åbn Tegami igen.
+app-keyring-unavailable = Tegami kan ikke gemme eller læse dit login: nøgleringen startede ikke. Installer eller start en, der tilbyder Secret Service, fx GNOME Keyring, KWallet eller KeePassXC, og prøv igen.
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = Listen ændrede sig imens, så intet blev gjort.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Login for { $whose } er udløbet. Skift til kontoen for at oprette forbindelse igen.
 app-another-sign-in-expired = Login for en anden konto er udløbet. Skift til den for at oprette forbindelse igen.
-app-portable-unguarded = Postal kunne ikke gøre sine mapper på dette drev private. Andre, der bruger denne pc, kan åbne og ændre dem.
+app-portable-unguarded = Tegami kunne ikke gøre sine mapper på dette drev private. Andre, der bruger denne pc, kan åbne og ændre dem.
 app-microsoft-expired = Dit Microsoft-login er udløbet. Log ind igen for at fortsætte.
 app-password-refused = Serveren godtager ikke længere kontoens adgangskode. Log ind igen for at fortsætte.
 app-token-refused = Serveren godtager ikke længere kontoens API-token. Log ind igen for at fortsætte.
@@ -78,7 +78,7 @@ app-delete-forever-body = De slettes permanent fra serveren. Det kan ikke fortry
 app-delete-forever = Slet permanent
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Tillad { $name }?
-app-allow-assistant-body = { $name } vil bruge Postals assistentværktøjer. Den kan kun nå de konti, du slår til i Indstillinger › Assistenter MCP, og Postal spørger dig, før noget sendes. Mail, den læser, går til assistentens udbyder.
+app-allow-assistant-body = { $name } vil bruge Tegamis assistentværktøjer. Den kan kun nå de konti, du slår til i Indstillinger › Assistenter MCP, og Tegami spørger dig, før noget sendes. Mail, den læser, går til assistentens udbyder.
 app-allow-assistant = Tillad
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Send for { $name }?
@@ -95,7 +95,7 @@ app-assistant-send-files = Filer
 app-assistant-sending = Sender for { $name }…
 app-assistant-unsent = Ikke sendt. Kladden ligger stadig i Kladder.
 app-full-access-title = Én tilladelse mere
-app-full-access-body = Permanent sletning kræver fuld adgang til din mail hos Google, og den beder Postal først om, når der er brug for den. Google åbner i din browser, så du kan give adgang; intet slettes, før du gør det.
+app-full-access-body = Permanent sletning kræver fuld adgang til din mail hos Google, og den beder Tegami først om, når der er brug for den. Google åbner i din browser, så du kan give adgang; intet slettes, før du gør det.
 app-full-access-continue = Fortsæt i browseren
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -138,7 +138,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Log ind igen
 app-status-sign-in = Log ind
-app-status-microsoft-ended = Microsoft har afsluttet kontoens login. Postal åbner Microsoft i din browser, så du kan logge ind igen.
+app-status-microsoft-ended = Microsoft har afsluttet kontoens login. Tegami åbner Microsoft i din browser, så du kan logge ind igen.
 app-status-waiting-microsoft = Venter på Microsoft
 app-status-waiting-google = Venter på Google
 app-status-finish-in-browser = Gør login færdigt i din browser, og kom så tilbage hertil.
@@ -149,7 +149,7 @@ app-status-own-servers = Mailserveren godtager ikke længere kontoens adgangskod
 app-status-connect = Forbind din indbakke
 app-status-first-gmail = Tilføj Gmail med en app-adgangskode fra din Google-konto, eller en hvilken som helst anden adresse. Din mail bliver på denne { -device }, krypteret.
 app-status-add-gmail = Tilføj Gmail
-app-status-google = Postal åbner Google i din browser, så du kan logge ind. Den kan læse og arkivere din mail og sende det, du skriver. Før mail slettes permanent, beder den Google om din tilladelse.
+app-status-google = Tegami åbner Google i din browser, så du kan logge ind. Den kan læse og arkivere din mail og sende det, du skriver. Før mail slettes permanent, beder den Google om din tilladelse.
 app-status-connect-gmail = Forbind Gmail
 app-status-failed = Noget gik galt
 app-status-try-again = Prøv igen
@@ -160,7 +160,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Henter din indbakke
 app-status-few-seconds = Det tager nogle få sekunder.
-app-welcome-private = Postal logger ind hos din udbyder. Din mail bliver på denne { -device }, krypteret.
+app-welcome-private = Tegami logger ind hos din udbyder. Din mail bliver på denne { -device }, krypteret.
 app-status-other-address = Brug en anden adresse
 app-google-before = Logget ind med Google før?
 app-use-google-sign-in = Brug Google-login
@@ -201,8 +201,8 @@ app-diagnostics-body =
 
 app-contacts-about = Foreslår adresser, finder personer i søgning og viser deres billeder ud fra kontakterne på denne Mac. Intet sendes nogen steder hen.
 app-contacts-restricted = Apple Kontakter er ikke tilgængelig på denne Mac.
-app-contacts-denied = Postal har ikke tilladelse til at læse dine kontakter. Du kan give tilladelse i Systemindstillinger.
-app-contacts-not-asked = Postal skal have din tilladelse til at læse dine kontakter.
+app-contacts-denied = Tegami har ikke tilladelse til at læse dine kontakter. Du kan give tilladelse i Systemindstillinger.
+app-contacts-not-asked = Tegami skal have din tilladelse til at læse dine kontakter.
 app-contacts-waiting = Venter på, at macOS beder dig om adgang.
 app-contacts-not-read = Dine kontakter kunne ikke læses.
 app-contacts-reading = Læser dine kontakter.
@@ -250,8 +250,8 @@ app-downloads = Overførsler
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Mailserveren er længe om at svare: en stor postkasse kan tage nogle minutter første gang. Postal bliver selv ved med at prøve; du skal ikke gøre noget.
-app-loading-rate-limited = Mailtjenesten bad Postal om at sætte farten ned et øjeblik. Den bliver selv ved med at prøve; du skal ikke gøre noget.
+app-loading-slow = Mailserveren er længe om at svare: en stor postkasse kan tage nogle minutter første gang. Tegami bliver selv ved med at prøve; du skal ikke gøre noget.
+app-loading-rate-limited = Mailtjenesten bad Tegami om at sætte farten ned et øjeblik. Den bliver selv ved med at prøve; du skal ikke gøre noget.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -262,7 +262,7 @@ app-cooldown-left = Prøver igen om { $time }
 app-cooldown-now = Prøver igen…
 # The notification when that starts.
 app-cooldown-title = Synkronisering sat på pause
-app-cooldown-body = { $account } har nået sin mailtjenestes grænse. Postal prøver selv igen om { $time }.
+app-cooldown-body = { $account } har nået sin mailtjenestes grænse. Tegami prøver selv igen om { $time }.
 
 ## For screen readers: the main window's panes.
 

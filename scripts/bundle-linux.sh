@@ -160,7 +160,7 @@ fi
 if command -v gtk-update-icon-cache >/dev/null; then
   gtk-update-icon-cache -q -t "$PREFIX/share/icons/hicolor" || true
 fi
-echo "Postal is installed in $PREFIX. Uninstall with ./uninstall.sh"
+echo "Tegami is installed in $PREFIX. Uninstall with ./uninstall.sh"
 EOF
 
 cat >"$tree/uninstall.sh" <<'EOF'
@@ -183,7 +183,7 @@ fi
 if command -v gtk-update-icon-cache >/dev/null && [ -d "$PREFIX/share/icons/hicolor" ]; then
   gtk-update-icon-cache -q -t "$PREFIX/share/icons/hicolor" || true
 fi
-echo "Postal is uninstalled from $PREFIX"
+echo "Tegami is uninstalled from $PREFIX"
 EOF
 chmod 755 "$tree/install.sh" "$tree/uninstall.sh"
 
@@ -191,7 +191,7 @@ tarball="$DIST/$name.tar.gz"
 tar -C "$scratch" --owner=0 --group=0 --numeric-owner -czf "$tarball" "$name"
 echo "$tarball"
 
-# Postal ships the tarball only: the .deb and .rpm add Nimbra's package source, and rpm
+# Tegami ships the tarball only: the .deb and .rpm add Nimbra's package source, and rpm
 # refuses a version with a dash (0.1.85-p1).
 [ -n "${NIMBRA_TARBALL_ONLY:-}" ] && exit 0
 

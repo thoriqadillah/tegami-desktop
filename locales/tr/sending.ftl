@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Gönderiliyor…
-sending-recovery-incomplete = Postal bekleyen iletilerin hepsini denetleyemedi. Yeniden göndermeden önce Gönderilenler ve Taslaklar'a bakın.
+sending-recovery-incomplete = Tegami bekleyen iletilerin hepsini denetleyemedi. Yeniden göndermeden önce Gönderilenler ve Taslaklar'a bakın.
 sending-sent = İleti gönderildi.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Bekleyen “{ $subject }” gönderildi.
-sending-copy-later = Postal bir kopyasını saklar ve sunucu izin verdiğinde Gönderilenler’e koyar.
-sending-copy-unconfirmed = Postal, Gönderilenler’de bir kopyası olup olmadığını denetleyemedi.
-sending-copy-no-sent = Bu hesabın Gönderilenler klasörü yok, bu yüzden Postal bir kopyasını saklar. Ayarlar › Hesaplar bölümünden bir klasör seçtiğinizde Postal kopyayı oraya koyar.
+sending-copy-later = Tegami bir kopyasını saklar ve sunucu izin verdiğinde Gönderilenler’e koyar.
+sending-copy-unconfirmed = Tegami, Gönderilenler’de bir kopyası olup olmadığını denetleyemedi.
+sending-copy-no-sent = Bu hesabın Gönderilenler klasörü yok, bu yüzden Tegami bir kopyasını saklar. Ayarlar › Hesaplar bölümünden bir klasör seçtiğinizde Tegami kopyayı oraya koyar.
 sending-choose-sent = Gönderilenler klasörünü seç
 
 # Send, while the From address is changing and the files are still being moved.
@@ -62,5 +62,5 @@ sending-why-lost = { $why } Hiçbir yere kaydedilemedi; uygulamadan çıkarsanı
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Bir ileti
 sending-quoted-subject = “{ $subject }”
-sending-quit-writing = { $what }, Postal kapandığında yazılıyordu.
-sending-quit-unscheduled = { $what }, Postal kapanmadan önce planlanmadı.
+sending-quit-writing = { $what }, Tegami kapandığında yazılıyordu.
+sending-quit-unscheduled = { $what }, Tegami kapanmadan önce planlanmadı.

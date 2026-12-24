@@ -1,13 +1,13 @@
 # The menu bar (macOS), its menus and their items. A key shown after an item's name, as in
 # "Reply  (R)", is added by the app.
 
-menu-app-about-nimbra = Rreth Postal-it
+menu-app-about-nimbra = Rreth Tegami-së
 menu-app-check-for-updates = Kontrollo për përditësime…
 menu-app-settings = Preferencat…
-menu-app-hide-nimbra = Fshih Postal
+menu-app-hide-nimbra = Fshih Tegami
 menu-app-hide-others = Fshih të tjerat
 menu-app-show-all = Shfaqi të gjitha
-menu-app-quit-nimbra = Dil nga Postal
+menu-app-quit-nimbra = Dil nga Tegami
 
 menu-file = Skedari
 menu-file-new-message = Mesazh i ri

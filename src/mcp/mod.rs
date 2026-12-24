@@ -105,7 +105,7 @@ pub async fn accounts() -> Result<Vec<Linked>, String> {
     integration::post(Event::McpAccounts(answer));
     match tokio::time::timeout(ACCOUNTS_WAIT, answered).await {
         Ok(Ok(accounts)) => Ok(accounts),
-        _ => Err("Postal is busy: try again in a moment".into()),
+        _ => Err("Tegami is busy: try again in a moment".into()),
     }
 }
 
@@ -116,7 +116,7 @@ pub async fn on_screen() -> Result<OnScreen, String> {
     integration::post(Event::McpOnScreen(answer));
     match tokio::time::timeout(ACCOUNTS_WAIT, answered).await {
         Ok(Ok(shown)) => Ok(shown),
-        _ => Err("Postal is busy: try again in a moment".into()),
+        _ => Err("Tegami is busy: try again in a moment".into()),
     }
 }
 
@@ -235,7 +235,7 @@ where
                     // Calls still running end with the runtime.
                     runtime.shutdown_timeout(Duration::from_secs(2));
                 }
-                Err(error) => eprintln!("postal: assistants: {error}"),
+                Err(error) => eprintln!("tegami: assistants: {error}"),
             }
             // Ended without `stop` (which takes the mark first): this start's mark goes,
             // never a newer one's.
@@ -264,7 +264,7 @@ async fn serve(mut stopped: tokio::sync::watch::Receiver<bool>) {
     // The levels, before any connection needs them (opens the store: may block).
     match tokio::task::spawn_blocking(access::load).await {
         Ok(Ok(_)) => {}
-        Ok(Err(error)) => return eprintln!("postal: assistants: {error:#}"),
+        Ok(Err(error)) => return eprintln!("tegami: assistants: {error:#}"),
         Err(_) => return,
     }
     // Turned off and on again quickly, the last server may still be letting go of the
@@ -277,7 +277,7 @@ async fn serve(mut stopped: tokio::sync::watch::Receiver<bool>) {
                 tries += 1;
                 tokio::time::sleep(Duration::from_millis(200)).await;
             }
-            Err(error) => return eprintln!("postal: assistants: {error:#}"),
+            Err(error) => return eprintln!("tegami: assistants: {error:#}"),
         }
     };
     loop {
@@ -288,7 +288,7 @@ async fn serve(mut stopped: tokio::sync::watch::Receiver<bool>) {
                     tokio::spawn(connected(connection, stopped));
                 }
                 Err(error) => {
-                    eprintln!("postal: assistants: {error}");
+                    eprintln!("tegami: assistants: {error}");
                     tokio::time::sleep(Duration::from_millis(200)).await;
                 }
             },
@@ -346,7 +346,7 @@ async fn connected(
                 _ = stopped.changed() => {}
             }
         }
-        Err(error) => eprintln!("postal: assistants: {client}: {error}"),
+        Err(error) => eprintln!("tegami: assistants: {client}: {error}"),
     }
     integration::post(Event::McpConnected { client, on: false });
 }

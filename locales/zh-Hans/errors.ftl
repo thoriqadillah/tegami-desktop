@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = 你已离线。连接恢复后，Postal 会自动同步。
+errors-offline = 你已离线。连接恢复后，Tegami 会自动同步。
 errors-signed-out = 你的登录已过期
 errors-rate-limited = Gmail 目前繁忙（请求过多）。请过一分钟再试。
 errors-busy = 邮件服务器繁忙。请稍后再试。
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = 该共享邮箱已存在。
 errors-shared-mailbox-not-microsoft = 只有 Microsoft 账户能以这种方式打开共享邮箱。
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = 一个账户最多可以打开 { $most } 个共享邮箱。
-errors-shared-mailbox-no-id = Postal 无法添加它。请重试。
+errors-shared-mailbox-no-id = Tegami 无法添加它。请重试。
 errors-may-have-arrived = 未收到 Gmail 的回应。请检查你的网络连接。
 errors-draft-gone = 该草稿已不在 Gmail 中。
 # A password was refused where the provider takes only an app password. { $provider } is

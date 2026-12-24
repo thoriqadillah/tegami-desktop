@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Είστε εκτός σύνδεσης. Το Postal θα ενημερωθεί μόλις επανέλθει η σύνδεση.
+errors-offline = Είστε εκτός σύνδεσης. Το Tegami θα ενημερωθεί μόλις επανέλθει η σύνδεση.
 errors-signed-out = Η σύνδεσή σας έληξε
 errors-rate-limited = Το Gmail είναι απασχολημένο αυτή τη στιγμή (πάρα πολλά αιτήματα). Δοκιμάστε ξανά σε ένα λεπτό.
 errors-busy = Ο διακομιστής αλληλογραφίας είναι απασχολημένος. Δοκιμάστε ξανά σε λίγο.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Αυτό το κοινόχρηστο γρ�
 errors-shared-mailbox-not-microsoft = Μόνο ένας λογαριασμός Microsoft μπορεί να ανοίξει κοινόχρηστο γραμματοκιβώτιο με αυτόν τον τρόπο.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Ένας λογαριασμός μπορεί να ανοίξει έως { $most } κοινόχρηστα γραμματοκιβώτια.
-errors-shared-mailbox-no-id = Το Postal δεν μπόρεσε να το προσθέσει. Δοκιμάστε ξανά.
+errors-shared-mailbox-no-id = Το Tegami δεν μπόρεσε να το προσθέσει. Δοκιμάστε ξανά.
 errors-may-have-arrived = Η απάντηση του Gmail δεν έφτασε. Ελέγξτε τη σύνδεσή σας.
 errors-draft-gone = Αυτό το πρόχειρο δεν υπάρχει πια στο Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is

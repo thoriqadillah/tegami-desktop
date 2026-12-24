@@ -82,7 +82,7 @@ shortcuts-action-print = 打印对话
 shortcuts-action-print-message = 打印此邮件
 shortcuts-action-close-window = 关闭窗口
 shortcuts-action-minimise = 最小化
-shortcuts-action-hide-app = 隐藏 Postal
+shortcuts-action-hide-app = 隐藏 Tegami
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -100,7 +100,7 @@ shortcuts-fixed-text-bigger = 放大文字
 shortcuts-fixed-text-smaller = 缩小文字
 shortcuts-fixed-text-default = 默认文字大小
 shortcuts-fixed-quit = 退出
-shortcuts-fixed-hide-app = 隐藏 Postal
+shortcuts-fixed-hide-app = 隐藏 Tegami
 shortcuts-fixed-hide-others = 隐藏其他
 shortcuts-fixed-minimize = 最小化
 shortcuts-fixed-open-settings = 设置

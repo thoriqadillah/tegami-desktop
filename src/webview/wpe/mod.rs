@@ -32,20 +32,20 @@ pub use view::{EmailMenu, EmailMenuItem, WpeView};
 
 /// Whether the app's web views are WPE's: in a build with WPE WebKit (`cfg(nimbra_wpe)`),
 /// where its sandbox can run (`sandbox::check`). Decided once, at the first ask; otherwise
-/// emails show in Postal's own reader and messages are written in the plain editor, and
+/// emails show in Tegami's own reader and messages are written in the plain editor, and
 /// the log says why.
 pub fn chosen() -> bool {
     static CHOSEN: OnceLock<bool> = OnceLock::new();
     *CHOSEN.get_or_init(|| {
         if loader::get().is_none() {
-            eprintln!("postal: built without WPE WebKit: emails show in Postal's own reader");
+            eprintln!("tegami: built without WPE WebKit: emails show in Tegami's own reader");
             return false;
         }
         match sandbox::check() {
             Ok(()) => true,
             Err(why) => {
                 eprintln!(
-                    "postal: not using WPE WebKit, as its sandbox can't run: {why}. Emails \
+                    "tegami: not using WPE WebKit, as its sandbox can't run: {why}. Emails \
                      show in Nimbra's own reader and messages use the plain editor"
                 );
                 false

@@ -58,7 +58,7 @@ compose-status-sample = Eksempelmodus: ingenting sendes.
 compose-status-drop = Slipp filer her for å legge dem ved.
 compose-discard-draft = Forkast utkast
 compose-send-later = Send senere
-compose-send-later-tip = Sendes fra denne { -device } mens Postal kjører
+compose-send-later-tip = Sendes fra denne { -device } mens Tegami kjører
 compose-send = Send
 
 # Asked when a composer with something written is closed.

@@ -58,7 +58,7 @@ compose-status-sample = Λειτουργία δείγματος: δεν στέλ
 compose-status-drop = Αφήστε αρχεία εδώ για να τα επισυνάψετε.
 compose-discard-draft = Απόρριψη πρόχειρου
 compose-send-later = Αποστολή αργότερα
-compose-send-later-tip = Στέλνεται από αυτόν τον { -device } ενώ το Postal εκτελείται
+compose-send-later-tip = Στέλνεται από αυτόν τον { -device } ενώ το Tegami εκτελείται
 compose-send = Αποστολή
 
 # Asked when a composer with something written is closed.

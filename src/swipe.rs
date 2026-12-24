@@ -134,7 +134,7 @@ pub fn save(swipes: Swipes) {
         .map_err(std::io::Error::other)
         .and_then(|json| crate::folders::write_whole(&path, &json));
     if written.is_err() {
-        eprintln!("postal: could not save the swipe actions");
+        eprintln!("tegami: could not save the swipe actions");
     }
 }
 

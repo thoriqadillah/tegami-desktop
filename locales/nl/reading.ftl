@@ -169,7 +169,7 @@ reading-show-images = Toon afbeeldingen
 reading-images-shown = Afbeeldingen worden getoond in de lezerweergave.
 reading-hide-images = Verberg afbeeldingen
 reading-images-always-from = Altijd van { $sender }
-reading-images-unverified = Postal kon deze afzender niet verifiëren.
+reading-images-unverified = Tegami kon deze afzender niet verifiëren.
 reading-images-failed = Deze e-mail is niet door de controle van de afzender gekomen, dus de afbeeldingen worden niet automatisch geladen.
 # An image that is not shown, with its description.
 reading-image-alt = Afbeelding: { $alt }
@@ -194,7 +194,7 @@ reading-still-loading = Het bericht wordt nog geladen. Probeer het zo opnieuw.
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Afgedrukt vanuit Postal op { $date }
+reading-printed-on = Afgedrukt vanuit Tegami op { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

@@ -34,7 +34,7 @@ settings-search-empty = Немає відповідних параметрів
 
 # Settings › Diagnostics
 
-settings-diagnostics-detail = Звіт про роботу Postal, який допоможе з проблемою, наприклад, коли обліковий запис не завершує завантаження. Він створюється на цьому комп’ютері й нікуди не йде, доки ви його не надішлете чи не скопіюєте. Адреси, паролі й дані входу приховано, вашої пошти в ньому немає.
+settings-diagnostics-detail = Звіт про роботу Tegami, який допоможе з проблемою, наприклад, коли обліковий запис не завершує завантаження. Він створюється на цьому комп’ютері й нікуди не йде, доки ви його не надішлете чи не скопіюєте. Адреси, паролі й дані входу приховано, вашої пошти в ньому немає.
 settings-diagnostics-making = Створення звіту…
 settings-diagnostics-email = Надіслати в підтримку
 # { $address } is support's email address.
@@ -45,7 +45,7 @@ settings-diagnostics-log = Показати файл журналу
 settings-diagnostics-refresh = Оновити
 # The page's explanation, and under it, beside a lock, what is never in the report
 # (settings-diagnostics-detail, in two).
-settings-diagnostics-intro = Звіт про роботу Postal, який допоможе з проблемою, наприклад, коли обліковий запис не завершує завантаження. Він створюється на цьому комп’ютері й нікуди не йде, доки ви його не надішлете чи не скопіюєте.
+settings-diagnostics-intro = Звіт про роботу Tegami, який допоможе з проблемою, наприклад, коли обліковий запис не завершує завантаження. Він створюється на цьому комп’ютері й нікуди не йде, доки ви його не надішлете чи не скопіюєте.
 settings-diagnostics-private = Адреси, паролі й дані входу приховано, вашої пошти в ньому немає.
 # The summary card: when the report was made, and the mailbox shown with its state.
 settings-diagnostics-made = Звіт створено
@@ -120,7 +120,7 @@ settings-diagnostics-wrap = Переносити рядки
 # Clear log, in the log's title, and the question it asks first.
 settings-diagnostics-clear = Очистити журнал
 settings-diagnostics-clear-title = Очистити журнал?
-settings-diagnostics-clear-detail = Журнал Postal на цьому комп’ютері буде очищено, нові рядки почнуться з цієї миті. Цю дію не можна скасувати.
+settings-diagnostics-clear-detail = Журнал Tegami на цьому комп’ютері буде очищено, нові рядки почнуться з цієї миті. Цю дію не можна скасувати.
 settings-diagnostics-clear-confirm = Очистити
 settings-diagnostics-clear-failed = Не вдалося очистити журнал.
 
@@ -137,16 +137,16 @@ settings-blocked-count-none = Немає
 # A notice when the system refused to make Nimbra the default mail app.
 settings-mail-app-not-made =
     { $os ->
-        [macos] macOS не зробила Postal поштовою програмою за замовчуванням. Спробуйте ще раз за мить.
-        [windows] Windows не зробила Postal поштовою програмою за замовчуванням. Спробуйте ще раз за мить.
-       *[linux] Ваша система не зробила Postal поштовою програмою за замовчуванням. Спробуйте ще раз за мить.
+        [macos] macOS не зробила Tegami поштовою програмою за замовчуванням. Спробуйте ще раз за мить.
+        [windows] Windows не зробила Tegami поштовою програмою за замовчуванням. Спробуйте ще раз за мить.
+       *[linux] Ваша система не зробила Tegami поштовою програмою за замовчуванням. Спробуйте ще раз за мить.
     }
 
 # The dialog before removing an account.
 settings-sign-out = Вийти
 # { $email } is the account's address.
 settings-sign-out-title = Вийти з { $email }?
-settings-sign-out-detail = Postal вийде з нього й видалить його пошту й ваші нотатки до неї з цього { -device }. Його пошта на сервері та ваші інші облікові записи залишаться як є.
+settings-sign-out-detail = Tegami вийде з нього й видалить його пошту й ваші нотатки до неї з цього { -device }. Його пошта на сервері та ваші інші облікові записи залишаться як є.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Вимкнути обліковий запис
@@ -156,7 +156,7 @@ settings-account-last-on = Принаймні один обліковий зап
 
 # Settings › General
 
-settings-login = Відкривати Postal під час входу
+settings-login = Відкривати Tegami під час входу
 settings-check-every = Перевіряти нову пошту
 # The choices of how often to check: "10 s", "1 min".
 settings-seconds = { $n } с
@@ -173,28 +173,28 @@ settings-save-ask-detail = Питає для кожного файлу, почи
 # Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
-        [macos] Показувати Postal на смузі меню
-       *[other] Залишати Postal в області сповіщень
+        [macos] Показувати Tegami на смузі меню
+       *[other] Залишати Tegami в області сповіщень
     }
 settings-tray-detail =
     { $os ->
-        [macos] Відкривайте Postal, перевіряйте пошту або виходьте з неї через значок на смузі меню.
-       *[other] Після закриття вікна Postal працює далі в області сповіщень, перевіряє пошту й надсилає сповіщення. Вийти з неї можна через меню значка.
+        [macos] Відкривайте Tegami, перевіряйте пошту або виходьте з неї через значок на смузі меню.
+       *[other] Після закриття вікна Tegami працює далі в області сповіщень, перевіряє пошту й надсилає сповіщення. Вийти з неї можна через меню значка.
     }
 # Linux, on a desktop with no tray (GNOME without an extension).
-settings-tray-none = На вашому робочому столі немає області сповіщень, де могла б залишитися Postal, тому після закриття вікна Postal закривається.
+settings-tray-none = На вашому робочому столі немає області сповіщень, де могла б залишитися Tegami, тому після закриття вікна Tegami закривається.
 settings-auto-update = Оновлювати автоматично
 # What the update check does: where it looks differs (the Mac's feed is on nimbra.me,
 # Windows' on Nimbra's GitHub releases, Linux's package source).
 settings-auto-update-detail =
     { $os ->
         [macos] Кожні кілька годин перевіряє нову версію на nimbra.me, завантажує її у фоні й пропонує перезапустити. Перевірка не надсилає нічого, крім самого запиту.
-        [windows] Кожні кілька годин перевіряє нову версію серед випусків Postal на GitHub, завантажує її у фоні й пропонує перезапустити. Перевірка не надсилає нічого, крім самого запиту.
-       *[linux] Кожні кілька годин перевіряє нову версію на nimbra.me і пропонує її. Ваша система встановлює її з джерела пакетів Postal, після чого ви перезапускаєте. Перевірка не надсилає нічого, крім самого запиту.
+        [windows] Кожні кілька годин перевіряє нову версію серед випусків Tegami на GitHub, завантажує її у фоні й пропонує перезапустити. Перевірка не надсилає нічого, крім самого запиту.
+       *[linux] Кожні кілька годин перевіряє нову версію на nimbra.me і пропонує її. Ваша система встановлює її з джерела пакетів Tegami, після чого ви перезапускаєте. Перевірка не надсилає нічого, крім самого запиту.
     }
 settings-mail-app = Поштова програма за замовчуванням
 settings-mail-app-make-default = Зробити основною
-settings-mail-app-windows = Відкриває «Настройки» Windows, де можна вибрати Postal для ел. пошти.
+settings-mail-app-windows = Відкриває «Настройки» Windows, де можна вибрати Tegami для ел. пошти.
 
 # Settings › Accounts
 
@@ -216,7 +216,7 @@ settings-account-photo-google = Показувати ваше фото Google
 settings-account-photo-google-detail = Один раз дозвольте доступ до основного профілю в браузері з цим самим обліковим записом.
 settings-account-photo-allow = Дозволити
 settings-account-photo-letter = Літера замість вашого фото?
-settings-account-photo-letter-detail = Google дає це зображення кожній програмі. Для вашого власного потрібно ввімкнути People API у проєкті Google Cloud від Postal.
+settings-account-photo-letter-detail = Google дає це зображення кожній програмі. Для вашого власного потрібно ввімкнути People API у проєкті Google Cloud від Tegami.
 settings-account-photo-check-again = Перевірити знову
 settings-account-photo-none = Google не має фото для цього облікового запису
 settings-account-photo-none-detail = Якщо ви його встановили, можливо, адміністратор Workspace приховує його від програм.
@@ -229,7 +229,7 @@ settings-theme-light = Світла
 settings-theme-dark = Темна
 settings-colors = Кольори
 # The sets of colours' names.
-settings-colors-nimbra = Postal
+settings-colors-nimbra = Tegami
 settings-colors-mono = Моно
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -258,7 +258,7 @@ settings-custom-hex-detail = Колір у hex або один із цих
 settings-custom-low-contrast = Частина тексту може погано читатися на своєму тлі
 settings-custom-send = Надіслати
 settings-interface-size = Розмір інтерфейсу
-settings-interface-size-detail = Усе у вікнах Postal ({ -alt }{ -mod }+ і { -alt }{ -mod }−)
+settings-interface-size-detail = Усе у вікнах Tegami ({ -alt }{ -mod }+ і { -alt }{ -mod }−)
 settings-follow-text-size = Дотримуватися розміру тексту системи
 settings-follow-text-size-detail = Розмір інтерфейсу зростає разом із розміром тексту з налаштувань доступності системи
 settings-text-size = Розмір тексту листів
@@ -330,8 +330,8 @@ settings-text-size-back-to-default = Повернути стандартний
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = Автоматично
-settings-app-icon-nimbra-light = Postal світла
-settings-app-icon-nimbra-dark = Postal темна
+settings-app-icon-nimbra-light = Tegami світла
+settings-app-icon-nimbra-dark = Tegami темна
 settings-app-icon-daybreak = Світанок
 settings-app-icon-borealis = Сяйво
 settings-app-icon-ember = Жар
@@ -346,7 +346,7 @@ settings-app-icon-luxe = Люкс
 settings-app-icon-blue-moon = Блакитний місяць
 settings-app-icon-lunar-tide = Місячний приплив
 settings-app-icon-starlight = Світло зірок
-settings-app-icon-detail = Показується { -dock }, навіть коли Postal закрита.
+settings-app-icon-detail = Показується { -dock }, навіть коли Tegami закрита.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -427,13 +427,13 @@ settings-addresses-default-detail = Нові листи починаються �
 settings-addresses-remove = Вилучити адресу
 settings-addresses-unaligned = Gmail надсилає з неї через власні сервери, тож деякі одержувачі можуть вважати такі листи спамом. У Gmail надсилайте через власний SMTP-сервер адреси або додайте Gmail до SPF і DKIM її домену.
 settings-addresses-add-gmail = Додати адресу
-settings-addresses-add-gmail-detail = Gmail спершу перевіряє, що вона ваша. Postal підхопить її, коли вона буде готова.
+settings-addresses-add-gmail-detail = Gmail спершу перевіряє, що вона ваша. Tegami підхопить її, коли вона буде готова.
 settings-addresses-open-gmail = Відкрити налаштування Gmail
 settings-addresses-add = Додати
 # Under the card of addresses.
 settings-addresses-caption-gmail = Ці адреси беруться з розділу «Надсилати листи як» у Gmail і синхронізуються з ним. Gmail надсилає з адреси лише після її підтвердження там.
-settings-addresses-caption-jmap = Спершу додайте адресу як ідентичність у налаштуваннях провайдера. Postal підхопить її, коли вона буде готова, а з введеної вручну адреси надсилатиме лише тоді, коли її охоплює ідентичність.
-settings-addresses-caption-other = Спершу налаштуйте адресу у свого поштового провайдера. Postal надсилає з неї через сервер цього облікового запису, а сервер, який її не знає, може відхилити лист або надіслати його з вашої власної адреси.
+settings-addresses-caption-jmap = Спершу додайте адресу як ідентичність у налаштуваннях провайдера. Tegami підхопить її, коли вона буде готова, а з введеної вручну адреси надсилатиме лише тоді, коли її охоплює ідентичність.
+settings-addresses-caption-other = Спершу налаштуйте адресу у свого поштового провайдера. Tegami надсилає з неї через сервер цього облікового запису, а сервер, який її не знає, може відхилити лист або надіслати його з вашої власної адреси.
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = Це не адреса електронної пошти.
 settings-addresses-own-address = Це власна адреса облікового запису.
@@ -453,7 +453,7 @@ settings-signatures-account = Кожен обліковий запис має с
 # A notice: { $n } is how many signatures an account can have.
 settings-signature-limit = Найбільша кількість підписів для облікового запису: { $n }.
 settings-signature-new = Новий підпис
-settings-signature-sent-with = Надіслано з Postal
+settings-signature-sent-with = Надіслано з Tegami
 # Beside the default signature, and its badge.
 settings-signature-default = Стандартний
 settings-signature-make-default = Зробити стандартним
@@ -501,7 +501,7 @@ settings-signature-picture-prompt = Вибрати
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Не вдалося прочитати файл.
 settings-signature-picture-too-large = Цей файл більший за 10 МБ. Виберіть менший.
-settings-signature-picture-not-picture = Postal не може використати цей файл. Виберіть зображення PNG, JPEG, GIF чи WebP.
+settings-signature-picture-not-picture = Tegami не може використати цей файл. Виберіть зображення PNG, JPEG, GIF чи WebP.
 settings-signature-picture-too-detailed = Це зображення надто деталізоване для підпису. Найкраще підійде простіший логотип.
 settings-signature-picture-not-saved = Не вдалося зберегти зображення на цьому { -device }.
 
@@ -562,37 +562,37 @@ settings-notify = Сповіщати про нову пошту
 settings-mute-new-mail = Вимкнути сповіщення про нові листи
 settings-mute-spaces = Простори без звуку
 # Under a switch the system's settings keep from working.
-settings-notifications-blocked = Вимкнено для Postal { -notification-settings }.
+settings-notifications-blocked = Вимкнено для Tegami { -notification-settings }.
 # Setup in the macOS Notifications pane. Allow Notifications is the system switch.
 settings-notification-send-test = Надіслати тест
 settings-notification-testing = Очікування системи…
 settings-notification-failed = Не вдалося надіслати сповіщення. Перевірте системні параметри.
 settings-guide-ask = Дозволити сповіщення про нову пошту
-settings-guide-ask-detail = { -device } запитає, чи може Postal надсилати вам сповіщення.
+settings-guide-ask-detail = { -device } запитає, чи може Tegami надсилати вам сповіщення.
 settings-guide-allow = Запросити дозвіл
 settings-guide-prompt = Очікування дозволу
 settings-guide-prompt-detail = Виберіть «Дозволити» в запиті { -os }.
 settings-guide-checking = Перевірка параметрів сповіщень…
-settings-guide-bundle = Відкрийте Postal.app, щоб налаштувати сповіщення.
+settings-guide-bundle = Відкрийте Tegami.app, щоб налаштувати сповіщення.
 settings-guide-unavailable = Не вдалося відкрити параметри сповіщень
-settings-guide-manual = Відкрийте Системні параметри › Сповіщення › Postal, потім поверніться сюди.
-settings-guide-blocked = Сповіщення Postal вимкнено на цьому пристрої ({ -device })
+settings-guide-manual = Відкрийте Системні параметри › Сповіщення › Tegami, потім поверніться сюди.
+settings-guide-blocked = Сповіщення Tegami вимкнено на цьому пристрої ({ -device })
 settings-guide-still-blocked = Сповіщення досі вимкнено в Системних параметрах
 settings-guide-still-quiet = Банери досі вимкнено в Системних параметрах
-settings-guide-allow-detail = У Системних параметрах › Сповіщення › Postal увімкніть «Дозволити сповіщення». Поверніться сюди, щоб перевірити.
+settings-guide-allow-detail = У Системних параметрах › Сповіщення › Tegami увімкніть «Дозволити сповіщення». Поверніться сюди, щоб перевірити.
 settings-guide-quiet = Банери вимкнено
-settings-guide-banner-detail = У Системних параметрах › Сповіщення › Postal виберіть «Банери» або «Застереження». Поверніться сюди, щоб перевірити.
+settings-guide-banner-detail = У Системних параметрах › Сповіщення › Tegami виберіть «Банери» або «Застереження». Поверніться сюди, щоб перевірити.
 settings-guide-open = Відкрити Системні параметри
 settings-guide-check = Перевірити знову
 settings-guide-ready = Сповіщення дозволено
-settings-guide-sample = Це тестове сповіщення від Postal.
+settings-guide-sample = Це тестове сповіщення від Tegami.
 settings-guide-test-detail = Надішліть тестовий банер, не використовуючи вашу пошту.
 settings-guide-confirm = Ви бачили тестовий банер?
 settings-guide-seen = Так, бачив(ла)
 settings-guide-not-seen = Ні
 settings-guide-done = Сповіщення працюють
 settings-guide-missing = Перевірте зосередження й банери
-settings-guide-focus = У Центрі керування перевірте, чи не вимикає зосередження звук Postal. У Системних параметрах › Сповіщення › Postal виберіть «Банери» або «Застереження». Потім спробуйте знову.
+settings-guide-focus = У Центрі керування перевірте, чи не вимикає зосередження звук Tegami. У Системних параметрах › Сповіщення › Tegami виберіть «Банери» або «Застереження». Потім спробуйте знову.
 settings-notify-about = Сповіщати про
 settings-notify-inbox = Вхідні
 settings-notify-all-folders = Усі папки
@@ -605,7 +605,7 @@ settings-badge = Значок на іконці програми
 # macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = Показувати кількість непрочитаних на смузі меню
-settings-menu-bar-count-off = Щоб скористатися, увімкніть «Показувати Postal на смузі меню» в розділі «Загальні».
+settings-menu-bar-count-off = Щоб скористатися, увімкніть «Показувати Tegami на смузі меню» в розділі «Загальні».
 settings-badge-counts = Що рахує значок
 settings-badge-spaces = Простори на значку
 
@@ -639,7 +639,7 @@ settings-keep-years =
 settings-keep-everything = Увесь час
 settings-clear = Очистити пошту, збережену на цьому { -device }
 settings-clear-detail = Ваша пошта залишається на сервері й знову завантажується за потреби.
-settings-clear-detail-contacts = Ваша пошта залишається на сервері й знову завантажується за потреби. Те, що Postal зберігає з Контактів Apple, теж буде видалено, а Контакти Apple буде вимкнено.
+settings-clear-detail-contacts = Ваша пошта залишається на сервері й знову завантажується за потреби. Те, що Tegami зберігає з Контактів Apple, теж буде видалено, а Контакти Apple буде вимкнено.
 settings-clear-button = Очистити
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = Очистити все
@@ -664,13 +664,13 @@ settings-messages =
        *[other] { $count } листа
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Postal · { $size }
+settings-storage-nimbra = Tegami · { $size }
 settings-storage-this-account = Цей обліковий запис · { $size }
 settings-storage-other-accounts = Інші облікові записи · { $size }
 settings-storage-other-apps = Інші застосунки · { $size }
 settings-storage-free = Вільно · { $free } з { $total }
 settings-usage-counts = Анонімна статистика використання
-settings-usage-counts-detail = Кожен запуск надсилає один лічильник із версіями програми та { -os }: без ID, без адреси, нічого про вашу пошту. Так ми знаємо, скільки людей користуються Postal.
+settings-usage-counts-detail = Кожен запуск надсилає один лічильник із версіями програми та { -os }: без ID, без адреси, нічого про вашу пошту. Так ми знаємо, скільки людей користуються Tegami.
 # What Nimbra does to keep mail private, under the settings.
 settings-fact-encrypted = Зашифровано на диску
 settings-fact-encrypted-detail =
@@ -687,7 +687,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = Паролі й дані входу ніколи не записуються у файл.
 settings-fact-scopes = Лише необхідне
-settings-fact-scopes-detail = Postal просить дозволу читати, упорядковувати й надсилати. Для остаточного видалення запитує один раз.
+settings-fact-scopes-detail = Tegami просить дозволу читати, упорядковувати й надсилати. Для остаточного видалення запитує один раз.
 settings-fact-safe = Пошта показується безпечно
 settings-fact-safe-detail = Скрипти ніколи не запускаються, а посилання відкриваються в браузері. Віддалені зображення, які можуть повідомити відправникам, що ви відкрили лист, вмикаєте ви в «Параметри › Читання».
 settings-shortcuts-how = Натисніть скорочення, щоб змінити його. Esc скасовує.
@@ -730,7 +730,7 @@ settings-about-check = Перевірити оновлення
 settings-about-checking = Перевірка…
 settings-about-website = Відвідати вебсайт
 # Opens the newsletter question again.
-settings-about-news = Новини Postal
+settings-about-news = Новини Tegami
 settings-about-privacy = Приватність
 settings-about-terms = Умови
 
@@ -785,7 +785,7 @@ settings-mailbox-use-spam = Використовувати як Спам
 settings-account-sign-in = Вхід
 settings-account-change-servers = Змінити сервери
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = Вхідний { $incoming }, вихідний { $outgoing }. Змініть їх або пароль: Postal перевірить їх перед збереженням.
+settings-account-servers-detail = Вхідний { $incoming }, вихідний { $outgoing }. Змініть їх або пароль: Tegami перевірить їх перед збереженням.
 settings-account-token-detail = Входить з API-токеном Fastmail. Створіть новий, якщо старий перестав працювати.
 settings-account-password-detail = Входить з паролем або ключем API.
 settings-account-sign-in-microsoft = Входить через Microsoft у браузері.
@@ -811,10 +811,10 @@ settings-account-clear-detail = Звільнить близько { $size }. П�
 ## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
 
 settings-assistants-loading = Завантаження…
-settings-assistants-on = Дозволити асистентам використовувати Postal
+settings-assistants-on = Дозволити асистентам використовувати Tegami
 settings-assistants-on-detail = Claude, Cursor та інші застосунки, що підтримують MCP, матимуть доступ до облікових записів, які ви дозволите нижче. Нічого не передається, доки ви не виберете рівень для облікового запису.
 settings-assistants-accounts = Облікові записи
-settings-assistants-live = Зараз використовують Postal
+settings-assistants-live = Зараз використовують Tegami
 settings-assistants-off = Вимкнено
 settings-assistants-read = Читання
 settings-assistants-triage = Сортування
@@ -824,7 +824,7 @@ settings-assistants-off-detail = Асистенти не бачать цей о�
 settings-assistants-read-detail = Асистенти можуть шукати й читати його пошту та вкладення.
 settings-assistants-triage-detail = А також архівувати, видаляти в кошик, позначати зірочкою чи міткою й позначати листи прочитаними чи непрочитаними.
 settings-assistants-drafts-detail = А також писати чернетки. Вони лише зберігаються в «Чернетках».
-settings-assistants-send-detail = А також просити надіслати чернетку. Postal показує вам кожен лист і надсилає його, лише якщо ви скажете «так».
+settings-assistants-send-detail = А також просити надіслати чернетку. Tegami показує вам кожен лист і надсилає його, лише якщо ви скажете «так».
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = Файли на цьому { -device }
 settings-assistants-files-label = Додавати до чернеток
@@ -840,15 +840,15 @@ settings-assistants-files-any-warning = Асистент може додати �
 # The button of the system's folder picker.
 settings-assistants-files-choose = Дозволити
 settings-assistants-connect-title = Підключити асистента
-settings-assistants-claude-code = Виконайте це один раз у терміналі, щоб додати Postal до Claude Code.
+settings-assistants-claude-code = Виконайте це один раз у терміналі, щоб додати Tegami до Claude Code.
 settings-assistants-copy = Копіювати
 settings-assistants-copied = Скопійовано. Вставте туди, де це просить асистент.
 settings-assistants-connect = Підключити
 settings-assistants-disconnect = Відключити
-settings-assistants-connected = Застосунок { $name } підключено до Postal.
-settings-assistants-not-connected = Додає Postal в параметри застосунку { $name }.
+settings-assistants-connected = Застосунок { $name } підключено до Tegami.
+settings-assistants-not-connected = Додає Tegami в параметри застосунку { $name }.
 settings-assistants-not-installed = Застосунок { $name } ще не налаштовано на цьому комп’ютері.
-settings-assistants-restart-app = Підключено. Перезапустіть застосунок, щоб побачити в ньому Postal.
+settings-assistants-restart-app = Підключено. Перезапустіть застосунок, щоб побачити в ньому Tegami.
 settings-assistants-removed = Відключено.
 settings-assistants-status-connected = Підключено
 settings-assistants-status-ready = Не підключено
@@ -883,9 +883,9 @@ settings-assistants-was-refused = Відмовлено
 settings-assistants-failed = Помилка
 settings-assistants-facts = Приватність і безпека
 settings-assistants-fact-provider-title = Ваша пошта потрапляє до провайдера асистента
-settings-assistants-fact-provider = Пошта, яку читає асистент, обробляється за умовами цього провайдера. Postal ніколи не навчає моделі на вашій пошті.
+settings-assistants-fact-provider = Пошта, яку читає асистент, обробляється за умовами цього провайдера. Tegami ніколи не навчає моделі на вашій пошті.
 settings-assistants-fact-send-title = Кожен лист схвалюєте ви
-settings-assistants-fact-send = Без вашого «так» у Postal нічого не надсилається, і ще кілька секунд після надсилання це можна скасувати.
+settings-assistants-fact-send = Без вашого «так» у Tegami нічого не надсилається, і ще кілька секунд після надсилання це можна скасувати.
 settings-assistants-fact-never-title = Дещо залишається під забороною
 settings-assistants-fact-never = Асистенти ніколи не можуть остаточно видаляти пошту, змінювати фільтри чи параметри або бачити ваші дані для входу.
 settings-assistants-fact-injection-title = Пошта може містити інструкції
@@ -902,7 +902,7 @@ settings-smime-import-prompt = Імпортувати
 settings-smime-import-button = Імпортувати
 settings-smime-cancel = Скасувати
 settings-smime-password = Пароль для { $file }
-settings-smime-password-detail = Пароль, з яким файл було експортовано. Postal зберігає сертифікат { $os ->
+settings-smime-password-detail = Пароль, з яким файл було експортовано. Tegami зберігає сертифікат { $os ->
         [macos] у Зв’язці ключів
         [windows] у Диспетчері облікових даних Windows
        *[linux] у в’язці ключів входу
@@ -915,7 +915,7 @@ settings-smime-remove-detail = Пошта, зашифрована для ньо�
 settings-smime-sign = Підписувати нові листи
 settings-smime-sign-detail = Одержувачі бачитимуть, що лист від вас і його не змінено.
 settings-smime-encrypt = Шифрувати нові листи
-settings-smime-encrypt-detail = Прочитати їх зможуть лише одержувачі із сертифікатом. Сертифікат одержувача з’являється в Postal, коли він надсилає вам підписаний лист.
+settings-smime-encrypt-detail = Прочитати їх зможуть лише одержувачі із сертифікатом. Сертифікат одержувача з’являється в Tegami, коли він надсилає вам підписаний лист.
 settings-smime-unreadable = Не вдалося прочитати цей файл.
 settings-smime-wrong-password = Цей пароль не відкриває файл.
 settings-smime-no-key = У файлі є сертифікат, але немає закритого ключа. Експортуйте його знову разом із ключем.
@@ -937,7 +937,7 @@ settings-openpgp-import-prompt = Імпортувати
 settings-openpgp-import-button = Імпортувати
 settings-openpgp-cancel = Скасувати
 settings-openpgp-passphrase = Парольна фраза для { $file }
-settings-openpgp-passphrase-detail = Цей ключ захищено парольною фразою. Postal запитає її один раз і збереже ключ { $os ->
+settings-openpgp-passphrase-detail = Цей ключ захищено парольною фразою. Tegami запитає її один раз і збереже ключ { $os ->
         [macos] у Зв’язці ключів
         [windows] у Диспетчері облікових даних Windows
        *[linux] у в’язці ключів входу
@@ -966,7 +966,7 @@ settings-openpgp-scheme-detail = Цей обліковий запис має с�
 settings-openpgp-sign = Підписувати нові листи за допомогою OpenPGP
 settings-openpgp-sign-detail = Одержувачі бачитимуть, що лист від вас і його не змінено.
 settings-openpgp-encrypt = Шифрувати нові листи за допомогою OpenPGP
-settings-openpgp-encrypt-detail = Прочитати їх зможуть лише одержувачі, чий ключ OpenPGP є в Postal.
+settings-openpgp-encrypt-detail = Прочитати їх зможуть лише одержувачі, чий ключ OpenPGP є в Tegami.
 settings-openpgp-unreadable = Цей файл не є ключем OpenPGP.
 settings-openpgp-wrong-passphrase = Ця парольна фраза не відмикає ключ.
 settings-openpgp-no-secret = Це відкритий ключ. Імпортуйте секретний ключ, щоб підписувати листи й читати зашифровану пошту.
@@ -979,10 +979,10 @@ settings-openpgp-keychain = Не вдалося зберегти ключ { $os 
     }.
 settings-openpgp-not-created = Не вдалося створити ключ: { $error }
 settings-openpgp-people = Ключі OpenPGP інших людей
-settings-openpgp-people-detail = Ключі, якими Postal шифрує пошту для інших людей і перевіряє їхні підписи.
+settings-openpgp-people-detail = Ключі, якими Tegami шифрує пошту для інших людей і перевіряє їхні підписи.
 settings-openpgp-people-import-title = Імпорт відкритого ключа
 settings-openpgp-people-empty = Ключів ще немає
-settings-openpgp-people-empty-detail = Postal додає ключ, коли ви його імпортуєте, знаходите під час написання листа або додаєте з листа.
+settings-openpgp-people-empty-detail = Tegami додає ключ, коли ви його імпортуєте, знаходите під час написання листа або додаєте з листа.
 settings-openpgp-people-added =
     { $count ->
         [one] Додано { $count } ключ.
@@ -1004,7 +1004,7 @@ settings-openpgp-verify-ask = Звірте цей відбиток із { $addre
 settings-openpgp-verify-detail = Попросіть власника прочитати вам свій відбиток особисто або під час дзвінка. Позначайте ключ як перевірений, лише якщо збігається кожна група.
 settings-openpgp-mark-verified = Позначити як перевірений
 settings-openpgp-remove-key-ask = Вилучити ключ для { $address }?
-settings-openpgp-remove-key-detail = Пошту для { $address } не вдасться зашифрувати, доки в Postal знову не з’явиться ключ для цієї адреси.
+settings-openpgp-remove-key-detail = Пошту для { $address } не вдасться зашифрувати, доки в Tegami знову не з’явиться ключ для цієї адреси.
 settings-notes = Нотатки
 settings-row-notes = Показувати нотатки в списку
 settings-row-notes-detail = Показує кожну нотатку під її листом у списку.

@@ -22,4 +22,4 @@ widgets-gallery-sample-lunch = Perşembe öğle yemeği?
 widgets-gallery-sample-photos = Hafta sonundan fotoğraflar
 widgets-gallery-sample-notes = Bu sabahtan notlar
 # What a widget says while Nimbra is closed.
-widgets-closed = Postalarınızı görmek için Postal’ı açın.
+widgets-closed = Postalarınızı görmek için Tegami’yi açın.

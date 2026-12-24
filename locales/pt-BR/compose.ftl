@@ -58,7 +58,7 @@ compose-status-sample = Modo de amostra: nada é enviado.
 compose-status-drop = Solte arquivos aqui para anexá-los.
 compose-discard-draft = Descartar rascunho
 compose-send-later = Enviar mais tarde
-compose-send-later-tip = Enviado deste { -device } enquanto o Postal estiver aberto
+compose-send-later-tip = Enviado deste { -device } enquanto o Tegami estiver aberto
 compose-send = Enviar
 
 # Asked when a composer with something written is closed.

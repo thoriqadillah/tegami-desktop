@@ -4267,7 +4267,7 @@ impl Nimbra {
         crate::data::note_picked_tones(&self.settings);
         // Written on the settings thread, newest last; quitting waits for it.
         if crate::settings::save(&self.settings).is_err() {
-            eprintln!("postal: could not save settings");
+            eprintln!("tegami: could not save settings");
         }
     }
 
@@ -4430,12 +4430,12 @@ impl Nimbra {
     fn fail(&mut self, error: anyhow::Error, cx: &mut Context<Self>) {
         // Offline says what lay under it below; everything else, here, for the debug log.
         if !error.is::<mail::Offline>() {
-            eprintln!("postal: {:?} did not load: {error:#}", self.mailbox);
+            eprintln!("tegami: {:?} did not load: {error:#}", self.mailbox);
         }
         // Offline is a state, not an error: keep showing what is here, and catch up later.
         if error.is::<mail::Offline>() {
             // What lay under it (a server that hung up, a timeout): "offline" alone hides it.
-            eprintln!("postal: {error:#}");
+            eprintln!("tegami: {error:#}");
             if self.mails.is_empty() && !matches!(self.status, Status::Ready) {
                 self.status = Status::Failed(error_text(&error).into());
             }
@@ -4443,7 +4443,7 @@ impl Nimbra {
             cx.notify();
             return;
         }
-        eprintln!("postal: {error}");
+        eprintln!("tegami: {error}");
         if let Some(out) = error.downcast_ref::<mail::SignedOut>()
             && !self.shown_signed_out(&error)
         {
@@ -5687,7 +5687,7 @@ impl Render for Nimbra {
             && let Some(began) = self.switch_began.take()
         {
             eprintln!(
-                "postal: account switch drawn in {:.1} ms",
+                "tegami: account switch drawn in {:.1} ms",
                 began.elapsed().as_secs_f64() * 1000.0
             );
         }

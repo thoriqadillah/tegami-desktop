@@ -24,7 +24,7 @@ use crate::integration::{self, Event};
 /// do it again. Unrecorded, its own draft is refused to it, as one it didn't write.
 async fn record(edit: impl FnOnce(&mut access::Access) + Send + 'static) {
     if let Err(error) = blocking(move || access::change(edit)).await {
-        eprintln!("postal: assistants' drafts: {error}");
+        eprintln!("tegami: assistants' drafts: {error}");
     }
 }
 

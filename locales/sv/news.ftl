@@ -4,7 +4,7 @@
 
 news-overline = En fråga, bara en gång
 news-title = Vill du ha nyheter om nya funktioner?
-news-body = Vi förstår e-post. Vi lever också i våra inkorgar, så vi vet hur snabbt ett nyhetsbrev blir brus. Säg ja, så skriver vi bara när något nytt kommer till Postal.
+news-body = Vi förstår e-post. Vi lever också i våra inkorgar, så vi vet hur snabbt ett nyhetsbrev blir brus. Säg ja, så skriver vi bara när något nytt kommer till Tegami.
 news-promise-rare = Några brev om året, aldrig en veckosammanfattning
 news-promise-private = Delas aldrig, säljs aldrig
 news-promise-leave = Avsluta med ett klick, från vilket som helst av dem
@@ -22,5 +22,5 @@ news-failed = Kunde inte nå nimbra.me. Kontrollera anslutningen och försök ig
 # After subscribing.
 news-done-overline = Du är med på listan
 news-done-title = Tack. Vi fattar oss kort.
-news-done-body = Räkna med ett kort brev när något nytt kommer till Postal, och ingenting däremellan. Varje brev har en länk för att avsluta prenumerationen.
+news-done-body = Räkna med ett kort brev när något nytt kommer till Tegami, och ingenting däremellan. Varje brev har en länk för att avsluta prenumerationen.
 news-done = Klar

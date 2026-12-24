@@ -54,8 +54,8 @@ The printed page (`src/print.rs`) can be looked at without printing: `NIMBRA_PRI
 To build the app against your own copy of [nimbra-core](https://github.com/nimbra-mail/core) instead of the release, clone it next to this repo and switch to it:
 
 ```sh
-git clone https://github.com/thoriqadillah/postal-core ../postal-core
-scripts/local-core.sh on      # build nimbra-core from ../postal-core
+git clone https://github.com/thoriqadillah/tegami-core ../tegami-core
+scripts/local-core.sh on      # build nimbra-core from ../tegami-core
 scripts/local-core.sh status  # which one is in use
 scripts/local-core.sh off     # back to the release tag
 ```

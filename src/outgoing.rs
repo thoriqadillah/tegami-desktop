@@ -127,7 +127,7 @@ impl Nimbra {
             (Ok(done), None) => {
                 if done.set_aside > 0 {
                     eprintln!(
-                        "postal: set aside {} waiting change(s) the server never took",
+                        "tegami: set aside {} waiting change(s) the server never took",
                         done.set_aside
                     );
                 }
@@ -136,7 +136,7 @@ impl Nimbra {
             }
         };
         if self.catch_up_said.get(account) != Some(&said) {
-            eprintln!("postal: {said}");
+            eprintln!("tegami: {said}");
             self.catch_up_said.insert(account.to_string(), said);
         }
     }
@@ -236,7 +236,7 @@ impl Nimbra {
             if !matches!(left, Ok(Ok(_))) {
                 // Its writer said why (`Store::update_soon`).
                 eprintln!(
-                    "postal: could not take what went out of another account's offline queue"
+                    "tegami: could not take what went out of another account's offline queue"
                 );
             }
             this.refresh_away(account, cx);
@@ -334,7 +334,7 @@ impl Nimbra {
         self.retrying = true;
         self.retry_gen += 1;
         let attempt = self.retry_gen;
-        eprintln!("postal: {}", if self.offline { "offline" } else { "busy" });
+        eprintln!("tegami: {}", if self.offline { "offline" } else { "busy" });
         cx.spawn(async move |this, cx| {
             loop {
                 // Sooner when the Mac wakes or the network comes back.
@@ -400,7 +400,7 @@ impl Nimbra {
                                 // Said of the messages that went, not after one that did not.
                                 let copy = copy.filter(|_| kept.is_empty());
                                 this.stop_retrying();
-                                eprintln!("postal: back online ({changes} changes, {sent} messages caught up)");
+                                eprintln!("tegami: back online ({changes} changes, {sent} messages caught up)");
                                 if was_offline {
                                     // Actions, opened on what waited, has nothing left to
                                     // show: it gives way to the notice.
@@ -974,12 +974,12 @@ impl Nimbra {
         }
         // What was handed to the writers, the settings and the records, is on disk first.
         if !crate::settings::flush() {
-            eprintln!("postal: the settings may not be saved");
+            eprintln!("tegami: the settings may not be saved");
         }
         let at_least = std::time::Instant::now() + Duration::from_secs(5);
         self.close_kept(deadline.max(at_least));
         if !crate::store::flush(deadline.max(at_least)) {
-            eprintln!("postal: some of the mail store may not be saved");
+            eprintln!("tegami: some of the mail store may not be saved");
         }
     }
 
@@ -1098,7 +1098,7 @@ impl Nimbra {
                     saved: composer.saved_as.clone(),
                     later,
                 }),
-                Err(error) => eprintln!("postal: could not keep what was being written: {error}"),
+                Err(error) => eprintln!("tegami: could not keep what was being written: {error}"),
             }
         }
 
@@ -1135,7 +1135,7 @@ impl Nimbra {
                     saved: composer.saved_as.clone(),
                     later: None,
                 }),
-                Err(error) => eprintln!("postal: could not note the discarded draft: {error}"),
+                Err(error) => eprintln!("tegami: could not note the discarded draft: {error}"),
             }
         }
 
@@ -2047,13 +2047,13 @@ impl Nimbra {
     ) {
         if self.is_demo() {
             let _ = asked.answer.send(Err(
-                "Postal is showing sample mail: nothing can be sent".into()
+                "Tegami is showing sample mail: nothing can be sent".into()
             ));
             return;
         }
         if self.confirm.is_some() {
             let _ = asked.answer.send(Err(
-                "Postal is asking the user something else: try again in a moment".into(),
+                "Tegami is asking the user something else: try again in a moment".into(),
             ));
             return;
         }
@@ -2095,7 +2095,7 @@ impl Nimbra {
     /// account, and the assistant hears it was not sent (the user sends it, or not).
     pub(super) fn edit_for_assistant(&mut self, send: Arc<AssistantSend>, cx: &mut Context<Self>) {
         send.answer.give(Err(
-            "Not sent: the user opened the message in Postal's composer to edit it and send it themselves.".into(),
+            "Not sent: the user opened the message in Tegami's composer to edit it and send it themselves.".into(),
         ));
         let d = &send.draft;
         // `mail::Draft` is not `Clone`: the sheet shares it, so the composer gets a copy.
@@ -2123,7 +2123,7 @@ impl Nimbra {
     pub(super) fn send_for_assistant(&mut self, send: Arc<AssistantSend>, cx: &mut Context<Self>) {
         let answer = |why: String| send.answer.give(Err(why));
         let Some(client) = self.client_for(Some(&send.account)) else {
-            return answer("that account isn't connected in Postal right now".into());
+            return answer("that account isn't connected in Tegami right now".into());
         };
         let store = if send.account == self.account_id {
             self.store.clone()
@@ -2156,10 +2156,10 @@ impl Nimbra {
             .detach();
         let hold = crate::outbox::undo_delay(self.settings.undo_send);
         send.answer.give(Ok(if hold.is_zero() {
-            "Sent: the user said yes in Postal.".to_string()
+            "Sent: the user said yes in Tegami.".to_string()
         } else {
             format!(
-                "Queued: the user said yes in Postal. It goes out in {} seconds unless they press Undo.",
+                "Queued: the user said yes in Tegami. It goes out in {} seconds unless they press Undo.",
                 hold.as_secs()
             )
         }));
@@ -2233,7 +2233,7 @@ mod tests {
         let text = scheduled_notice("tomorrow at 9:00 AM");
         assert_eq!(
             text,
-            "Scheduled for tomorrow at 9:00 AM. Keep Postal open to send it."
+            "Scheduled for tomorrow at 9:00 AM. Keep Tegami open to send it."
         );
         assert!(!text.contains('—'));
     }

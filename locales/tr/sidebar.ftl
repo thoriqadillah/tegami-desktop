@@ -66,12 +66,12 @@ sidebar-demo-accounts = İş · 3 hesap
 sidebar-update-restart = Yeniden başlat
 sidebar-update-install = Güncelle
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Postal { $version } hazır
-sidebar-update-available = Postal { $version } kullanılabilir
-sidebar-update-restart-detail = Güncellemek için Postal’ı yeniden başlatın
+sidebar-update-ready = Tegami { $version } hazır
+sidebar-update-available = Tegami { $version } kullanılabilir
+sidebar-update-restart-detail = Güncellemek için Tegami’yi yeniden başlatın
 sidebar-update-install-detail = Güncellemeyi yükleyin
 # $version is the version just installed.
-sidebar-just-updated = Postal { $version } sürümüne güncellendi
+sidebar-just-updated = Tegami { $version } sürümüne güncellendi
 sidebar-read-changelog = Değişiklik günlüğünü okuyun
 sidebar-open-release-notes = Sürüm notlarını açın
 sidebar-dismiss = Kapat

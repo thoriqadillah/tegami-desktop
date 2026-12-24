@@ -28,13 +28,13 @@ actions-menu-first-sync-count =
     }
 
 # The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Postal { $version }
+actions-menu-version = Tegami { $version }
 actions-menu-restart = Restartovat
 actions-menu-update = Aktualizovat
-actions-menu-updating = Aktualizace na Postal { $version }…
+actions-menu-updating = Aktualizace na Tegami { $version }…
 # How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
 actions-menu-downloaded = { $size } MB
-actions-menu-checking = Ověřování Postalu { $version }…
+actions-menu-checking = Ověřování Tegami { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Zavřít
@@ -63,7 +63,7 @@ actions-menu-nowhere = Zatím to není kam přesunout.
 actions-menu-copy = Kopírovat
 actions-menu-open-link = Otevřít odkaz
 actions-menu-copy-link = Kopírovat odkaz
-actions-menu-copy-nimbra-link = Kopírovat odkaz Postal
+actions-menu-copy-nimbra-link = Kopírovat odkaz Tegami
 actions-link-copied = Odkaz zkopírován
 actions-address-copied = Adresa zkopírována
 

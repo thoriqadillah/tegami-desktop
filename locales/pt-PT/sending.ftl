@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = A enviar…
-sending-recovery-incomplete = O Postal não conseguiu verificar todas as mensagens em espera. Veja Enviados e Rascunhos antes de enviar de novo.
+sending-recovery-incomplete = O Tegami não conseguiu verificar todas as mensagens em espera. Veja Enviados e Rascunhos antes de enviar de novo.
 sending-sent = Mensagem enviada.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = “{ $subject }”, que estava em espera, foi enviada.
-sending-copy-later = O Postal guarda uma cópia e coloca-a em Enviados quando o servidor o permitir.
-sending-copy-unconfirmed = O Postal não conseguiu verificar se Enviados tem uma cópia.
-sending-copy-no-sent = Esta conta não tem pasta de Enviados, por isso o Postal guarda uma cópia. Escolha uma em Definições › Contas e o Postal coloca-a lá.
+sending-copy-later = O Tegami guarda uma cópia e coloca-a em Enviados quando o servidor o permitir.
+sending-copy-unconfirmed = O Tegami não conseguiu verificar se Enviados tem uma cópia.
+sending-copy-no-sent = Esta conta não tem pasta de Enviados, por isso o Tegami guarda uma cópia. Escolha uma em Definições › Contas e o Tegami coloca-a lá.
 sending-choose-sent = Escolher pasta de Enviados
 
 # Send, while the From address is changing and the files are still being moved.
@@ -62,5 +62,5 @@ sending-why-lost = { $why } Não foi possível guardá-la em lado nenhum, por is
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Uma mensagem
 sending-quoted-subject = “{ $subject }”
-sending-quit-writing = { $what } estava a ser escrita quando o Postal fechou.
-sending-quit-unscheduled = { $what } não foi agendada antes de o Postal fechar.
+sending-quit-writing = { $what } estava a ser escrita quando o Tegami fechou.
+sending-quit-unscheduled = { $what } não foi agendada antes de o Tegami fechar.

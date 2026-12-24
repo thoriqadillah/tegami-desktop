@@ -58,7 +58,7 @@ compose-status-sample = Örnek mod: hiçbir şey gönderilmez.
 compose-status-drop = Eklemek için dosyaları buraya bırakın.
 compose-discard-draft = Taslağı sil
 compose-send-later = Daha sonra gönder
-compose-send-later-tip = Postal çalışırken bu { -device } üzerinden gönderilir
+compose-send-later-tip = Tegami çalışırken bu { -device } üzerinden gönderilir
 compose-send = Gönder
 
 # Asked when a composer with something written is closed.

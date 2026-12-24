@@ -313,7 +313,7 @@ impl Nimbra {
         let Some(version) = self.update_available.clone() else {
             return;
         };
-        // Postal on macOS and Windows: to the release page, to download it by hand.
+        // Tegami on macOS and Windows: to the release page, to download it by hand.
         if crate::update::notify_only() || cfg!(target_os = "windows") {
             cx.open_url(crate::update::DOWNLOAD_PAGE);
             return;
@@ -391,7 +391,7 @@ impl Nimbra {
                     Ok(crate::update::Found::Ready(version)) => {
                         this.update_available = None;
                         // Count only; never more than the version.
-                        eprintln!("postal: update {version} ready");
+                        eprintln!("tegami: update {version} ready");
                         this.update_status = Some(t!("system-update-ready", version = &version));
                         // Said where the download was shown, in the same card, with its
                         // Restart button.
@@ -399,7 +399,7 @@ impl Nimbra {
                         this.update_ready = Some(version);
                     }
                     Ok(crate::update::Found::Available(version)) => {
-                        eprintln!("postal: update {version} available");
+                        eprintln!("tegami: update {version} available");
                         this.update_status =
                             Some(t!("system-update-available", version = &version));
                         this.show_update_available(&version, cx);
@@ -414,7 +414,7 @@ impl Nimbra {
                     }
                     // Offline, or a download that was not right: tried again later.
                     Err(error) => {
-                        eprintln!("postal: no update: {error:#}");
+                        eprintln!("tegami: no update: {error:#}");
                         let (status, notice) = match kind {
                             Job::Check => (
                                 t!("system-update-check-failed"),
@@ -1148,7 +1148,7 @@ impl Nimbra {
                 .iter()
                 .position(|a| a.id == account)
                 .map_or_else(|| "?".to_string(), |i| (i + 1).to_string());
-            eprintln!("postal: account {place}'s own folders: {said}");
+            eprintln!("tegami: account {place}'s own folders: {said}");
         }
     }
 

@@ -1,13 +1,13 @@
 # The menu bar (macOS), its menus and their items. A key shown after an item's name, as in
 # "Reply  (R)", is added by the app.
 
-menu-app-about-nimbra = Despre Postal
+menu-app-about-nimbra = Despre Tegami
 menu-app-check-for-updates = Caută actualizări…
 menu-app-settings = Setări…
-menu-app-hide-nimbra = Ascunde Postal
+menu-app-hide-nimbra = Ascunde Tegami
 menu-app-hide-others = Ascunde celelalte
 menu-app-show-all = Afișează tot
-menu-app-quit-nimbra = Ieși din Postal
+menu-app-quit-nimbra = Ieși din Tegami
 
 menu-file = Fișier
 menu-file-new-message = Mesaj nou

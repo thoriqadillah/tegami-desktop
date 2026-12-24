@@ -58,7 +58,7 @@ compose-status-sample = Modalitet shembull: asgjë nuk dërgohet.
 compose-status-drop = Lëshoni skedarët këtu për t’i bashkëngjitur.
 compose-discard-draft = Hidh skicën
 compose-send-later = Dërgo më vonë
-compose-send-later-tip = Dërgohet nga ky { -device } kur Postal është e hapur
+compose-send-later-tip = Dërgohet nga ky { -device } kur Tegami është e hapur
 compose-send = Dërgo
 
 # Asked when a composer with something written is closed.

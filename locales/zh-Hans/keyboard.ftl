@@ -55,7 +55,7 @@ keyboard-zoom = 邮件文字大小（加上 { $os ->
 keyboard-full-view = 全屏阅读/返回列表
 keyboard-settings = 设置/快捷键
 keyboard-close = 关闭窗口/退出
-keyboard-minimise = 最小化/隐藏 Postal
+keyboard-minimise = 最小化/隐藏 Tegami
 # Between keys: "G then I".
 keyboard-then = 然后
 # An action with no key set.

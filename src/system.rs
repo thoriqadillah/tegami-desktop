@@ -295,11 +295,11 @@ pub fn open_link(link: &str) {
         match command.spawn() {
             // Waited for off this thread, so it leaves no zombie behind.
             Ok(mut child) => drop(std::thread::spawn(move || child.wait())),
-            Err(error) => eprintln!("postal: could not open a link ({error})"),
+            Err(error) => eprintln!("tegami: could not open a link ({error})"),
         }
         return;
     }
     if let Err(error) = gio::AppInfo::launch_default_for_uri(link, None::<&gio::AppLaunchContext>) {
-        eprintln!("postal: could not open a link ({error})");
+        eprintln!("tegami: could not open a link ({error})");
     }
 }

@@ -559,13 +559,13 @@ impl Nimbra {
                     _ => db.set_window(window),
                 };
                 if trimmed.is_err() {
-                    eprintln!("postal: could not trim the kept mail");
+                    eprintln!("tegami: could not trim the kept mail");
                 }
                 Some(db)
             }
             Err(_) => {
                 // Never the error's text: it could name a path with the account in it.
-                eprintln!("postal: kept mail unavailable; listing from the server");
+                eprintln!("tegami: kept mail unavailable; listing from the server");
                 None
             }
         }
@@ -813,11 +813,11 @@ impl Nimbra {
                 why.unwrap_or("nothing holds it"),
             );
             for line in said {
-                eprintln!("postal: {line}");
+                eprintln!("tegami: {line}");
             }
         }
         if unheld {
-            eprintln!("postal: older mail was paused with nothing to hold it; resuming");
+            eprintln!("tegami: older mail was paused with nothing to hold it; resuming");
             self.tend_fills(cx);
         }
     }
@@ -961,7 +961,7 @@ impl Nimbra {
             let wait = first_sync::busy_wait(self.page_failures);
             // Never the error's text: it is the server's.
             eprintln!(
-                "postal: a page did not load; trying again in {} s",
+                "tegami: a page did not load; trying again in {} s",
                 wait.as_secs()
             );
             // Held as loading meanwhile, so drawing does not ask at once, and the fills wait.
@@ -1003,7 +1003,7 @@ impl Nimbra {
             self.cool_down(&self.account_id.clone(), cx);
         }
         if quiet_failure(busy) {
-            eprintln!("postal: the server asked to slow down; checking again next time");
+            eprintln!("tegami: the server asked to slow down; checking again next time");
             self.sync_owed = true;
             cx.notify();
             return;
@@ -1067,7 +1067,7 @@ impl Nimbra {
             cx.background_spawn(async move {
                 for (db, window) in dbs {
                     if db.set_window(window).is_err() {
-                        eprintln!("postal: could not change how long mail is kept");
+                        eprintln!("tegami: could not change how long mail is kept");
                     }
                 }
             })
@@ -1088,7 +1088,7 @@ impl Nimbra {
         cx.background_spawn(async move {
             for db in dbs {
                 if db.prune().is_err() {
-                    eprintln!("postal: could not trim the kept mail");
+                    eprintln!("tegami: could not trim the kept mail");
                 }
             }
         })
@@ -1179,7 +1179,7 @@ impl Nimbra {
         }
         for db in self.dbs.values() {
             if !db.flush(deadline) {
-                eprintln!("postal: some of the kept mail may not be saved");
+                eprintln!("tegami: some of the kept mail may not be saved");
             }
         }
     }
@@ -1204,7 +1204,7 @@ impl Nimbra {
         cx.background_spawn(async move {
             // Left in the store, it would be listed again: said, at least.
             if db.forget_thread(&id).is_err() {
-                eprintln!("postal: a deleted thread could not leave the kept mail");
+                eprintln!("tegami: a deleted thread could not leave the kept mail");
             }
         })
         .detach();
@@ -1245,7 +1245,7 @@ impl Nimbra {
                 }
                 if result.is_err() {
                     // Never log subjects or addresses.
-                    eprintln!("postal: a thread could not be checked again");
+                    eprintln!("tegami: a thread could not be checked again");
                     return;
                 }
                 let shown = this.mailbox.is_every()
@@ -1387,7 +1387,7 @@ impl Nimbra {
                         }
                         // Count only; never log subjects or addresses.
                         eprintln!(
-                            "postal: {view:?} from the kept mail ({changed} changed threads)"
+                            "tegami: {view:?} from the kept mail ({changed} changed threads)"
                         );
                         match email {
                             Some(email) => this.show_inbox(email, rows, cx),
@@ -1659,7 +1659,7 @@ impl Nimbra {
                     return;
                 }
                 eprintln!(
-                    "postal: Search from the kept mail alone ({} threads)",
+                    "tegami: Search from the kept mail alone ({} threads)",
                     mails.len()
                 );
                 this.search_total = Some((query, (mails.len(), true)));
@@ -1761,7 +1761,7 @@ impl Nimbra {
                     );
                     if list.len() > before {
                         eprintln!(
-                            "postal: Search from the kept mail, beside the servers' ({} threads)",
+                            "tegami: Search from the kept mail, beside the servers' ({} threads)",
                             list.len() - before
                         );
                         this.install_found_here(list, current, cx);
@@ -1776,7 +1776,7 @@ impl Nimbra {
                 }
                 // Count only; never the words searched for.
                 eprintln!(
-                    "postal: Search from the kept mail ({} threads)",
+                    "tegami: Search from the kept mail ({} threads)",
                     mails.len()
                 );
                 this.install_found_here(mails, true, cx);

@@ -66,10 +66,10 @@ pub fn shape_heap() {
     // SAFETY: mallopt only sets glibc's own parameters, under its own lock.
     unsafe {
         if libc::mallopt(libc::M_MMAP_THRESHOLD, 512 * 1024) == 0 {
-            eprintln!("postal: the heap's mmap threshold could not be set");
+            eprintln!("tegami: the heap's mmap threshold could not be set");
         }
         if libc::mallopt(libc::M_ARENA_MAX, 2) == 0 {
-            eprintln!("postal: the heap's arena count could not be set");
+            eprintln!("tegami: the heap's arena count could not be set");
         }
     }
 }

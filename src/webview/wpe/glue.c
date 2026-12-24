@@ -172,7 +172,7 @@ static gboolean view_render_buffer(WPEView *view, WPEBuffer *buffer, const WPERe
     // Said once, for the log (Settings › Diagnostics): which way frames come.
     static gsize told = 0;
     if (g_once_init_enter(&told))
-        g_once_init_leave(&told, (fprintf(stderr, "postal: emails' frames come in %s\n",
+        g_once_init_leave(&told, (fprintf(stderr, "tegami: emails' frames come in %s\n",
                                           WPE_IS_BUFFER_DMA_BUF(buffer) ? "GPU buffers" : "shared memory"),
                                   1));
     // A GPU buffer is read once the GPU has drawn it (the buffer keeps the fence).
@@ -188,7 +188,7 @@ static gboolean view_render_buffer(WPEView *view, WPEBuffer *buffer, const WPERe
         // Said once: a view that stays empty says why in the log.
         static gsize said = 0;
         if (g_once_init_enter(&said))
-            g_once_init_leave(&said, (fprintf(stderr, "postal: an email's frame couldn't be read: %s\n",
+            g_once_init_leave(&said, (fprintf(stderr, "tegami: an email's frame couldn't be read: %s\n",
                                               failure->message),
                                       1));
         g_error_free(failure);
@@ -411,7 +411,7 @@ int nimbra_wpe_init(const NimbraWpeHost *callbacks, const char *primary_node, co
     // A GPU that can't draw the frames' format is not told: WebKit then draws where it
     // would by itself and hands frames over in shared memory.
     if (render_node && !gpu_draws_linear(render_node)) {
-        fprintf(stderr, "postal: %s can't draw emails' frames in a readable format; drawn on the "
+        fprintf(stderr, "tegami: %s can't draw emails' frames in a readable format; drawn on the "
                         "system's default GPU instead\n",
                 render_node);
         render_node = NULL;

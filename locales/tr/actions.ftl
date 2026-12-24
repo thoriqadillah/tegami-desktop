@@ -26,13 +26,13 @@ actions-menu-first-sync-count =
     }
 
 # The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Postal { $version }
+actions-menu-version = Tegami { $version }
 actions-menu-restart = Yeniden başlat
 actions-menu-update = Güncelle
-actions-menu-updating = Postal { $version } sürümüne güncelleniyor…
+actions-menu-updating = Tegami { $version } sürümüne güncelleniyor…
 # How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
 actions-menu-downloaded = { $size } MB
-actions-menu-checking = Postal { $version } kontrol ediliyor…
+actions-menu-checking = Tegami { $version } kontrol ediliyor…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Kapat
@@ -61,7 +61,7 @@ actions-menu-nowhere = Henüz taşınacak bir yer yok.
 actions-menu-copy = Kopyala
 actions-menu-open-link = Bağlantıyı aç
 actions-menu-copy-link = Bağlantıyı kopyala
-actions-menu-copy-nimbra-link = Postal bağlantısını kopyala
+actions-menu-copy-nimbra-link = Tegami bağlantısını kopyala
 actions-link-copied = Bağlantı kopyalandı
 actions-address-copied = Adres kopyalandı
 

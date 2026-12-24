@@ -1269,7 +1269,7 @@ impl Nimbra {
                     return;
                 }
                 let Ok(read) = read else {
-                    eprintln!("postal: could not read another account's offline queue");
+                    eprintln!("tegami: could not read another account's offline queue");
                     return;
                 };
                 let waiting = Waiting::of(&read.map(|outbox| outbox.changes).unwrap_or_default());
@@ -1490,7 +1490,7 @@ impl Nimbra {
         }
         self.save_outbox();
         eprintln!(
-            "postal: took {} waiting change(s) out of the offline queue",
+            "tegami: took {} waiting change(s) out of the offline queue",
             taken.len()
         );
         self.put_back_waiting(&account, taken, action, cx);
@@ -1500,7 +1500,7 @@ impl Nimbra {
     /// store's writer, so nothing queued meanwhile is lost, then its threads put back.
     fn cancel_away(&mut self, account: String, action: outbox::Action, cx: &mut Context<Self>) {
         let Some(store) = self.other_stores.get(&account).cloned() else {
-            eprintln!("postal: could not cancel: another account's offline queue is not open");
+            eprintln!("tegami: could not cancel: another account's offline queue is not open");
             return;
         };
         let taken = {
@@ -1525,17 +1525,17 @@ impl Nimbra {
                     Ok(Ok(taken)) if taken.is_empty() => {}
                     Ok(Ok(taken)) => {
                         eprintln!(
-                            "postal: took {} waiting change(s) out of another account's offline queue",
+                            "tegami: took {} waiting change(s) out of another account's offline queue",
                             taken.len()
                         );
                         this.put_back_waiting(&account, taken, &action, cx);
                     }
                     // Its writer said why (`Store::update_soon`).
                     Ok(Err(_)) => eprintln!(
-                        "postal: could not take changes out of another account's offline queue"
+                        "tegami: could not take changes out of another account's offline queue"
                     ),
                     Err(_) => eprintln!(
-                        "postal: another account's offline queue did not answer a cancel"
+                        "tegami: another account's offline queue did not answer a cancel"
                     ),
                 }
                 this.refresh_away(&account, cx);

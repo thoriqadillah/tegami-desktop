@@ -58,7 +58,7 @@ compose-status-sample = 示例模式：不会发送任何内容。
 compose-status-drop = 将文件拖到此处以添加附件。
 compose-discard-draft = 丢弃草稿
 compose-send-later = 稍后发送
-compose-send-later-tip = Postal 运行时从这台{ -device }发送
+compose-send-later-tip = Tegami 运行时从这台{ -device }发送
 compose-send = 发送
 
 # Asked when a composer with something written is closed.

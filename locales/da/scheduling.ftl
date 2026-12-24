@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = I morgen tidlig
 scheduling-monday-morning = Mandag morgen
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Planlagt til { $when }. Lad Postal være åben, så den bliver sendt.
+scheduling-notice = Planlagt til { $when }. Lad Tegami være åben, så den bliver sendt.
 scheduling-sample-mode = Eksempeltilstand: intet planlægges.
 scheduling-sample-mode-send = Eksempeltilstand: intet sendes.
 # { $subject } is the message's subject, shortened.

@@ -22,4 +22,4 @@ widgets-gallery-sample-lunch = 목요일에 점심 어때요?
 widgets-gallery-sample-photos = 주말 사진
 widgets-gallery-sample-notes = 오늘 아침 메모
 # What a widget says while Nimbra is closed.
-widgets-closed = 메일을 보려면 Postal을 여세요.
+widgets-closed = 메일을 보려면 Tegami를 여세요.

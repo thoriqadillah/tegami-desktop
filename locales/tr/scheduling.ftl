@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = Yarın sabah
 scheduling-monday-morning = Pazartesi sabahı
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Planlandı: { $when }. Gönderilmesi için Postal’ı açık tutun.
+scheduling-notice = Planlandı: { $when }. Gönderilmesi için Tegami’yi açık tutun.
 scheduling-sample-mode = Örnek mod: hiçbir şey planlanmaz.
 scheduling-sample-mode-send = Örnek mod: hiçbir şey gönderilmez.
 # { $subject } is the message's subject, shortened.

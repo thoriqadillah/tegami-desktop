@@ -937,12 +937,12 @@ fn thread_out(
     }
 }
 
-#[tool_handler(router = self.offered(), name = "nimbra", instructions = "Postal is the user's email app. These tools read the mail of the \
-accounts the user allowed in Postal › Settings › Assistants MCP (list_accounts says which, and \
+#[tool_handler(router = self.offered(), name = "nimbra", instructions = "Tegami is the user's email app. These tools read the mail of the \
+accounts the user allowed in Tegami › Settings › Assistants MCP (list_accounts says which, and \
 what each allows). Accounts are named by their email address. Search uses Gmail's operators \
 on every account: from: to: cc: bcc: subject: is:unread is:read is:starred has:attachment \
 newer_than: older_than: and plain words; label:, in:, before:, after: and OR work on Gmail \
-accounts, and label: also finds a tag (kind tag in list_mailboxes) on other accounts. A link to an email (nimbra://message/…) opens it in Postal: threads and \
+accounts, and label: also finds a tag (kind tag in list_mailboxes) on other accounts. A link to an email (nimbra://message/…) opens it in Tegami: threads and \
 messages carry theirs (link), and read_link reads one the user pastes. When the user means \
 the email they have open (\"this email\", \"these\"), get_open says which it is. The user's own \
 private notes on conversations (one each, kept on this computer): search_notes finds them, \

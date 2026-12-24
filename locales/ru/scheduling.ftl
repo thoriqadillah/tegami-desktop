@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = Завтра утром
 scheduling-monday-morning = В понедельник утром
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Запланировано: { $when }. Не закрывайте Postal, чтобы письмо ушло.
+scheduling-notice = Запланировано: { $when }. Не закрывайте Tegami, чтобы письмо ушло.
 scheduling-sample-mode = Деморежим: ничего не планируется.
 scheduling-sample-mode-send = Деморежим: ничего не отправляется.
 # { $subject } is the message's subject, shortened.

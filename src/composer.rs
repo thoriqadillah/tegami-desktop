@@ -3708,7 +3708,7 @@ impl Nimbra {
                     if let Err(error) = saved_with.delete_draft(&saved.id)
                         && !mail::is_gone(&error)
                     {
-                        eprintln!("postal: a draft left in the account it was moved from");
+                        eprintln!("tegami: a draft left in the account it was moved from");
                     }
                 });
                 elsewhere = true;
@@ -5600,7 +5600,7 @@ impl Nimbra {
                 if let Err(error) = client.delete_draft(&draft)
                     && !mail::is_gone(&error)
                 {
-                    eprintln!("postal: a draft left in the account it was moved from");
+                    eprintln!("tegami: a draft left in the account it was moved from");
                 }
             });
         }

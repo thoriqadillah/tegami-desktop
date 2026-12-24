@@ -58,7 +58,7 @@ compose-status-sample = Mod demonstrativ: nu se trimite nimic.
 compose-status-drop = Plasați fișierele aici pentru a le atașa.
 compose-discard-draft = Renunță la ciornă
 compose-send-later = Trimite mai târziu
-compose-send-later-tip = Trimis de pe acest { -device } cât timp Postal rulează
+compose-send-later-tip = Trimis de pe acest { -device } cât timp Tegami rulează
 compose-send = Trimite
 
 # Asked when a composer with something written is closed.

@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = 送信中…
-sending-recovery-incomplete = Postal は待機中のメッセージをすべて確認できませんでした。もう一度送信する前に、送信済みと下書きを確認してください。
+sending-recovery-incomplete = Tegami は待機中のメッセージをすべて確認できませんでした。もう一度送信する前に、送信済みと下書きを確認してください。
 sending-sent = メッセージを送信しました。
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = 待機中だった「{ $subject }」を送信しました。
@@ -60,5 +60,5 @@ sending-why-lost = { $why }どこにも保存できなかったため、終了�
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = メッセージ
 sending-quoted-subject = 「{ $subject }」
-sending-quit-writing = Postalの終了時に{ $what }を作成中でした。
-sending-quit-unscheduled = Postalの終了前に{ $what }は予約されませんでした。
+sending-quit-writing = Tegamiの終了時に{ $what }を作成中でした。
+sending-quit-unscheduled = Tegamiの終了前に{ $what }は予約されませんでした。

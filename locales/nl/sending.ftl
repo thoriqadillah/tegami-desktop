@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Versturen…
-sending-recovery-incomplete = Postal kon niet alle wachtende berichten controleren. Kijk in Verstuurd en Concepten voordat je opnieuw verstuurt.
+sending-recovery-incomplete = Tegami kon niet alle wachtende berichten controleren. Kijk in Verstuurd en Concepten voordat je opnieuw verstuurt.
 sending-sent = Bericht verstuurd.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = “{ $subject }” verstuurd, dat stond te wachten.
-sending-copy-later = Postal bewaart een kopie en zet die in Verstuurd zodra de server dat toestaat.
-sending-copy-unconfirmed = Postal kon niet controleren of Verstuurd een kopie heeft.
-sending-copy-no-sent = Dit account heeft geen map Verstuurd, dus Postal bewaart een kopie. Kies er een in Instellingen › Accounts, dan zet Postal die daar.
+sending-copy-later = Tegami bewaart een kopie en zet die in Verstuurd zodra de server dat toestaat.
+sending-copy-unconfirmed = Tegami kon niet controleren of Verstuurd een kopie heeft.
+sending-copy-no-sent = Dit account heeft geen map Verstuurd, dus Tegami bewaart een kopie. Kies er een in Instellingen › Accounts, dan zet Tegami die daar.
 sending-choose-sent = Kies map Verstuurd
 
 # Send, while the From address is changing and the files are still being moved.
@@ -23,7 +23,7 @@ sending-not-sent-error = Niet verstuurd: { $error }
 
 # Offline
 sending-offline-queued = Je bent offline. Het bericht wordt verstuurd zodra de verbinding terug is.
-sending-offline-not-kept = Je bent offline en het bericht kan niet op deze { -device } worden bewaard. Stop Postal niet voordat het verstuurd is.
+sending-offline-not-kept = Je bent offline en het bericht kan niet op deze { -device } worden bewaard. Stop Tegami niet voordat het verstuurd is.
 sending-busy-queued = De mailserver is even druk. Het bericht wordt zo verstuurd.
 sending-when-account-opens = “{ $subject }” wordt verstuurd zodra je het account weer opent.
 
@@ -62,5 +62,5 @@ sending-why-lost = { $why } Het kon nergens worden bewaard, dus stoppen betekent
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Een bericht
 sending-quoted-subject = “{ $subject }”
-sending-quit-writing = { $what } werd geschreven toen Postal stopte.
-sending-quit-unscheduled = { $what } was nog niet gepland toen Postal stopte.
+sending-quit-writing = { $what } werd geschreven toen Tegami stopte.
+sending-quit-unscheduled = { $what } was nog niet gepland toen Tegami stopte.

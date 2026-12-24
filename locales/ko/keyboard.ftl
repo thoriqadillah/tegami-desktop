@@ -55,7 +55,7 @@ keyboard-zoom = 이메일 텍스트 크기(모두 확대/축소하려면 { $os -
 keyboard-full-view = 전체 보기로 읽기 / 목록으로 돌아가기
 keyboard-settings = 설정 / 이 단축키
 keyboard-close = 윈도우 닫기 / 종료
-keyboard-minimise = 최소화 / Postal 가리기
+keyboard-minimise = 최소화 / Tegami 가리기
 # Between keys: "G then I".
 keyboard-then = 다음
 # An action with no key set.

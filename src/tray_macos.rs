@@ -112,7 +112,7 @@ pub fn install(labels: Labels) -> bool {
                 let _: () = msg_send![button, setImage: image];
                 let _: () = msg_send![image, release];
             }
-            let _: () = msg_send![button, setToolTip: ns_string("Postal")];
+            let _: () = msg_send![button, setToolTip: ns_string("Tegami")];
         }
         let menu: *mut AnyObject = msg_send![class!(NSMenu), new];
         let empty = ns_string("");
@@ -175,9 +175,9 @@ pub fn set_count(count: u32, unread: &str) {
         let _: () = msg_send![button, setTitle: ns_string(&label)];
         let _: () = msg_send![button, setImagePosition: position];
         let tip = if label.is_empty() {
-            "Postal".to_string()
+            "Tegami".to_string()
         } else {
-            format!("Postal\n{unread}")
+            format!("Tegami\n{unread}")
         };
         let _: () = msg_send![button, setToolTip: ns_string(&tip)];
     }

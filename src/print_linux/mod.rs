@@ -80,12 +80,12 @@ pub fn print_page(
         .spawn(move || {
             let outcome = futures::executor::block_on(print(fns, run, &page, &title, parent));
             if let Outcome::Failed(error) = &outcome {
-                eprintln!("postal: printing failed ({error})");
+                eprintln!("tegami: printing failed ({error})");
             }
             done(outcome);
         });
     if let Err(error) = spawned {
-        eprintln!("postal: printing failed ({error})");
+        eprintln!("tegami: printing failed ({error})");
     }
 }
 
@@ -165,7 +165,7 @@ pub async fn print(
         Err(_) => return in_viewer(fns, run, page, title).await,
     };
     let title = if title.trim().is_empty() {
-        "Postal"
+        "Tegami"
     } else {
         title
     };
@@ -305,7 +305,7 @@ fn file_name(title: &str) -> String {
         .trim_end();
     let name: String = name.chars().take(80).collect();
     if name.is_empty() {
-        "Postal".into()
+        "Tegami".into()
     } else {
         name
     }
@@ -320,7 +320,7 @@ mod tests {
         assert_eq!(file_name("Q4 / budget"), "Q4   budget");
         // No folder in it, nor a leading dot.
         assert_eq!(file_name("../../etc"), "etc");
-        assert_eq!(file_name("  "), "Postal");
+        assert_eq!(file_name("  "), "Tegami");
         assert_eq!(file_name("a\nb"), "a b");
         assert_eq!(file_name(&"x".repeat(200)).len(), 80);
     }

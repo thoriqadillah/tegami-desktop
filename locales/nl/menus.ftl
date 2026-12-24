@@ -1,13 +1,13 @@
 # The menu bar (macOS), its menus and their items. A key shown after an item's name, as in
 # "Reply  (R)", is added by the app.
 
-menu-app-about-nimbra = Over Postal
+menu-app-about-nimbra = Over Tegami
 menu-app-check-for-updates = Zoek naar updates…
 menu-app-settings = Instellingen…
-menu-app-hide-nimbra = Verberg Postal
+menu-app-hide-nimbra = Verberg Tegami
 menu-app-hide-others = Verberg andere
 menu-app-show-all = Toon alles
-menu-app-quit-nimbra = Stop Postal
+menu-app-quit-nimbra = Stop Tegami
 
 menu-file = Archief
 menu-file-new-message = Nieuw bericht

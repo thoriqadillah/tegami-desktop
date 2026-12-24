@@ -134,7 +134,7 @@ fn save(prefs: DisplayPrefs) {
             .map_err(std::io::Error::other)
             .and_then(|json| crate::folders::write_whole(&path, &json));
         if written.is_err() {
-            eprintln!("postal: could not save the display preferences");
+            eprintln!("tegami: could not save the display preferences");
         }
     });
 }

@@ -22,4 +22,4 @@ widgets-gallery-sample-lunch = Lunch donderdag?
 widgets-gallery-sample-photos = Foto's van het weekend
 widgets-gallery-sample-notes = Notities van vanochtend
 # What a widget says while Nimbra is closed.
-widgets-closed = Open Postal om je e-mail te zien.
+widgets-closed = Open Tegami om je e-mail te zien.

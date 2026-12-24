@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Αποστολή…
-sending-recovery-incomplete = Το Postal δεν μπόρεσε να ελέγξει όλα τα μηνύματα σε αναμονή. Δείτε τα Απεσταλμένα και τα Πρόχειρα πριν στείλετε ξανά.
+sending-recovery-incomplete = Το Tegami δεν μπόρεσε να ελέγξει όλα τα μηνύματα σε αναμονή. Δείτε τα Απεσταλμένα και τα Πρόχειρα πριν στείλετε ξανά.
 sending-sent = Το μήνυμα στάλθηκε.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Στάλθηκε το «{ $subject }», που περίμενε.
@@ -62,5 +62,5 @@ sending-why-lost = { $why } Δεν ήταν δυνατό να αποθηκευτ
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Ένα μήνυμα
 sending-quoted-subject = «{ $subject }»
-sending-quit-writing = { $what } γραφόταν όταν έκλεισε το Postal.
-sending-quit-unscheduled = { $what } δεν είχε προγραμματιστεί πριν κλείσει το Postal.
+sending-quit-writing = { $what } γραφόταν όταν έκλεισε το Tegami.
+sending-quit-unscheduled = { $what } δεν είχε προγραμματιστεί πριν κλείσει το Tegami.

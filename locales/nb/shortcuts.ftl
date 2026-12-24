@@ -82,7 +82,7 @@ shortcuts-action-print = Skriv ut samtalen
 shortcuts-action-print-message = Skriv ut denne meldingen
 shortcuts-action-close-window = Lukk vinduet
 shortcuts-action-minimise = Minimer
-shortcuts-action-hide-app = Skjul Postal
+shortcuts-action-hide-app = Skjul Tegami
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -100,7 +100,7 @@ shortcuts-fixed-text-bigger = Større tekst
 shortcuts-fixed-text-smaller = Mindre tekst
 shortcuts-fixed-text-default = Standard tekststørrelse
 shortcuts-fixed-quit = Avslutt
-shortcuts-fixed-hide-app = Skjul Postal
+shortcuts-fixed-hide-app = Skjul Tegami
 shortcuts-fixed-hide-others = Skjul andre
 shortcuts-fixed-minimize = Minimer
 shortcuts-fixed-open-settings = Innstillinger

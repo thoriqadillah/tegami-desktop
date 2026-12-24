@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = Huomenna aamulla
 scheduling-monday-morning = Maanantaiaamuna
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Ajastettu: { $when }. Pidä Postal auki, jotta viesti lähtee.
+scheduling-notice = Ajastettu: { $when }. Pidä Tegami auki, jotta viesti lähtee.
 scheduling-sample-mode = Esittelytila: mitään ei ajasteta.
 scheduling-sample-mode-send = Esittelytila: mitään ei lähetetä.
 # { $subject } is the message's subject, shortened.

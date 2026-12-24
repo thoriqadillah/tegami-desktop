@@ -22,7 +22,7 @@ pub fn run() -> ExitCode {
         return ExitCode::SUCCESS;
     }
     let Some(path) = place::socket() else {
-        return fail("can't tell where Postal listens (no home or runtime folder)");
+        return fail("can't tell where Tegami listens (no home or runtime folder)");
     };
     let mut stream = match connect(&path) {
         Ok(stream) => stream,
@@ -33,7 +33,7 @@ pub fn run() -> ExitCode {
     hello.push(place::VERSION);
     let mut answer = [0u8; 1];
     if stream.write_all(&hello).is_err() || stream.read_exact(&mut answer).is_err() {
-        return fail("Postal closed the connection");
+        return fail("Tegami closed the connection");
     }
     if answer[0] != place::ACCEPTED {
         return fail(place::refusal(answer[0]));
@@ -97,7 +97,7 @@ fn connect(path: &std::path::Path) -> Result<Stream, String> {
         }
         if started.elapsed() > STARTING {
             return Err(
-                "Postal isn't listening: open Postal and turn assistants on in Settings › Assistants MCP"
+                "Tegami isn't listening: open Tegami and turn assistants on in Settings › Assistants MCP"
                     .into(),
             );
         }
@@ -135,11 +135,11 @@ fn start_nimbra() -> Result<(), String> {
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .status()
-        .map_err(|error| format!("couldn't start Postal: {error}"))?;
+        .map_err(|error| format!("couldn't start Tegami: {error}"))?;
     if status.success() {
         Ok(())
     } else {
-        Err("couldn't start Postal: is it installed?".into())
+        Err("couldn't start Tegami: is it installed?".into())
     }
 }
 
@@ -157,7 +157,7 @@ fn start_nimbra() -> Result<(), String> {
     let app = image
         .or_else(|| exe.parent().map(|dir| dir.join(name)))
         .filter(|app| app.exists())
-        .ok_or("couldn't find Postal beside nimbra-mcp: open Postal yourself")?;
+        .ok_or("couldn't find Tegami beside nimbra-mcp: open Tegami yourself")?;
     std::process::Command::new(app)
         .arg(IN_BACKGROUND)
         .stdin(std::process::Stdio::null())
@@ -165,7 +165,7 @@ fn start_nimbra() -> Result<(), String> {
         .stderr(std::process::Stdio::null())
         .spawn()
         .map(|_| ())
-        .map_err(|error| format!("couldn't start Postal: {error}"))
+        .map_err(|error| format!("couldn't start Tegami: {error}"))
 }
 
 /// A named pipe, opened for overlapped I/O. One thread reads while another writes, and on a

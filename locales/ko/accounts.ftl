@@ -5,7 +5,7 @@ accounts-convert-wait = 먼저 임시 보관 메일과 대기 중인 변경 사�
 accounts-convert-later = 먼저 예약된 메일과 다시 알림을 해제하세요.
 accounts-convert-failed = 전환하지 못했습니다. IMAP은 그대로입니다.
 accounts-convert-busy = 이전 전환이 아직 마무리되는 중입니다. 잠시 후 다시 시도하세요.
-accounts-convert-restart = Postal을 재시작해 이전 전환을 마친 다음 다시 시도하세요.
+accounts-convert-restart = Tegami를 재시작해 이전 전환을 마친 다음 다시 시도하세요.
 accounts-convert-save = 전환이 중단되었습니다. IMAP 데이터는 유지됩니다.
 accounts-check-jmap = JMAP 확인
 accounts-checking-jmap = JMAP 확인 중…
@@ -19,11 +19,11 @@ accounts-google-not-set-up = Gmail 계정을 추가하려면 먼저 Google 로�
 accounts-sign-in-other = 브라우저에서 다른 계정에 로그인하십시오.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = 계정을 추가하지 못했습니다: { $error }
-accounts-already-there = 이미 Postal에 있는 계정입니다.
+accounts-already-there = 이미 Tegami에 있는 계정입니다.
 accounts-picture-not-yet = 아직 이 계정의 사진을 저장할 수 없습니다. 잠시 후 다시 시도하십시오.
 # The button of the file picker for an account’s picture.
 accounts-choose = 선택
-accounts-continues-in-browser = Postal 기본 윈도우와 브라우저에서 계속 진행됩니다.
+accounts-continues-in-browser = Tegami 기본 윈도우와 브라우저에서 계속 진행됩니다.
 accounts-allow-profile = 브라우저에서 프로필 접근을 허용한 다음 돌아오십시오.
 accounts-photo-not-added = 사진을 추가하지 못했습니다: { $error }
 accounts-allow-deletion = 브라우저에서 영구 삭제를 허용한 다음 돌아오십시오.
@@ -53,14 +53,14 @@ accounts-add-account = 계정 추가
 accounts-card-google = Gmail 및 Google Workspace. Google 페이지에서 로그인합니다.
 accounts-card-google-app-password = Gmail, Google 계정의 앱 암호 사용.
 accounts-card-microsoft = Outlook.com, Hotmail 및 Microsoft 365. Microsoft 페이지에서 로그인합니다.
-accounts-card-other = Fastmail, iCloud, Zoho 또는 자체 도메인. Postal이 서버를 찾습니다.
+accounts-card-other = Fastmail, iCloud, Zoho 또는 자체 도메인. Tegami가 서버를 찾습니다.
 accounts-fastmail-title = Fastmail은 API 토큰으로 로그인합니다
-accounts-fastmail-body = Fastmail 설정에서 메일 접근 권한과, Postal이 보낼 수 있도록 이메일 제출 권한이 있는 토큰을 만드십시오. 암호는 Fastmail에만 남습니다.
+accounts-fastmail-body = Fastmail 설정에서 메일 접근 권한과, Tegami가 보낼 수 있도록 이메일 제출 권한이 있는 토큰을 만드십시오. 암호는 Fastmail에만 남습니다.
 accounts-jmap-title = 이 서버는 JMAP을 지원합니다
 accounts-jmap-body = 암호로 로그인하십시오. 제공업체에서 앱 암호나 API 키를 만들 수 있다면 그것도 사용할 수 있습니다.
 accounts-jmap-foreign = { $asked }의 JMAP 서버로 안내된 { $name }은(는) 다른 조직의 서버입니다. 누군가 비밀번호를 얻으려고 제공업체를 사칭하고 있을 수 있습니다. 제공업체가 알려 준 서버일 때만 그 서버로 계속하세요.
 accounts-make-api-token = API 토큰 만들기
-accounts-google-review-title = Google에서 아직 Postal을 검토 중입니다
+accounts-google-review-title = Google에서 아직 Tegami를 검토 중입니다
 accounts-google-review-body = 그동안에는 앱 암호로 Gmail을 추가하십시오. 1분 정도 걸리며 2단계 인증이 켜져 있어야 합니다.
 accounts-make-app-password = 앱 암호 만들기
 accounts-make-app-specific-password = 앱 전용 암호 만들기
@@ -131,7 +131,7 @@ accounts-type-password = 계정 암호를 입력하십시오.
 accounts-smtp-login-missing = 발신 서버의 사용자 이름과 암호를 입력하십시오.
 accounts-smtp-login-refused = 발신(SMTP) 서버가 해당 사용자 이름과 암호를 받아들이지 않았습니다.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = { $provider } 계정에는 { $provider } 자체 로그인이 필요하지만, Postal은 아직 지원하지 않습니다.
+accounts-oauth-missing = { $provider } 계정에는 { $provider } 자체 로그인이 필요하지만, Tegami는 아직 지원하지 않습니다.
 accounts-microsoft-off = 이 미리보기 버전에서는 Microsoft 로그인이 꺼져 있습니다.
 accounts-microsoft-unreachable = Microsoft 메일 서버에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하십시오.
 accounts-no-jmap = 이 주소의 JMAP 서버를 찾을 수 없습니다. 주소를 확인하거나, 다른 주소에서 암호로 추가하십시오.
@@ -139,7 +139,7 @@ accounts-jmap-not-found = 이 주소의 JMAP 서버를 찾을 수 없습니다. 
 accounts-jmap-server-missing = JMAP 서버 주소를 입력하십시오.
 accounts-jmap-server-https = JMAP 서버는 HTTPS를 사용해야 합니다.
 accounts-jmap-server-invalid = 올바른 JMAP 서버 주소가 아닙니다.
-accounts-google-app-password-only = Google 계정의 앱 암호를 입력하십시오. Postal은 아직 새 계정에 Google 로그인을 사용할 수 없습니다.
+accounts-google-app-password-only = Google 계정의 앱 암호를 입력하십시오. Tegami는 아직 새 계정에 Google 로그인을 사용할 수 없습니다.
 accounts-server-unreachable = 서버에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하십시오.
 accounts-icloud-custom-domain = iCloud에서는 자체 도메인 주소로 로그인할 때 이 주소가 아니라 iCloud 주소를 사용합니다. 아래 사용자 이름에 iCloud 주소(@icloud.com, @me.com 또는 @mac.com으로 끝남)를 입력하고, account.apple.com에서 만든 앱 전용 암호를 사용하십시오.
 accounts-use-app-password-google = Google 암호가 아니라 Google 계정의 앱 암호를 사용하십시오.
@@ -166,11 +166,11 @@ accounts-port-number = { $which ->
         [incoming] 수신 포트는 993 또는 465와 같은 숫자입니다.
        *[outgoing] 발신 포트는 993 또는 465와 같은 숫자입니다.
     }
-accounts-already-with-google = 이 주소는 이미 Google 계정으로 Postal에 있습니다.
+accounts-already-with-google = 이 주소는 이미 Google 계정으로 Tegami에 있습니다.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] 수신(IMAP) 서버의 인증서는 다른 이름 { $name }용입니다. Postal은 그 이름을 사용하고 인증서를 평소처럼 확인합니다.
-       *[outgoing] 발신(SMTP) 서버의 인증서는 다른 이름 { $name }용입니다. Postal은 그 이름을 사용하고 인증서를 평소처럼 확인합니다.
+        [incoming] 수신(IMAP) 서버의 인증서는 다른 이름 { $name }용입니다. Tegami는 그 이름을 사용하고 인증서를 평소처럼 확인합니다.
+       *[outgoing] 발신(SMTP) 서버의 인증서는 다른 이름 { $name }용입니다. Tegami는 그 이름을 사용하고 인증서를 평소처럼 확인합니다.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

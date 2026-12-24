@@ -56,8 +56,8 @@ keyboard-full-view = 全体表示で読む/リストに戻る
 keyboard-settings = 設定/このショートカット一覧
 keyboard-close = ウインドウを閉じる/終了
 keyboard-minimise = { $os ->
-        [macos] しまう/Postalを隠す
-       *[other] 最小化/Postalを隠す
+        [macos] しまう/Tegamiを隠す
+       *[other] 最小化/Tegamiを隠す
     }
 # Between keys: "G then I".
 keyboard-then = の次に

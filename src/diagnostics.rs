@@ -192,7 +192,7 @@ impl Facts {
     /// The report's first part, in English for support (the log follows it, `report`).
     pub(super) fn text(&self) -> String {
         let mut out = format!(
-            "Postal {} · {} {}\n",
+            "Tegami {} · {} {}\n",
             self.version, self.system, self.system_version
         );
         let shown = match &self.state {
@@ -859,7 +859,7 @@ mod tests {
         };
         assert_eq!(
             facts.text(),
-            "Postal 1.6.2 · macOS 26.2\n\
+            "Tegami 1.6.2 · macOS 26.2\n\
              Made at 09:41:07 (the log's times are this computer's too)\n\
              Mailbox shown: Inbox, every account's, failed (no answer); waited on the server 3 \
              times, first 40 s ago, last 2 s ago\n\
@@ -894,7 +894,7 @@ mod tests {
             assert_eq!(
                 facts.text(),
                 format!(
-                    "Postal 1.6.2 · macOS 26.2\n\
+                    "Tegami 1.6.2 · macOS 26.2\n\
                      Made at 09:41:07 (the log's times are this computer's too)\n\
                      Mailbox shown: Inbox, {words}\n\nAccounts\n  none\n"
                 )
@@ -904,7 +904,7 @@ mod tests {
 
     #[test]
     fn the_report_is_the_summary_then_the_log_redacted_as_one() {
-        let summary = "Postal 1.6.2 · Linux\n";
+        let summary = "Tegami 1.6.2 · Linux\n";
         let log = Log::Lines(vec![
             "09:41:07 nimbra: signed in as ann@x.org".into(),
             "09:41:08 token: abc".into(),
@@ -912,7 +912,7 @@ mod tests {
         let report = report_of(summary, log, "/home/ann");
         assert_eq!(
             report.text,
-            "Postal 1.6.2 · Linux\n\nLog\n  09:41:07 nimbra: signed in as [address]\n  \
+            "Tegami 1.6.2 · Linux\n\nLog\n  09:41:07 nimbra: signed in as [address]\n  \
              09:41:08 token: [hidden]\n"
         );
         assert_eq!(
@@ -924,11 +924,11 @@ mod tests {
         );
         assert_eq!(
             report_of(summary, Log::NoFile, "").text,
-            "Postal 1.6.2 · Linux\n\nLog\n  no log on this system\n"
+            "Tegami 1.6.2 · Linux\n\nLog\n  no log on this system\n"
         );
         assert_eq!(
             report_of(summary, Log::Empty, "").text,
-            "Postal 1.6.2 · Linux\n\nLog\n  empty\n"
+            "Tegami 1.6.2 · Linux\n\nLog\n  empty\n"
         );
     }
 
@@ -994,7 +994,7 @@ mod tests {
     /// `Facts`.
     fn summary_before(n: &Nimbra, now: chrono::DateTime<chrono::Local>) -> String {
         let mut out = format!(
-            "Postal {} · {} {}\n",
+            "Tegami {} · {} {}\n",
             env!("CARGO_PKG_VERSION"),
             crate::usage::system_name(),
             crate::usage::system_version()

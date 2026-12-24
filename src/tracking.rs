@@ -1,4 +1,4 @@
-//! Open tracking: the pixel server Postal sends opens to (postal-pixel, a Cloudflare
+//! Open tracking: the pixel server Tegami sends opens to (tegami-pixel, a Cloudflare
 //! Worker), its secret, and asking it which sent emails were opened.
 //!
 //! The server's address is a small settings file of its own (`tracking.json`); the secret,
@@ -16,7 +16,7 @@ const SECRET: &str = "secret";
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
-    /// The pixel server, like `https://postal-pixel.example.workers.dev`. Empty: not set up.
+    /// The pixel server, like `https://tegami-pixel.example.workers.dev`. Empty: not set up.
     pub server: String,
 }
 
@@ -62,7 +62,7 @@ pub fn change(edit: impl FnOnce(&mut Settings)) -> Settings {
                 crate::folders::write_whole(&path, &json)
             })
     {
-        eprintln!("postal: could not save the tracking settings ({e})");
+        eprintln!("tegami: could not save the tracking settings ({e})");
     }
     settings
 }
@@ -79,11 +79,11 @@ fn store() -> Option<Arc<Store>> {
 }
 
 /// The secret shared with the pixel server, if one was saved. Blocking. A debug build
-/// takes `POSTAL_TRACKING_SECRET` over it (`run.sh --pixel`, against a local server); a
+/// takes `TEGAMI_TRACKING_SECRET` over it (`run.sh --pixel`, against a local server); a
 /// release build never reads it.
 pub fn secret() -> Option<String> {
     #[cfg(debug_assertions)]
-    if let Some(secret) = std::env::var("POSTAL_TRACKING_SECRET")
+    if let Some(secret) = std::env::var("TEGAMI_TRACKING_SECRET")
         .ok()
         .filter(|s| !s.trim().is_empty())
     {

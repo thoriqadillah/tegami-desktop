@@ -15,12 +15,12 @@ app-keychain-refused = { -secrets }からサインイン情報を読み取れま
 app-keychain-waiting = { $os ->
         [linux] デスクトップ
        *[other] { -os }
-    }がパスワードまたは許可を求めている可能性があります。別のウインドウの後ろに隠れているかもしれません。応答があり次第、Postalは続行します。
+    }がパスワードまたは許可を求めている可能性があります。別のウインドウの後ろに隠れているかもしれません。応答があり次第、Tegamiは続行します。
 app-store-unavailable = この{ -device }に保存されたデータを開けませんでした。何も削除されていません。{ $os ->
         [macos] キーチェーン
         [windows] 資格情報マネージャー
        *[linux] キーリング
-    }へのアクセスを許可して、Postalを開き直してください。
+    }へのアクセスを許可して、Tegamiを開き直してください。
 app-keyring-unavailable = サインイン情報を保存または読み取れません。キーリングが起動しませんでした。GNOME Keyring、KWallet、KeePassXC など Secret Service を提供するキーリングをインストールまたは起動してから、もう一度お試しください。
 
 ## Mailbox names, as titles.
@@ -61,7 +61,7 @@ app-list-changed = その間にリストが変わったため、何も実行さ�
 # { $whose } is the account’s address.
 app-other-sign-in-expired = { $whose }のサインインの有効期限が切れました。そのアカウントに切り替えて、もう一度接続してください。
 app-another-sign-in-expired = 別のアカウントのサインインの有効期限が切れました。そのアカウントに切り替えて、もう一度接続してください。
-app-portable-unguarded = Postalはこのドライブ上のフォルダーをあなた専用にできませんでした。このPCを使うほかの人も、開いたり変更したりできます。
+app-portable-unguarded = Tegamiはこのドライブ上のフォルダーをあなた専用にできませんでした。このPCを使うほかの人も、開いたり変更したりできます。
 app-microsoft-expired = Microsoftのサインインの有効期限が切れました。続けるには、もう一度サインインしてください。
 app-password-refused = サーバーがこのアカウントのパスワードを受け付けなくなりました。続けるには、もう一度サインインしてください。
 app-token-refused = サーバーがこのアカウントのAPIトークンを受け付けなくなりました。続けるには、もう一度サインインしてください。
@@ -77,7 +77,7 @@ app-delete-forever-body = サーバーから完全に削除されます。この
 app-delete-forever = 完全に削除
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = { $name }を許可しますか？
-app-allow-assistant-body = { $name }がPostalのアシスタントツールを使おうとしています。アクセスできるのは「設定 › アシスタント MCP」でオンにしたアカウントだけで、何かを送信する前には必ずPostalが確認します。読み取られたメールは、そのアシスタントの提供元に送られます。
+app-allow-assistant-body = { $name }がTegamiのアシスタントツールを使おうとしています。アクセスできるのは「設定 › アシスタント MCP」でオンにしたアカウントだけで、何かを送信する前には必ずTegamiが確認します。読み取られたメールは、そのアシスタントの提供元に送られます。
 app-allow-assistant = 許可
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = { $name }の代わりに送信しますか？
@@ -94,7 +94,7 @@ app-assistant-send-files = ファイル
 app-assistant-sending = { $name }の代わりに送信中…
 app-assistant-unsent = 送信されていません。下書きは「下書き」に残っています。
 app-full-access-title = もう1つ許可が必要です
-app-full-access-body = 完全に削除するには、Googleのメールへのフルアクセスが必要です。Postalは必要になるまでこの許可を求めません。許可するためにブラウザでGoogleが開きます。許可するまで何も削除されません。
+app-full-access-body = 完全に削除するには、Googleのメールへのフルアクセスが必要です。Tegamiは必要になるまでこの許可を求めません。許可するためにブラウザでGoogleが開きます。許可するまで何も削除されません。
 app-full-access-continue = ブラウザで続ける
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -148,7 +148,7 @@ app-status-own-servers = メールサーバーがこのアカウントのパス�
 app-status-connect = 受信ボックスを接続
 app-status-first-gmail = Googleアカウントのアプリパスワードを使ってGmailを、またはほかのアドレスを追加します。メールは暗号化され、この{ -device }に保存されます。
 app-status-add-gmail = Gmailを追加
-app-status-google = サインインするために、ブラウザでGoogleが開きます。Postalはメールを読んでアーカイブし、作成したメールを送信できます。メールを完全に削除するときは、先にGoogleに許可を求めます。
+app-status-google = サインインするために、ブラウザでGoogleが開きます。Tegamiはメールを読んでアーカイブし、作成したメールを送信できます。メールを完全に削除するときは、先にGoogleに許可を求めます。
 app-status-connect-gmail = Gmailを接続
 app-status-failed = 問題が起きました
 app-status-try-again = もう一度試す
@@ -159,7 +159,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = 受信ボックスを取得しています
 app-status-few-seconds = 数秒かかります。
-app-welcome-private = Postalはプロバイダ経由でサインインします。メールは暗号化され、この{ -device }に保存されます。
+app-welcome-private = Tegamiはプロバイダ経由でサインインします。メールは暗号化され、この{ -device }に保存されます。
 app-status-other-address = 別のアドレスを使う
 app-google-before = 以前Googleでサインインしましたか？
 app-use-google-sign-in = Googleサインインを使う
@@ -198,8 +198,8 @@ app-diagnostics-body =
 
 app-contacts-about = このMacの連絡先から、アドレスを候補に表示し、検索で人を見つけ、写真を表示します。どこにも送信されません。
 app-contacts-restricted = このMacではApple連絡先を利用できません。
-app-contacts-denied = Postalは連絡先の読み取りを許可されていません。システム設定で許可できます。
-app-contacts-not-asked = Postalが連絡先を読み取るには、許可が必要です。
+app-contacts-denied = Tegamiは連絡先の読み取りを許可されていません。システム設定で許可できます。
+app-contacts-not-asked = Tegamiが連絡先を読み取るには、許可が必要です。
 app-contacts-waiting = macOSがアクセスの許可を求めるのを待っています。
 app-contacts-not-read = 連絡先を読み取れませんでした。
 app-contacts-reading = 連絡先を読み取っています。
@@ -243,7 +243,7 @@ app-downloads = ダウンロード
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = メールサーバーの応答に時間がかかっています。大きなメールボックスでは、初回に数分かかることがあります。Postalは自動的に再試行するので、操作は必要ありません。
+app-loading-slow = メールサーバーの応答に時間がかかっています。大きなメールボックスでは、初回に数分かかることがあります。Tegamiは自動的に再試行するので、操作は必要ありません。
 app-loading-rate-limited = メールサービスから、少し速度を落とすよう求められました。自動的に再試行するので、操作は必要ありません。
 
 # The card at the bottom of the window while an account's mail service holds it back for
@@ -255,7 +255,7 @@ app-cooldown-left = { $time } 後に再試行
 app-cooldown-now = 再試行中…
 # The notification when that starts.
 app-cooldown-title = 同期を一時停止しました
-app-cooldown-body = { $account } がメールサービスの上限に達しました。Postalは { $time } 後に自動的に再試行します。
+app-cooldown-body = { $account } がメールサービスの上限に達しました。Tegamiは { $time } 後に自動的に再試行します。
 
 ## For screen readers: the main window's panes.
 

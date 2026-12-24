@@ -534,7 +534,7 @@ pub fn change(edit: impl FnOnce(&mut Settings)) -> Settings {
     edit(&mut settings);
     *current().write().unwrap_or_else(PoisonError::into_inner) = Some(settings.clone());
     if let Err(e) = save(&settings) {
-        eprintln!("postal: could not save the AI settings ({e})");
+        eprintln!("tegami: could not save the AI settings ({e})");
     }
     settings
 }

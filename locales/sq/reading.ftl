@@ -172,7 +172,7 @@ reading-show-images = Shfaq imazhet
 reading-images-shown = Imazhet shfaqen në pamjen e leximit.
 reading-hide-images = Fshih imazhet
 reading-images-always-from = Gjithmonë nga { $sender }
-reading-images-unverified = Postal nuk mundi ta verifikonte këtë dërgues.
+reading-images-unverified = Tegami nuk mundi ta verifikonte këtë dërgues.
 reading-images-failed = Ky email nuk e kaloi kontrollin e dërguesit të tij, ndaj imazhet e tij nuk do të ngarkohen automatikisht.
 # An image that is not shown, with its description.
 reading-image-alt = Imazh: { $alt }
@@ -197,7 +197,7 @@ reading-still-loading = Mesazhi ende po ngarkohet. Provoni përsëri pas pak.
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Shtypur nga Postal më { $date }
+reading-printed-on = Shtypur nga Tegami më { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

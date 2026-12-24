@@ -58,7 +58,7 @@ compose-status-sample = Voorbeeldmodus: er wordt niets verstuurd.
 compose-status-drop = Sleep bestanden hierheen om ze bij te voegen.
 compose-discard-draft = Gooi concept weg
 compose-send-later = Verstuur later
-compose-send-later-tip = Verstuurd vanaf deze { -device } zolang Postal draait
+compose-send-later-tip = Verstuurd vanaf deze { -device } zolang Tegami draait
 compose-send = Verstuur
 
 # Asked when a composer with something written is closed.

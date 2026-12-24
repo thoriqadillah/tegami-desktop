@@ -5,7 +5,7 @@ accounts-convert-wait = Ολοκληρώστε πρώτα τα πρόχειρα 
 accounts-convert-later = Αφαιρέστε πρώτα τα προγραμματισμένα και όσα είναι σε αναβολή.
 accounts-convert-failed = Η μετάβαση απέτυχε. Το IMAP δεν άλλαξε.
 accounts-convert-busy = Η προηγούμενη μετάβαση ολοκληρώνεται ακόμη. Δοκιμάστε ξανά σε λίγο.
-accounts-convert-restart = Επανεκκινήστε το Postal για να ολοκληρωθεί η προηγούμενη μετάβαση και δοκιμάστε ξανά.
+accounts-convert-restart = Επανεκκινήστε το Tegami για να ολοκληρωθεί η προηγούμενη μετάβαση και δοκιμάστε ξανά.
 accounts-convert-save = Η μετάβαση διακόπηκε. Τα δεδομένα IMAP διατηρήθηκαν.
 accounts-check-jmap = Έλεγχος για JMAP
 accounts-checking-jmap = Έλεγχος για JMAP…
@@ -19,11 +19,11 @@ accounts-google-not-set-up = Για την προσθήκη λογαριασμο
 accounts-sign-in-other = Συνδεθείτε στον άλλο λογαριασμό στο πρόγραμμα περιήγησής σας.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = Δεν προστέθηκε λογαριασμός: { $error }
-accounts-already-there = Αυτός ο λογαριασμός υπάρχει ήδη στο Postal.
-accounts-picture-not-yet = Το Postal δεν μπορεί ακόμη να κρατήσει εικόνα για αυτόν τον λογαριασμό. Δοκιμάστε ξανά σε λίγο.
+accounts-already-there = Αυτός ο λογαριασμός υπάρχει ήδη στο Tegami.
+accounts-picture-not-yet = Το Tegami δεν μπορεί ακόμη να κρατήσει εικόνα για αυτόν τον λογαριασμό. Δοκιμάστε ξανά σε λίγο.
 # The button of the file picker for an account’s picture.
 accounts-choose = Επιλογή
-accounts-continues-in-browser = Το Postal συνεχίζει στο κύριο παράθυρό του και στο πρόγραμμα περιήγησής σας.
+accounts-continues-in-browser = Το Tegami συνεχίζει στο κύριο παράθυρό του και στο πρόγραμμα περιήγησής σας.
 accounts-allow-profile = Επιτρέψτε το προφίλ σας στο πρόγραμμα περιήγησης και επιστρέψτε.
 accounts-photo-not-added = Η φωτογραφία δεν προστέθηκε: { $error }
 accounts-allow-deletion = Επιτρέψτε την οριστική διαγραφή στο πρόγραμμα περιήγησης και επιστρέψτε.
@@ -37,8 +37,8 @@ accounts-turned-off = Ο λογαριασμός { $email } απενεργοπο�
 accounts-still-sending-off = Ένα μήνυμα από αυτόν τον λογαριασμό στέλνεται ακόμη. Απενεργοποιήστε τον ξανά σε λίγο.
 accounts-signed-out-other = Αποσυνδεθήκατε από αυτόν τον λογαριασμό. Τα μηνύματά του αφαιρέθηκαν από αυτόν τον { -device }.
 accounts-signed-out = Αποσυνδεθήκατε. Τα μηνύματα που φυλάσσονταν σε αυτόν τον { -device } αφαιρέθηκαν.
-accounts-picture-not-opened = Το Postal δεν μπόρεσε να ανοίξει αυτό το αρχείο. Επιλέξτε άλλη εικόνα.
-accounts-picture-not-read = Το Postal δεν μπόρεσε να διαβάσει αυτό το αρχείο. Επιλέξτε άλλη εικόνα.
+accounts-picture-not-opened = Το Tegami δεν μπόρεσε να ανοίξει αυτό το αρχείο. Επιλέξτε άλλη εικόνα.
+accounts-picture-not-read = Το Tegami δεν μπόρεσε να διαβάσει αυτό το αρχείο. Επιλέξτε άλλη εικόνα.
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -53,14 +53,14 @@ accounts-add-account = Προσθήκη λογαριασμού
 accounts-card-google = Gmail και Google Workspace. Σύνδεση στη σελίδα της Google.
 accounts-card-google-app-password = Gmail, με συνθηματικό εφαρμογής από τον Λογαριασμό Google σας.
 accounts-card-microsoft = Outlook.com, Hotmail και Microsoft 365. Σύνδεση στη σελίδα της Microsoft.
-accounts-card-other = Fastmail, iCloud, Zoho ή δικός σας τομέας. Το Postal βρίσκει τους διακομιστές.
+accounts-card-other = Fastmail, iCloud, Zoho ή δικός σας τομέας. Το Tegami βρίσκει τους διακομιστές.
 accounts-fastmail-title = Το Fastmail συνδέεται με διακριτικό API
-accounts-fastmail-body = Δημιουργήστε ένα στις ρυθμίσεις του Fastmail με πρόσβαση στο Mail και στο Email submission, ώστε το Postal να μπορεί να στέλνει. Το συνθηματικό σας μένει στο Fastmail.
+accounts-fastmail-body = Δημιουργήστε ένα στις ρυθμίσεις του Fastmail με πρόσβαση στο Mail και στο Email submission, ώστε το Tegami να μπορεί να στέλνει. Το συνθηματικό σας μένει στο Fastmail.
 accounts-jmap-title = Αυτός ο διακομιστής υποστηρίζει JMAP
 accounts-jmap-body = Συνδεθείτε με το συνθηματικό σας. Αν ο πάροχός σας δημιουργεί συνθηματικά εφαρμογών ή κλειδιά API, λειτουργούν κι αυτά.
 accounts-jmap-foreign = Ο διακομιστής JMAP που δηλώνεται για το { $asked } είναι ο { $name }, που ανήκει σε άλλον οργανισμό. Ίσως κάποιος παριστάνει τον πάροχό σας για να πάρει τον κωδικό σας. Συνεχίστε με αυτόν τον διακομιστή μόνο αν σας τον έδωσε ο πάροχός σας.
 accounts-make-api-token = Δημιουργία διακριτικού API
-accounts-google-review-title = Η Google εξετάζει ακόμη το Postal
+accounts-google-review-title = Η Google εξετάζει ακόμη το Tegami
 accounts-google-review-body = Μέχρι τότε, προσθέστε το Gmail με συνθηματικό εφαρμογής. Χρειάζεται ένα λεπτό και ενεργή επαλήθευση σε 2 βήματα.
 accounts-make-app-password = Δημιουργία συνθηματικού εφαρμογής
 accounts-make-app-specific-password = Δημιουργία συνθηματικού για συγκεκριμένη εφαρμογή
@@ -124,22 +124,22 @@ accounts-kept-password = Φυλάσσεται { $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = Το Postal δεν βρήκε τους διακομιστές αυτού του λογαριασμού. Ελέγξτε τους παραπάνω.
+accounts-servers-not-found = Το Tegami δεν βρήκε τους διακομιστές αυτού του λογαριασμού. Ελέγξτε τους παραπάνω.
 accounts-whole-address = Πληκτρολογήστε ολόκληρη τη διεύθυνση email σας.
 accounts-paste-token = Επικολλήστε το διακριτικό API.
 accounts-type-password = Πληκτρολογήστε το συνθηματικό του λογαριασμού.
 accounts-smtp-login-missing = Πληκτρολογήστε το όνομα χρήστη και το συνθηματικό του διακομιστή εξερχομένων.
 accounts-smtp-login-refused = Ο διακομιστής εξερχομένων (SMTP) δεν δέχτηκε το όνομα χρήστη και το συνθηματικό του.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = Οι λογαριασμοί { $provider } χρειάζονται τη δική τους σύνδεση { $provider }, την οποία το Postal δεν έχει ακόμη.
+accounts-oauth-missing = Οι λογαριασμοί { $provider } χρειάζονται τη δική τους σύνδεση { $provider }, την οποία το Tegami δεν έχει ακόμη.
 accounts-microsoft-off = Η σύνδεση με Microsoft είναι απενεργοποιημένη σε αυτό το αντίγραφο προεπισκόπησης.
 accounts-microsoft-unreachable = Δεν ήταν δυνατή η πρόσβαση στον διακομιστή αλληλογραφίας της Microsoft. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.
-accounts-no-jmap = Το Postal δεν βρήκε διακομιστή JMAP για αυτή τη διεύθυνση. Ελέγξτε τη διεύθυνση ή προσθέστε την από την επιλογή «Άλλη διεύθυνση» με συνθηματικό.
-accounts-jmap-not-found = Το Postal δεν βρήκε διακομιστή JMAP για αυτή τη διεύθυνση. Εισαγάγετε τη διεύθυνσή του παραπάνω ή αλλάξτε σε IMAP.
+accounts-no-jmap = Το Tegami δεν βρήκε διακομιστή JMAP για αυτή τη διεύθυνση. Ελέγξτε τη διεύθυνση ή προσθέστε την από την επιλογή «Άλλη διεύθυνση» με συνθηματικό.
+accounts-jmap-not-found = Το Tegami δεν βρήκε διακομιστή JMAP για αυτή τη διεύθυνση. Εισαγάγετε τη διεύθυνσή του παραπάνω ή αλλάξτε σε IMAP.
 accounts-jmap-server-missing = Πληκτρολογήστε τη διεύθυνση του διακομιστή JMAP.
 accounts-jmap-server-https = Ο διακομιστής JMAP πρέπει να χρησιμοποιεί HTTPS.
 accounts-jmap-server-invalid = Αυτή δεν είναι έγκυρη διεύθυνση διακομιστή JMAP.
-accounts-google-app-password-only = Πληκτρολογήστε ένα συνθηματικό εφαρμογής από τον Λογαριασμό Google σας. Το Postal δεν μπορεί ακόμη να χρησιμοποιήσει τη σύνδεση Google για νέους λογαριασμούς.
+accounts-google-app-password-only = Πληκτρολογήστε ένα συνθηματικό εφαρμογής από τον Λογαριασμό Google σας. Το Tegami δεν μπορεί ακόμη να χρησιμοποιήσει τη σύνδεση Google για νέους λογαριασμούς.
 accounts-server-unreachable = Δεν ήταν δυνατή η πρόσβαση στον διακομιστή. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.
 accounts-icloud-custom-domain = Το iCloud συνδέει μια διεύθυνση στον δικό σας τομέα με τη διεύθυνση iCloud σας, όχι με αυτήν. Πληκτρολογήστε την ως «Όνομα χρήστη» παρακάτω (τελειώνει σε @icloud.com, @me.com ή @mac.com) και χρησιμοποιήστε ένα συνθηματικό για συγκεκριμένη εφαρμογή από το account.apple.com.
 accounts-use-app-password-google = Χρησιμοποιήστε ένα συνθηματικό εφαρμογής από τον Λογαριασμό Google σας, όχι το συνθηματικό Google.
@@ -166,11 +166,11 @@ accounts-port-number = { $which ->
         [incoming] Η θύρα εισερχομένων είναι αριθμός, όπως 993 ή 465.
        *[outgoing] Η θύρα εξερχομένων είναι αριθμός, όπως 993 ή 465.
     }
-accounts-already-with-google = Αυτή η διεύθυνση υπάρχει ήδη στο Postal, μέσω Google.
+accounts-already-with-google = Αυτή η διεύθυνση υπάρχει ήδη στο Tegami, μέσω Google.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] Το πιστοποιητικό του διακομιστή εισερχομένων (IMAP) είναι για άλλο όνομα: { $name }. Το Postal μπορεί να χρησιμοποιήσει αυτό το όνομα και ελέγχει το πιστοποιητικό όπως πάντα.
-       *[outgoing] Το πιστοποιητικό του διακομιστή εξερχομένων (SMTP) είναι για άλλο όνομα: { $name }. Το Postal μπορεί να χρησιμοποιήσει αυτό το όνομα και ελέγχει το πιστοποιητικό όπως πάντα.
+        [incoming] Το πιστοποιητικό του διακομιστή εισερχομένων (IMAP) είναι για άλλο όνομα: { $name }. Το Tegami μπορεί να χρησιμοποιήσει αυτό το όνομα και ελέγχει το πιστοποιητικό όπως πάντα.
+       *[outgoing] Το πιστοποιητικό του διακομιστή εξερχομένων (SMTP) είναι για άλλο όνομα: { $name }. Το Tegami μπορεί να χρησιμοποιήσει αυτό το όνομα και ελέγχει το πιστοποιητικό όπως πάντα.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

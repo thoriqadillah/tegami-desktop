@@ -34,7 +34,7 @@ settings-search-empty = No settings found
 
 # Settings › Diagnostics
 
-settings-diagnostics-detail = A report of how Postal is doing, to help with a problem such as an account that does not finish loading. It is made on this computer and goes nowhere until you send or copy it. Addresses, passwords and sign-ins are hidden, and none of your mail is in it.
+settings-diagnostics-detail = A report of how Tegami is doing, to help with a problem such as an account that does not finish loading. It is made on this computer and goes nowhere until you send or copy it. Addresses, passwords and sign-ins are hidden, and none of your mail is in it.
 settings-diagnostics-making = Making the report…
 settings-diagnostics-email = Email to support
 # { $address } is support's email address.
@@ -45,7 +45,7 @@ settings-diagnostics-log = Show log file
 settings-diagnostics-refresh = Refresh
 # The page's explanation, and under it, beside a lock, what is never in the report
 # (settings-diagnostics-detail, in two).
-settings-diagnostics-intro = A report of how Postal is doing, to help with a problem such as an account that does not finish loading. It is made on this computer and goes nowhere until you send or copy it.
+settings-diagnostics-intro = A report of how Tegami is doing, to help with a problem such as an account that does not finish loading. It is made on this computer and goes nowhere until you send or copy it.
 settings-diagnostics-private = Addresses, passwords and sign-ins are hidden, and none of your mail is in it.
 # The summary card: when the report was made, and the mailbox shown with its state.
 settings-diagnostics-made = Report made
@@ -110,7 +110,7 @@ settings-diagnostics-wrap = Wrap lines
 # Clear log, in the log's title, and the question it asks first.
 settings-diagnostics-clear = Clear log
 settings-diagnostics-clear-title = Clear the log?
-settings-diagnostics-clear-detail = Postal’s log on this computer is emptied, and new lines start from now. This can’t be undone.
+settings-diagnostics-clear-detail = Tegami’s log on this computer is emptied, and new lines start from now. This can’t be undone.
 settings-diagnostics-clear-confirm = Clear
 settings-diagnostics-clear-failed = The log could not be cleared.
 
@@ -127,16 +127,16 @@ settings-blocked-count-none = None
 # A notice when the system refused to make Nimbra the default mail app.
 settings-mail-app-not-made =
     { $os ->
-        [macos] macOS did not make Postal the default mail app. Try again in a moment.
-        [windows] Windows did not make Postal the default mail app. Try again in a moment.
-       *[linux] Your system did not make Postal the default mail app. Try again in a moment.
+        [macos] macOS did not make Tegami the default mail app. Try again in a moment.
+        [windows] Windows did not make Tegami the default mail app. Try again in a moment.
+       *[linux] Your system did not make Tegami the default mail app. Try again in a moment.
     }
 
 # The dialog before removing an account.
 settings-sign-out = Sign out
 # { $email } is the account's address.
 settings-sign-out-title = Sign out of { $email }?
-settings-sign-out-detail = Postal signs out of it and deletes its mail and your notes on it from this { -device }. Its mail on the server, and your other accounts, stay as they are.
+settings-sign-out-detail = Tegami signs out of it and deletes its mail and your notes on it from this { -device }. Its mail on the server, and your other accounts, stay as they are.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Turn off account
@@ -146,7 +146,7 @@ settings-account-last-on = At least one account stays on
 
 # Settings › General
 
-settings-login = Open Postal at login
+settings-login = Open Tegami at login
 settings-check-every = Check for new mail
 # The choices of how often to check: "10 s", "1 min".
 settings-seconds = { $n } s
@@ -163,29 +163,29 @@ settings-save-ask-detail = Asks for each file, starting in { $folder }.
 # Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
-        [macos] Show Postal in the menu bar
-       *[other] Keep Postal in the tray
+        [macos] Show Tegami in the menu bar
+       *[other] Keep Tegami in the tray
     }
 settings-tray-detail =
     { $os ->
-        [macos] Open Postal, check for mail or quit from its icon in the menu bar.
-       *[other] Closing the window leaves Postal running in the tray, checking for mail and notifying you. Quit from the tray icon's menu.
+        [macos] Open Tegami, check for mail or quit from its icon in the menu bar.
+       *[other] Closing the window leaves Tegami running in the tray, checking for mail and notifying you. Quit from the tray icon's menu.
     }
 # Linux, on a desktop with no tray (GNOME without an extension).
-settings-tray-none = Your desktop has no tray to keep Postal in, so closing the window quits Postal.
+settings-tray-none = Your desktop has no tray to keep Tegami in, so closing the window quits Tegami.
 settings-auto-update = Update automatically
-# What the update check does: Postal's releases on GitHub, everywhere. A Mac and Windows
+# What the update check does: Tegami's releases on GitHub, everywhere. A Mac and Windows
 # are only told (Update opens the download page); Linux installs it.
 settings-auto-update-detail =
     { $os ->
-        [macos] Checks Postal’s releases on GitHub every few hours and tells you when there’s a new version. Update opens its download page. The check sends nothing but the request.
-        [windows] Checks Postal’s releases on GitHub every few hours and tells you when there’s a new version. Update opens its download page. The check sends nothing but the request.
-       *[linux] Checks Postal’s releases on GitHub every few hours and offers a new version. Update installs it, then you restart. The check sends nothing but the request.
+        [macos] Checks Tegami’s releases on GitHub every few hours and tells you when there’s a new version. Update opens its download page. The check sends nothing but the request.
+        [windows] Checks Tegami’s releases on GitHub every few hours and tells you when there’s a new version. Update opens its download page. The check sends nothing but the request.
+       *[linux] Checks Tegami’s releases on GitHub every few hours and offers a new version. Update installs it, then you restart. The check sends nothing but the request.
     }
 settings-mail-app = Default mail app
 settings-mail-app-make-default = Make default
 # Under Default mail app on Windows, where Make default opens Windows' own Settings.
-settings-mail-app-windows = Opens Windows Settings, where you choose Postal for email.
+settings-mail-app-windows = Opens Windows Settings, where you choose Tegami for email.
 
 # Settings › Accounts
 
@@ -207,7 +207,7 @@ settings-account-photo-google = Show your Google photo
 settings-account-photo-google-detail = Allow your basic profile once in your browser, with this same account.
 settings-account-photo-allow = Allow
 settings-account-photo-letter = A letter instead of your photo?
-settings-account-photo-letter-detail = Google gives every app this picture. Your own needs the People API on in Postal's Google Cloud project.
+settings-account-photo-letter-detail = Google gives every app this picture. Your own needs the People API on in Tegami's Google Cloud project.
 settings-account-photo-check-again = Check again
 settings-account-photo-none = Google has no photo for this account
 settings-account-photo-none-detail = If you set one, your Workspace admin may be keeping it from apps.
@@ -220,7 +220,7 @@ settings-theme-light = Light
 settings-theme-dark = Dark
 settings-colors = Colors
 # The sets of colours' names.
-settings-colors-nimbra = Postal
+settings-colors-nimbra = Tegami
 settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -249,7 +249,7 @@ settings-custom-hex-detail = A hex color, or one of these
 settings-custom-low-contrast = Some text may be hard to read on its background
 settings-custom-send = Send
 settings-interface-size = Interface size
-settings-interface-size-detail = Everything in Postal's windows ({ -alt }{ -mod }+ and { -alt }{ -mod }−)
+settings-interface-size-detail = Everything in Tegami's windows ({ -alt }{ -mod }+ and { -alt }{ -mod }−)
 settings-follow-text-size = Follow the system's text size
 settings-follow-text-size-detail = Interface size grows with the text size set in the system's accessibility settings
 settings-text-size = Mail text size
@@ -323,8 +323,8 @@ settings-text-size-back-to-default = Back to Default
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = Automatic
-settings-app-icon-nimbra-light = Postal Light
-settings-app-icon-nimbra-dark = Postal Dark
+settings-app-icon-nimbra-light = Tegami Light
+settings-app-icon-nimbra-dark = Tegami Dark
 settings-app-icon-daybreak = Daybreak
 settings-app-icon-borealis = Borealis
 settings-app-icon-ember = Ember
@@ -339,7 +339,7 @@ settings-app-icon-luxe = Luxe
 settings-app-icon-blue-moon = Blue Moon
 settings-app-icon-lunar-tide = Lunar Tide
 settings-app-icon-starlight = Starlight
-settings-app-icon-detail = Shown in { -dock }, also while Postal is closed.
+settings-app-icon-detail = Shown in { -dock }, also while Tegami is closed.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -424,13 +424,13 @@ settings-addresses-default-detail = New messages start from it, in this account 
 settings-addresses-remove = Remove address
 settings-addresses-unaligned = Gmail sends it from its own servers, so some recipients may treat it as spam. In Gmail, send it through its own SMTP server, or add Gmail to its domain’s SPF and DKIM.
 settings-addresses-add-gmail = Add an address
-settings-addresses-add-gmail-detail = Gmail checks that it is yours first. Postal picks it up when it is ready.
+settings-addresses-add-gmail-detail = Gmail checks that it is yours first. Tegami picks it up when it is ready.
 settings-addresses-open-gmail = Open Gmail settings
 settings-addresses-add = Add
 # Under the card of addresses.
 settings-addresses-caption-gmail = These come from Send mail as in Gmail and stay in step with it. Gmail sends from an address only once it has been confirmed there.
-settings-addresses-caption-jmap = Add an address as an identity in your provider’s settings first. Postal picks it up when it is ready, and sends from a typed one only when an identity covers it.
-settings-addresses-caption-other = Set the address up with your mail provider first. Postal sends from it through this account’s server, and a server that does not know it may refuse the message or send it from your own address.
+settings-addresses-caption-jmap = Add an address as an identity in your provider’s settings first. Tegami picks it up when it is ready, and sends from a typed one only when an identity covers it.
+settings-addresses-caption-other = Set the address up with your mail provider first. Tegami sends from it through this account’s server, and a server that does not know it may refuse the message or send it from your own address.
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = That is not an email address.
 settings-addresses-own-address = That is the account’s own address.
@@ -451,7 +451,7 @@ settings-signatures-account = Each account has its signatures, and any shared wi
 settings-signature-limit = An account can have { $n } signatures.
 settings-signature-new = New signature
 # A new account's first signature. Keep the word "Nimbra" as it is: it becomes a link to nimbra.me.
-settings-signature-sent-with = Sent with Postal
+settings-signature-sent-with = Sent with Tegami
 # Beside the default signature, and its badge.
 settings-signature-default = Default
 settings-signature-make-default = Make default
@@ -508,7 +508,7 @@ settings-signature-picture-prompt = Choose
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = The file couldn't be read.
 settings-signature-picture-too-large = That file is over 10 MB. Choose a smaller one.
-settings-signature-picture-not-picture = Postal can't use that file. Choose a PNG, JPEG, GIF or WebP picture.
+settings-signature-picture-not-picture = Tegami can't use that file. Choose a PNG, JPEG, GIF or WebP picture.
 settings-signature-picture-too-detailed = That picture is too detailed for a signature. A simpler logo works best.
 settings-signature-picture-not-saved = The picture couldn't be saved on this { -device }.
 
@@ -557,37 +557,37 @@ settings-notify = Notify me about new mail
 settings-mute-new-mail = Mute new mail notifications
 settings-mute-spaces = Mute Spaces
 # Under a switch the system's settings keep from working.
-settings-notifications-blocked = Turned off for Postal in { -notification-settings }.
+settings-notifications-blocked = Turned off for Tegami in { -notification-settings }.
 # Setup in the macOS Notifications pane. Allow Notifications is the system switch.
 settings-notification-send-test = Send test
 settings-notification-testing = Waiting for the system…
 settings-notification-failed = Couldn’t send a notification. Check your system settings.
 settings-guide-ask = Allow new mail alerts
-settings-guide-ask-detail = Your { -device } will ask if Postal can send you notifications.
+settings-guide-ask-detail = Your { -device } will ask if Tegami can send you notifications.
 settings-guide-allow = Request permission
 settings-guide-prompt = Waiting for permission
 settings-guide-prompt-detail = Choose Allow in the { -os } notification request.
 settings-guide-checking = Checking notification settings…
-settings-guide-bundle = Open Postal.app to set up notifications.
+settings-guide-bundle = Open Tegami.app to set up notifications.
 settings-guide-unavailable = Couldn’t access notification settings
-settings-guide-manual = Open System Settings › Notifications › Postal, then return here.
-settings-guide-blocked = Notifications are off for Postal on this { -device }
+settings-guide-manual = Open System Settings › Notifications › Tegami, then return here.
+settings-guide-blocked = Notifications are off for Tegami on this { -device }
 settings-guide-still-blocked = Notifications are still off in System Settings
 settings-guide-still-quiet = Banners are still off in System Settings
-settings-guide-allow-detail = In System Settings › Notifications › Postal, turn on Allow Notifications. Return here to test.
+settings-guide-allow-detail = In System Settings › Notifications › Tegami, turn on Allow Notifications. Return here to test.
 settings-guide-quiet = Banners are off
-settings-guide-banner-detail = In System Settings › Notifications › Postal, choose Banners or Alerts. Return here to test.
+settings-guide-banner-detail = In System Settings › Notifications › Tegami, choose Banners or Alerts. Return here to test.
 settings-guide-open = Open System Settings
 settings-guide-check = Check again
 settings-guide-ready = Notifications are allowed
-settings-guide-sample = This is a test notification from Postal.
+settings-guide-sample = This is a test notification from Tegami.
 settings-guide-test-detail = Send a test banner without using any of your mail.
 settings-guide-confirm = Did you see the test banner?
 settings-guide-seen = Yes, I saw it
 settings-guide-not-seen = No
 settings-guide-done = Notifications are working
 settings-guide-missing = Check Focus and banner settings
-settings-guide-focus = In Control Center, check whether Focus is silencing Postal. In System Settings › Notifications › Postal, choose Banners or Alerts. Then try again.
+settings-guide-focus = In Control Center, check whether Focus is silencing Tegami. In System Settings › Notifications › Tegami, choose Banners or Alerts. Then try again.
 settings-notify-about = Notify about
 settings-notify-inbox = Inbox
 settings-notify-all-folders = All folders
@@ -601,7 +601,7 @@ settings-badge = Badge app icon
 # macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = Show unread count in the menu bar
-settings-menu-bar-count-off = Turn on Show Postal in the menu bar, in General, to use it.
+settings-menu-bar-count-off = Turn on Show Tegami in the menu bar, in General, to use it.
 settings-badge-counts = Badge counts
 settings-badge-spaces = Spaces on the badge
 
@@ -629,7 +629,7 @@ settings-keep-years =
 settings-keep-everything = Everything
 settings-clear = Clear mail kept on this { -device }
 settings-clear-detail = Your mail stays on the server and downloads again as needed.
-settings-clear-detail-contacts = Your mail stays on the server and downloads again as needed. What Postal keeps from Apple Contacts is deleted too, and Apple Contacts is turned off.
+settings-clear-detail-contacts = Your mail stays on the server and downloads again as needed. What Tegami keeps from Apple Contacts is deleted too, and Apple Contacts is turned off.
 settings-clear-button = Clear
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = Clear all
@@ -650,13 +650,13 @@ settings-messages =
        *[other] { $count } messages
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Postal · { $size }
+settings-storage-nimbra = Tegami · { $size }
 settings-storage-this-account = This account · { $size }
 settings-storage-other-accounts = Other accounts · { $size }
 settings-storage-other-apps = Other apps · { $size }
 settings-storage-free = Free · { $free } of { $total }
 settings-usage-counts = Anonymous usage counts
-settings-usage-counts-detail = Each launch sends one count with the app and { -os } versions: no ID, no address, nothing about your mail. It tells us how many people use Postal.
+settings-usage-counts-detail = Each launch sends one count with the app and { -os } versions: no ID, no address, nothing about your mail. It tells us how many people use Tegami.
 # What Nimbra does to keep mail private, under the settings.
 settings-fact-encrypted = Encrypted on disk
 settings-fact-encrypted-detail =
@@ -673,7 +673,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = Passwords and sign-ins are never written to a file.
 settings-fact-scopes = Only what it needs
-settings-fact-scopes-detail = Postal asks to read, organise and send. Deleting forever asks once.
+settings-fact-scopes-detail = Tegami asks to read, organise and send. Deleting forever asks once.
 settings-fact-safe = Mail is shown safely
 settings-fact-safe-detail = Scripts never run and links open in your browser. Remote images, which can tell senders you opened their mail, are your choice in Settings › Reading.
 settings-shortcuts-how = Click a shortcut to change it. Esc cancels.
@@ -716,7 +716,7 @@ settings-about-check = Check for updates
 settings-about-checking = Checking…
 settings-about-website = Visit website
 # Opens the newsletter question again.
-settings-about-news = Get Postal news
+settings-about-news = Get Tegami news
 settings-about-privacy = Privacy
 settings-about-terms = Terms
 
@@ -775,7 +775,7 @@ settings-mailbox-use-spam = Use as Spam
 settings-account-sign-in = Sign-in
 settings-account-change-servers = Change servers
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = Incoming { $incoming }, outgoing { $outgoing }. Change them or the password: Postal checks them before keeping them.
+settings-account-servers-detail = Incoming { $incoming }, outgoing { $outgoing }. Change them or the password: Tegami checks them before keeping them.
 settings-account-token-detail = Signs in with an API token from Fastmail. Make a new one if the old one stopped working.
 settings-account-password-detail = Signs in with its password or an API key.
 settings-account-sign-in-microsoft = Signs in with Microsoft, in your browser.
@@ -801,10 +801,10 @@ settings-account-clear-detail = Frees about { $size }. Its mail stays on the ser
 ## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
 
 settings-assistants-loading = Loading…
-settings-assistants-on = Let assistants use Postal
+settings-assistants-on = Let assistants use Tegami
 settings-assistants-on-detail = Claude, Cursor and other apps that speak MCP can reach the accounts you allow below. Nothing is shared until you choose an account’s level.
 settings-assistants-accounts = Accounts
-settings-assistants-live = Using Postal now
+settings-assistants-live = Using Tegami now
 settings-assistants-off = Off
 settings-assistants-read = Read
 settings-assistants-triage = Triage
@@ -814,7 +814,7 @@ settings-assistants-off-detail = Assistants can’t see this account.
 settings-assistants-read-detail = Assistants can search and read its mail and attachments.
 settings-assistants-triage-detail = Also archive, trash, star, label and mark mail read or unread.
 settings-assistants-drafts-detail = Also write drafts. They are only saved in Drafts.
-settings-assistants-send-detail = Also ask to send a draft. Postal shows you each message, and only your yes sends it.
+settings-assistants-send-detail = Also ask to send a draft. Tegami shows you each message, and only your yes sends it.
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = Files on this { -device }
 settings-assistants-files-label = Attach to drafts
@@ -830,15 +830,15 @@ settings-assistants-files-any-warning = An assistant can attach any of your file
 # The button of the system's folder picker.
 settings-assistants-files-choose = Allow
 settings-assistants-connect-title = Connect an assistant
-settings-assistants-claude-code = Run this once in a terminal to add Postal to Claude Code.
+settings-assistants-claude-code = Run this once in a terminal to add Tegami to Claude Code.
 settings-assistants-copy = Copy
 settings-assistants-copied = Copied. Paste it where the assistant asks for it.
 settings-assistants-connect = Connect
 settings-assistants-disconnect = Disconnect
-settings-assistants-connected = { $name } is connected to Postal.
-settings-assistants-not-connected = Adds Postal to { $name }’s settings.
+settings-assistants-connected = { $name } is connected to Tegami.
+settings-assistants-not-connected = Adds Tegami to { $name }’s settings.
 settings-assistants-not-installed = { $name } isn’t set up on this computer yet.
-settings-assistants-restart-app = Connected. Restart the app to see Postal in it.
+settings-assistants-restart-app = Connected. Restart the app to see Tegami in it.
 settings-assistants-removed = Disconnected.
 settings-assistants-status-connected = Connected
 settings-assistants-status-ready = Not connected
@@ -873,9 +873,9 @@ settings-assistants-was-refused = Refused
 settings-assistants-failed = Failed
 settings-assistants-facts = Privacy and safety
 settings-assistants-fact-provider-title = Your mail goes to the assistant’s provider
-settings-assistants-fact-provider = Mail an assistant reads is handled under that provider’s terms. Postal never trains on your mail.
+settings-assistants-fact-provider = Mail an assistant reads is handled under that provider’s terms. Tegami never trains on your mail.
 settings-assistants-fact-send-title = You approve every message
-settings-assistants-fact-send = Nothing is sent without your yes in Postal, and you can still undo it for a few seconds after.
+settings-assistants-fact-send = Nothing is sent without your yes in Tegami, and you can still undo it for a few seconds after.
 settings-assistants-fact-never-title = Some things stay off limits
 settings-assistants-fact-never = Assistants can never delete mail for good, change filters or settings, or see your sign-ins.
 settings-assistants-fact-injection-title = Mail can carry instructions
@@ -895,7 +895,7 @@ settings-smime-import-prompt = Import
 settings-smime-import-button = Import
 settings-smime-cancel = Cancel
 settings-smime-password = Password for { $file }
-settings-smime-password-detail = The password the file was exported with. Postal keeps the certificate in { -secrets }, never the file or its password.
+settings-smime-password-detail = The password the file was exported with. Tegami keeps the certificate in { -secrets }, never the file or its password.
 settings-smime-password-placeholder = Password
 settings-smime-issued = Issued by { $issuer }, valid until { $date }
 settings-smime-remove = Remove
@@ -904,7 +904,7 @@ settings-smime-remove-detail = Mail encrypted for it won’t open on this { -dev
 settings-smime-sign = Sign new messages
 settings-smime-sign-detail = Recipients can see the message is from you and hasn’t changed.
 settings-smime-encrypt = Encrypt new messages
-settings-smime-encrypt-detail = Only recipients with a certificate can read them. Postal has a recipient’s certificate once they send you signed mail.
+settings-smime-encrypt-detail = Only recipients with a certificate can read them. Tegami has a recipient’s certificate once they send you signed mail.
 settings-smime-unreadable = That file couldn’t be read.
 settings-smime-wrong-password = That password doesn’t open the file.
 settings-smime-no-key = The file has a certificate but no private key. Export it again with its key.
@@ -922,7 +922,7 @@ settings-openpgp-import-prompt = Import
 settings-openpgp-import-button = Import
 settings-openpgp-cancel = Cancel
 settings-openpgp-passphrase = Passphrase for { $file }
-settings-openpgp-passphrase-detail = This key is protected with a passphrase. Postal asks for it once and keeps the key in { -secrets }, never the file or its passphrase.
+settings-openpgp-passphrase-detail = This key is protected with a passphrase. Tegami asks for it once and keeps the key in { -secrets }, never the file or its passphrase.
 settings-openpgp-passphrase-placeholder = Passphrase
 settings-openpgp-fingerprint = Fingerprint { $fingerprint }
 settings-openpgp-details = { $algorithm }, created { $created }
@@ -947,7 +947,7 @@ settings-openpgp-scheme-detail = This account has an S/MIME certificate and an O
 settings-openpgp-sign = Sign new messages with OpenPGP
 settings-openpgp-sign-detail = Recipients can see the message is from you and hasn’t changed.
 settings-openpgp-encrypt = Encrypt new messages with OpenPGP
-settings-openpgp-encrypt-detail = Only recipients whose OpenPGP key Postal has can read them.
+settings-openpgp-encrypt-detail = Only recipients whose OpenPGP key Tegami has can read them.
 settings-openpgp-unreadable = That file isn’t an OpenPGP key.
 settings-openpgp-wrong-passphrase = That passphrase doesn’t unlock the key.
 settings-openpgp-no-secret = That’s a public key. Import the secret key to sign and read encrypted mail.
@@ -956,10 +956,10 @@ settings-openpgp-unusable = This key has expired, was revoked, or can’t be use
 settings-openpgp-keychain = The key couldn’t be saved in { -secrets }.
 settings-openpgp-not-created = The key couldn’t be created: { $error }
 settings-openpgp-people = People’s OpenPGP keys
-settings-openpgp-people-detail = The keys Postal encrypts mail to people with, and checks their signatures with.
+settings-openpgp-people-detail = The keys Tegami encrypts mail to people with, and checks their signatures with.
 settings-openpgp-people-import-title = Import a public key
 settings-openpgp-people-empty = No keys yet
-settings-openpgp-people-empty-detail = Postal adds one when you import it, find it while writing, or add it from a message.
+settings-openpgp-people-empty-detail = Tegami adds one when you import it, find it while writing, or add it from a message.
 settings-openpgp-people-added =
     { $count ->
         [one] Added { $count } key.
@@ -979,7 +979,7 @@ settings-openpgp-verify-ask = Compare this fingerprint with { $address }
 settings-openpgp-verify-detail = Ask them to read theirs to you, in person or on a call. Mark it verified only if every group matches.
 settings-openpgp-mark-verified = Mark verified
 settings-openpgp-remove-key-ask = Remove the key for { $address }?
-settings-openpgp-remove-key-detail = Mail to { $address } can’t be encrypted until Postal has a key for them again.
+settings-openpgp-remove-key-detail = Mail to { $address } can’t be encrypted until Tegami has a key for them again.
 
 ## Conversations' notes (Appearance).
 settings-notes = Notes
@@ -992,9 +992,9 @@ settings-note-color-detail = Used for notes in the list and in open emails.
 
 settings-tracking = Open tracking
 settings-tracking-server = Tracking server
-settings-tracking-server-detail = The address of your postal-pixel server. Activity in the list header shows which of your sent emails were opened.
+settings-tracking-server-detail = The address of your tegami-pixel server. Activity in the list header shows which of your sent emails were opened.
 settings-tracking-secret = Secret
-settings-tracking-secret-detail = The same secret the server has (POSTAL_SECRET). It's kept encrypted on this device.
+settings-tracking-secret-detail = The same secret the server has (TEGAMI_SECRET). It's kept encrypted on this device.
 settings-tracking-secret-saved = A secret is saved. Type a new one to replace it.
 settings-tracking-secret-placeholder = Paste the server's secret
 settings-tracking-save = Save

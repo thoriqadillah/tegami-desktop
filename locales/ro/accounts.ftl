@@ -5,7 +5,7 @@ accounts-convert-wait = Finalizați mai întâi ciornele și modificările în a
 accounts-convert-later = Eliminați mai întâi trimiterile programate și mesajele amânate.
 accounts-convert-failed = Trecerea nu a reușit. IMAP rămâne neschimbat.
 accounts-convert-busy = Trecerea anterioară încă se finalizează. Încercați din nou peste câteva momente.
-accounts-convert-restart = Reporniți Postal pentru a finaliza trecerea anterioară, apoi încercați din nou.
+accounts-convert-restart = Reporniți Tegami pentru a finaliza trecerea anterioară, apoi încercați din nou.
 accounts-convert-save = Trecerea a fost întreruptă. Datele IMAP au fost păstrate.
 accounts-check-jmap = Căutați JMAP
 accounts-checking-jmap = Se caută JMAP…
@@ -19,11 +19,11 @@ accounts-google-not-set-up = Pentru a adăuga un cont Gmail, configurați mai î
 accounts-sign-in-other = Conectați-vă la celălalt cont în browser.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = Niciun cont nu a fost adăugat: { $error }
-accounts-already-there = Contul este deja în Postal.
-accounts-picture-not-yet = Postal nu poate păstra încă o poză pentru acest cont. Încercați din nou peste câteva momente.
+accounts-already-there = Contul este deja în Tegami.
+accounts-picture-not-yet = Tegami nu poate păstra încă o poză pentru acest cont. Încercați din nou peste câteva momente.
 # The button of the file picker for an account’s picture.
 accounts-choose = Alege
-accounts-continues-in-browser = Postal continuă în fereastra principală și în browser.
+accounts-continues-in-browser = Tegami continuă în fereastra principală și în browser.
 accounts-allow-profile = Permiteți accesul la profil în browser, apoi reveniți.
 accounts-photo-not-added = Poza nu a fost adăugată: { $error }
 accounts-allow-deletion = Permiteți ștergerea definitivă în browser, apoi reveniți.
@@ -37,8 +37,8 @@ accounts-turned-off = { $email } a fost dezactivat. Îl puteți activa din nou �
 accounts-still-sending-off = Un mesaj din acest cont încă se trimite. Dezactivați-l din nou peste câteva momente.
 accounts-signed-out-other = V-ați deconectat de la acel cont. Mesajele lui au fost șterse de pe acest { -device }.
 accounts-signed-out = V-ați deconectat. Mesajele păstrate pe acest { -device } au fost șterse.
-accounts-picture-not-opened = Postal nu a putut deschide fișierul. Alegeți altă poză.
-accounts-picture-not-read = Postal nu a putut citi fișierul. Alegeți altă poză.
+accounts-picture-not-opened = Tegami nu a putut deschide fișierul. Alegeți altă poză.
+accounts-picture-not-read = Tegami nu a putut citi fișierul. Alegeți altă poză.
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -53,14 +53,14 @@ accounts-add-account = Adaugă un cont
 accounts-card-google = Gmail și Google Workspace. Conectare pe pagina Google.
 accounts-card-google-app-password = Gmail, cu o parolă de aplicație din contul Google.
 accounts-card-microsoft = Outlook.com, Hotmail și Microsoft 365. Conectare pe pagina Microsoft.
-accounts-card-other = Fastmail, iCloud, Zoho sau domeniul propriu. Postal găsește serverele.
+accounts-card-other = Fastmail, iCloud, Zoho sau domeniul propriu. Tegami găsește serverele.
 accounts-fastmail-title = Fastmail se conectează cu un token API
-accounts-fastmail-body = Creați unul în setările Fastmail, cu acces la Mail și la Email submission, ca Postal să poată trimite. Parola rămâne la Fastmail.
+accounts-fastmail-body = Creați unul în setările Fastmail, cu acces la Mail și la Email submission, ca Tegami să poată trimite. Parola rămâne la Fastmail.
 accounts-jmap-title = Acest server are JMAP
 accounts-jmap-body = Conectați-vă cu parola. Dacă furnizorul oferă parole de aplicație sau chei API, merge și una dintre acestea.
 accounts-jmap-foreign = Serverul JMAP indicat pentru { $asked } este { $name }, care aparține altei organizații. Poate cineva se dă drept furnizorul dumneavoastră ca să vă afle parola. Continuați cu acest server doar dacă vi l-a dat furnizorul dumneavoastră.
 accounts-make-api-token = Creați un token API
-accounts-google-review-title = Google încă verifică Postal
+accounts-google-review-title = Google încă verifică Tegami
 accounts-google-review-body = Până atunci, adăugați Gmail cu o parolă de aplicație. Durează un minut și necesită verificarea în doi pași activată.
 accounts-make-app-password = Creați o parolă de aplicație
 accounts-make-app-specific-password = Creați o parolă specifică aplicației
@@ -124,22 +124,22 @@ accounts-kept-password = Păstrată în { $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = Postal nu a găsit serverele acestui cont. Verificați-le mai sus.
+accounts-servers-not-found = Tegami nu a găsit serverele acestui cont. Verificați-le mai sus.
 accounts-whole-address = Scrieți adresa de e-mail completă.
 accounts-paste-token = Lipiți tokenul API.
 accounts-type-password = Scrieți parola contului.
 accounts-smtp-login-missing = Scrieți numele de utilizator și parola serverului de trimitere.
 accounts-smtp-login-refused = Serverul de trimitere (SMTP) nu a acceptat numele său de utilizator și parola sa.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = Conturile { $provider } cer conectarea prin { $provider }, pe care Postal nu o are încă.
+accounts-oauth-missing = Conturile { $provider } cer conectarea prin { $provider }, pe care Tegami nu o are încă.
 accounts-microsoft-off = Conectarea cu Microsoft este dezactivată în această versiune de previzualizare.
 accounts-microsoft-unreachable = Serverul de e-mail Microsoft nu a putut fi contactat. Verificați conexiunea și încercați din nou.
-accounts-no-jmap = Postal nu a găsit un server JMAP pentru această adresă. Verificați adresa sau adăugați-o la Altă adresă, cu o parolă.
-accounts-jmap-not-found = Postal nu a găsit un server JMAP pentru această adresă. Introduceți adresa lui mai sus sau treceți la IMAP.
+accounts-no-jmap = Tegami nu a găsit un server JMAP pentru această adresă. Verificați adresa sau adăugați-o la Altă adresă, cu o parolă.
+accounts-jmap-not-found = Tegami nu a găsit un server JMAP pentru această adresă. Introduceți adresa lui mai sus sau treceți la IMAP.
 accounts-jmap-server-missing = Scrieți adresa serverului JMAP.
 accounts-jmap-server-https = Serverul JMAP trebuie să folosească HTTPS.
 accounts-jmap-server-invalid = Aceasta nu este o adresă validă de server JMAP.
-accounts-google-app-password-only = Scrieți o parolă de aplicație din contul Google. Postal nu poate folosi încă conectarea cu Google pentru conturi noi.
+accounts-google-app-password-only = Scrieți o parolă de aplicație din contul Google. Tegami nu poate folosi încă conectarea cu Google pentru conturi noi.
 accounts-server-unreachable = Serverul nu a putut fi contactat. Verificați conexiunea și încercați din nou.
 accounts-icloud-custom-domain = iCloud conectează o adresă de pe domeniul propriu cu adresa iCloud, nu cu aceasta. Scrieți-o mai jos la Nume de utilizator (se termină în @icloud.com, @me.com sau @mac.com) și folosiți o parolă specifică aplicației de pe account.apple.com.
 accounts-use-app-password-google = Folosiți o parolă de aplicație din contul Google, nu parola Google.
@@ -166,11 +166,11 @@ accounts-port-number = { $which ->
         [incoming] Portul de primire este un număr, de exemplu 993 sau 465.
        *[outgoing] Portul de trimitere este un număr, de exemplu 993 sau 465.
     }
-accounts-already-with-google = Adresa este deja în Postal, cu Google.
+accounts-already-with-google = Adresa este deja în Tegami, cu Google.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] Certificatul serverului de primire (IMAP) este pentru alt nume: { $name }. Postal poate folosi acest nume și verifică certificatul ca de obicei.
-       *[outgoing] Certificatul serverului de trimitere (SMTP) este pentru alt nume: { $name }. Postal poate folosi acest nume și verifică certificatul ca de obicei.
+        [incoming] Certificatul serverului de primire (IMAP) este pentru alt nume: { $name }. Tegami poate folosi acest nume și verifică certificatul ca de obicei.
+       *[outgoing] Certificatul serverului de trimitere (SMTP) este pentru alt nume: { $name }. Tegami poate folosi acest nume și verifică certificatul ca de obicei.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

@@ -26,4 +26,4 @@ widgets-gallery-sample-lunch = Almoço na quinta?
 widgets-gallery-sample-photos = Fotos do fim de semana
 widgets-gallery-sample-notes = Notas desta manhã
 # What a widget says while Nimbra is closed.
-widgets-closed = Abra o Postal para ver os seus e-mails.
+widgets-closed = Abra o Tegami para ver os seus e-mails.

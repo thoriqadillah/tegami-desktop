@@ -943,7 +943,7 @@ impl Nimbra {
                                 })
                                 .is_err()
                         {
-                            eprintln!("postal: could not save the snoozed list");
+                            eprintln!("tegami: could not save the snoozed list");
                         }
                         woken
                     })

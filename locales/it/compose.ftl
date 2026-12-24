@@ -58,7 +58,7 @@ compose-status-sample = Modalità di esempio: non viene inviato nulla.
 compose-status-drop = Trascina qui i file per allegarli.
 compose-discard-draft = Elimina bozza
 compose-send-later = Invia più tardi
-compose-send-later-tip = Inviato da questo { -device } mentre Postal è aperto
+compose-send-later-tip = Inviato da questo { -device } mentre Tegami è aperto
 compose-send = Invia
 
 # Asked when a composer with something written is closed.

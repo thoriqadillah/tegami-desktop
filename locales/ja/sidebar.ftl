@@ -66,12 +66,12 @@ sidebar-demo-accounts = 仕事 · 3アカウント
 sidebar-update-restart = 再起動
 sidebar-update-install = アップデート
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Postal { $version }の準備ができました
-sidebar-update-available = Postal { $version }が利用可能です
+sidebar-update-ready = Tegami { $version }の準備ができました
+sidebar-update-available = Tegami { $version }が利用可能です
 sidebar-update-restart-detail = 再起動してアップデート
 sidebar-update-install-detail = アップデートをインストール
 # $version is the version just installed.
-sidebar-just-updated = Postal { $version }にアップデートしました
+sidebar-just-updated = Tegami { $version }にアップデートしました
 sidebar-read-changelog = 変更履歴を読む
 sidebar-open-release-notes = リリースノートを開く
 sidebar-dismiss = 閉じる

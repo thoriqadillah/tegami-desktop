@@ -16,7 +16,7 @@ else
   BIN="target/release/nimbra"
 fi
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
-# Apple takes numbers only: Postal's 0.1.85-p1 is 0.1.85 to show, and 0.1.85.1 to compare.
+# Apple takes numbers only: Tegami's 0.1.85-p1 is 0.1.85 to show, and 0.1.85.1 to compare.
 SHORT_VERSION="${VERSION%%-*}"
 case "$VERSION" in
   *-p*) BUNDLE_VERSION="$SHORT_VERSION.${VERSION##*-p}" ;;
@@ -123,8 +123,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Postal</string>
-  <key>CFBundleDisplayName</key><string>Postal</string>
+  <key>CFBundleName</key><string>Tegami</string>
+  <key>CFBundleDisplayName</key><string>Tegami</string>
   <!-- The languages Nimbra speaks (locales/), so macOS's own panels (open, save, the
        permission prompts) are in the user's language when it is one of them. -->
   <key>CFBundleDevelopmentRegion</key><string>en</string>
@@ -144,7 +144,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSHumanReadableCopyright</key><string>© 2026 Luan Gjokaj</string>
   <key>LSFileQuarantineEnabled</key><true/>
   <key>NSUserActivityTypes</key><array><string>INSendMessageIntent</string></array>
-  <key>NSContactsUsageDescription</key><string>Postal reads your contacts on this Mac to suggest addresses, find people in search and show their photos. Your contacts stay on this Mac and are never sent anywhere.</string>
+  <key>NSContactsUsageDescription</key><string>Tegami reads your contacts on this Mac to suggest addresses, find people in search and show their photos. Your contacts stay on this Mac and are never sent anywhere.</string>
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
@@ -153,7 +153,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
       <key>CFBundleTypeRole</key><string>Editor</string>
     </dict>
     <dict>
-      <key>CFBundleURLName</key><string>Postal Email Link</string>
+      <key>CFBundleURLName</key><string>Tegami Email Link</string>
       <key>CFBundleURLSchemes</key><array><string>nimbra</string></array>
       <key>CFBundleTypeRole</key><string>Viewer</string>
     </dict>

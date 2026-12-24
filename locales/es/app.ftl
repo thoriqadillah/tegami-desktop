@@ -8,20 +8,20 @@ app-settings-window = Ajustes
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Postal no pudo leer tu inicio de sesión desde { -secrets }. No se eliminó nada y tu sesión sigue abierta. Vuelve a intentarlo y permite el acceso si { $os ->
+app-keychain-refused = Tegami no pudo leer tu inicio de sesión desde { -secrets }. No se eliminó nada y tu sesión sigue abierta. Vuelve a intentarlo y permite el acceso si { $os ->
         [linux] tu escritorio
        *[other] { -os }
     } te lo pide.
 app-keychain-waiting = Puede que { $os ->
         [linux] tu escritorio
        *[other] { -os }
-    } te esté pidiendo la contraseña o un permiso, quizá detrás de otra ventana. Postal continuará en cuanto tenga una respuesta.
-app-store-unavailable = Postal no pudo abrir lo que guarda en este { -device }. No se eliminó nada. Permite el acceso { $os ->
+    } te esté pidiendo la contraseña o un permiso, quizá detrás de otra ventana. Tegami continuará en cuanto tenga una respuesta.
+app-store-unavailable = Tegami no pudo abrir lo que guarda en este { -device }. No se eliminó nada. Permite el acceso { $os ->
         [macos] al llavero
         [windows] al Administrador de credenciales
        *[linux] al anillo de claves
-    } y vuelve a abrir Postal.
-app-keyring-unavailable = Postal no puede guardar ni leer tu inicio de sesión: el anillo de claves no se inició. Instala o inicia uno que ofrezca Secret Service, como GNOME Keyring, KWallet o KeePassXC, y vuelve a intentarlo.
+    } y vuelve a abrir Tegami.
+app-keyring-unavailable = Tegami no puede guardar ni leer tu inicio de sesión: el anillo de claves no se inició. Instala o inicia uno que ofrezca Secret Service, como GNOME Keyring, KWallet o KeePassXC, y vuelve a intentarlo.
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = La lista cambió mientras tanto, así que no se hizo nada.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = El inicio de sesión de { $whose } caducó. Cambia a esa cuenta para volver a conectarla.
 app-another-sign-in-expired = El inicio de sesión de otra cuenta caducó. Cambia a esa cuenta para volver a conectarla.
-app-portable-unguarded = Postal no pudo hacer privadas sus carpetas en esta unidad. Otras personas que usan este PC pueden abrirlas y cambiarlas.
+app-portable-unguarded = Tegami no pudo hacer privadas sus carpetas en esta unidad. Otras personas que usan este PC pueden abrirlas y cambiarlas.
 app-microsoft-expired = Tu inicio de sesión de Microsoft caducó. Vuelve a iniciar sesión para continuar.
 app-password-refused = El servidor dejó de aceptar la contraseña de esta cuenta. Vuelve a iniciar sesión para continuar.
 app-token-refused = El servidor dejó de aceptar el token de API de esta cuenta. Vuelve a iniciar sesión para continuar.
@@ -78,7 +78,7 @@ app-delete-forever-body = Se eliminan del servidor para siempre. No se puede des
 app-delete-forever = Eliminar definitivamente
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = ¿Permitir a { $name }?
-app-allow-assistant-body = { $name } quiere usar las herramientas para asistentes de Postal. Solo puede acceder a las cuentas que actives en Ajustes › Asistentes MCP, y Postal te pregunta antes de enviar nada. El correo que lea va al proveedor de ese asistente.
+app-allow-assistant-body = { $name } quiere usar las herramientas para asistentes de Tegami. Solo puede acceder a las cuentas que actives en Ajustes › Asistentes MCP, y Tegami te pregunta antes de enviar nada. El correo que lea va al proveedor de ese asistente.
 app-allow-assistant = Permitir
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = ¿Enviar por { $name }?
@@ -95,7 +95,7 @@ app-assistant-send-files = Archivos
 app-assistant-sending = Enviando por { $name }…
 app-assistant-unsent = No enviado. El borrador sigue en Borradores.
 app-full-access-title = Un permiso más
-app-full-access-body = Eliminar definitivamente requiere el acceso completo al correo de Google, que Postal no pide hasta que hace falta. Google se abre en tu navegador para permitirlo; no se elimina nada hasta que lo hagas.
+app-full-access-body = Eliminar definitivamente requiere el acceso completo al correo de Google, que Tegami no pide hasta que hace falta. Google se abre en tu navegador para permitirlo; no se elimina nada hasta que lo hagas.
 app-full-access-continue = Continuar en el navegador
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -138,7 +138,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Volver a iniciar sesión
 app-status-sign-in = Iniciar sesión
-app-status-microsoft-ended = Microsoft cerró la sesión de esta cuenta. Postal abre Microsoft en tu navegador para volver a iniciar sesión.
+app-status-microsoft-ended = Microsoft cerró la sesión de esta cuenta. Tegami abre Microsoft en tu navegador para volver a iniciar sesión.
 app-status-waiting-microsoft = Esperando a Microsoft
 app-status-waiting-google = Esperando a Google
 app-status-finish-in-browser = Termina de iniciar sesión en tu navegador y luego vuelve aquí.
@@ -149,7 +149,7 @@ app-status-own-servers = El servidor de correo dejó de aceptar la contraseña d
 app-status-connect = Conecta tu bandeja de entrada
 app-status-first-gmail = Añade Gmail con una contraseña de aplicación de tu cuenta de Google, o cualquier otra dirección. Tu correo se queda en este { -device }, cifrado.
 app-status-add-gmail = Añadir Gmail
-app-status-google = Postal abre Google en tu navegador para iniciar sesión. Puede leer y archivar tu correo, y enviar lo que escribas. Para eliminar correo definitivamente, antes pide permiso a Google.
+app-status-google = Tegami abre Google en tu navegador para iniciar sesión. Puede leer y archivar tu correo, y enviar lo que escribas. Para eliminar correo definitivamente, antes pide permiso a Google.
 app-status-connect-gmail = Conectar Gmail
 app-status-failed = Algo salió mal
 app-status-try-again = Reintentar
@@ -160,7 +160,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Descargando tu bandeja de entrada
 app-status-few-seconds = Tarda unos segundos.
-app-welcome-private = Postal inicia sesión con tu proveedor. Tu correo se queda en este { -device }, cifrado.
+app-welcome-private = Tegami inicia sesión con tu proveedor. Tu correo se queda en este { -device }, cifrado.
 app-status-other-address = Usar otra dirección
 app-google-before = ¿Ya iniciaste sesión con Google antes?
 app-use-google-sign-in = Usar el inicio de sesión de Google
@@ -201,8 +201,8 @@ app-diagnostics-body =
 
 app-contacts-about = Sugiere direcciones, encuentra personas en la búsqueda y muestra sus fotos, a partir de los contactos de este Mac. No se envía nada a ningún sitio.
 app-contacts-restricted = Contactos de Apple no está disponible en este Mac.
-app-contacts-denied = Postal no tiene permiso para leer tus contactos. Puedes permitirlo en Ajustes del Sistema.
-app-contacts-not-asked = Postal necesita tu permiso para leer tus contactos.
+app-contacts-denied = Tegami no tiene permiso para leer tus contactos. Puedes permitirlo en Ajustes del Sistema.
+app-contacts-not-asked = Tegami necesita tu permiso para leer tus contactos.
 app-contacts-waiting = Esperando a que macOS te pida el acceso.
 app-contacts-not-read = No se pudieron leer tus contactos.
 app-contacts-reading = Leyendo tus contactos.
@@ -250,8 +250,8 @@ app-downloads = Descargas
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = El servidor de correo está tardando en responder: un buzón grande puede tardar unos minutos la primera vez. Postal sigue intentándolo por sí solo; no tienes que hacer nada.
-app-loading-rate-limited = El servicio de correo pidió a Postal que vaya más despacio un momento. Sigue intentándolo por sí solo; no tienes que hacer nada.
+app-loading-slow = El servidor de correo está tardando en responder: un buzón grande puede tardar unos minutos la primera vez. Tegami sigue intentándolo por sí solo; no tienes que hacer nada.
+app-loading-rate-limited = El servicio de correo pidió a Tegami que vaya más despacio un momento. Sigue intentándolo por sí solo; no tienes que hacer nada.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -262,7 +262,7 @@ app-cooldown-left = Reintentando en { $time }
 app-cooldown-now = Reintentando…
 # The notification when that starts.
 app-cooldown-title = Sincronización en pausa
-app-cooldown-body = { $account } alcanzó el límite de su servicio de correo. Postal lo reintenta por sí solo en { $time }.
+app-cooldown-body = { $account } alcanzó el límite de su servicio de correo. Tegami lo reintenta por sí solo en { $time }.
 
 ## For screen readers: the main window's panes.
 

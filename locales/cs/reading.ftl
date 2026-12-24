@@ -188,7 +188,7 @@ reading-show-images = Zobrazit obrázky
 reading-images-shown = Obrázky jsou v zobrazení čtečky zobrazené.
 reading-hide-images = Skrýt obrázky
 reading-images-always-from = Vždy od { $sender }
-reading-images-unverified = Postal nemohla ověřit tohoto odesílatele.
+reading-images-unverified = Tegami nemohla ověřit tohoto odesílatele.
 reading-images-failed = Tento e-mail neprošel kontrolou svého odesílatele, takže se jeho obrázky nenačtou automaticky.
 # An image that is not shown, with its description.
 reading-image-alt = Obrázek: { $alt }
@@ -215,7 +215,7 @@ reading-still-loading = Zpráva se ještě načítá. Zkus to za chvíli znovu.
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Vytištěno z Postalu { $date }
+reading-printed-on = Vytištěno z Tegami { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

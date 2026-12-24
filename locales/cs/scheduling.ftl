@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = Zítra ráno
 scheduling-monday-morning = V pondělí ráno
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Naplánováno na { $when }. Nech Postal otevřenou, aby se zpráva odeslala.
+scheduling-notice = Naplánováno na { $when }. Nech Tegami otevřenou, aby se zpráva odeslala.
 scheduling-sample-mode = Ukázkový režim: nic se nenaplánuje.
 scheduling-sample-mode-send = Ukázkový režim: nic se neodešle.
 # { $subject } is the message's subject, shortened.

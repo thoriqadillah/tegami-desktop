@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = No tienes conexión. Postal se pondrá al día cuando vuelva la conexión.
+errors-offline = No tienes conexión. Tegami se pondrá al día cuando vuelva la conexión.
 errors-signed-out = Tu inicio de sesión caducó
 errors-rate-limited = Gmail está ocupado ahora mismo (demasiadas solicitudes). Vuelve a intentarlo en un minuto.
 errors-busy = El servidor de correo está ocupado. Vuelve a intentarlo en un momento.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Ese buzón compartido ya está.
 errors-shared-mailbox-not-microsoft = Solo una cuenta de Microsoft puede abrir un buzón compartido de esta forma.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Una cuenta puede abrir como máximo { $most } buzones compartidos.
-errors-shared-mailbox-no-id = Postal no ha podido añadirlo. Inténtalo de nuevo.
+errors-shared-mailbox-no-id = Tegami no ha podido añadirlo. Inténtalo de nuevo.
 errors-may-have-arrived = No llegó la respuesta de Gmail. Revisa tu conexión.
 errors-draft-gone = Ese borrador ya no está en Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is

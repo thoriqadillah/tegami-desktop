@@ -8,20 +8,20 @@ app-settings-window = Asetukset
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Postal ei voinut lukea kirjautumistasi { -secrets }. Mitään ei poistettu, ja olet yhä kirjautuneena. Yritä uudelleen ja salli pääsy, jos { $os ->
+app-keychain-refused = Tegami ei voinut lukea kirjautumistasi { -secrets }. Mitään ei poistettu, ja olet yhä kirjautuneena. Yritä uudelleen ja salli pääsy, jos { $os ->
         [linux] työpöytäsi
        *[other] { -os }
     } kysyy.
 app-keychain-waiting = { $os ->
         [linux] Työpöytäsi
        *[other] { -os }
-    } saattaa kysyä salasanaasi tai lupaa, ehkä toisen ikkunan takana. Postal jatkaa heti, kun se saa vastauksen.
-app-store-unavailable = Postal ei voinut avata tietoja, joita se säilyttää tässä { -device }. Mitään ei poistettu. Salli pääsy { $os ->
+    } saattaa kysyä salasanaasi tai lupaa, ehkä toisen ikkunan takana. Tegami jatkaa heti, kun se saa vastauksen.
+app-store-unavailable = Tegami ei voinut avata tietoja, joita se säilyttää tässä { -device }. Mitään ei poistettu. Salli pääsy { $os ->
         [macos] Avainnippuun
         [windows] Tunnistetietojen hallintaan
        *[linux] avainnippuun
-    } ja avaa Postal uudelleen.
-app-keyring-unavailable = Postal ei voi tallentaa eikä lukea kirjautumistasi: avainnippu ei käynnistynyt. Asenna tai käynnistä sellainen, joka tarjoaa Secret Servicen, kuten GNOME Keyring, KWallet tai KeePassXC, ja yritä uudelleen.
+    } ja avaa Tegami uudelleen.
+app-keyring-unavailable = Tegami ei voi tallentaa eikä lukea kirjautumistasi: avainnippu ei käynnistynyt. Asenna tai käynnistä sellainen, joka tarjoaa Secret Servicen, kuten GNOME Keyring, KWallet tai KeePassXC, ja yritä uudelleen.
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = Lista muuttui sillä välin, joten mitään ei tehty.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Tilin { $whose } kirjautuminen vanheni. Vaihda siihen, niin voit yhdistää uudelleen.
 app-another-sign-in-expired = Toisen tilin kirjautuminen vanheni. Vaihda siihen, niin voit yhdistää uudelleen.
-app-portable-unguarded = Postal ei voinut rajata tämän aseman kansioitaan vain sinun käyttöösi. Muut tämän tietokoneen käyttäjät voivat avata ja muuttaa niitä.
+app-portable-unguarded = Tegami ei voinut rajata tämän aseman kansioitaan vain sinun käyttöösi. Muut tämän tietokoneen käyttäjät voivat avata ja muuttaa niitä.
 app-microsoft-expired = Microsoft-kirjautumisesi vanheni. Kirjaudu uudelleen jatkaaksesi.
 app-password-refused = Palvelin ei enää hyväksy tämän tilin salasanaa. Kirjaudu uudelleen jatkaaksesi.
 app-token-refused = Palvelin ei enää hyväksy tämän tilin API-tunnusta. Kirjaudu uudelleen jatkaaksesi.
@@ -78,7 +78,7 @@ app-delete-forever-body = Ne poistetaan palvelimelta lopullisesti. Tätä ei voi
 app-delete-forever = Poista pysyvästi
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Sallitaanko { $name }?
-app-allow-assistant-body = { $name } haluaa käyttää Postalin avustajatyökaluja. Se pääsee vain tileille, jotka otat käyttöön kohdassa Asetukset › Avustajat MCP, ja Postal kysyy sinulta ennen kuin mitään lähetetään. Sen lukemat viestit menevät avustajan palveluntarjoajalle.
+app-allow-assistant-body = { $name } haluaa käyttää Tegamin avustajatyökaluja. Se pääsee vain tileille, jotka otat käyttöön kohdassa Asetukset › Avustajat MCP, ja Tegami kysyy sinulta ennen kuin mitään lähetetään. Sen lukemat viestit menevät avustajan palveluntarjoajalle.
 app-allow-assistant = Salli
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Lähetetäänkö { $name } -avustajan viesti?
@@ -95,7 +95,7 @@ app-assistant-send-files = Tiedostot
 app-assistant-sending = Lähetetään { $name } -avustajan viestiä…
 app-assistant-unsent = Ei lähetetty. Luonnos on yhä Luonnoksissa.
 app-full-access-title = Vielä yksi lupa
-app-full-access-body = Pysyvä poistaminen vaatii Googlen täyden pääsyn sähköpostiin, jota Postal ei pyydä ennen kuin sitä tarvitaan. Google avautuu selaimessa luvan antamista varten. Mitään ei poisteta ennen kuin annat sen.
+app-full-access-body = Pysyvä poistaminen vaatii Googlen täyden pääsyn sähköpostiin, jota Tegami ei pyydä ennen kuin sitä tarvitaan. Google avautuu selaimessa luvan antamista varten. Mitään ei poisteta ennen kuin annat sen.
 app-full-access-continue = Jatka selaimessa
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -138,7 +138,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Kirjaudu uudelleen
 app-status-sign-in = Kirjaudu sisään
-app-status-microsoft-ended = Microsoft päätti tämän tilin kirjautumisen. Postal avaa Microsoftin selaimessa, jotta voit kirjautua uudelleen.
+app-status-microsoft-ended = Microsoft päätti tämän tilin kirjautumisen. Tegami avaa Microsoftin selaimessa, jotta voit kirjautua uudelleen.
 app-status-waiting-microsoft = Odotetaan Microsoftia
 app-status-waiting-google = Odotetaan Googlea
 app-status-finish-in-browser = Viimeistele kirjautuminen selaimessa ja palaa sitten tänne.
@@ -149,7 +149,7 @@ app-status-own-servers = Sähköpostipalvelin ei enää hyväksy tämän tilin s
 app-status-connect = Yhdistä postilaatikkosi
 app-status-first-gmail = Lisää Gmail Google-tilisi sovellussalasanalla tai mikä tahansa muu osoite. Sähköpostisi pysyy salattuna tässä { -device }.
 app-status-add-gmail = Lisää Gmail
-app-status-google = Postal avaa Googlen selaimessa kirjautumista varten. Se voi lukea ja arkistoida viestejäsi ja lähettää kirjoittamasi viestit. Ennen kuin viestejä poistetaan pysyvästi, Googlelta pyydetään lupaasi.
+app-status-google = Tegami avaa Googlen selaimessa kirjautumista varten. Se voi lukea ja arkistoida viestejäsi ja lähettää kirjoittamasi viestit. Ennen kuin viestejä poistetaan pysyvästi, Googlelta pyydetään lupaasi.
 app-status-connect-gmail = Yhdistä Gmail
 app-status-failed = Jokin meni vikaan
 app-status-try-again = Yritä uudelleen
@@ -160,7 +160,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Haetaan saapuneita viestejä
 app-status-few-seconds = Tämä kestää muutaman sekunnin.
-app-welcome-private = Postal kirjautuu palveluntarjoajasi kautta. Sähköpostisi pysyy salattuna tässä { -device }.
+app-welcome-private = Tegami kirjautuu palveluntarjoajasi kautta. Sähköpostisi pysyy salattuna tässä { -device }.
 app-status-other-address = Käytä toista osoitetta
 app-google-before = Kirjauduitko aiemmin Googlella?
 app-use-google-sign-in = Käytä Google-kirjautumista
@@ -201,8 +201,8 @@ app-diagnostics-body =
 
 app-contacts-about = Ehdottaa osoitteita, löytää henkilöitä haussa ja näyttää heidän kuvansa tämän Macin yhteystiedoista. Mitään ei lähetetä minnekään.
 app-contacts-restricted = Applen Yhteystiedot ei ole käytettävissä tässä Macissa.
-app-contacts-denied = Postalilla ei ole lupaa lukea yhteystietojasi. Voit sallia sen Järjestelmäasetuksissa.
-app-contacts-not-asked = Postal tarvitsee luvan lukea yhteystietojasi.
+app-contacts-denied = Tegamilla ei ole lupaa lukea yhteystietojasi. Voit sallia sen Järjestelmäasetuksissa.
+app-contacts-not-asked = Tegami tarvitsee luvan lukea yhteystietojasi.
 app-contacts-waiting = Odotetaan, että macOS kysyy sinulta lupaa.
 app-contacts-not-read = Yhteystietojasi ei voitu lukea.
 app-contacts-reading = Luetaan yhteystietojasi.
@@ -250,8 +250,8 @@ app-downloads = Lataukset
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Sähköpostipalvelimen vastaus kestää: suuren postilaatikon lataus voi viedä ensimmäisellä kerralla muutaman minuutin. Postal yrittää itse uudelleen, sinun ei tarvitse tehdä mitään.
-app-loading-rate-limited = Sähköpostipalvelu pyysi Postalia hidastamaan hetkeksi. Se yrittää itse uudelleen, sinun ei tarvitse tehdä mitään.
+app-loading-slow = Sähköpostipalvelimen vastaus kestää: suuren postilaatikon lataus voi viedä ensimmäisellä kerralla muutaman minuutin. Tegami yrittää itse uudelleen, sinun ei tarvitse tehdä mitään.
+app-loading-rate-limited = Sähköpostipalvelu pyysi Tegamia hidastamaan hetkeksi. Se yrittää itse uudelleen, sinun ei tarvitse tehdä mitään.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -262,7 +262,7 @@ app-cooldown-left = Yritetään uudelleen { $time } kuluttua
 app-cooldown-now = Yritetään uudelleen…
 # The notification when that starts.
 app-cooldown-title = Synkronointi keskeytetty
-app-cooldown-body = { $account } saavutti sähköpostipalvelunsa rajan. Postal yrittää itse uudelleen { $time } kuluttua.
+app-cooldown-body = { $account } saavutti sähköpostipalvelunsa rajan. Tegami yrittää itse uudelleen { $time } kuluttua.
 
 ## For screen readers: the main window's panes.
 

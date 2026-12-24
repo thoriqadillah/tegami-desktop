@@ -1,4 +1,4 @@
-# Postal's release: push a tag like v0.1.0 (or run it by hand) and it builds Linux, macOS
+# Tegami's release: push a tag like v0.1.0 (or run it by hand) and it builds Linux, macOS
 # and Windows on GitHub's own runners, free for a public repository, then attaches them to
 # a GitHub release on this repository.
 #
@@ -7,12 +7,12 @@
 #   to open it anyway.
 # - No update feed (NIMBRA_UPDATE_FEED unset): macOS and Windows never update themselves,
 #   and never to upstream Nimbra. Linux installed by install.sh updates from this
-#   repository's releases (src/update_linux.rs, `postal`).
+#   repository's releases (src/update_linux.rs, `tegami`).
 # - No built-in Google/Microsoft sign-in clients unless the repository has the secrets
-#   POSTAL_GOOGLE_CLIENT_ID / POSTAL_GOOGLE_CLIENT_SECRET / POSTAL_MICROSOFT_CLIENT_ID.
+#   TEGAMI_GOOGLE_CLIENT_ID / TEGAMI_GOOGLE_CLIENT_SECRET / TEGAMI_MICROSOFT_CLIENT_ID.
 #   Without them, Gmail works over IMAP with an app password.
 # - Linux ships the tarball only: the .deb and .rpm would add upstream Nimbra's package
-#   repository, and the system would then "update" Postal to Nimbra.
+#   repository, and the system would then "update" Tegami to Nimbra.
 name: Release
 
 on:
@@ -28,9 +28,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NIMBRA_BUILTIN_GOOGLE_CLIENT_ID: ${{ secrets.POSTAL_GOOGLE_CLIENT_ID }}
-  NIMBRA_BUILTIN_GOOGLE_CLIENT_SECRET: ${{ secrets.POSTAL_GOOGLE_CLIENT_SECRET }}
-  NIMBRA_BUILTIN_MICROSOFT_CLIENT_ID: ${{ secrets.POSTAL_MICROSOFT_CLIENT_ID }}
+  NIMBRA_BUILTIN_GOOGLE_CLIENT_ID: ${{ secrets.TEGAMI_GOOGLE_CLIENT_ID }}
+  NIMBRA_BUILTIN_GOOGLE_CLIENT_SECRET: ${{ secrets.TEGAMI_GOOGLE_CLIENT_SECRET }}
+  NIMBRA_BUILTIN_MICROSOFT_CLIENT_ID: ${{ secrets.TEGAMI_MICROSOFT_CLIENT_ID }}
 
 jobs:
   linux:
@@ -82,7 +82,7 @@ jobs:
       - name: Name it
         run: |
           mkdir out
-          cp dist/nimbra-*-linux-x86_64.tar.gz "out/Postal-${GITHUB_REF_NAME}-linux-x86_64.tar.gz"
+          cp dist/nimbra-*-linux-x86_64.tar.gz "out/Tegami-${GITHUB_REF_NAME}-linux-x86_64.tar.gz"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux
@@ -114,8 +114,8 @@ jobs:
           for pair in "target/bundle:arm64" "target/bundle-x86_64-apple-darwin:intel"; do
             dir="${pair%%:*}"; arch="${pair##*:}"
             codesign --force --deep --sign - "$dir/Nimbra.app"
-            mv "$dir/Nimbra.app" "$dir/Postal.app"
-            ditto -c -k --keepParent "$dir/Postal.app" "out/Postal-${GITHUB_REF_NAME}-macos-$arch.zip"
+            mv "$dir/Nimbra.app" "$dir/Tegami.app"
+            ditto -c -k --keepParent "$dir/Tegami.app" "out/Tegami-${GITHUB_REF_NAME}-macos-$arch.zip"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -171,7 +171,7 @@ jobs:
           & $iscc "/DAppVersion=$version" "/DNumericVersion=$numeric" "/DSourceDir=$PWD\target\installer-input" windows\installer.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
           New-Item -ItemType Directory -Force out | Out-Null
-          Copy-Item (Get-ChildItem target\installer\Nimbra-Setup-*.exe | Select-Object -First 1).FullName "out\Postal-$env:GITHUB_REF_NAME-windows-setup.exe"
+          Copy-Item (Get-ChildItem target\installer\Nimbra-Setup-*.exe | Select-Object -First 1).FullName "out\Tegami-$env:GITHUB_REF_NAME-windows-setup.exe"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows
@@ -201,18 +201,18 @@ jobs:
         run: |
           set -euo pipefail
           cat > notes.md <<'EOF'
-          Personal builds of Postal, unsigned. Linux updates itself from these releases; macOS and
+          Personal builds of Tegami, unsigned. Linux updates itself from these releases; macOS and
           Windows say when there's a new one, and Update opens this page.
 
-          **macOS:** unzip, move Postal to Applications. The first time, macOS says it can't
+          **macOS:** unzip, move Tegami to Applications. The first time, macOS says it can't
           check the app: open System Settings › Privacy & Security and click **Open Anyway**
-          (or run `xattr -dr com.apple.quarantine /Applications/Postal.app`).
+          (or run `xattr -dr com.apple.quarantine /Applications/Tegami.app`).
           Apple silicon: `-macos-arm64.zip`. Intel: `-macos-intel.zip`.
 
           **Windows:** run the setup. If SmartScreen says "Windows protected your PC", click
           **More info** › **Run anyway**.
 
-          **Linux:** `curl -fsSL https://raw.githubusercontent.com/thoriqadillah/postal-desktop/main/install.sh | bash`
+          **Linux:** `curl -fsSL https://raw.githubusercontent.com/thoriqadillah/tegami-desktop/main/install.sh | bash`
           (into ~/.local, no root). After that, the app's Update installs new versions.
           Or unpack the tarball and run its `./install.sh`.
           EOF
@@ -225,5 +225,5 @@ jobs:
             gh release upload "$TAG" files/* -R "$GITHUB_REPOSITORY" --clobber
           else
             (cd files && sha256sum * > SHA256SUMS.txt)
-            gh release create "$TAG" files/* -R "$GITHUB_REPOSITORY" --title "Postal $TAG" --notes-file notes.md
+            gh release create "$TAG" files/* -R "$GITHUB_REPOSITORY" --title "Tegami $TAG" --notes-file notes.md
           fi

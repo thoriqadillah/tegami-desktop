@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Надсилання…
-sending-recovery-incomplete = Postal не вдалося перевірити всі листи, що чекають. Перш ніж надсилати знову, перегляньте Надіслані та Чернетки.
+sending-recovery-incomplete = Tegami не вдалося перевірити всі листи, що чекають. Перш ніж надсилати знову, перегляньте Надіслані та Чернетки.
 sending-sent = Лист надіслано.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Надіслано «{ $subject }», що чекав у черзі.
@@ -67,5 +67,5 @@ sending-why-lost = { $why } Його не вдалося ніде зберегт
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Лист
 sending-quoted-subject = «{ $subject }»
-sending-quit-writing = { $what } не було дописано, коли Postal закрилася.
-sending-quit-unscheduled = { $what } не було заплановано до закриття Postal.
+sending-quit-writing = { $what } не було дописано, коли Tegami закрилася.
+sending-quit-unscheduled = { $what } не було заплановано до закриття Tegami.
