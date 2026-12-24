@@ -16,10 +16,10 @@ else
   BIN="target/release/nimbra"
 fi
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
-# Apple takes numbers only: Tegami's 0.1.85-p1 is 0.1.85 to show, and 0.1.85.1 to compare.
+# Apple takes numbers only: Tegami's 0.1.85-tegami-1 is 0.1.85 to show, and 0.1.85.1 to compare.
 SHORT_VERSION="${VERSION%%-*}"
 case "$VERSION" in
-  *-p*) BUNDLE_VERSION="$SHORT_VERSION.${VERSION##*-p}" ;;
+  *-tegami-*) BUNDLE_VERSION="$SHORT_VERSION.${VERSION##*-tegami-}" ;;
   *) BUNDLE_VERSION="$SHORT_VERSION" ;;
 esac
 

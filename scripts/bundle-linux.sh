@@ -192,7 +192,7 @@ tar -C "$scratch" --owner=0 --group=0 --numeric-owner -czf "$tarball" "$name"
 echo "$tarball"
 
 # Tegami ships the tarball only: the .deb and .rpm add Nimbra's package source, and rpm
-# refuses a version with a dash (0.1.85-p1).
+# refuses a version with a dash (0.1.85-tegami-1).
 [ -n "${NIMBRA_TARBALL_ONLY:-}" ] && exit 0
 
 # The .deb.

@@ -331,10 +331,10 @@ fn signed(app: &Path) -> Result<()> {
 /// Whether `a` is a newer `x.y.z` than `b`.
 pub fn newer(a: &str, b: &str) -> bool {
     // Tegami follows upstream's version and counts its own releases on top of it:
-    // 0.1.85 < 0.1.85-p1 < 0.1.85-p2 < 0.1.86.
+    // 0.1.85 < 0.1.85-tegami-1 < 0.1.85-tegami-2 < 0.1.86.
     let parse = |v: &str| -> Option<(u64, u64, u64, u64)> {
         let (base, tegami) = match v.trim().split_once('-') {
-            Some((base, suffix)) => (base, suffix.strip_prefix('p')?.parse::<u64>().ok()?),
+            Some((base, suffix)) => (base, suffix.strip_prefix("tegami-")?.parse::<u64>().ok()?),
             None => (v.trim(), 0),
         };
         let mut parts = base.split('.').map(|p| p.parse::<u64>().ok());
@@ -951,10 +951,12 @@ mod tests {
         assert!(!newer("0.1", "0.0.1"));
         assert!(!newer("x.y.z", "0.0.1"));
         // Tegami's own releases on upstream's version.
-        assert!(newer("0.1.85-p1", "0.1.85"));
-        assert!(newer("0.1.85-p2", "0.1.85-p1"));
-        assert!(newer("0.1.86", "0.1.85-p9"));
-        assert!(!newer("0.1.85", "0.1.85-p1"));
+        assert!(newer("0.1.85-tegami-1", "0.1.85"));
+        assert!(newer("0.1.85-tegami-2", "0.1.85-tegami-1"));
+        assert!(newer("0.1.85-tegami-10", "0.1.85-tegami-9"));
+        assert!(newer("0.1.86", "0.1.85-tegami-9"));
+        assert!(!newer("0.1.85", "0.1.85-tegami-1"));
+        assert!(!newer("0.1.85-p1", "0.1.84"));
         assert!(!newer("0.1.85-beta", "0.1.84"));
         assert!(!newer("0.1.85.1", "0.1.84"));
     }

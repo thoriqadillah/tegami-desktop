@@ -166,8 +166,8 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
           $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
-          # 0.1.85-p1 → 0.1.85.1 for Windows' numbers-only file version.
-          $numeric = $version -replace '-p(\d+)$', '.$1'
+          # 0.1.85-tegami-1 → 0.1.85.1 for Windows' numbers-only file version.
+          $numeric = $version -replace '-tegami-(\d+)$', '.$1'
           & $iscc "/DAppVersion=$version" "/DNumericVersion=$numeric" "/DSourceDir=$PWD\target\installer-input" windows\installer.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
           New-Item -ItemType Directory -Force out | Out-Null

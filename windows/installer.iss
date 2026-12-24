@@ -10,7 +10,7 @@
 #ifndef AppVersion
   #error Pass the version: /DAppVersion=x.y.z
 #endif
-; Windows' file version takes numbers only: Tegami's 0.1.85-p1 is passed as 0.1.85.1.
+; Windows' file version takes numbers only: Tegami's 0.1.85-tegami-1 is passed as 0.1.85.1.
 #ifndef NumericVersion
   #define NumericVersion AppVersion
 #endif
