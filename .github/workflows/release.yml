@@ -78,6 +78,7 @@ jobs:
         run: scripts/bundle-linux.sh
         env:
           NIMBRA_BINARY: target/release/nimbra
+          NIMBRA_TARBALL_ONLY: "1"
       - name: Name it
         run: |
           mkdir out

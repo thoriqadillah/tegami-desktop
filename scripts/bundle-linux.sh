@@ -191,6 +191,10 @@ tarball="$DIST/$name.tar.gz"
 tar -C "$scratch" --owner=0 --group=0 --numeric-owner -czf "$tarball" "$name"
 echo "$tarball"
 
+# Postal ships the tarball only: the .deb and .rpm add Nimbra's package source, and rpm
+# refuses a version with a dash (0.1.85-p1).
+[ -n "${NIMBRA_TARBALL_ONLY:-}" ] && exit 0
+
 # The .deb.
 pack_deb() {
 debarch="$(dpkg --print-architecture)"
