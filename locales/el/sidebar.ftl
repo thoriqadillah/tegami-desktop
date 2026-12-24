@@ -70,12 +70,12 @@ sidebar-demo-accounts = Εργασία · 3 λογαριασμοί
 sidebar-update-restart = Επανεκκίνηση
 sidebar-update-install = Ενημέρωση
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Το Nimbra { $version } είναι έτοιμο
-sidebar-update-available = Το Nimbra { $version } είναι διαθέσιμο
-sidebar-update-restart-detail = Επανεκκινήστε το Nimbra για ενημέρωση
+sidebar-update-ready = Το Postal { $version } είναι έτοιμο
+sidebar-update-available = Το Postal { $version } είναι διαθέσιμο
+sidebar-update-restart-detail = Επανεκκινήστε το Postal για ενημέρωση
 sidebar-update-install-detail = Εγκατάσταση της ενημέρωσης
 # $version is the version just installed.
-sidebar-just-updated = Το Nimbra ενημερώθηκε στην έκδοση { $version }
+sidebar-just-updated = Το Postal ενημερώθηκε στην έκδοση { $version }
 sidebar-read-changelog = Διαβάστε το αρχείο αλλαγών
 sidebar-open-release-notes = Άνοιγμα των σημειώσεων έκδοσης
 sidebar-dismiss = Παράβλεψη

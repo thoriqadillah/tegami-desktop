@@ -58,7 +58,7 @@ compose-status-sample = 範例模式：不會寄出任何郵件。
 compose-status-drop = 將檔案拖放到此處以附加。
 compose-discard-draft = 捨棄草稿
 compose-send-later = 稍後寄出
-compose-send-later-tip = 在 Nimbra 執行時從這部{ -device }寄出
+compose-send-later-tip = 在 Postal 執行時從這部{ -device }寄出
 compose-send = 寄出
 
 # Asked when a composer with something written is closed.

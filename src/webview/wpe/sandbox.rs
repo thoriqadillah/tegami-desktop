@@ -28,7 +28,7 @@ pub fn check() -> Result<(), String> {
         .is_some_and(|value| !value.is_empty() && value != "0");
     if unsandboxed {
         eprintln!(
-            "nimbra: WebKit's sandbox was turned off (WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS)"
+            "postal: WebKit's sandbox was turned off (WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS)"
         );
     }
     decide(unsandboxed, |path| Path::new(path).exists(), try_bwrap)

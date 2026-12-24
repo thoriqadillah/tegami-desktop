@@ -52,7 +52,6 @@ list-pull-done = Valmis
 list-filter-all = Kaikki
 # Filter: unread threads only.
 list-filter-unread = Lukemattomat
-list-filter-needs-reply = Vastattavat
 list-compose = Kirjoita
 list-new-message = Uusi viesti
 

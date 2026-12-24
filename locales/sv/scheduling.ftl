@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = I morgon bitti
 scheduling-monday-morning = Måndag morgon
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Schemalagt till { $when }. Låt Nimbra vara öppet för att skicka det.
+scheduling-notice = Schemalagt till { $when }. Låt Postal vara öppet för att skicka det.
 scheduling-sample-mode = Exempelläge: inget schemaläggs.
 scheduling-sample-mode-send = Exempelläge: inget skickas.
 # { $subject } is the message's subject, shortened.

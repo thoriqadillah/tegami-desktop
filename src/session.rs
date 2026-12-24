@@ -30,7 +30,7 @@ pub fn note(cx: &gpui::App) {
     let name = cx.compositor_name();
     WAYLAND.store(name == "Wayland", Ordering::Relaxed);
     if cfg!(target_os = "linux") {
-        eprintln!("nimbra: windows on {name}");
+        eprintln!("postal: windows on {name}");
     }
 }
 

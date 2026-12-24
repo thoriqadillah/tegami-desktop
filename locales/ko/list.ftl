@@ -50,7 +50,6 @@ list-pull-done = 완료
 list-filter-all = 전체
 # Filter: unread threads only.
 list-filter-unread = 읽지 않음
-list-filter-needs-reply = 답장 필요
 list-compose = 작성
 list-new-message = 새로운 메시지
 

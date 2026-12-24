@@ -32,11 +32,11 @@ pub fn for_webkit() -> Option<Device> {
     let device = choose(Path::new("/sys"), device_id.as_deref(), compositor);
     match &device {
         Some(device) => eprintln!(
-            "nimbra: emails drawn on {}, the GPU the windows are",
+            "postal: emails drawn on {}, the GPU the windows are",
             device.render.display()
         ),
         None if render_nodes(Path::new("/sys")).len() > 1 => {
-            eprintln!("nimbra: emails drawn on the system's default GPU (the windows' one unknown)")
+            eprintln!("postal: emails drawn on the system's default GPU (the windows' one unknown)")
         }
         None => {}
     }

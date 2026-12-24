@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Skickar…
-sending-recovery-incomplete = Nimbra kunde inte kontrollera alla väntande meddelanden. Titta i Skickat och Utkast innan du skickar igen.
+sending-recovery-incomplete = Postal kunde inte kontrollera alla väntande meddelanden. Titta i Skickat och Utkast innan du skickar igen.
 sending-sent = Meddelandet har skickats.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Skickade ”{ $subject }”, som väntade.
-sending-copy-later = Nimbra sparar en kopia och lägger den i Skickat när servern tillåter det.
-sending-copy-unconfirmed = Nimbra kunde inte kontrollera att Skickat har en kopia.
-sending-copy-no-sent = Det här kontot har ingen Skickat-mapp, så Nimbra sparar en kopia. Välj en i Inställningar › Konton så lägger Nimbra den där.
+sending-copy-later = Postal sparar en kopia och lägger den i Skickat när servern tillåter det.
+sending-copy-unconfirmed = Postal kunde inte kontrollera att Skickat har en kopia.
+sending-copy-no-sent = Det här kontot har ingen Skickat-mapp, så Postal sparar en kopia. Välj en i Inställningar › Konton så lägger Postal den där.
 sending-choose-sent = Välj Skickat-mapp
 
 # Send, while the From address is changing and the files are still being moved.
@@ -62,5 +62,5 @@ sending-why-lost = { $why } Det kunde inte sparas någonstans, så det går för
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Ett meddelande
 sending-quoted-subject = ”{ $subject }”
-sending-quit-writing = { $what } höll på att skrivas när Nimbra avslutades.
-sending-quit-unscheduled = { $what } hann inte schemaläggas innan Nimbra avslutades.
+sending-quit-writing = { $what } höll på att skrivas när Postal avslutades.
+sending-quit-unscheduled = { $what } hann inte schemaläggas innan Postal avslutades.

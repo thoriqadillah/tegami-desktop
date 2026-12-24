@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Jsi offline. Nimbra vše dožene, až bude připojení zpět.
+errors-offline = Jsi offline. Postal vše dožene, až bude připojení zpět.
 errors-signed-out = Tvé přihlášení vypršelo
 errors-rate-limited = Gmail je teď zaneprázdněný (příliš mnoho požadavků). Zkus to znovu za minutu.
 errors-busy = Poštovní server je teď zaneprázdněný. Zkus to znovu za chvíli.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Tato sdílená schránka už tu je.
 errors-shared-mailbox-not-microsoft = Sdílenou schránku takto může otevřít jen účet Microsoft.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Účet může otevřít nejvýše { $most } sdílených schránek.
-errors-shared-mailbox-no-id = Nimbra ji nemohla přidat. Zkus to znovu.
+errors-shared-mailbox-no-id = Postal ji nemohla přidat. Zkus to znovu.
 errors-may-have-arrived = Odpověď od Gmailu nedorazila. Zkontroluj připojení.
 errors-draft-gone = Tento koncept už v Gmailu není.
 # A password was refused where the provider takes only an app password. { $provider } is

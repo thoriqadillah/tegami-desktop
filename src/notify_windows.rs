@@ -94,7 +94,7 @@ pub fn show_while_active() {
         if let Err(error) =
             unsafe { SetCurrentProcessExplicitAppUserModelID(&HSTRING::from(APP_ID)) }
         {
-            eprintln!("nimbra: app id not set ({error})");
+            eprintln!("postal: app id not set ({error})");
         }
         register();
         listen();
@@ -115,7 +115,7 @@ pub fn request_permission() {}
 pub fn read_settings(log: bool) {
     let allowed = notifier().as_ref().and_then(permission);
     if log {
-        eprintln!("nimbra: notifications allowed={allowed:?}");
+        eprintln!("postal: notifications allowed={allowed:?}");
     }
 }
 
@@ -123,7 +123,7 @@ fn permission(notifier: &ToastNotifier) -> Option<bool> {
     let allowed = allowed(notifier.Setting())
         .map_err(|error| {
             eprintln!(
-                "nimbra: cannot check notification permission ({:?})",
+                "postal: cannot check notification permission ({:?})",
                 error.code()
             );
         })
@@ -208,7 +208,7 @@ pub fn show_from(id: &str, title: &str, body: &str, sound: bool, sender: Option<
             }
         }
         // Never the content: only that it failed.
-        Err(error) => eprintln!("nimbra: notification not shown ({error})"),
+        Err(error) => eprintln!("postal: notification not shown ({error})"),
     }
 }
 
@@ -232,7 +232,7 @@ fn notifier() -> Option<ToastNotifier> {
         return None;
     }
     ToastNotificationManager::CreateToastNotifierWithId(&HSTRING::from(APP_ID))
-        .map_err(|error| eprintln!("nimbra: cannot create toast notifier ({:?})", error.code()))
+        .map_err(|error| eprintln!("postal: cannot create toast notifier ({:?})", error.code()))
         .ok()
 }
 
@@ -433,7 +433,7 @@ pub fn brings_forward(link: &str) -> bool {
 pub fn bring_forward() {
     // SAFETY: plain Win32 calls on a window handle Windows just gave.
     unsafe {
-        let Ok(window) = FindWindowW(w!("Zed::Window"), w!("Nimbra")) else {
+        let Ok(window) = FindWindowW(w!("Zed::Window"), w!("Postal")) else {
             return;
         };
         if !IsWindowVisible(window).as_bool() {
@@ -590,7 +590,7 @@ fn register() {
     };
     let exe = exe.to_string_lossy();
     let app = format!("Software\\Classes\\AppUserModelId\\{APP_ID}");
-    set(&app, "DisplayName", "Nimbra");
+    set(&app, "DisplayName", "Postal");
     if let Some(icon) = icon_file() {
         set(&app, "IconUri", &icon.to_string_lossy());
     }
@@ -603,7 +603,7 @@ fn register() {
         &format!("\"{exe}\""),
     );
     let scheme = format!("Software\\Classes\\{SCHEME}");
-    set(&scheme, "", "URL:Nimbra");
+    set(&scheme, "", "URL:Postal");
     set(&scheme, "URL Protocol", "");
     set(
         &format!("{scheme}\\DefaultIcon"),
@@ -664,7 +664,7 @@ fn set(key: &str, name: &str, value: &str) {
         )
     };
     if written.is_err() {
-        eprintln!("nimbra: could not register notifications ({})", written.0);
+        eprintln!("postal: could not register notifications ({})", written.0);
     }
 }
 
@@ -765,7 +765,7 @@ mod activator {
                             ACTIVATOR_READY.store(true, Ordering::Release);
                         }
                     }
-                    Err(error) => eprintln!("nimbra: toast clicks open links ({error})"),
+                    Err(error) => eprintln!("postal: toast clicks open links ({error})"),
                 }
             }
             // The apartment lasts while a thread is in it.

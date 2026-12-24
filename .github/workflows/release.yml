@@ -1,0 +1,215 @@
+# Postal's release: push a tag like v0.1.0 (or run it by hand) and it builds Linux, macOS
+# and Windows on GitHub's own runners, free for a public repository, then attaches them to
+# a GitHub release on this repository.
+#
+# Personal builds for me and friends:
+# - Unsigned. macOS and Windows warn once on the first open; the release notes say how
+#   to open it anyway.
+# - No update feed (NIMBRA_UPDATE_FEED unset): macOS and Windows never update themselves,
+#   and never to upstream Nimbra. Linux installed by install.sh updates from this
+#   repository's releases (src/update_linux.rs, `postal`).
+# - No built-in Google/Microsoft sign-in clients unless the repository has the secrets
+#   POSTAL_GOOGLE_CLIENT_ID / POSTAL_GOOGLE_CLIENT_SECRET / POSTAL_MICROSOFT_CLIENT_ID.
+#   Without them, Gmail works over IMAP with an app password.
+# - Linux ships the tarball only: the .deb and .rpm would add upstream Nimbra's package
+#   repository, and the system would then "update" Postal to Nimbra.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NIMBRA_BUILTIN_GOOGLE_CLIENT_ID: ${{ secrets.POSTAL_GOOGLE_CLIENT_ID }}
+  NIMBRA_BUILTIN_GOOGLE_CLIENT_SECRET: ${{ secrets.POSTAL_GOOGLE_CLIENT_SECRET }}
+  NIMBRA_BUILTIN_MICROSOFT_CLIENT_ID: ${{ secrets.POSTAL_MICROSOFT_CLIENT_ID }}
+
+jobs:
+  linux:
+    name: Linux (x86_64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
+      - name: Install the build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config cmake clang perl libssl-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libx11-dev libx11-xcb-dev \
+            libxcb1-dev libxcb-shape0-dev libxcb-xfixes0-dev libvulkan-dev \
+            libfontconfig-dev libfreetype-dev \
+            libsoup-3.0-dev \
+            libdbus-1-dev libzstd-dev \
+            libglib2.0-dev libepoxy0 libgcrypt20 libtasn1-6 libsqlite3-0 libwebp7 libwebpdemux2 \
+            libwebpmux3 liblcms2-2 libseccomp2 libgbm1 libdrm2 libegl1 libenchant-2-2 \
+            libatk1.0-0t64 libatk-bridge2.0-0t64 libharfbuzz0b libpng16-16t64 libexpat1 \
+            bubblewrap xdg-dbus-proxy glib-networking patchelf
+      # WPE WebKit (the HTML email view), the build upstream publishes, checked by its
+      # SHA-256 (linux/wpe.lock). Without it, emails show in the app's own reader.
+      - name: Fetch WPE WebKit
+        run: |
+          set +e -uo pipefail
+          dir="$(scripts/wpe-fetch.sh "$GITHUB_WORKSPACE/wpewebkit")"
+          status=$?
+          if [ "$status" = 3 ]; then echo "::warning::no WPE WebKit pinned"; exit 0; fi
+          [ "$status" = 0 ] || exit "$status"
+          { echo "NIMBRA_WPE_DIR=$dir"; echo "PKG_CONFIG_PATH=$dir/lib/pkgconfig"; } >> "$GITHUB_ENV"
+      - name: Make the patched GPUI
+        run: scripts/gpui-patch.sh sync
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - name: Build
+        run: cargo build --release
+        env:
+          LD_LIBRARY_PATH: ${{ env.NIMBRA_WPE_DIR }}/lib
+      - name: Pack the tarball
+        run: scripts/bundle-linux.sh
+        env:
+          NIMBRA_BINARY: target/release/nimbra
+      - name: Name it
+        run: |
+          mkdir out
+          cp dist/nimbra-*-linux-x86_64.tar.gz "out/Postal-${GITHUB_REF_NAME}-linux-x86_64.tar.gz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux
+          path: out/*
+          if-no-files-found: error
+
+  macos:
+    name: macOS (Apple silicon and Intel)
+    # Xcode 26 builds the Icon Composer icon (assets/AppIcon.icon).
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Build the apps
+        env:
+          NIMBRA_SKIP_SIGN: "1"
+        run: |
+          ./scripts/bundle-macos.sh
+          NIMBRA_MAC_TARGET=x86_64-apple-darwin ./scripts/bundle-macos.sh
+      # No Developer ID: signed ad hoc, which Apple silicon needs to run it at all.
+      - name: Sign ad hoc and zip
+        run: |
+          mkdir out
+          for pair in "target/bundle:arm64" "target/bundle-x86_64-apple-darwin:intel"; do
+            dir="${pair%%:*}"; arch="${pair##*:}"
+            codesign --force --deep --sign - "$dir/Nimbra.app"
+            mv "$dir/Nimbra.app" "$dir/Postal.app"
+            ditto -c -k --keepParent "$dir/Postal.app" "out/Postal-${GITHUB_REF_NAME}-macos-$arch.zip"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos
+          path: out/*
+          if-no-files-found: error
+
+  windows:
+    name: Windows (x64)
+    runs-on: windows-2025
+    timeout-minutes: 120
+    defaults:
+      run:
+        # PowerShell: in Git Bash, Git's own /usr/bin/link comes before MSVC's link.exe.
+        shell: pwsh
+    steps:
+      # LF as in the repo: patches/gpui.patch applies to LF sources.
+      - name: Keep line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Make the patched GPUI
+        run: scripts/gpui-patch.sh sync
+        shell: bash
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      # SQLCipher's OpenSSL is built from source: the MSVC tools and NASM.
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
+      - uses: ilammy/setup-nasm@72793074d3c8cdda771dba85f6deafe00623038b # v1
+      - name: Build
+        run: cargo build --release --features vendored-openssl
+        env:
+          # The C runtime built in: no Visual C++ Redistributable needed.
+          RUSTFLAGS: -C target-feature=+crt-static
+      - name: Get the WebView2 setup
+        run: |
+          New-Item -ItemType Directory -Force target\installer-input | Out-Null
+          Copy-Item target\release\nimbra.exe target\installer-input\
+          Copy-Item target\release\nimbra-mcp.exe target\installer-input\
+          $setup = 'target\installer-input\MicrosoftEdgeWebview2Setup.exe'
+          Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $setup
+          $signature = Get-AuthenticodeSignature $setup
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+            throw "The WebView2 setup is not signed by Microsoft: $($signature.Status)"
+          }
+      - name: Build the installer
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          # 0.1.85-p1 → 0.1.85.1 for Windows' numbers-only file version.
+          $numeric = $version -replace '-p(\d+)$', '.$1'
+          & $iscc "/DAppVersion=$version" "/DNumericVersion=$numeric" "/DSourceDir=$PWD\target\installer-input" windows\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item (Get-ChildItem target\installer\Nimbra-Setup-*.exe | Select-Object -First 1).FullName "out\Postal-$env:GITHUB_REF_NAME-windows-setup.exe"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    name: Publish the release
+    needs: [linux, macos, windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: files
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          (cd files && sha256sum * > SHA256SUMS.txt)
+          cat > notes.md <<'EOF'
+          Personal builds of Postal: unsigned, and they don't update themselves.
+
+          **macOS:** unzip, move Postal to Applications. The first time, macOS says it can't
+          check the app: open System Settings › Privacy & Security and click **Open Anyway**
+          (or run `xattr -dr com.apple.quarantine /Applications/Postal.app`).
+          Apple silicon: `-macos-arm64.zip`. Intel: `-macos-intel.zip`.
+
+          **Windows:** run the setup. If SmartScreen says "Windows protected your PC", click
+          **More info** › **Run anyway**.
+
+          **Linux:** `curl -fsSL https://raw.githubusercontent.com/thoriqadillah/postal-desktop/main/install.sh | bash`
+          (into ~/.local, no root). After that, the app's Update installs new versions.
+          Or unpack the tarball and run its `./install.sh`.
+          EOF
+          sed -i 's/^          //' notes.md
+          gh release create "$TAG" files/* -R "$GITHUB_REPOSITORY" --title "Postal $TAG" --notes-file notes.md

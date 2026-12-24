@@ -16,6 +16,12 @@ else
   BIN="target/release/nimbra"
 fi
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+# Apple takes numbers only: Postal's 0.1.85-p1 is 0.1.85 to show, and 0.1.85.1 to compare.
+SHORT_VERSION="${VERSION%%-*}"
+case "$VERSION" in
+  *-p*) BUNDLE_VERSION="$SHORT_VERSION.${VERSION##*-p}" ;;
+  *) BUNDLE_VERSION="$SHORT_VERSION" ;;
+esac
 
 # Build-time settings for official builds (the usage-count key), kept outside the repo.
 # Without the file the build sends no usage counts.
@@ -91,8 +97,8 @@ cat > "$PLUGIN/Contents/Info.plist" <<PLIST
   <key>CFBundleName</key><string>NimbraDockTile</string>
   <key>CFBundleExecutable</key><string>NimbraDockTile</string>
   <key>CFBundlePackageType</key><string>BNDL</string>
-  <key>CFBundleShortVersionString</key><string>${VERSION}</string>
-  <key>CFBundleVersion</key><string>${VERSION}</string>
+  <key>CFBundleShortVersionString</key><string>${SHORT_VERSION}</string>
+  <key>CFBundleVersion</key><string>${BUNDLE_VERSION}</string>
   <key>NSPrincipalClass</key><string>NimbraDockTile</string>
   <key>LSMinimumSystemVersion</key><string>12.0</string>
 </dict>
@@ -117,8 +123,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Nimbra</string>
-  <key>CFBundleDisplayName</key><string>Nimbra</string>
+  <key>CFBundleName</key><string>Postal</string>
+  <key>CFBundleDisplayName</key><string>Postal</string>
   <!-- The languages Nimbra speaks (locales/), so macOS's own panels (open, save, the
        permission prompts) are in the user's language when it is one of them. -->
   <key>CFBundleDevelopmentRegion</key><string>en</string>
@@ -127,8 +133,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleIdentifier</key><string>com.riangle.nimbra</string>
   <key>CFBundleExecutable</key><string>nimbra</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>${VERSION}</string>
-  <key>CFBundleVersion</key><string>${VERSION}</string>
+  <key>CFBundleShortVersionString</key><string>${SHORT_VERSION}</string>
+  <key>CFBundleVersion</key><string>${BUNDLE_VERSION}</string>
   <key>CFBundleIconName</key><string>AppIcon</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>LSMinimumSystemVersion</key><string>12.0</string>
@@ -138,7 +144,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSHumanReadableCopyright</key><string>© 2026 Luan Gjokaj</string>
   <key>LSFileQuarantineEnabled</key><true/>
   <key>NSUserActivityTypes</key><array><string>INSendMessageIntent</string></array>
-  <key>NSContactsUsageDescription</key><string>Nimbra reads your contacts on this Mac to suggest addresses, find people in search and show their photos. Your contacts stay on this Mac and are never sent anywhere.</string>
+  <key>NSContactsUsageDescription</key><string>Postal reads your contacts on this Mac to suggest addresses, find people in search and show their photos. Your contacts stay on this Mac and are never sent anywhere.</string>
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
@@ -147,7 +153,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
       <key>CFBundleTypeRole</key><string>Editor</string>
     </dict>
     <dict>
-      <key>CFBundleURLName</key><string>Nimbra Email Link</string>
+      <key>CFBundleURLName</key><string>Postal Email Link</string>
       <key>CFBundleURLSchemes</key><array><string>nimbra</string></array>
       <key>CFBundleTypeRole</key><string>Viewer</string>
     </dict>

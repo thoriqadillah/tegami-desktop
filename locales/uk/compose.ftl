@@ -58,7 +58,7 @@ compose-status-sample = Демо-режим: нічого не надсилає�
 compose-status-drop = Перетягніть файли сюди, щоб вкласти їх.
 compose-discard-draft = Відхилити чернетку
 compose-send-later = Надіслати пізніше
-compose-send-later-tip = Надсилається, поки Nimbra працює на цьому { -device }
+compose-send-later-tip = Надсилається, поки Postal працює на цьому { -device }
 compose-send = Надіслати
 
 # Asked when a composer with something written is closed.

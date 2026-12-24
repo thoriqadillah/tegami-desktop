@@ -8,20 +8,20 @@ app-settings-window = Настройки
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra не удалось прочитать данные входа из { -secrets }. Ничего не удалено, и вы по-прежнему в системе. Повторите попытку и разрешите доступ, если { $os ->
+app-keychain-refused = Postal не удалось прочитать данные входа из { -secrets }. Ничего не удалено, и вы по-прежнему в системе. Повторите попытку и разрешите доступ, если { $os ->
         [linux] ваш рабочий стол
        *[other] { -os }
     } попросит.
 app-keychain-waiting = { $os ->
         [linux] Ваш рабочий стол
        *[other] { -os }
-    } может запрашивать пароль или разрешение, возможно, за другим окном. Nimbra продолжит, как только получит ответ.
-app-store-unavailable = Nimbra не удалось открыть данные, которые она хранит на этом { -device }. Ничего не удалено. Разрешите доступ { $os ->
+    } может запрашивать пароль или разрешение, возможно, за другим окном. Postal продолжит, как только получит ответ.
+app-store-unavailable = Postal не удалось открыть данные, которые она хранит на этом { -device }. Ничего не удалено. Разрешите доступ { $os ->
         [macos] к связке ключей
         [windows] к диспетчеру учетных данных
        *[linux] к связке ключей
-    } и откройте Nimbra снова.
-app-keyring-unavailable = Nimbra не может сохранить или прочитать ваш вход: связка ключей не запустилась. Установите или запустите связку, поддерживающую Secret Service, например GNOME Keyring, KWallet или KeePassXC, и попробуйте ещё раз.
+    } и откройте Postal снова.
+app-keyring-unavailable = Postal не может сохранить или прочитать ваш вход: связка ключей не запустилась. Установите или запустите связку, поддерживающую Secret Service, например GNOME Keyring, KWallet или KeePassXC, и попробуйте ещё раз.
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = Список тем временем изменился, по
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Срок входа для { $whose } истёк. Переключитесь на этот аккаунт, чтобы подключиться снова.
 app-another-sign-in-expired = Срок входа в другой аккаунт истёк. Переключитесь на него, чтобы подключиться снова.
-app-portable-unguarded = Nimbra не удалось закрыть свои папки на этом диске от других. Другие пользователи этого компьютера могут открывать и изменять их.
+app-portable-unguarded = Postal не удалось закрыть свои папки на этом диске от других. Другие пользователи этого компьютера могут открывать и изменять их.
 app-microsoft-expired = Срок входа в Microsoft истёк. Войдите снова, чтобы продолжить.
 app-password-refused = Сервер перестал принимать пароль этого аккаунта. Войдите снова, чтобы продолжить.
 app-token-refused = Сервер перестал принимать API-токен этого аккаунта. Войдите снова, чтобы продолжить.
@@ -81,7 +81,7 @@ app-delete-forever-body = Они будут удалены с сервера н�
 app-delete-forever = Удалить навсегда
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Разрешить приложению { $name }?
-app-allow-assistant-body = Приложение { $name } хочет использовать инструменты ассистента Nimbra. Оно получит доступ только к аккаунтам, которые вы включите в разделе «Настройки › Ассистенты MCP», а перед любой отправкой Nimbra спросит вас. Почта, которую оно прочитает, передаётся провайдеру этого ассистента.
+app-allow-assistant-body = Приложение { $name } хочет использовать инструменты ассистента Postal. Оно получит доступ только к аккаунтам, которые вы включите в разделе «Настройки › Ассистенты MCP», а перед любой отправкой Postal спросит вас. Почта, которую оно прочитает, передаётся провайдеру этого ассистента.
 app-allow-assistant = Разрешить
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Отправить письмо от ассистента { $name }?
@@ -98,7 +98,7 @@ app-assistant-send-files = Файлы
 app-assistant-sending = Отправка письма от ассистента { $name }…
 app-assistant-unsent = Не отправлено. Черновик остался в «Черновиках».
 app-full-access-title = Ещё одно разрешение
-app-full-access-body = Для удаления навсегда нужен полный доступ к почте Google, который Nimbra не запрашивает, пока он не понадобится. Google откроется в браузере, чтобы вы его разрешили; ничего не удаляется, пока вы этого не сделаете.
+app-full-access-body = Для удаления навсегда нужен полный доступ к почте Google, который Postal не запрашивает, пока он не понадобится. Google откроется в браузере, чтобы вы его разрешили; ничего не удаляется, пока вы этого не сделаете.
 app-full-access-continue = Продолжить в браузере
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -150,7 +150,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Войти снова
 app-status-sign-in = Войти
-app-status-microsoft-ended = Microsoft завершил сеанс входа в этот аккаунт. Nimbra откроет Microsoft в браузере, чтобы войти снова.
+app-status-microsoft-ended = Microsoft завершил сеанс входа в этот аккаунт. Postal откроет Microsoft в браузере, чтобы войти снова.
 app-status-waiting-microsoft = Ожидание Microsoft
 app-status-waiting-google = Ожидание Google
 app-status-finish-in-browser = Завершите вход в браузере, затем вернитесь сюда.
@@ -161,7 +161,7 @@ app-status-own-servers = Почтовый сервер перестал прин
 app-status-connect = Подключите почту
 app-status-first-gmail = Добавьте Gmail с паролем приложения из аккаунта Google или любой другой адрес. Ваша почта хранится на этом { -device } в зашифрованном виде.
 app-status-add-gmail = Добавить Gmail
-app-status-google = Nimbra откроет Google в браузере для входа. Она сможет читать и архивировать вашу почту и отправлять то, что вы пишете. Перед удалением писем навсегда Google сначала спросит ваше разрешение.
+app-status-google = Postal откроет Google в браузере для входа. Она сможет читать и архивировать вашу почту и отправлять то, что вы пишете. Перед удалением писем навсегда Google сначала спросит ваше разрешение.
 app-status-connect-gmail = Подключить Gmail
 app-status-failed = Что-то пошло не так
 app-status-try-again = Повторить
@@ -172,7 +172,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Загрузка входящих
 app-status-few-seconds = Это займёт несколько секунд.
-app-welcome-private = Nimbra входит через вашего провайдера. Ваша почта хранится на этом { -device } в зашифрованном виде.
+app-welcome-private = Postal входит через вашего провайдера. Ваша почта хранится на этом { -device } в зашифрованном виде.
 app-status-other-address = Другой адрес
 app-google-before = Раньше входили через Google?
 app-use-google-sign-in = Войти через Google
@@ -217,8 +217,8 @@ app-diagnostics-body =
 
 app-contacts-about = Подсказывает адреса, находит людей в поиске и показывает их фото из контактов на этом Mac. Ничего никуда не отправляется.
 app-contacts-restricted = Контакты Apple недоступны на этом Mac.
-app-contacts-denied = Nimbra не разрешено читать ваши контакты. Это можно разрешить в Системных настройках.
-app-contacts-not-asked = Nimbra нужно ваше разрешение, чтобы читать контакты.
+app-contacts-denied = Postal не разрешено читать ваши контакты. Это можно разрешить в Системных настройках.
+app-contacts-not-asked = Postal нужно ваше разрешение, чтобы читать контакты.
 app-contacts-waiting = Ожидание запроса доступа от macOS.
 app-contacts-not-read = Не удалось прочитать ваши контакты.
 app-contacts-reading = Чтение контактов.
@@ -274,8 +274,8 @@ app-downloads = Загрузки
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Почтовый сервер долго отвечает: большой ящик в первый раз может загружаться несколько минут. Nimbra продолжает попытки сама, от вас ничего не требуется.
-app-loading-rate-limited = Почтовый сервис попросил Nimbra ненадолго притормозить. Попытки продолжаются сами, от вас ничего не требуется.
+app-loading-slow = Почтовый сервер долго отвечает: большой ящик в первый раз может загружаться несколько минут. Postal продолжает попытки сама, от вас ничего не требуется.
+app-loading-rate-limited = Почтовый сервис попросил Postal ненадолго притормозить. Попытки продолжаются сами, от вас ничего не требуется.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -286,7 +286,7 @@ app-cooldown-left = Повтор через { $time }
 app-cooldown-now = Повторная попытка…
 # The notification when that starts.
 app-cooldown-title = Синхронизация приостановлена
-app-cooldown-body = { $account } достиг лимита своего почтового сервиса. Nimbra сама повторит попытку через { $time }.
+app-cooldown-body = { $account } достиг лимита своего почтового сервиса. Postal сама повторит попытку через { $time }.
 
 ## For screen readers: the main window's panes.
 

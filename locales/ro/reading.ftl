@@ -176,7 +176,7 @@ reading-show-images = Afișează imaginile
 reading-images-shown = Imaginile sunt afișate în vizualizarea cititor.
 reading-hide-images = Ascunde imaginile
 reading-images-always-from = Mereu de la { $sender }
-reading-images-unverified = Nimbra nu a putut verifica acest expeditor.
+reading-images-unverified = Postal nu a putut verifica acest expeditor.
 reading-images-failed = Acest e-mail nu a trecut verificarea expeditorului, așa că imaginile sale nu se vor încărca automat.
 # An image that is not shown, with its description.
 reading-image-alt = Imagine: { $alt }
@@ -202,7 +202,7 @@ reading-still-loading = Mesajul încă se încarcă. Încercați din nou peste c
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Tipărit din Nimbra pe { $date }
+reading-printed-on = Tipărit din Postal pe { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

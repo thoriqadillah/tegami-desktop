@@ -55,7 +55,7 @@ keyboard-zoom = Tekststørrelse i mails (tilføj { $os ->
 keyboard-full-view = Læs i fuld visning / tilbage til listen
 keyboard-settings = Indstillinger / disse genveje
 keyboard-close = Luk vinduet / afslut
-keyboard-minimise = Minimer / skjul Nimbra
+keyboard-minimise = Minimer / skjul Postal
 # Between keys: "G then I".
 keyboard-then = derefter
 # An action with no key set.

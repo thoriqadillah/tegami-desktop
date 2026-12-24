@@ -81,7 +81,7 @@ shortcuts-action-print = Tulosta keskustelu
 shortcuts-action-print-message = Tulosta tämä viesti
 shortcuts-action-close-window = Sulje ikkuna
 shortcuts-action-minimise = Pienennä
-shortcuts-action-hide-app = Kätke Nimbra
+shortcuts-action-hide-app = Kätke Postal
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -99,7 +99,7 @@ shortcuts-fixed-text-bigger = Suurempi teksti
 shortcuts-fixed-text-smaller = Pienempi teksti
 shortcuts-fixed-text-default = Oletustekstikoko
 shortcuts-fixed-quit = Lopeta
-shortcuts-fixed-hide-app = Kätke Nimbra
+shortcuts-fixed-hide-app = Kätke Postal
 shortcuts-fixed-hide-others = Kätke muut
 shortcuts-fixed-minimize = Pienennä
 shortcuts-fixed-open-settings = Asetukset

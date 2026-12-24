@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Jeni jashtë linje. Nimbra do të përditësohet kur të kthehet lidhja.
+errors-offline = Jeni jashtë linje. Postal do të përditësohet kur të kthehet lidhja.
 errors-signed-out = Hyrja juaj ka skaduar
 errors-rate-limited = Gmail është i zënë tani (shumë kërkesa). Provoni përsëri pas një minute.
 errors-busy = Serveri i postës është i zënë. Provoni përsëri pas pak.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Kjo kuti postare e përbashkët është ta
 errors-shared-mailbox-not-microsoft = Vetëm një llogari Microsoft mund të hapë një kuti postare të përbashkët në këtë mënyrë.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Një llogari mund të hapë deri në { $most } kuti postare të përbashkëta.
-errors-shared-mailbox-no-id = Nimbra nuk arriti ta shtonte. Provoni përsëri.
+errors-shared-mailbox-no-id = Postal nuk arriti ta shtonte. Provoni përsëri.
 errors-may-have-arrived = Përgjigjja e Gmail nuk mbërriti. Kontrolloni lidhjen.
 errors-draft-gone = Ajo skicë nuk është më në Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is

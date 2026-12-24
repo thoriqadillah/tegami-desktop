@@ -10,6 +10,10 @@
 #ifndef AppVersion
   #error Pass the version: /DAppVersion=x.y.z
 #endif
+; Windows' file version takes numbers only: Postal's 0.1.85-p1 is passed as 0.1.85.1.
+#ifndef NumericVersion
+  #define NumericVersion AppVersion
+#endif
 #ifndef SourceDir
   #error Pass the folder with nimbra.exe: /DSourceDir=...
 #endif
@@ -17,15 +21,15 @@
 [Setup]
 ; Never change: Windows knows the installed Nimbra by it (updates, uninstall).
 AppId={{EA2C3455-42BF-4AAB-B57E-AB229B114049}
-AppName=Nimbra
+AppName=Postal
 AppVersion={#AppVersion}
-AppVerName=Nimbra {#AppVersion}
-AppPublisher=Nimbra
+AppVerName=Postal {#AppVersion}
+AppPublisher=Postal
 AppPublisherURL=https://nimbra.me
 AppSupportURL=https://nimbra.me
-VersionInfoVersion={#AppVersion}
-VersionInfoProductName=Nimbra
-VersionInfoDescription=Nimbra Setup
+VersionInfoVersion={#NumericVersion}
+VersionInfoProductName=Postal
+VersionInfoDescription=Postal Setup
 ; This user only: no UAC prompt, installed under %LOCALAPPDATA%\Programs.
 PrivilegesRequired=lowest
 DefaultDirName={autopf}\Nimbra
@@ -38,7 +42,7 @@ MinVersion=10.0
 WizardStyle=modern
 SetupIconFile=..\assets\windows\nimbra.ico
 UninstallDisplayIcon={app}\nimbra.exe
-UninstallDisplayName=Nimbra
+UninstallDisplayName=Postal
 OutputDir=..\target\installer
 OutputBaseFilename=Nimbra-Setup-{#AppVersion}
 Compression=lzma2/max
@@ -64,8 +68,8 @@ Source: "{#SourceDir}\MicrosoftEdgeWebview2Setup.exe"; DestDir: "{tmp}"; Flags: 
 
 [Icons]
 ; The id Windows knows Nimbra's toasts and taskbar button by (src/notify_windows.rs).
-Name: "{autoprograms}\Nimbra"; Filename: "{app}\nimbra.exe"; AppUserModelID: "com.riangle.nimbra"
-Name: "{autodesktop}\Nimbra"; Filename: "{app}\nimbra.exe"; AppUserModelID: "com.riangle.nimbra"; Tasks: desktopicon
+Name: "{autoprograms}\Postal"; Filename: "{app}\nimbra.exe"; AppUserModelID: "com.riangle.nimbra"
+Name: "{autodesktop}\Postal"; Filename: "{app}\nimbra.exe"; AppUserModelID: "com.riangle.nimbra"; Tasks: desktopicon
 
 [Registry]
 ; Nimbra writes these itself at start (its toasts' name and icon, and the nimbra: link a
@@ -81,11 +85,11 @@ Root: HKCU; Subkey: "Software\Classes\CLSID\{{4F72E309-55FE-42F5-8C60-0CA1842334
 ; (src/one_instance.rs).
 Root: HKCU; Subkey: "Software\Classes\Nimbra.Url.mailto"; ValueType: string; ValueName: ""; ValueData: "URL:MailTo Protocol"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\Nimbra.Url.mailto"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
-Root: HKCU; Subkey: "Software\Classes\Nimbra.Url.mailto"; ValueType: string; ValueName: "FriendlyTypeName"; ValueData: "Nimbra email link"
+Root: HKCU; Subkey: "Software\Classes\Nimbra.Url.mailto"; ValueType: string; ValueName: "FriendlyTypeName"; ValueData: "Postal email link"
 Root: HKCU; Subkey: "Software\Classes\Nimbra.Url.mailto\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\nimbra.exe"",0"
 Root: HKCU; Subkey: "Software\Classes\Nimbra.Url.mailto\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\nimbra.exe"" ""%1"""
 Root: HKCU; Subkey: "Software\Clients\Mail\Nimbra"; ValueType: string; ValueName: ""; ValueData: "Nimbra"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Clients\Mail\Nimbra\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Nimbra"
+Root: HKCU; Subkey: "Software\Clients\Mail\Nimbra\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Postal"
 Root: HKCU; Subkey: "Software\Clients\Mail\Nimbra\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "A calm, fast email client."
 Root: HKCU; Subkey: "Software\Clients\Mail\Nimbra\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: """{app}\nimbra.exe"",0"
 Root: HKCU; Subkey: "Software\Clients\Mail\Nimbra\Capabilities\URLAssociations"; ValueType: string; ValueName: "mailto"; ValueData: "Nimbra.Url.mailto"
@@ -100,7 +104,7 @@ Root: HKCU; Subkey: "Software\Classes\.eml\OpenWithProgids"; ValueType: none; Va
 
 [Run]
 Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing Microsoft Edge WebView2..."; Check: NeedsWebView2; Flags: waituntilterminated
-Filename: "{app}\nimbra.exe"; Description: "Open Nimbra"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\nimbra.exe"; Description: "Open Postal"; Flags: nowait postinstall skipifsilent
 ; An update Nimbra runs quietly once it has quit (src/update_windows.rs): /RELAUNCH=1 when
 ; the person asked to restart into the new version.
 Filename: "{app}\nimbra.exe"; Flags: nowait; Check: RelaunchAsked

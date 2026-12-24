@@ -105,6 +105,12 @@ mod kept;
 // Links to an email (`nimbra://message/…`): opening one from another app, and Copy Nimbra link.
 #[path = "message_links.rs"]
 mod message_links;
+// Activity: the sent emails that were opened (open tracking), from the list header.
+#[path = "activity.rs"]
+mod activity;
+// The eye on a sent email's row: opened or not yet (open tracking).
+#[path = "opened.rs"]
+mod opened;
 // What the Mac's desktop widgets show (`widgets`).
 #[cfg(target_os = "macos")]
 #[path = "widget_content.rs"]
@@ -1778,6 +1784,10 @@ pub struct Nimbra {
         HashMap<gpui::AnyWindowHandle, (gpui::Bounds<gpui::Pixels>, Option<gpui::DisplayId>)>,
     /// The toolbar menu's own window, while it is open.
     menu_window: Option<gpui::WindowHandle<MenuPopup>>,
+    /// The Activity card's list of opened emails, kept between openings (`activity.rs`).
+    activity: Option<gpui::Entity<activity::Activity>>,
+    /// What the tracking server said of the sent emails in view (`opened.rs`).
+    opens: opened::Opens,
     /// The menu drawn in the window that opened it on Linux (the main one or a message
     /// window), where (design points), and that window, in place of `menu_window`
     /// (`menus::NOTICES_IN_WINDOW`).
@@ -2676,6 +2686,8 @@ impl Nimbra {
             link_peek: None,
             menu_window: None,
             menu_inline: None,
+            activity: None,
+            opens: Default::default(),
             sub_inline: None,
             menu_focus_back: None,
             text_size_window: None,
@@ -4239,7 +4251,7 @@ impl Nimbra {
         crate::data::note_picked_tones(&self.settings);
         // Written on the settings thread, newest last; quitting waits for it.
         if crate::settings::save(&self.settings).is_err() {
-            eprintln!("nimbra: could not save settings");
+            eprintln!("postal: could not save settings");
         }
     }
 
@@ -4402,12 +4414,12 @@ impl Nimbra {
     fn fail(&mut self, error: anyhow::Error, cx: &mut Context<Self>) {
         // Offline says what lay under it below; everything else, here, for the debug log.
         if !error.is::<mail::Offline>() {
-            eprintln!("nimbra: {:?} did not load: {error:#}", self.mailbox);
+            eprintln!("postal: {:?} did not load: {error:#}", self.mailbox);
         }
         // Offline is a state, not an error: keep showing what is here, and catch up later.
         if error.is::<mail::Offline>() {
             // What lay under it (a server that hung up, a timeout): "offline" alone hides it.
-            eprintln!("nimbra: {error:#}");
+            eprintln!("postal: {error:#}");
             if self.mails.is_empty() && !matches!(self.status, Status::Ready) {
                 self.status = Status::Failed(error_text(&error).into());
             }
@@ -4415,7 +4427,7 @@ impl Nimbra {
             cx.notify();
             return;
         }
-        eprintln!("nimbra: {error}");
+        eprintln!("postal: {error}");
         if let Some(out) = error.downcast_ref::<mail::SignedOut>()
             && !self.shown_signed_out(&error)
         {
@@ -5651,7 +5663,7 @@ impl Render for Nimbra {
             && let Some(began) = self.switch_began.take()
         {
             eprintln!(
-                "nimbra: account switch drawn in {:.1} ms",
+                "postal: account switch drawn in {:.1} ms",
                 began.elapsed().as_secs_f64() * 1000.0
             );
         }
@@ -7004,7 +7016,7 @@ mod header_tests {
         };
         for list in 300..=720 {
             let room = list as f32 - 1. - LIST_LEFT - LIST_RIGHT;
-            // All and Unread, with up to four digits; and as wide as with Needs reply.
+            // All and Unread, with up to four digits, and wider still.
             for switch in [131., 152., 290.] {
                 for pill in [None, Some(67.), Some(140.), Some(240.)] {
                     let fit = HeaderFit::new(room, (switch, icons), pill);

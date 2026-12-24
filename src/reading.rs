@@ -227,7 +227,7 @@ fn quarantine(file: &std::fs::File, _: &std::path::Path) {
         )
     } != 0;
     if failed {
-        eprintln!("nimbra: a saved file could not be marked as downloaded");
+        eprintln!("postal: a saved file could not be marked as downloaded");
     }
 }
 
@@ -240,7 +240,7 @@ fn quarantine(_: &std::fs::File, path: &std::path::Path) {
     let mut stream = path.as_os_str().to_owned();
     stream.push(":Zone.Identifier");
     if std::fs::write(stream, "[ZoneTransfer]\r\nZoneId=3\r\n").is_err() {
-        eprintln!("nimbra: a saved file could not be marked as downloaded");
+        eprintln!("postal: a saved file could not be marked as downloaded");
     }
 }
 
@@ -1972,7 +1972,7 @@ impl Nimbra {
             .always_load_images(address, whole_domain)
             .is_none()
         {
-            eprintln!("nimbra: the senders whose images always load are full");
+            eprintln!("postal: the senders whose images always load are full");
             return;
         }
         self.save_settings(cx);

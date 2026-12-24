@@ -61,7 +61,7 @@ mod platform {
         Some(MailApp {
             ours,
             name: if ours {
-                "Nimbra".into()
+                "Postal".into()
             } else {
                 friendly_name().unwrap_or_default()
             },

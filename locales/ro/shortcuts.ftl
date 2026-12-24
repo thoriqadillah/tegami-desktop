@@ -81,7 +81,7 @@ shortcuts-action-print = Tipărește conversația
 shortcuts-action-print-message = Tipărește acest mesaj
 shortcuts-action-close-window = Închide fereastra
 shortcuts-action-minimise = Minimizează
-shortcuts-action-hide-app = Ascunde Nimbra
+shortcuts-action-hide-app = Ascunde Postal
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -99,7 +99,7 @@ shortcuts-fixed-text-bigger = Text mai mare
 shortcuts-fixed-text-smaller = Text mai mic
 shortcuts-fixed-text-default = Mărimea implicită a textului
 shortcuts-fixed-quit = Ieși
-shortcuts-fixed-hide-app = Ascunde Nimbra
+shortcuts-fixed-hide-app = Ascunde Postal
 shortcuts-fixed-hide-others = Ascunde celelalte
 shortcuts-fixed-minimize = Minimizează
 shortcuts-fixed-open-settings = Setări

@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Du bist offline. Nimbra holt alles nach, sobald die Verbindung wieder da ist.
+errors-offline = Du bist offline. Postal holt alles nach, sobald die Verbindung wieder da ist.
 errors-signed-out = Deine Anmeldung ist abgelaufen
 errors-rate-limited = Gmail ist gerade ausgelastet (zu viele Anfragen). Versuch es in einer Minute erneut.
 errors-busy = Der Mailserver ist gerade ausgelastet. Versuch es gleich noch einmal.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Dieses freigegebene Postfach ist schon vor
 errors-shared-mailbox-not-microsoft = Nur ein Microsoft-Konto kann ein freigegebenes Postfach auf diese Weise öffnen.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Ein Konto kann höchstens { $most } freigegebene Postfächer öffnen.
-errors-shared-mailbox-no-id = Nimbra konnte es nicht hinzufügen. Versuch es noch einmal.
+errors-shared-mailbox-no-id = Postal konnte es nicht hinzufügen. Versuch es noch einmal.
 errors-may-have-arrived = Die Antwort von Gmail ist nicht angekommen. Prüfe deine Verbindung.
 errors-draft-gone = Dieser Entwurf ist nicht mehr in Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is

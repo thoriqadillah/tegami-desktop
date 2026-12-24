@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = Holnap reggel
 scheduling-monday-morning = Hétfő reggel
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Ütemezve: { $when }. A küldéshez hagyja nyitva a Nimbrát.
+scheduling-notice = Ütemezve: { $when }. A küldéshez hagyja nyitva a Postalt.
 scheduling-sample-mode = Mintamód: semmi sem lesz ütemezve.
 scheduling-sample-mode-send = Mintamód: semmi sem lesz elküldve.
 # { $subject } is the message's subject, shortened.

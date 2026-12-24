@@ -513,7 +513,7 @@ impl Nimbra {
             // Drawn: the window's next frame starts once this one is on screen.
             window.on_next_frame(move |_, _| {
                 eprintln!(
-                    "nimbra: space switch drawn in {:.1} ms",
+                    "postal: space switch drawn in {:.1} ms",
                     switched.elapsed().as_secs_f64() * 1000.
                 );
             });
@@ -534,7 +534,7 @@ impl Nimbra {
                 .map_or(0., |(l, f)| l.saturating_duration_since(f).as_secs_f64());
             let ms = |d: std::time::Duration| d.as_secs_f64() * 1000.;
             eprintln!(
-                "nimbra: space swipe {} frames in {:.0} ms ({:.0} fps), sidebar built in {:.2} ms on average, {:.2} ms at most, longest gap {:.1} ms",
+                "postal: space swipe {} frames in {:.0} ms ({:.0} fps), sidebar built in {:.2} ms on average, {:.2} ms at most, longest gap {:.1} ms",
                 perf.frames,
                 span * 1000.,
                 if span > 0. {

@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = Mâine dimineață
 scheduling-monday-morning = Luni dimineață
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = Programat pentru { $when }. Lăsați Nimbra deschisă pentru a-l trimite.
+scheduling-notice = Programat pentru { $when }. Lăsați Postal deschisă pentru a-l trimite.
 scheduling-sample-mode = Mod demonstrativ: nu se programează nimic.
 scheduling-sample-mode-send = Mod demonstrativ: nu se trimite nimic.
 # { $subject } is the message's subject, shortened.

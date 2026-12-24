@@ -108,7 +108,7 @@ pub fn start() {
         let listener = match crate::mcp::peer::listen_privately(&path) {
             Ok(listener) => listener,
             Err(error) => {
-                eprintln!("nimbra: no desktop widgets: {error:#}");
+                eprintln!("postal: no desktop widgets: {error:#}");
                 return;
             }
         };
@@ -121,7 +121,7 @@ pub fn start() {
                 continue;
             };
             if !crate::mcp::peer::signed_as(&stream, IDENTIFIER) {
-                eprintln!("nimbra: refused a program that is not Nimbra's widgets");
+                eprintln!("postal: refused a program that is not Nimbra's widgets");
                 continue;
             }
             std::thread::spawn(move || answer(stream, ask_the_app));

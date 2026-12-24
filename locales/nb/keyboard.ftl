@@ -55,7 +55,7 @@ keyboard-zoom = Tekststørrelse i e-poster (legg til { $os ->
 keyboard-full-view = Les i full visning / tilbake til listen
 keyboard-settings = Innstillinger / disse snarveiene
 keyboard-close = Lukk vinduet / avslutt
-keyboard-minimise = Minimer / skjul Nimbra
+keyboard-minimise = Minimer / skjul Postal
 # Between keys: "G then I".
 keyboard-then = så
 # An action with no key set.

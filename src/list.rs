@@ -1173,6 +1173,8 @@ impl Nimbra {
                 .h(dp(text.second))
                 .child(attachment_pill(t, attached))
         });
+        // Sent by the user and tracked: opened, or not yet.
+        let opened = self.opened_mark(t, m);
         let snippet_empty = snippet.is_empty();
         let snippet = div()
             .min_w(dp(0.))
@@ -1197,12 +1199,16 @@ impl Nimbra {
                         .child(subject)
                         .children(files)
                         .children(dash)
-                        .child(snippet),
+                        .child(snippet)
+                        .children(opened),
                 ),
                 vec![],
             )
         } else if text.own_lines {
-            let first = line_of(text.second).child(subject).children(files);
+            let first = line_of(text.second)
+                .child(subject)
+                .children(files)
+                .children(opened);
             let preview = if text.two_line_preview {
                 div()
                     .mt(dp(PREVIEW_GAP - LINE_GAP))
@@ -1215,7 +1221,7 @@ impl Nimbra {
             (None, vec![first, preview])
         } else {
             let words = line_of(text.second).child(subject).children(files);
-            (None, vec![words.child(snippet)])
+            (None, vec![words.child(snippet).children(opened)])
         };
 
         // Its draft being saved: dimmed, and it does not open until the save is answered.
@@ -1695,19 +1701,16 @@ impl Nimbra {
                 + 9.,
         ];
         // The filters and the 2pt between them, with their words and as icons alone.
-        let mut switch_w = worded[0] + worded[1] + 2.;
-        let mut switch_icons = 2. * FILTER_ICON_W + 2.;
-        if self.is_demo() {
-            switch_w += 2. + 140.;
-            switch_icons += 2. + FILTER_ICON_W;
-        }
+        let switch_w = worded[0] + worded[1] + 2.;
+        let switch_icons = 2. * FILTER_ICON_W + 2.;
         // The action queue's pill (offline, actions on their way, what could not move).
         let queue_pill = self.queue_pill();
         let pill_w = queue_pill
             .as_ref()
             .map(|pill| super::queue::pill_width(&pill.label(), cx));
         let fit = HeaderFit::new(
-            self.list_w() - 1. - LIST_LEFT - LIST_RIGHT,
+            // Less Activity's button, beside Compose.
+            self.list_w() - 1. - LIST_LEFT - LIST_RIGHT - ACTIVITY_BUTTON_W - HEADER_GAP,
             (switch_w, switch_icons),
             pill_w,
         );
@@ -1915,24 +1918,7 @@ impl Nimbra {
                                         }),
                                     )
                                 }),
-                            )
-                            .when(self.is_demo(), |d| {
-                                d.child(
-                                    segment(
-                                        "reply",
-                                        &t!("list-filter-needs-reply"),
-                                        Some(("2", t.rose)),
-                                        false,
-                                        false,
-                                        if labels { 140. } else { FILTER_ICON_W },
-                                    )
-                                    .id("filter-needs-reply")
-                                    .role(gpui::Role::Tab)
-                                    .aria_label(t!("list-filter-needs-reply"))
-                                    .aria_value("2")
-                                    .aria_selected(false),
-                                )
-                            }),
+                            ),
                     )
                     // Beside All and Unread; a click opens Actions.
                     .when_some(queue_pill, |d, pill| {
@@ -1975,6 +1961,22 @@ impl Nimbra {
                         )
                     })
                     .child(div().flex_1().min_w(dp(0.)).mx(dp(-HEADER_GAP / 2.)))
+                    // Activity: the sent emails that were opened (`activity.rs`), its
+                    // icon alone.
+                    .child(
+                        super::reading::action_button(t, "pulse", &t!("activity-title"), false)
+                            .id("activity")
+                            .accessibility_id("activity")
+                            .relative()
+                            .press(t)
+                            .role(gpui::Role::Button)
+                            .aria_label(t!("activity-title"))
+                            .tooltip(tip(t.dark, t!("activity-title"), ""))
+                            .on_click(cx.listener(|this, _, window, cx| {
+                                this.toggle_menu(Menu::Activity, window, cx)
+                            }))
+                            .child(anchor_for(&self.menu_anchors, Menu::Activity)),
+                    )
                     // Compose as the reading toolbar's actions are: its icon and word (just
                     // the icon where the list is narrow). The word ends as far from the line
                     // as the rest of the bar's edges.
@@ -2105,6 +2107,15 @@ impl Nimbra {
                 )))
         });
         let first = range.start;
+        // The sent emails in view: whether they were opened, asked for together.
+        let sent: Vec<String> = slots[range.clone()]
+            .iter()
+            .filter_map(|slot| match *slot {
+                Slot::Row(i) => self.sent_by_me(&self.mails[i]),
+                _ => None,
+            })
+            .collect();
+        self.want_opens(sent, cx);
         let separation = self.look.separation;
         let text = self.row_text();
         let striped = striped_rows(slots, range.clone());
@@ -3086,6 +3097,9 @@ const ACCOUNT_STRIPE: f32 = 4.;
 pub(super) const LIST_RIGHT: f32 = 18.;
 
 pub(super) const HEADER_GAP: f32 = 8.;
+
+/// Activity's button in the list header: its icon and padding (`reading::action_button`).
+pub(super) const ACTIVITY_BUTTON_W: f32 = 7. + 16. + 7.;
 
 /// How Compose is drawn, as the room for it shrinks.
 #[derive(Clone, Copy, Debug, PartialEq)]

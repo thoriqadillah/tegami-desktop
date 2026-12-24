@@ -12,7 +12,7 @@ use nimbra_core::mailstore::MailStore;
 
 /// Where to look for a linked email: each account on, in the accounts' order, its kept mail
 /// and its connection (either may be missing).
-type Places = Vec<(String, Option<Arc<MailStore>>, Option<Arc<mail::Client>>)>;
+pub(super) type Places = Vec<(String, Option<Arc<MailStore>>, Option<Arc<mail::Client>>)>;
 
 impl Nimbra {
     /// Opens the email `link` names in a window of its own, as Apple Mail opens a
@@ -25,19 +25,7 @@ impl Nimbra {
             cx.notify();
             return;
         };
-        let places: Places = self
-            .settings
-            .accounts
-            .iter()
-            .filter(|account| !self.settings.is_off(&account.id))
-            .map(|account| {
-                (
-                    account.id.clone(),
-                    self.db_of(&account.id),
-                    self.client_for(Some(&account.id)),
-                )
-            })
-            .collect();
+        let places = self.link_places();
         cx.spawn(async move |this, cx| {
             let found = cx
                 .background_spawn(async move { find(&message_id, &places) })
@@ -52,6 +40,23 @@ impl Nimbra {
             .ok();
         })
         .detach();
+    }
+
+    /// Where to look for an email by its Message-ID: each account on, its kept mail and
+    /// its connection.
+    pub(super) fn link_places(&self) -> Places {
+        self.settings
+            .accounts
+            .iter()
+            .filter(|account| !self.settings.is_off(&account.id))
+            .map(|account| {
+                (
+                    account.id.clone(),
+                    self.db_of(&account.id),
+                    self.client_for(Some(&account.id)),
+                )
+            })
+            .collect()
     }
 
     /// Copies the link to the email with this Message-ID (`Row::message_id`, a header's)
@@ -69,7 +74,7 @@ impl Nimbra {
 /// The conversation holding the email with this Message-ID, as a row of its account: the
 /// first account whose kept mail has it, else the first whose server does. Blocking (disk,
 /// then the network).
-fn find(message_id: &str, places: &Places) -> Option<Row> {
+pub(super) fn find(message_id: &str, places: &Places) -> Option<Row> {
     let with_account = |mut row: Row, account: &str| {
         row.account = Some(account.to_string());
         row

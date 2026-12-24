@@ -52,7 +52,6 @@ list-pull-done = Έτοιμο
 list-filter-all = Όλα
 # Filter: unread threads only.
 list-filter-unread = Μη αναγνωσμένα
-list-filter-needs-reply = Χρειάζονται απάντηση
 list-compose = Σύνταξη
 list-new-message = Νέο μήνυμα
 

@@ -117,7 +117,7 @@ fn save(prefs: TrayPrefs) {
             .map_err(std::io::Error::other)
             .and_then(|json| crate::folders::write_whole(&path, &json));
         if written.is_err() {
-            eprintln!("nimbra: could not save the tray's preferences");
+            eprintln!("postal: could not save the tray's preferences");
         }
     });
 }

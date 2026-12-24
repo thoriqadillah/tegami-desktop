@@ -1,13 +1,13 @@
 # The menu bar (macOS), its menus and their items. A key shown after an item's name, as in
 # "Reply  (R)", is added by the app.
 
-menu-app-about-nimbra = 關於 Nimbra
+menu-app-about-nimbra = 關於 Postal
 menu-app-check-for-updates = 檢查更新項目…
 menu-app-settings = 設定…
-menu-app-hide-nimbra = 隱藏 Nimbra
+menu-app-hide-nimbra = 隱藏 Postal
 menu-app-hide-others = 隱藏其他
 menu-app-show-all = 顯示全部
-menu-app-quit-nimbra = 結束 Nimbra
+menu-app-quit-nimbra = 結束 Postal
 
 menu-file = 檔案
 menu-file-new-message = 新增郵件

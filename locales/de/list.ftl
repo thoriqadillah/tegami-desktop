@@ -52,7 +52,6 @@ list-pull-done = Fertig
 list-filter-all = Alle
 # Filter: unread threads only.
 list-filter-unread = Ungelesen
-list-filter-needs-reply = Antwort offen
 list-compose = Verfassen
 list-new-message = Neue E-Mail
 

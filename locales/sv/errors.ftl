@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Du är offline. Nimbra kommer ikapp när anslutningen är tillbaka.
+errors-offline = Du är offline. Postal kommer ikapp när anslutningen är tillbaka.
 errors-signed-out = Din inloggning har gått ut
 errors-rate-limited = Gmail är upptaget just nu (för många förfrågningar). Försök igen om en minut.
 errors-busy = E-postservern är upptagen. Försök igen om en stund.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Den gemensamma brevlådan finns redan.
 errors-shared-mailbox-not-microsoft = Bara ett Microsoft-konto kan öppna en gemensam brevlåda på det här sättet.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Ett konto kan öppna högst { $most } gemensamma brevlådor.
-errors-shared-mailbox-no-id = Nimbra kunde inte lägga till den. Försök igen.
+errors-shared-mailbox-no-id = Postal kunde inte lägga till den. Försök igen.
 errors-may-have-arrived = Gmails svar kom inte fram. Kontrollera anslutningen.
 errors-draft-gone = Utkastet finns inte längre i Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is

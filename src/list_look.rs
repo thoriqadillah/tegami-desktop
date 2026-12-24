@@ -106,7 +106,7 @@ pub fn save(look: ListLook) {
         .map_err(std::io::Error::other)
         .and_then(|json| crate::folders::write_whole(&path, &json));
     if written.is_err() {
-        eprintln!("nimbra: could not save the list's layout");
+        eprintln!("postal: could not save the list's layout");
     }
 }
 

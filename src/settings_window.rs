@@ -49,6 +49,8 @@ mod settings_spaces_intro;
 // Settings › AI: writing help and where its requests go (`crate::ai`).
 #[path = "settings_ai.rs"]
 pub(super) mod settings_ai;
+#[path = "settings_tracking.rs"]
+pub(super) mod settings_tracking;
 // Settings › Composing: a signature made by writing help (`Action::Signature`).
 #[path = "settings_signature_ai.rs"]
 mod settings_signature_ai;
@@ -429,6 +431,8 @@ pub(super) struct SettingsWindow {
     assistants_loading: bool,
     /// Settings › AI's fields and what it read (`settings_ai`).
     ai: settings_ai::AiPane,
+    /// Settings › Privacy › Open tracking's fields (`settings_tracking`).
+    tracking: settings_tracking::TrackingPane,
     /// Privacy & Security › Blocked senders: each account's blocked addresses (account id,
     /// address, its senders), read from the account's store when the section shows (and
     /// again whenever this window is brought forward); `None` until read.
@@ -681,6 +685,9 @@ impl SettingsWindow {
         let ai_base = field(cx, || crate::ai::settings::OLLAMA.into());
         let ai_key = field(cx, || t!("settings-ai-key-placeholder"));
         ai_key.update(cx, |input, _| input.set_secret(true));
+        let tracking_server = field(cx, || "https://postal-pixel.example.workers.dev".into());
+        let tracking_secret = field(cx, || t!("settings-tracking-secret-placeholder"));
+        tracking_secret.update(cx, |input, _| input.set_secret(true));
         let sidebar_focus = cx.focus_handle().tab_stop(true);
         let mut subscriptions = subscriptions;
         let record_focus = cx.focus_handle();
@@ -763,6 +770,20 @@ impl SettingsWindow {
                 this.ai_field_changed(cx);
             }
         }));
+        subscriptions.push(
+            cx.subscribe(&tracking_server, |this, _, event: &InputEvent, cx| {
+                if matches!(event, InputEvent::Changed) {
+                    this.tracking_server_changed(cx);
+                }
+            }),
+        );
+        subscriptions.push(
+            cx.subscribe(&tracking_secret, |this, _, event: &InputEvent, cx| {
+                if matches!(event, InputEvent::Enter) {
+                    this.tracking_save_secret(cx);
+                }
+            }),
+        );
         subscriptions.push(cx.subscribe(&ai_key, |this, _, event: &InputEvent, cx| {
             if matches!(event, InputEvent::Enter) {
                 this.ai_save_key(cx);
@@ -875,6 +896,7 @@ impl SettingsWindow {
             assistants: None,
             assistants_loading: false,
             ai: settings_ai::AiPane::new(ai_base, ai_key),
+            tracking: settings_tracking::TrackingPane::new(tracking_server, tracking_secret, cx),
             confirm_remove: asking,
             dialog_focus,
             dialog_buttons: [cx.focus_handle(), cx.focus_handle()],
@@ -1143,7 +1165,7 @@ impl SettingsWindow {
                 })
                 .await;
             if !matches!(saved, Ok(true)) {
-                eprintln!("nimbra: could not save the blocked senders");
+                eprintln!("postal: could not save the blocked senders");
                 // Show the list as it is kept.
                 this.update(cx, |this, cx| {
                     this.blocked = None;
@@ -3042,6 +3064,7 @@ impl SettingsWindow {
             },
         );
         let every_options = [
+            t!("settings-seconds", n = 5),
             t!("settings-seconds", n = 10),
             t!("settings-seconds", n = 30),
             t!("settings-minutes", n = 1),
@@ -3064,14 +3087,15 @@ impl SettingsWindow {
                 &every_label.label(),
                 &every_options,
                 match every {
-                    0..=20 => 0,
-                    21..=45 => 1,
-                    46..=150 => 2,
-                    _ => 3,
+                    0..=7 => 0,
+                    8..=20 => 1,
+                    21..=45 => 2,
+                    46..=150 => 3,
+                    _ => 4,
                 },
                 cx,
                 |n, i| {
-                    n.settings.check_every = [10, 30, 60, 300][i];
+                    n.settings.check_every = [5, 10, 30, 60, 300][i];
                     crate::integration::end_pauses();
                 },
             ),
@@ -3294,7 +3318,7 @@ impl SettingsWindow {
                         .text_size(dp(13.))
                         .font_weight(FontWeight::MEDIUM)
                         .text_color(t.text)
-                        .child("Nimbra"),
+                        .child("Postal"),
                 ),
             Some(app) => div()
                 .flex()
@@ -3336,7 +3360,7 @@ impl SettingsWindow {
             .when(ours, |d| {
                 d.role(Role::Label)
                     .aria_label(default_app.label())
-                    .aria_description("Nimbra")
+                    .aria_description("Postal")
             })
             .when(self.mail_app.as_ref().is_none_or(|app| app.ours), |d| {
                 d.stop(self.stops.get(default_app.id, cx).tab_stop(false), t)
@@ -11012,6 +11036,7 @@ impl SettingsWindow {
         out.extend(contacts);
         out.push(self.blocked_row(t, cx));
         out.push(self.picture_privacy(t, cx));
+        out.push(self.tracking_rows(t, cx));
         out.extend([
             group(
                 t,
@@ -11670,7 +11695,7 @@ impl SettingsWindow {
                         .id("about-title")
                         .role(Role::Heading)
                         .aria_level(1)
-                        .aria_label("Nimbra")
+                        .aria_label("Postal")
                         .size(dp(ABOUT_ICON))
                         // The glow follows the icon's own shape, which the image brings.
                         .rounded(dp(ABOUT_ICON / 4.))

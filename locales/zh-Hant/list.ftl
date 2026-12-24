@@ -50,7 +50,6 @@ list-pull-done = 完成
 list-filter-all = 全部
 # Filter: unread threads only.
 list-filter-unread = 未讀
-list-filter-needs-reply = 待回覆
 list-compose = 撰寫
 list-new-message = 新郵件
 

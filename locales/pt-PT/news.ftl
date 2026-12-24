@@ -4,7 +4,7 @@
 
 news-overline = Uma pergunta, uma só vez
 news-title = Quer notícias sobre novas funcionalidades?
-news-body = Percebemos de e-mail. Também vivemos nas nossas caixas de entrada, por isso sabemos como uma newsletter depressa se torna ruído. Diga que sim e só escreveremos quando chegar algo novo ao Nimbra.
+news-body = Percebemos de e-mail. Também vivemos nas nossas caixas de entrada, por isso sabemos como uma newsletter depressa se torna ruído. Diga que sim e só escreveremos quando chegar algo novo ao Postal.
 news-promise-rare = Algumas mensagens por ano, nunca um resumo semanal
 news-promise-private = Nunca partilhado, nunca vendido
 news-promise-leave = Cancele a subscrição com um clique, a partir de qualquer uma
@@ -22,5 +22,5 @@ news-failed = Não foi possível contactar nimbra.me. Verifique a sua ligação 
 # After subscribing.
 news-done-overline = Está na lista
 news-done-title = Obrigado. Seremos breves.
-news-done-body = Conte com uma mensagem curta quando chegar algo novo ao Nimbra, e nada pelo meio. Todas têm uma ligação para cancelar a subscrição.
+news-done-body = Conte com uma mensagem curta quando chegar algo novo ao Postal, e nada pelo meio. Todas têm uma ligação para cancelar a subscrição.
 news-done = Concluído

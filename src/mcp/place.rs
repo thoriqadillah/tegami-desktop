@@ -28,16 +28,16 @@ pub const NOT_TRUSTED: u8 = 4;
 pub fn refusal(code: u8) -> &'static str {
     match code {
         TURNED_OFF => {
-            "assistants are turned off: turn them on in Nimbra › Settings › Assistants MCP"
+            "assistants are turned off: turn them on in Postal › Settings › Assistants MCP"
         }
         UNKNOWN_VERSION => {
-            "this helper doesn't match the installed Nimbra: update Nimbra, then reconnect the assistant"
+            "this helper doesn't match the installed Postal: update Postal, then reconnect the assistant"
         }
         NOT_ALLOWED => {
-            "Nimbra didn't allow this assistant (it can be allowed in Settings › Assistants MCP)"
+            "Postal didn't allow this assistant (it can be allowed in Settings › Assistants MCP)"
         }
-        NOT_TRUSTED => "Nimbra didn't trust the process that connected",
-        _ => "Nimbra refused the connection",
+        NOT_TRUSTED => "Postal didn't trust the process that connected",
+        _ => "Postal refused the connection",
     }
 }
 

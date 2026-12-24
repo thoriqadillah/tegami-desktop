@@ -81,7 +81,7 @@ shortcuts-action-print = Stampa conversazione
 shortcuts-action-print-message = Stampa questo messaggio
 shortcuts-action-close-window = Chiudi finestra
 shortcuts-action-minimise = Riduci a icona
-shortcuts-action-hide-app = Nascondi Nimbra
+shortcuts-action-hide-app = Nascondi Postal
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -99,7 +99,7 @@ shortcuts-fixed-text-bigger = Testo più grande
 shortcuts-fixed-text-smaller = Testo più piccolo
 shortcuts-fixed-text-default = Dimensioni testo predefinite
 shortcuts-fixed-quit = Esci
-shortcuts-fixed-hide-app = Nascondi Nimbra
+shortcuts-fixed-hide-app = Nascondi Postal
 shortcuts-fixed-hide-others = Nascondi altre
 shortcuts-fixed-minimize = Riduci a icona
 shortcuts-fixed-open-settings = Impostazioni

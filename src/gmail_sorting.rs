@@ -56,7 +56,7 @@ pub fn set(account: &str, on: bool) {
             .map_err(std::io::Error::other)
             .and_then(|json| crate::folders::write_whole(&path, &json));
         if written.is_err() {
-            eprintln!("nimbra: could not save which Gmail accounts are sorted on Gmail");
+            eprintln!("postal: could not save which Gmail accounts are sorted on Gmail");
         }
     });
 }

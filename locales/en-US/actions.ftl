@@ -27,13 +27,13 @@ actions-menu-first-sync-count =
     }
 
 # The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+actions-menu-version = Postal { $version }
 actions-menu-restart = Restart
 actions-menu-update = Update
-actions-menu-updating = Updating to Nimbra { $version }…
+actions-menu-updating = Updating to Postal { $version }…
 # How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
 actions-menu-downloaded = { $size } MB
-actions-menu-checking = Checking Nimbra { $version }…
+actions-menu-checking = Checking Postal { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Dismiss
@@ -66,7 +66,7 @@ actions-menu-copy = Copy
 actions-menu-open-link = Open link
 actions-menu-copy-link = Copy link
 # A message's ⋯ and a row's right-click menu: its nimbra:// link, which opens it in Nimbra.
-actions-menu-copy-nimbra-link = Copy Nimbra link
+actions-menu-copy-nimbra-link = Copy Postal link
 # Said once the link to an email (`nimbra://message/…`) is copied.
 actions-link-copied = Link copied
 # Said once the sender’s address is copied (⌘⇧C, Settings › Shortcuts).

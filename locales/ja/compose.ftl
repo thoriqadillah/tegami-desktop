@@ -58,7 +58,7 @@ compose-status-sample = サンプルモード：何も送信されません。
 compose-status-drop = ここにファイルをドロップして添付します。
 compose-discard-draft = 下書きを破棄
 compose-send-later = あとで送信
-compose-send-later-tip = Nimbraの起動中に、この{ -device }から送信されます
+compose-send-later-tip = Postalの起動中に、この{ -device }から送信されます
 compose-send = 送信
 
 # Asked when a composer with something written is closed.

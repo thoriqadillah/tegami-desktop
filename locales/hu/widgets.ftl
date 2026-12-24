@@ -22,4 +22,4 @@ widgets-gallery-sample-lunch = Ebéd csütörtökön?
 widgets-gallery-sample-photos = Fotók a hétvégéről
 widgets-gallery-sample-notes = Jegyzetek ma reggelről
 # What a widget says while Nimbra is closed.
-widgets-closed = Nyissa meg a Nimbrát a levelei megtekintéséhez.
+widgets-closed = Nyissa meg a Postalt a levelei megtekintéséhez.

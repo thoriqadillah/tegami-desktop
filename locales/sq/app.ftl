@@ -8,20 +8,20 @@ app-settings-window = Preferencat
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra nuk mundi ta lexojë hyrjen tuaj nga { -secrets }. Nuk u fshi asgjë dhe jeni ende brenda. Provoni përsëri dhe lejoni qasjen nëse { $os ->
+app-keychain-refused = Postal nuk mundi ta lexojë hyrjen tuaj nga { -secrets }. Nuk u fshi asgjë dhe jeni ende brenda. Provoni përsëri dhe lejoni qasjen nëse { $os ->
         [linux] desktopi juaj
        *[other] { -os }
     } e kërkon.
 app-keychain-waiting = { $os ->
         [linux] Desktopi juaj
        *[other] { -os }
-    } mund të jetë duke ju kërkuar fjalëkalimin ose lejen, ndoshta pas një dritareje tjetër. Nimbra vazhdon sapo të marrë përgjigje.
-app-store-unavailable = Nimbra nuk mundi të hapë atë që ruan në këtë { -device }. Nuk u fshi asgjë. Lejoni qasjen { $os ->
+    } mund të jetë duke ju kërkuar fjalëkalimin ose lejen, ndoshta pas një dritareje tjetër. Postal vazhdon sapo të marrë përgjigje.
+app-store-unavailable = Postal nuk mundi të hapë atë që ruan në këtë { -device }. Nuk u fshi asgjë. Lejoni qasjen { $os ->
         [macos] te Keychain
         [windows] te Menaxheri i kredencialeve
        *[linux] te unaza e çelësave
-    } dhe rihapni Nimbra-n.
-app-keyring-unavailable = Nimbra nuk mund ta ruajë ose ta lexojë hyrjen tuaj: unaza e çelësave nuk u nis. Instaloni ose nisni një që ofron Secret Service, si GNOME Keyring, KWallet ose KeePassXC, dhe provoni përsëri.
+    } dhe rihapni Postal-in.
+app-keyring-unavailable = Postal nuk mund ta ruajë ose ta lexojë hyrjen tuaj: unaza e çelësave nuk u nis. Instaloni ose nisni një që ofron Secret Service, si GNOME Keyring, KWallet ose KeePassXC, dhe provoni përsëri.
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = Lista ndryshoi ndërkohë, prandaj nuk u bë asgjë.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Hyrja për { $whose } skadoi. Kaloni te ajo për t’u lidhur përsëri.
 app-another-sign-in-expired = Hyrja për një llogari tjetër skadoi. Kaloni te ajo për t’u lidhur përsëri.
-app-portable-unguarded = Nimbra nuk mundi t’i mbajë dosjet e veta në këtë disk vetëm për ju. Të tjerët që përdorin këtë PC mund t’i hapin dhe t’i ndryshojnë.
+app-portable-unguarded = Postal nuk mundi t’i mbajë dosjet e veta në këtë disk vetëm për ju. Të tjerët që përdorin këtë PC mund t’i hapin dhe t’i ndryshojnë.
 app-microsoft-expired = Hyrja juaj me Microsoft skadoi. Hyni përsëri për të vazhduar.
 app-password-refused = Serveri nuk e pranon më fjalëkalimin e kësaj llogarie. Hyni përsëri për të vazhduar.
 app-token-refused = Serveri nuk e pranon më tokenin API të kësaj llogarie. Hyni përsëri për të vazhduar.
@@ -78,7 +78,7 @@ app-delete-forever-body = Fshihen nga serveri përgjithmonë. Ky veprim nuk mund
 app-delete-forever = Fshi përgjithmonë
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Ta lejoni { $name }?
-app-allow-assistant-body = { $name } dëshiron të përdorë mjetet e asistentit të Nimbra-s. Mund të arrijë vetëm llogaritë që aktivizoni te Preferencat › Asistentët MCP, dhe Nimbra ju pyet para se të dërgohet çdo gjë. Posta që lexon shkon te ofruesi i atij asistenti.
+app-allow-assistant-body = { $name } dëshiron të përdorë mjetet e asistentit të Postal-it. Mund të arrijë vetëm llogaritë që aktivizoni te Preferencat › Asistentët MCP, dhe Postal ju pyet para se të dërgohet çdo gjë. Posta që lexon shkon te ofruesi i atij asistenti.
 app-allow-assistant = Lejo
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Ta dërgoni për { $name }?
@@ -95,7 +95,7 @@ app-assistant-send-files = Skedarët
 app-assistant-sending = Po dërgohet për { $name }…
 app-assistant-unsent = Nuk u dërgua. Skica është ende te Skicat.
 app-full-access-title = Edhe një leje
-app-full-access-body = Fshirja përgjithmonë kërkon qasje të plotë të Google në postë, të cilën Nimbra nuk e kërkon derisa të duhet. Google hapet në shfletues për ta lejuar; nuk fshihet asgjë derisa ta lejoni.
+app-full-access-body = Fshirja përgjithmonë kërkon qasje të plotë të Google në postë, të cilën Postal nuk e kërkon derisa të duhet. Google hapet në shfletues për ta lejuar; nuk fshihet asgjë derisa ta lejoni.
 app-full-access-continue = Vazhdo në shfletues
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -138,7 +138,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Hyni përsëri
 app-status-sign-in = Hyr
-app-status-microsoft-ended = Microsoft e mbylli hyrjen e kësaj llogarie. Nimbra hap Microsoft në shfletues që të hyni përsëri.
+app-status-microsoft-ended = Microsoft e mbylli hyrjen e kësaj llogarie. Postal hap Microsoft në shfletues që të hyni përsëri.
 app-status-waiting-microsoft = Në pritje të Microsoft
 app-status-waiting-google = Në pritje të Google
 app-status-finish-in-browser = Përfundoni hyrjen në shfletues, pastaj kthehuni këtu.
@@ -149,7 +149,7 @@ app-status-own-servers = Serveri i postës nuk e pranon më fjalëkalimin e kës
 app-status-connect = Lidhni kutinë tuaj hyrëse
 app-status-first-gmail = Shtoni Gmail me një fjalëkalim aplikacioni nga llogaria juaj Google, ose çdo adresë tjetër. Posta juaj mbetet në këtë { -device }, e enkriptuar.
 app-status-add-gmail = Shto Gmail
-app-status-google = Nimbra hap Google në shfletues që të hyni. Mund ta lexojë dhe arkivojë postën tuaj dhe të dërgojë atë që shkruani. Për fshirjen përgjithmonë, i kërkohet më parë leja juaj Google-it.
+app-status-google = Postal hap Google në shfletues që të hyni. Mund ta lexojë dhe arkivojë postën tuaj dhe të dërgojë atë që shkruani. Për fshirjen përgjithmonë, i kërkohet më parë leja juaj Google-it.
 app-status-connect-gmail = Lidh Gmail
 app-status-failed = Diçka shkoi keq
 app-status-try-again = Provo përsëri
@@ -160,7 +160,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Po merret kutia juaj hyrëse
 app-status-few-seconds = Kjo zgjat disa sekonda.
-app-welcome-private = Nimbra hyn me ofruesin tuaj. Posta juaj mbetet në këtë { -device }, e enkriptuar.
+app-welcome-private = Postal hyn me ofruesin tuaj. Posta juaj mbetet në këtë { -device }, e enkriptuar.
 app-status-other-address = Përdor një adresë tjetër
 app-google-before = Keni hyrë më parë me Google?
 app-use-google-sign-in = Përdor hyrjen me Google
@@ -201,8 +201,8 @@ app-diagnostics-body =
 
 app-contacts-about = Sugjeron adresa, gjen njerëz në kërkim dhe shfaq fotot e tyre, nga kontaktet në këtë Mac. Asgjë nuk dërgohet askund.
 app-contacts-restricted = Apple Contacts nuk është i disponueshëm në këtë Mac.
-app-contacts-denied = Nimbra nuk ka leje të lexojë kontaktet tuaja. Mund ta lejoni te System Settings.
-app-contacts-not-asked = Nimbra ka nevojë për lejen tuaj për të lexuar kontaktet.
+app-contacts-denied = Postal nuk ka leje të lexojë kontaktet tuaja. Mund ta lejoni te System Settings.
+app-contacts-not-asked = Postal ka nevojë për lejen tuaj për të lexuar kontaktet.
 app-contacts-waiting = Në pritje që macOS t’ju kërkojë qasjen.
 app-contacts-not-read = Kontaktet tuaja nuk u lexuan dot.
 app-contacts-reading = Po lexohen kontaktet tuaja.
@@ -253,8 +253,8 @@ app-downloads = { $os ->
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Serveri i postës po vonon të përgjigjet: një kuti e madhe mund të zgjasë disa minuta herën e parë. Nimbra vazhdon të provojë vetë; nuk ju duhet të bëni asgjë.
-app-loading-rate-limited = Shërbimi i postës i kërkoi Nimbra-s të ngadalësojë për një çast. Vazhdon të provojë vetë; nuk ju duhet të bëni asgjë.
+app-loading-slow = Serveri i postës po vonon të përgjigjet: një kuti e madhe mund të zgjasë disa minuta herën e parë. Postal vazhdon të provojë vetë; nuk ju duhet të bëni asgjë.
+app-loading-rate-limited = Shërbimi i postës i kërkoi Postal-it të ngadalësojë për një çast. Vazhdon të provojë vetë; nuk ju duhet të bëni asgjë.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -265,7 +265,7 @@ app-cooldown-left = Riprovim pas { $time }
 app-cooldown-now = Po riprovohet…
 # The notification when that starts.
 app-cooldown-title = Sinkronizimi u pezullua
-app-cooldown-body = { $account } arriti kufirin e shërbimit të vet të postës. Nimbra riprovon vetë pas { $time }.
+app-cooldown-body = { $account } arriti kufirin e shërbimit të vet të postës. Postal riprovon vetë pas { $time }.
 
 ## For screen readers: the main window's panes.
 

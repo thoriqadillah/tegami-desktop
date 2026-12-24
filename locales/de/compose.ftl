@@ -58,7 +58,7 @@ compose-status-sample = Beispielmodus: Es wird nichts gesendet.
 compose-status-drop = Dateien hier ablegen, um sie anzuhängen.
 compose-discard-draft = Entwurf verwerfen
 compose-send-later = Später senden
-compose-send-later-tip = Wird von diesem { -device } gesendet, solange Nimbra läuft
+compose-send-later-tip = Wird von diesem { -device } gesendet, solange Postal läuft
 compose-send = Senden
 
 # Asked when a composer with something written is closed.

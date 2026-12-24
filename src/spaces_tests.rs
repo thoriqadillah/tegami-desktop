@@ -934,7 +934,7 @@ fn the_space_menu_takes_the_arrows_return_and_escape() {
 /// Every account checked once more, the shown one's feed and the others' alike.
 fn checked(nimbra: &Entity<Nimbra>, cx: &mut gpui::VisualTestContext) {
     let every = nimbra.read_with(cx, |n, _| {
-        nimbra_core::watching::check_interval(n.settings.check_every)
+        super::mailbox::check_interval(n.settings.check_every)
     });
     wait(cx, every + Duration::from_secs(1));
 }

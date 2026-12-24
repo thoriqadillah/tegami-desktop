@@ -8,20 +8,20 @@ app-settings-window = Inställningar
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra kunde inte läsa din inloggning från { -secrets }. Inget har raderats och du är fortfarande inloggad. Försök igen och tillåt åtkomst om { $os ->
+app-keychain-refused = Postal kunde inte läsa din inloggning från { -secrets }. Inget har raderats och du är fortfarande inloggad. Försök igen och tillåt åtkomst om { $os ->
         [linux] skrivbordet
        *[other] { -os }
     } frågar.
 app-keychain-waiting = { $os ->
         [linux] Skrivbordet
        *[other] { -os }
-    } kanske ber om ditt lösenord eller din tillåtelse, kanske bakom ett annat fönster. Nimbra fortsätter så fort det finns ett svar.
-app-store-unavailable = Nimbra kunde inte öppna det som sparas på din { -device }. Inget har raderats. Tillåt åtkomst till { $os ->
+    } kanske ber om ditt lösenord eller din tillåtelse, kanske bakom ett annat fönster. Postal fortsätter så fort det finns ett svar.
+app-store-unavailable = Postal kunde inte öppna det som sparas på din { -device }. Inget har raderats. Tillåt åtkomst till { $os ->
         [macos] nyckelringen
         [windows] Autentiseringshanteraren
        *[linux] nyckelringen
-    } och öppna Nimbra igen.
-app-keyring-unavailable = Nimbra kan inte spara eller läsa din inloggning: nyckelringen startade inte. Installera eller starta en som erbjuder Secret Service, till exempel GNOME Keyring, KWallet eller KeePassXC, och försök igen.
+    } och öppna Postal igen.
+app-keyring-unavailable = Postal kan inte spara eller läsa din inloggning: nyckelringen startade inte. Installera eller starta en som erbjuder Secret Service, till exempel GNOME Keyring, KWallet eller KeePassXC, och försök igen.
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = Listan ändrades under tiden, så inget gjordes.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Inloggningen för { $whose } har gått ut. Byt till kontot för att ansluta igen.
 app-another-sign-in-expired = Inloggningen för ett annat konto har gått ut. Byt till det för att ansluta igen.
-app-portable-unguarded = Nimbra kunde inte göra sina mappar på den här enheten privata. Andra som använder den här datorn kan öppna och ändra dem.
+app-portable-unguarded = Postal kunde inte göra sina mappar på den här enheten privata. Andra som använder den här datorn kan öppna och ändra dem.
 app-microsoft-expired = Din Microsoft-inloggning har gått ut. Logga in igen för att fortsätta.
 app-password-refused = Servern tar inte längre emot kontots lösenord. Logga in igen för att fortsätta.
 app-token-refused = Servern tar inte längre emot kontots API-token. Logga in igen för att fortsätta.
@@ -78,7 +78,7 @@ app-delete-forever-body = De raderas från servern för gott. Det går inte att 
 app-delete-forever = Radera för alltid
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Tillåt { $name }?
-app-allow-assistant-body = { $name } vill använda Nimbras assistentverktyg. Den når bara de konton du slår på i Inställningar › Assistenter MCP, och Nimbra frågar dig innan något skickas. E-post som den läser går till assistentens leverantör.
+app-allow-assistant-body = { $name } vill använda Postals assistentverktyg. Den når bara de konton du slår på i Inställningar › Assistenter MCP, och Postal frågar dig innan något skickas. E-post som den läser går till assistentens leverantör.
 app-allow-assistant = Tillåt
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Skicka åt { $name }?
@@ -95,7 +95,7 @@ app-assistant-send-files = Filer
 app-assistant-sending = Skickar åt { $name }…
 app-assistant-unsent = Inte skickat. Utkastet finns kvar i Utkast.
 app-full-access-title = En behörighet till
-app-full-access-body = Att radera permanent kräver full åtkomst till din e-post hos Google, något Nimbra inte ber om förrän det behövs. Google öppnas i webbläsaren så att du kan tillåta det; inget raderas förrän du gör det.
+app-full-access-body = Att radera permanent kräver full åtkomst till din e-post hos Google, något Postal inte ber om förrän det behövs. Google öppnas i webbläsaren så att du kan tillåta det; inget raderas förrän du gör det.
 app-full-access-continue = Fortsätt i webbläsaren
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -138,7 +138,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Logga in igen
 app-status-sign-in = Logga in
-app-status-microsoft-ended = Microsoft avslutade kontots inloggning. Nimbra öppnar Microsoft i webbläsaren så att du kan logga in igen.
+app-status-microsoft-ended = Microsoft avslutade kontots inloggning. Postal öppnar Microsoft i webbläsaren så att du kan logga in igen.
 app-status-waiting-microsoft = Väntar på Microsoft
 app-status-waiting-google = Väntar på Google
 app-status-finish-in-browser = Slutför inloggningen i webbläsaren och kom sedan tillbaka hit.
@@ -149,7 +149,7 @@ app-status-own-servers = E-postservern tar inte längre emot kontots lösenord. 
 app-status-connect = Anslut din inkorg
 app-status-first-gmail = Lägg till Gmail med ett applösenord från ditt Google-konto, eller valfri annan adress. Din e-post stannar på din { -device }, krypterad.
 app-status-add-gmail = Lägg till Gmail
-app-status-google = Nimbra öppnar Google i webbläsaren för inloggning. Appen kan läsa och arkivera din e-post och skicka det du skriver. Att radera e-post för alltid kräver först din tillåtelse hos Google.
+app-status-google = Postal öppnar Google i webbläsaren för inloggning. Appen kan läsa och arkivera din e-post och skicka det du skriver. Att radera e-post för alltid kräver först din tillåtelse hos Google.
 app-status-connect-gmail = Anslut Gmail
 app-status-failed = Något gick fel
 app-status-try-again = Försök igen
@@ -160,7 +160,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Hämtar din inkorg
 app-status-few-seconds = Det tar några sekunder.
-app-welcome-private = Nimbra loggar in hos din leverantör. Din e-post stannar på din { -device }, krypterad.
+app-welcome-private = Postal loggar in hos din leverantör. Din e-post stannar på din { -device }, krypterad.
 app-status-other-address = Använd en annan adress
 app-google-before = Har du loggat in med Google förut?
 app-use-google-sign-in = Använd Google-inloggning
@@ -201,8 +201,8 @@ app-diagnostics-body =
 
 app-contacts-about = Föreslår adresser, hittar personer i sökningen och visar deras bilder, från kontakterna på den här Macen. Inget skickas någonstans.
 app-contacts-restricted = Apple Kontakter är inte tillgängligt på den här Macen.
-app-contacts-denied = Nimbra får inte läsa dina kontakter. Du kan tillåta det i Systeminställningar.
-app-contacts-not-asked = Nimbra behöver din tillåtelse för att läsa dina kontakter.
+app-contacts-denied = Postal får inte läsa dina kontakter. Du kan tillåta det i Systeminställningar.
+app-contacts-not-asked = Postal behöver din tillåtelse för att läsa dina kontakter.
 app-contacts-waiting = Väntar på att macOS ska be dig om åtkomst.
 app-contacts-not-read = Dina kontakter kunde inte läsas.
 app-contacts-reading = Läser dina kontakter.
@@ -250,8 +250,8 @@ app-downloads = Hämtade filer
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = E-postservern tar tid på sig att svara: en stor brevlåda kan ta några minuter första gången. Nimbra fortsätter försöka själv; du behöver inte göra något.
-app-loading-rate-limited = E-posttjänsten bad Nimbra att sakta ner en stund. Appen fortsätter försöka själv; du behöver inte göra något.
+app-loading-slow = E-postservern tar tid på sig att svara: en stor brevlåda kan ta några minuter första gången. Postal fortsätter försöka själv; du behöver inte göra något.
+app-loading-rate-limited = E-posttjänsten bad Postal att sakta ner en stund. Appen fortsätter försöka själv; du behöver inte göra något.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -262,7 +262,7 @@ app-cooldown-left = Försöker igen om { $time }
 app-cooldown-now = Försöker igen…
 # The notification when that starts.
 app-cooldown-title = Synkronisering pausad
-app-cooldown-body = { $account } har nått sin e-posttjänsts gräns. Nimbra försöker igen själv om { $time }.
+app-cooldown-body = { $account } har nått sin e-posttjänsts gräns. Postal försöker igen själv om { $time }.
 
 ## For screen readers: the main window's panes.
 

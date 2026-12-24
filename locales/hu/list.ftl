@@ -52,7 +52,6 @@ list-pull-done = Kész
 list-filter-all = Összes
 # Filter: unread threads only.
 list-filter-unread = Olvasatlan
-list-filter-needs-reply = Válaszra vár
 list-compose = Új levél
 list-new-message = Új üzenet
 

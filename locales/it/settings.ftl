@@ -34,7 +34,7 @@ settings-search-empty = Nessuna impostazione corrispondente
 
 # Settings › Diagnostics
 
-settings-diagnostics-detail = Un report sullo stato di Nimbra, utile per risolvere un problema come un account che non finisce di caricarsi. Viene creato su questo computer e non va da nessuna parte finché non lo invii o lo copi. Indirizzi, password e accessi sono nascosti, e non contiene nulla della tua posta.
+settings-diagnostics-detail = Un report sullo stato di Postal, utile per risolvere un problema come un account che non finisce di caricarsi. Viene creato su questo computer e non va da nessuna parte finché non lo invii o lo copi. Indirizzi, password e accessi sono nascosti, e non contiene nulla della tua posta.
 settings-diagnostics-making = Creazione del report…
 settings-diagnostics-email = Invia email al supporto
 # { $address } is support's email address.
@@ -45,7 +45,7 @@ settings-diagnostics-log = Mostra file di log
 settings-diagnostics-refresh = Aggiorna
 # The page's explanation, and under it, beside a lock, what is never in the report
 # (settings-diagnostics-detail, in two).
-settings-diagnostics-intro = Un report sullo stato di Nimbra, utile per risolvere un problema come un account che non finisce di caricarsi. Viene creato su questo computer e non va da nessuna parte finché non lo invii o lo copi.
+settings-diagnostics-intro = Un report sullo stato di Postal, utile per risolvere un problema come un account che non finisce di caricarsi. Viene creato su questo computer e non va da nessuna parte finché non lo invii o lo copi.
 settings-diagnostics-private = Indirizzi, password e accessi sono nascosti, e non contiene nulla della tua posta.
 # The summary card: when the report was made, and the mailbox shown with its state.
 settings-diagnostics-made = Report creato
@@ -110,7 +110,7 @@ settings-diagnostics-wrap = A capo automatico
 # Clear log, in the log's title, and the question it asks first.
 settings-diagnostics-clear = Cancella log
 settings-diagnostics-clear-title = Cancellare il log?
-settings-diagnostics-clear-detail = Il log di Nimbra su questo computer viene svuotato e le nuove righe partono da adesso. L’operazione non si può annullare.
+settings-diagnostics-clear-detail = Il log di Postal su questo computer viene svuotato e le nuove righe partono da adesso. L’operazione non si può annullare.
 settings-diagnostics-clear-confirm = Cancella
 settings-diagnostics-clear-failed = Non è stato possibile cancellare il log.
 
@@ -127,16 +127,16 @@ settings-blocked-count-none = Nessuno
 # A notice when the system refused to make Nimbra the default mail app.
 settings-mail-app-not-made =
     { $os ->
-        [macos] macOS non ha impostato Nimbra come app di posta predefinita. Riprova tra un momento.
-        [windows] Windows non ha impostato Nimbra come app di posta predefinita. Riprova tra un momento.
-       *[linux] Il sistema non ha impostato Nimbra come app di posta predefinita. Riprova tra un momento.
+        [macos] macOS non ha impostato Postal come app di posta predefinita. Riprova tra un momento.
+        [windows] Windows non ha impostato Postal come app di posta predefinita. Riprova tra un momento.
+       *[linux] Il sistema non ha impostato Postal come app di posta predefinita. Riprova tra un momento.
     }
 
 # The dialog before removing an account.
 settings-sign-out = Esci
 # { $email } is the account's address.
 settings-sign-out-title = Uscire da { $email }?
-settings-sign-out-detail = Nimbra esce dall’account ed elimina la sua posta da questo { -device }. La posta sul server e gli altri account restano come sono.
+settings-sign-out-detail = Postal esce dall’account ed elimina la sua posta da questo { -device }. La posta sul server e gli altri account restano come sono.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Disattiva account
@@ -146,7 +146,7 @@ settings-account-last-on = Almeno un account resta attivo
 
 # Settings › General
 
-settings-login = Apri Nimbra al login
+settings-login = Apri Postal al login
 settings-check-every = Controlla nuova posta
 # The choices of how often to check: "10 s", "1 min".
 settings-seconds = { $n } s
@@ -163,28 +163,28 @@ settings-save-ask-detail = Chiede per ogni file, partendo da { $folder }.
 # Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
-        [macos] Mostra Nimbra nella barra dei menu
-       *[other] Tieni Nimbra nell’area di notifica
+        [macos] Mostra Postal nella barra dei menu
+       *[other] Tieni Postal nell’area di notifica
     }
 settings-tray-detail =
     { $os ->
-        [macos] Apri Nimbra, controlla la posta o esci dalla sua icona nella barra dei menu.
-       *[other] Chiudendo la finestra, Nimbra resta attivo nell’area di notifica, controlla la posta e ti avvisa. Per uscire, usa il menu della sua icona.
+        [macos] Apri Postal, controlla la posta o esci dalla sua icona nella barra dei menu.
+       *[other] Chiudendo la finestra, Postal resta attivo nell’area di notifica, controlla la posta e ti avvisa. Per uscire, usa il menu della sua icona.
     }
 # Linux, on a desktop with no tray (GNOME without an extension).
-settings-tray-none = Il tuo desktop non ha un’area di notifica in cui tenere Nimbra, quindi chiudere la finestra chiude Nimbra.
+settings-tray-none = Il tuo desktop non ha un’area di notifica in cui tenere Postal, quindi chiudere la finestra chiude Postal.
 settings-auto-update = Aggiorna automaticamente
 # What the update check does: where it looks differs (the Mac's feed is on nimbra.me,
 # Windows' on Nimbra's GitHub releases, Linux's package source).
 settings-auto-update-detail =
     { $os ->
         [macos] Ogni poche ore cerca una nuova versione su nimbra.me, la scarica in background e ti chiede di riavviare. La verifica non invia altro che la richiesta.
-        [windows] Ogni poche ore cerca una nuova versione tra le release di Nimbra su GitHub, la scarica in background e ti chiede di riavviare. La verifica non invia altro che la richiesta.
-       *[linux] Ogni poche ore cerca una nuova versione su nimbra.me e te la propone. Il sistema la installa dalla sorgente dei pacchetti di Nimbra, poi riavvii. La verifica non invia altro che la richiesta.
+        [windows] Ogni poche ore cerca una nuova versione tra le release di Postal su GitHub, la scarica in background e ti chiede di riavviare. La verifica non invia altro che la richiesta.
+       *[linux] Ogni poche ore cerca una nuova versione su nimbra.me e te la propone. Il sistema la installa dalla sorgente dei pacchetti di Postal, poi riavvii. La verifica non invia altro che la richiesta.
     }
 settings-mail-app = App di posta predefinita
 settings-mail-app-make-default = Imposta come predefinita
-settings-mail-app-windows = Apre le Impostazioni di Windows, dove scegli Nimbra per l’email.
+settings-mail-app-windows = Apre le Impostazioni di Windows, dove scegli Postal per l’email.
 
 # Settings › Accounts
 
@@ -206,7 +206,7 @@ settings-account-photo-google = Mostra la tua foto Google
 settings-account-photo-google-detail = Consenti una volta il profilo di base nel browser, con questo stesso account.
 settings-account-photo-allow = Consenti
 settings-account-photo-letter = Una lettera invece della tua foto?
-settings-account-photo-letter-detail = Google dà questa immagine a ogni app. La tua richiede la People API attiva nel progetto Google Cloud di Nimbra.
+settings-account-photo-letter-detail = Google dà questa immagine a ogni app. La tua richiede la People API attiva nel progetto Google Cloud di Postal.
 settings-account-photo-check-again = Controlla di nuovo
 settings-account-photo-none = Google non ha una foto per questo account
 settings-account-photo-none-detail = Se ne hai impostata una, l’amministratore di Workspace potrebbe nasconderla alle app.
@@ -219,7 +219,7 @@ settings-theme-light = Chiaro
 settings-theme-dark = Scuro
 settings-colors = Colori
 # The sets of colours' names.
-settings-colors-nimbra = Nimbra
+settings-colors-nimbra = Postal
 settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -248,7 +248,7 @@ settings-custom-hex-detail = Un colore hex, o uno di questi
 settings-custom-low-contrast = Parte del testo potrebbe essere difficile da leggere sul suo sfondo
 settings-custom-send = Invia
 settings-interface-size = Dimensione interfaccia
-settings-interface-size-detail = Tutto nelle finestre di Nimbra ({ -alt }{ -mod }+ e { -alt }{ -mod }−)
+settings-interface-size-detail = Tutto nelle finestre di Postal ({ -alt }{ -mod }+ e { -alt }{ -mod }−)
 settings-follow-text-size = Segui la dimensione del testo del sistema
 settings-follow-text-size-detail = La dimensione dell’interfaccia cresce con la dimensione del testo scelta nelle impostazioni di accessibilità del sistema
 settings-text-size = Dimensione testo email
@@ -320,8 +320,8 @@ settings-text-size-back-to-default = Torna a Predefinita
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = Automatico
-settings-app-icon-nimbra-light = Nimbra chiaro
-settings-app-icon-nimbra-dark = Nimbra scuro
+settings-app-icon-nimbra-light = Postal chiaro
+settings-app-icon-nimbra-dark = Postal scuro
 settings-app-icon-daybreak = Alba
 settings-app-icon-borealis = Boreale
 settings-app-icon-ember = Brace
@@ -340,7 +340,7 @@ settings-app-icon-detail = Mostrata { $os ->
         [macos] nel Dock
         [windows] nella barra delle applicazioni
        *[linux] nel dock
-    }, anche quando Nimbra è chiuso.
+    }, anche quando Postal è chiuso.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -419,13 +419,13 @@ settings-addresses-default-detail = I nuovi messaggi partono da questo indirizzo
 settings-addresses-remove = Rimuovi indirizzo
 settings-addresses-unaligned = Gmail lo invia dai propri server, quindi alcuni destinatari potrebbero trattarlo come spam. In Gmail, invialo tramite il suo server SMTP, oppure aggiungi Gmail agli SPF e DKIM del suo dominio.
 settings-addresses-add-gmail = Aggiungi un indirizzo
-settings-addresses-add-gmail-detail = Gmail verifica prima che sia tuo. Nimbra lo rileva quando è pronto.
+settings-addresses-add-gmail-detail = Gmail verifica prima che sia tuo. Postal lo rileva quando è pronto.
 settings-addresses-open-gmail = Apri impostazioni di Gmail
 settings-addresses-add = Aggiungi
 # Under the card of addresses.
 settings-addresses-caption-gmail = Questi vengono da Invia messaggio come in Gmail e restano allineati. Gmail invia da un indirizzo solo dopo che è stato confermato lì.
-settings-addresses-caption-jmap = Aggiungi prima l’indirizzo come identità nelle impostazioni del tuo provider. Nimbra lo rileva quando è pronto e invia da un indirizzo scritto a mano solo se un’identità lo copre.
-settings-addresses-caption-other = Configura prima l’indirizzo con il tuo provider di posta. Nimbra invia da questo indirizzo tramite il server di questo account, e un server che non lo conosce potrebbe rifiutare il messaggio o inviarlo dal tuo indirizzo.
+settings-addresses-caption-jmap = Aggiungi prima l’indirizzo come identità nelle impostazioni del tuo provider. Postal lo rileva quando è pronto e invia da un indirizzo scritto a mano solo se un’identità lo copre.
+settings-addresses-caption-other = Configura prima l’indirizzo con il tuo provider di posta. Postal invia da questo indirizzo tramite il server di questo account, e un server che non lo conosce potrebbe rifiutare il messaggio o inviarlo dal tuo indirizzo.
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = Questo non è un indirizzo email.
 settings-addresses-own-address = Questo è l’indirizzo dell’account stesso.
@@ -445,7 +445,7 @@ settings-signatures-account = Ogni account ha le sue firme, più quelle condivis
 # A notice: { $n } is how many signatures an account can have.
 settings-signature-limit = Un account può avere { $n } firme.
 settings-signature-new = Nuova firma
-settings-signature-sent-with = Inviato con Nimbra
+settings-signature-sent-with = Inviato con Postal
 # Beside the default signature, and its badge.
 settings-signature-default = Predefinita
 settings-signature-make-default = Imposta come predefinita
@@ -493,7 +493,7 @@ settings-signature-picture-prompt = Scegli
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Non è stato possibile leggere il file.
 settings-signature-picture-too-large = Quel file supera i 10 MB. Scegline uno più piccolo.
-settings-signature-picture-not-picture = Nimbra non può usare quel file. Scegli un’immagine PNG, JPEG, GIF o WebP.
+settings-signature-picture-not-picture = Postal non può usare quel file. Scegli un’immagine PNG, JPEG, GIF o WebP.
 settings-signature-picture-too-detailed = Quell’immagine è troppo dettagliata per una firma. Un logo più semplice funziona meglio.
 settings-signature-picture-not-saved = Non è stato possibile salvare l’immagine su questo { -device }.
 
@@ -542,7 +542,7 @@ settings-notify = Avvisami della nuova posta
 settings-mute-new-mail = Silenzia le notifiche dei nuovi messaggi
 settings-mute-spaces = Silenzia gli spazi
 # Under a switch the system's settings keep from working.
-settings-notifications-blocked = Disattivate per Nimbra { $os ->
+settings-notifications-blocked = Disattivate per Postal { $os ->
         [linux] nelle impostazioni di notifica del desktop
        *[other] in { -notification-settings }
     }.
@@ -551,31 +551,31 @@ settings-notification-send-test = Invia test
 settings-notification-testing = In attesa del sistema…
 settings-notification-failed = Impossibile inviare una notifica. Controlla le impostazioni di sistema.
 settings-guide-ask = Consenti gli avvisi per la nuova posta
-settings-guide-ask-detail = Il tuo { -device } chiederà se Nimbra può inviarti notifiche.
+settings-guide-ask-detail = Il tuo { -device } chiederà se Postal può inviarti notifiche.
 settings-guide-allow = Richiedi il permesso
 settings-guide-prompt = In attesa del permesso
 settings-guide-prompt-detail = Scegli «Consenti» nella richiesta di { -os }.
 settings-guide-checking = Controllo delle impostazioni di notifica…
-settings-guide-bundle = Apri Nimbra.app per configurare le notifiche.
+settings-guide-bundle = Apri Postal.app per configurare le notifiche.
 settings-guide-unavailable = Impossibile accedere alle impostazioni di notifica
-settings-guide-manual = Apri Impostazioni di Sistema › Notifiche › Nimbra, poi torna qui.
-settings-guide-blocked = Le notifiche di Nimbra sono disattivate su questo { -device }
+settings-guide-manual = Apri Impostazioni di Sistema › Notifiche › Postal, poi torna qui.
+settings-guide-blocked = Le notifiche di Postal sono disattivate su questo { -device }
 settings-guide-still-blocked = Le notifiche sono ancora disattivate in Impostazioni di Sistema
 settings-guide-still-quiet = I banner sono ancora disattivati in Impostazioni di Sistema
-settings-guide-allow-detail = In Impostazioni di Sistema › Notifiche › Nimbra, attiva «Consenti notifiche». Torna qui per provare.
+settings-guide-allow-detail = In Impostazioni di Sistema › Notifiche › Postal, attiva «Consenti notifiche». Torna qui per provare.
 settings-guide-quiet = I banner sono disattivati
-settings-guide-banner-detail = In Impostazioni di Sistema › Notifiche › Nimbra, scegli «Banner» o «Avvisi». Torna qui per provare.
+settings-guide-banner-detail = In Impostazioni di Sistema › Notifiche › Postal, scegli «Banner» o «Avvisi». Torna qui per provare.
 settings-guide-open = Apri Impostazioni di Sistema
 settings-guide-check = Controlla di nuovo
 settings-guide-ready = Le notifiche sono consentite
-settings-guide-sample = Questa è una notifica di prova di Nimbra.
+settings-guide-sample = Questa è una notifica di prova di Postal.
 settings-guide-test-detail = Invia un banner di prova senza usare la tua posta.
 settings-guide-confirm = Hai visto il banner di prova?
 settings-guide-seen = Sì, l’ho visto
 settings-guide-not-seen = No
 settings-guide-done = Le notifiche funzionano
 settings-guide-missing = Controlla Full immersion e i banner
-settings-guide-focus = Nel Centro di Controllo, controlla se una modalità Full immersion silenzia Nimbra. In Impostazioni di Sistema › Notifiche › Nimbra, scegli «Banner» o «Avvisi». Poi riprova.
+settings-guide-focus = Nel Centro di Controllo, controlla se una modalità Full immersion silenzia Postal. In Impostazioni di Sistema › Notifiche › Postal, scegli «Banner» o «Avvisi». Poi riprova.
 settings-notify-about = Notifica per
 settings-notify-inbox = Posta in arrivo
 settings-notify-all-folders = Tutte le cartelle
@@ -588,7 +588,7 @@ settings-badge = Badge sull’icona dell’app
 # macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = Mostra i non letti nella barra dei menu
-settings-menu-bar-count-off = Per usarlo, attiva Mostra Nimbra nella barra dei menu in Generali.
+settings-menu-bar-count-off = Per usarlo, attiva Mostra Postal nella barra dei menu in Generali.
 settings-badge-counts = Conteggio del badge
 settings-badge-spaces = Spazi nel badge
 
@@ -616,7 +616,7 @@ settings-keep-years =
 settings-keep-everything = Sempre
 settings-clear = Cancella la posta salvata su questo { -device }
 settings-clear-detail = La tua posta resta sul server e viene scaricata di nuovo quando serve.
-settings-clear-detail-contacts = La tua posta resta sul server e viene scaricata di nuovo quando serve. Anche ciò che Nimbra conserva da Contatti di Apple viene eliminato, e Contatti di Apple viene disattivato.
+settings-clear-detail-contacts = La tua posta resta sul server e viene scaricata di nuovo quando serve. Anche ciò che Postal conserva da Contatti di Apple viene eliminato, e Contatti di Apple viene disattivato.
 settings-clear-button = Cancella
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = Cancella tutto
@@ -637,13 +637,13 @@ settings-messages =
        *[other] { $count } messaggi
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Nimbra · { $size }
+settings-storage-nimbra = Postal · { $size }
 settings-storage-this-account = Questo account · { $size }
 settings-storage-other-accounts = Altri account · { $size }
 settings-storage-other-apps = Altre app · { $size }
 settings-storage-free = Libero · { $free } su { $total }
 settings-usage-counts = Conteggi d’uso anonimi
-settings-usage-counts-detail = Ogni avvio invia un conteggio con le versioni dell’app e di { -os }: nessun ID, nessun indirizzo, niente sulla tua posta. Ci dice quante persone usano Nimbra.
+settings-usage-counts-detail = Ogni avvio invia un conteggio con le versioni dell’app e di { -os }: nessun ID, nessun indirizzo, niente sulla tua posta. Ci dice quante persone usano Postal.
 # What Nimbra does to keep mail private, under the settings.
 settings-fact-encrypted = Crittografata sul disco
 settings-fact-encrypted-detail =
@@ -660,7 +660,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = Password e accessi non vengono mai scritti in un file.
 settings-fact-scopes = Solo ciò che serve
-settings-fact-scopes-detail = Nimbra chiede di leggere, organizzare e inviare. Per eliminare definitivamente chiede una volta.
+settings-fact-scopes-detail = Postal chiede di leggere, organizzare e inviare. Per eliminare definitivamente chiede una volta.
 settings-fact-safe = Posta mostrata in sicurezza
 settings-fact-safe-detail = Gli script non vengono mai eseguiti e i link si aprono nel browser. Le immagini remote, che possono dire ai mittenti che hai aperto la loro posta, sono una tua scelta in Impostazioni › Lettura.
 settings-shortcuts-how = Fai clic su una scorciatoia per modificarla. Esc annulla.
@@ -703,7 +703,7 @@ settings-about-check = Verifica aggiornamenti
 settings-about-checking = Verifica…
 settings-about-website = Visita il sito
 # Opens the newsletter question again.
-settings-about-news = Ricevi le novità di Nimbra
+settings-about-news = Ricevi le novità di Postal
 settings-about-privacy = Privacy
 settings-about-terms = Termini
 
@@ -758,7 +758,7 @@ settings-mailbox-use-spam = Usa come Spam
 settings-account-sign-in = Accesso
 settings-account-change-servers = Cambia server
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = In entrata { $incoming }, in uscita { $outgoing }. Cambiali o cambia la password: Nimbra li controlla prima di tenerli.
+settings-account-servers-detail = In entrata { $incoming }, in uscita { $outgoing }. Cambiali o cambia la password: Postal li controlla prima di tenerli.
 settings-account-token-detail = Accede con un token API di Fastmail. Creane uno nuovo se il vecchio ha smesso di funzionare.
 settings-account-password-detail = Accede con la sua password o una chiave API.
 settings-account-sign-in-microsoft = Accede con Microsoft, nel tuo browser.
@@ -784,10 +784,10 @@ settings-account-clear-detail = Libera circa { $size }. La sua posta resta sul s
 ## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
 
 settings-assistants-loading = Caricamento…
-settings-assistants-on = Consenti agli assistenti di usare Nimbra
+settings-assistants-on = Consenti agli assistenti di usare Postal
 settings-assistants-on-detail = Claude, Cursor e altre app che supportano MCP possono raggiungere gli account che consenti qui sotto. Non viene condiviso nulla finché non scegli il livello di un account.
 settings-assistants-accounts = Account
-settings-assistants-live = Usano Nimbra ora
+settings-assistants-live = Usano Postal ora
 settings-assistants-off = Disattivato
 settings-assistants-read = Lettura
 settings-assistants-triage = Smistamento
@@ -797,7 +797,7 @@ settings-assistants-off-detail = Gli assistenti non vedono questo account.
 settings-assistants-read-detail = Gli assistenti possono cercare e leggere la sua posta e i suoi allegati.
 settings-assistants-triage-detail = Anche archiviare, spostare nel cestino, segnare come speciale, applicare etichette e segnare la posta come letta o da leggere.
 settings-assistants-drafts-detail = Anche scrivere bozze. Vengono solo salvate in Bozze.
-settings-assistants-send-detail = Anche chiedere di inviare una bozza. Nimbra ti mostra ogni messaggio, e solo il tuo sì lo invia.
+settings-assistants-send-detail = Anche chiedere di inviare una bozza. Postal ti mostra ogni messaggio, e solo il tuo sì lo invia.
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = File su questo { -device }
 settings-assistants-files-label = Allega alle bozze
@@ -813,15 +813,15 @@ settings-assistants-files-any-warning = Un assistente può allegare a una bozza 
 # The button of the system's folder picker.
 settings-assistants-files-choose = Consenti
 settings-assistants-connect-title = Collega un assistente
-settings-assistants-claude-code = Esegui questo comando una volta in un terminale per aggiungere Nimbra a Claude Code.
+settings-assistants-claude-code = Esegui questo comando una volta in un terminale per aggiungere Postal a Claude Code.
 settings-assistants-copy = Copia
 settings-assistants-copied = Copiato. Incollalo dove l’assistente lo chiede.
 settings-assistants-connect = Collega
 settings-assistants-disconnect = Scollega
-settings-assistants-connected = { $name } è collegato a Nimbra.
-settings-assistants-not-connected = Aggiunge Nimbra alle impostazioni di { $name }.
+settings-assistants-connected = { $name } è collegato a Postal.
+settings-assistants-not-connected = Aggiunge Postal alle impostazioni di { $name }.
 settings-assistants-not-installed = { $name } non è ancora configurato su questo computer.
-settings-assistants-restart-app = Collegato. Riavvia l’app per vedere Nimbra al suo interno.
+settings-assistants-restart-app = Collegato. Riavvia l’app per vedere Postal al suo interno.
 settings-assistants-removed = Scollegato.
 settings-assistants-status-connected = Collegato
 settings-assistants-status-ready = Non collegato
@@ -856,9 +856,9 @@ settings-assistants-was-refused = Rifiutato
 settings-assistants-failed = Non riuscito
 settings-assistants-facts = Privacy e sicurezza
 settings-assistants-fact-provider-title = La tua posta va al fornitore dell’assistente
-settings-assistants-fact-provider = La posta letta da un assistente è trattata secondo le condizioni di quel fornitore. Nimbra non usa mai la tua posta per l’addestramento.
+settings-assistants-fact-provider = La posta letta da un assistente è trattata secondo le condizioni di quel fornitore. Postal non usa mai la tua posta per l’addestramento.
 settings-assistants-fact-send-title = Approvi ogni messaggio
-settings-assistants-fact-send = Niente viene inviato senza il tuo sì in Nimbra, e dopo puoi ancora annullare per qualche secondo.
+settings-assistants-fact-send = Niente viene inviato senza il tuo sì in Postal, e dopo puoi ancora annullare per qualche secondo.
 settings-assistants-fact-never-title = Alcune cose restano vietate
 settings-assistants-fact-never = Gli assistenti non possono mai eliminare definitivamente la posta, cambiare filtri o impostazioni, né vedere i tuoi accessi.
 settings-assistants-fact-injection-title = La posta può contenere istruzioni
@@ -875,7 +875,7 @@ settings-smime-import-prompt = Importa
 settings-smime-import-button = Importa
 settings-smime-cancel = Annulla
 settings-smime-password = Password per { $file }
-settings-smime-password-detail = La password con cui è stato esportato il file. Nimbra conserva il certificato { $os ->
+settings-smime-password-detail = La password con cui è stato esportato il file. Postal conserva il certificato { $os ->
         [macos] nel Portachiavi
         [windows] in Gestione credenziali di Windows
        *[linux] nel portachiavi di accesso
@@ -888,7 +888,7 @@ settings-smime-remove-detail = La posta cifrata per questo certificato non si ap
 settings-smime-sign = Firma i nuovi messaggi
 settings-smime-sign-detail = I destinatari possono vedere che il messaggio è tuo e non è stato modificato.
 settings-smime-encrypt = Cifra i nuovi messaggi
-settings-smime-encrypt-detail = Solo i destinatari con un certificato possono leggerli. Nimbra ha il certificato di un destinatario non appena ti invia posta firmata.
+settings-smime-encrypt-detail = Solo i destinatari con un certificato possono leggerli. Postal ha il certificato di un destinatario non appena ti invia posta firmata.
 settings-smime-unreadable = Impossibile leggere quel file.
 settings-smime-wrong-password = Quella password non apre il file.
 settings-smime-no-key = Il file ha un certificato ma nessuna chiave privata. Esportalo di nuovo con la sua chiave.
@@ -910,7 +910,7 @@ settings-openpgp-import-prompt = Importa
 settings-openpgp-import-button = Importa
 settings-openpgp-cancel = Annulla
 settings-openpgp-passphrase = Passphrase per { $file }
-settings-openpgp-passphrase-detail = Questa chiave è protetta da una passphrase. Nimbra la chiede una volta e conserva la chiave { $os ->
+settings-openpgp-passphrase-detail = Questa chiave è protetta da una passphrase. Postal la chiede una volta e conserva la chiave { $os ->
         [macos] nel Portachiavi
         [windows] in Gestione credenziali di Windows
        *[linux] nel portachiavi di accesso
@@ -939,7 +939,7 @@ settings-openpgp-scheme-detail = Questo account ha un certificato S/MIME e una c
 settings-openpgp-sign = Firma i nuovi messaggi con OpenPGP
 settings-openpgp-sign-detail = I destinatari possono vedere che il messaggio è tuo e non è stato modificato.
 settings-openpgp-encrypt = Cifra i nuovi messaggi con OpenPGP
-settings-openpgp-encrypt-detail = Possono leggerli solo i destinatari di cui Nimbra ha la chiave OpenPGP.
+settings-openpgp-encrypt-detail = Possono leggerli solo i destinatari di cui Postal ha la chiave OpenPGP.
 settings-openpgp-unreadable = Quel file non è una chiave OpenPGP.
 settings-openpgp-wrong-passphrase = Quella passphrase non sblocca la chiave.
 settings-openpgp-no-secret = Questa è una chiave pubblica. Importa la chiave segreta per firmare e leggere la posta cifrata.
@@ -952,10 +952,10 @@ settings-openpgp-keychain = Impossibile salvare la chiave { $os ->
     }.
 settings-openpgp-not-created = Impossibile creare la chiave: { $error }
 settings-openpgp-people = Chiavi OpenPGP delle persone
-settings-openpgp-people-detail = Le chiavi con cui Nimbra cifra la posta per le persone e verifica le loro firme.
+settings-openpgp-people-detail = Le chiavi con cui Postal cifra la posta per le persone e verifica le loro firme.
 settings-openpgp-people-import-title = Importa una chiave pubblica
 settings-openpgp-people-empty = Ancora nessuna chiave
-settings-openpgp-people-empty-detail = Nimbra ne aggiunge una quando la importi, la trovi mentre scrivi o la aggiungi da un messaggio.
+settings-openpgp-people-empty-detail = Postal ne aggiunge una quando la importi, la trovi mentre scrivi o la aggiungi da un messaggio.
 settings-openpgp-people-added =
     { $count ->
         [one] { $count } chiave aggiunta.
@@ -975,7 +975,7 @@ settings-openpgp-verify-ask = Confronta questa impronta con { $address }
 settings-openpgp-verify-detail = Chiedi di leggerti la sua, di persona o durante una chiamata. Contrassegnala come verificata solo se ogni gruppo corrisponde.
 settings-openpgp-mark-verified = Contrassegna come verificata
 settings-openpgp-remove-key-ask = Rimuovere la chiave per { $address }?
-settings-openpgp-remove-key-detail = La posta per { $address } non può essere cifrata finché Nimbra non avrà di nuovo una chiave per quell’indirizzo.
+settings-openpgp-remove-key-detail = La posta per { $address } non può essere cifrata finché Postal non avrà di nuovo una chiave per quell’indirizzo.
 settings-attachment-reminder = Promemoria allegati
 settings-attachment-reminder-detail = Prima dell’invio, chiede conferma se il messaggio cita un allegato ma non ne ha.
 settings-compose-in-window = Apri i nuovi messaggi e le risposte in una nuova finestra

@@ -71,7 +71,7 @@ fn save(prefs: ScrollbarPrefs) {
             .map_err(std::io::Error::other)
             .and_then(|json| crate::folders::write_whole(&path, &json));
         if written.is_err() {
-            eprintln!("nimbra: could not save the scroll bars' preference");
+            eprintln!("postal: could not save the scroll bars' preference");
         }
     });
 }

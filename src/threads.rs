@@ -943,7 +943,7 @@ impl Nimbra {
                                 })
                                 .is_err()
                         {
-                            eprintln!("nimbra: could not save the snoozed list");
+                            eprintln!("postal: could not save the snoozed list");
                         }
                         woken
                     })

@@ -315,7 +315,7 @@ fn diagnostics_reads_its_facts_accounts_and_log() {
     let facts = tree.children(&summary);
     assert_eq!(facts.len(), 4, "{}", tree.dump());
     assert!(facts.iter().all(|f| f.role() == "ListItem"));
-    let nimbra_fact = tree.expect("ListItem", "Nimbra");
+    let nimbra_fact = tree.expect("ListItem", "Postal");
     assert_eq!(nimbra_fact.description(), Some(sample.version.as_str()));
     assert_eq!(nimbra_fact.position_in_set(), Some(1));
     assert_eq!(nimbra_fact.size_of_set(), Some(4));

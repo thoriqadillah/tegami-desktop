@@ -81,7 +81,7 @@ shortcuts-action-print = Udskriv samtale
 shortcuts-action-print-message = Udskriv denne besked
 shortcuts-action-close-window = Luk vindue
 shortcuts-action-minimise = Minimer
-shortcuts-action-hide-app = Skjul Nimbra
+shortcuts-action-hide-app = Skjul Postal
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -99,7 +99,7 @@ shortcuts-fixed-text-bigger = Større tekst
 shortcuts-fixed-text-smaller = Mindre tekst
 shortcuts-fixed-text-default = Standardtekststørrelse
 shortcuts-fixed-quit = Afslut
-shortcuts-fixed-hide-app = Skjul Nimbra
+shortcuts-fixed-hide-app = Skjul Postal
 shortcuts-fixed-hide-others = Skjul andre
 shortcuts-fixed-minimize = Minimer
 shortcuts-fixed-open-settings = Indstillinger

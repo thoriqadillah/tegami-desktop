@@ -52,7 +52,6 @@ list-pull-done = Tamam
 list-filter-all = Tümü
 # Filter: unread threads only.
 list-filter-unread = Okunmamış
-list-filter-needs-reply = Yanıt bekleyen
 list-compose = Oluştur
 list-new-message = Yeni ileti
 

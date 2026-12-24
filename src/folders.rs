@@ -190,7 +190,7 @@ pub fn install() {
         let mut kept = true;
         for dir in [data(), cache()].into_iter().flatten() {
             if let Err(error) = keep_to_this_user(&dir) {
-                eprintln!("nimbra: {}: {error:#}", dir.display());
+                eprintln!("postal: {}: {error:#}", dir.display());
                 kept = false;
             }
         }
@@ -202,7 +202,7 @@ pub fn install() {
     if let (Some(data), Some(cache)) = (data(), cache())
         && let Err(error) = nimbra_core::paths::set(&data, &cache)
     {
-        eprintln!("nimbra: {error:#}");
+        eprintln!("postal: {error:#}");
     }
 }
 

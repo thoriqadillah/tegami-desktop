@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Je bent offline. Nimbra haalt alles in zodra de verbinding terug is.
+errors-offline = Je bent offline. Postal haalt alles in zodra de verbinding terug is.
 errors-signed-out = Je inlog is verlopen
 errors-rate-limited = Gmail is nu even druk (te veel verzoeken). Probeer het over een minuut opnieuw.
 errors-busy = De mailserver is even druk. Probeer het zo opnieuw.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Die gedeelde mailbox staat er al.
 errors-shared-mailbox-not-microsoft = Alleen een Microsoft-account kan op deze manier een gedeelde mailbox openen.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Een account kan hoogstens { $most } gedeelde mailboxen openen.
-errors-shared-mailbox-no-id = Nimbra kon hem niet toevoegen. Probeer het opnieuw.
+errors-shared-mailbox-no-id = Postal kon hem niet toevoegen. Probeer het opnieuw.
 errors-may-have-arrived = Het antwoord van Gmail kwam niet aan. Controleer je verbinding.
 errors-draft-gone = Dat concept staat niet meer in Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is

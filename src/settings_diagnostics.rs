@@ -658,7 +658,7 @@ fn diagnostics_summary(t: &Theme, facts: &Facts) -> AnyElement {
     });
     let facts_shown: [(SharedString, &str, AnyElement); 4] = [
         (
-            "Nimbra".into(),
+            "Postal".into(),
             "",
             fact_value(t, facts.version.clone()).into_any_element(),
         ),

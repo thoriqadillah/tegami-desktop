@@ -200,7 +200,7 @@ impl Nimbra {
             .collect();
         next.sort_by_key(|(_, client)| !self.server_waits.open(client));
         // No longer than a check is apart: switched to, its loop takes up the same wait.
-        let slice = nimbra_core::watching::check_interval(self.settings.check_every)
+        let slice = super::mailbox::check_interval(self.settings.check_every)
             .min(nimbra_core::watching::SLICE);
         for (id, client) in next.into_iter().take(free) {
             let wait = self
@@ -308,7 +308,7 @@ mod tests {
         // One whose server cannot say is read on the timer, as before.
         assert_ne!(feed(&nimbra, cx, &ids[2]).as_deref(), Some("new2"));
         let every = nimbra.read_with(cx, |n, _| {
-            nimbra_core::watching::check_interval(n.settings.check_every)
+            super::mailbox::check_interval(n.settings.check_every)
         });
         wait(cx, every);
         assert_eq!(feed(&nimbra, cx, &ids[2]).as_deref(), Some("new2"));

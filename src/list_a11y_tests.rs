@@ -394,3 +394,69 @@ fn a_combined_row_and_its_email_say_which_other_accounts_have_a_copy() {
     let said = t!("reading-also-in", accounts = "other@home.example");
     A11yTree::of(cx).expect("Label", &said);
 }
+
+/// Activity sits in the header, a button named for it, and opens its card there. With no
+/// tracking server set up, the card says where to set one up.
+#[test]
+fn activity_opens_its_card_from_the_header() {
+    let mut app = gpui::TestAppContext::single();
+    let (_one, _ids, nimbra, cx) = launched_with(&mut app, &[two_threads()]);
+    screen_reader_on(cx);
+    let button = A11yTree::of(cx).expect("Button", &t!("activity-title"));
+    press(cx, &button);
+    cx.run_until_parked();
+    redraw(cx);
+    assert!(nimbra.read_with(cx, |n, _| n.menu_inline.is_some()), "the card opens");
+    let tree = A11yTree::of(cx);
+    tree.expect("Dialog", &t!("activity-title"));
+    tree.expect("Label", &t!("activity-not-set-up"));
+    tree.expect("Button", &t!("activity-set-up"));
+}
+
+/// An email the user sent has an eye once the tracking server answers for it: what it
+/// says, opened or not; an email someone else sent has none.
+#[test]
+fn a_sent_email_says_whether_it_was_opened() {
+    use nimbra_core::mail::{Met, Person};
+    let fake = Fake::new("me@example.com");
+    let mut sent = Fake::thread("s1", &["INBOX"], 2_000);
+    sent.message_ids = vec!["<sent-1@example.com>".into()];
+    sent.senders = vec!["me@example.com".into()];
+    sent.people = vec![Met {
+        from: Person { name: "Me".into(), address: "me@example.com".into() },
+        to: vec![Person { name: "Ana".into(), address: "ana@example.com".into() }],
+        cc: Vec::new(),
+        timestamp_ms: 2_000,
+        sent: true,
+    }];
+    fake.add(sent);
+    fake.add(Fake::thread("t2", &["INBOX"], 1_000));
+    let mut app = gpui::TestAppContext::single();
+    let (_one, _ids, nimbra, cx) = launched_with(&mut app, &[fake]);
+    screen_reader_on(cx);
+    cx.run_until_parked();
+    let ids = vec!["sent-1@example.com".to_string()];
+    let said_opened = super::opened::said(Some(crate::tracking::Seen { opens: 3, last_at: 0 }));
+    nimbra.update(cx, |nimbra, cx| {
+        let found = std::collections::HashMap::from([(
+            ids[0].clone(),
+            crate::tracking::Seen { opens: 3, last_at: 0 },
+        )]);
+        nimbra.opens_answered(&ids, found);
+        cx.notify();
+    });
+    redraw(cx);
+    let tree = A11yTree::of(cx);
+    tree.expect("Image", &said_opened);
+    // Not opened yet: the same eye, saying so.
+    nimbra.update(cx, |nimbra, cx| {
+        nimbra.opens_answered(&ids, Default::default());
+        cx.notify();
+    });
+    redraw(cx);
+    let tree = A11yTree::of(cx);
+    tree.expect("Image", &t!("list-not-opened"));
+    // Only the row the user sent has one.
+    let eye = format!("Image \"{}\"", t!("list-not-opened"));
+    assert_eq!(tree.dump().matches(&eye).count(), 1, "{}", tree.dump());
+}

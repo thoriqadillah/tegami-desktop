@@ -56,7 +56,6 @@ list-pull-done = Feito
 list-filter-all = Todas
 # Filter: unread threads only.
 list-filter-unread = Não lidas
-list-filter-needs-reply = Por responder
 list-compose = Escrever
 list-new-message = Nova mensagem
 

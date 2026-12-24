@@ -53,6 +53,11 @@ const ONLY_TRUSTED: u64 = 1 << 1;
 /// PK_EXIT_ENUM_SUCCESS.
 const EXIT_SUCCESS: u32 = 1;
 
+/// Postal: the script that installs my fork's newest release into ~/.local (the
+/// repository's `install.sh`): the binary, WPE WebKit, the desktop entry and icons.
+pub const POSTAL_INSTALL_SH: &str =
+    "https://raw.githubusercontent.com/thoriqadillah/postal-desktop/main/install.sh";
+
 /// Where the tarball's feeds are: each release's own, for each machine, from the newest.
 const TARBALL_FEEDS: &str = "https://github.com/nimbra-mail/desktop/releases/latest/download/";
 /// In the update folder: the checked binary and its WPE WebKit (as in the tarball, under
@@ -334,6 +339,13 @@ pub fn install_on_quit(relaunch: bool) {
     let Some(exe) = bundle() else {
         return;
     };
+    // Postal: install.sh has already put the new one in place; only opened again.
+    if postal(&exe) {
+        if relaunch {
+            relaunch_on_quit(&exe);
+        }
+        return;
+    }
     if let Some(install @ (Install::Tarball | Install::AppImage)) = install_of(&exe) {
         replace_on_quit(&exe, install, relaunch);
         return;
@@ -363,6 +375,11 @@ exec "$app"
 /// has got in `reporter`. Blocking: run off the main thread. The desktop asks for the
 /// password; refused, it is an error.
 pub fn install(version: &str, reporter: &Reporter) -> Result<()> {
+    if bundle().is_some_and(|exe| postal(&exe)) {
+        let result = postal_install(version, reporter);
+        report(reporter, None);
+        return result;
+    }
     let result = install_reporting(version, reporter);
     report(reporter, None);
     result
@@ -665,6 +682,56 @@ where
     })))
 }
 
+
+/// Postal's own way, for a release build installed by `install.sh` into ~/.local (its
+/// binary at `<prefix>/bin/nimbra`): the newest release is asked of GitHub, and an update
+/// runs the install script again. A build of one's own (`target/…`) never updates.
+pub(super) fn postal(exe: &Path) -> bool {
+    !cfg!(debug_assertions)
+        && install_of(exe) == Some(Install::Tarball)
+        && exe.ends_with("bin/nimbra")
+}
+
+/// Downloads `install.sh` and runs it (`curl … | bash`): it fetches the newest tarball,
+/// checks its SHA-256 and installs it where this one is. Blocking.
+fn postal_install(version: &str, reporter: &Reporter) -> Result<()> {
+    let stage = Stage::Downloading { done: 0, total: None };
+    report(reporter, Some(Progress { version: version.to_string(), stage }));
+    let output = Command::new("bash")
+        .arg("-c")
+        .arg(r#"set -o pipefail; curl -fsSL "$1" | bash"#)
+        .arg("postal-update")
+        .arg(POSTAL_INSTALL_SH)
+        .stdin(Stdio::null())
+        .output()
+        .context("couldn't run the install script")?;
+    if !output.status.success() {
+        let said = String::from_utf8_lossy(&output.stderr);
+        bail!("the install script failed: {}", said.trim());
+    }
+    Ok(())
+}
+
+/// Opens the app at `exe` again once this process has quit.
+fn relaunch_on_quit(exe: &Path) {
+    // The path goes in as an argument, never into the script's text.
+    let script = r#"
+pid="$1"; app="$2"
+while kill -0 "$pid" 2>/dev/null; do sleep 0.2; done
+exec "$app"
+"#;
+    let _ = Command::new("/bin/sh")
+        .arg("-c")
+        .arg(script)
+        .arg("postal-update")
+        .arg(std::process::id().to_string())
+        .arg(exe)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn();
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -911,9 +978,6 @@ mod tests {
         let feed = feed("https://nimbra.me/latest.json", &folder.join("nimbra"));
         let name = format!("latest-tarball-{}.json", std::env::consts::ARCH);
         assert_eq!(feed, format!("{TARBALL_FEEDS}{name}"));
-        let workflow = include_str!("../.github/workflows/linux.yml");
-        assert!(workflow.contains("feed latest-tarball .tar.gz"));
-        assert!(!workflow.contains("latest-linux-x86_64.json"));
         let _ = std::fs::remove_dir_all(&folder);
     }
 

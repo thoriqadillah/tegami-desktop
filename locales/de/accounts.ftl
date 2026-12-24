@@ -5,7 +5,7 @@ accounts-convert-wait = Schließe zuerst Entwürfe und ausstehende Änderungen a
 accounts-convert-later = Entferne zuerst geplante und zurückgestellte E-Mails.
 accounts-convert-failed = Wechsel nicht möglich. IMAP bleibt unverändert.
 accounts-convert-busy = Der letzte Wechsel wird noch abgeschlossen. Versuch es gleich noch einmal.
-accounts-convert-restart = Starte Nimbra neu, um den letzten Wechsel abzuschließen, und versuch es dann noch einmal.
+accounts-convert-restart = Starte Postal neu, um den letzten Wechsel abzuschließen, und versuch es dann noch einmal.
 accounts-convert-save = Wechsel unterbrochen. IMAP-Daten bleiben erhalten.
 accounts-check-jmap = Nach JMAP suchen
 accounts-checking-jmap = Suche nach JMAP …
@@ -19,11 +19,11 @@ accounts-google-not-set-up = Für ein Gmail-Konto muss zuerst die Google-Anmeldu
 accounts-sign-in-other = Melde dich im Browser beim anderen Konto an.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = Kein Konto hinzugefügt: { $error }
-accounts-already-there = Dieses Konto ist bereits in Nimbra.
-accounts-picture-not-yet = Nimbra kann für dieses Konto noch kein Bild speichern. Versuch es gleich noch einmal.
+accounts-already-there = Dieses Konto ist bereits in Postal.
+accounts-picture-not-yet = Postal kann für dieses Konto noch kein Bild speichern. Versuch es gleich noch einmal.
 # The button of the file picker for an account’s picture.
 accounts-choose = Auswählen
-accounts-continues-in-browser = Nimbra geht in seinem Hauptfenster und in deinem Browser weiter.
+accounts-continues-in-browser = Postal geht in seinem Hauptfenster und in deinem Browser weiter.
 accounts-allow-profile = Erlaube den Zugriff auf dein Profil im Browser und komm dann zurück.
 accounts-photo-not-added = Das Foto wurde nicht hinzugefügt: { $error }
 accounts-allow-deletion = Erlaube das endgültige Löschen im Browser und komm dann zurück.
@@ -37,8 +37,8 @@ accounts-turned-off = { $email } ausgeschaltet. Schalte es in Einstellungen › 
 accounts-still-sending-off = Eine Nachricht von diesem Konto wird noch gesendet. Schalte es gleich noch einmal aus.
 accounts-signed-out-other = Von diesem Konto abgemeldet. Die E-Mails wurden von diesem { -device } gelöscht.
 accounts-signed-out = Abgemeldet. Die E-Mails auf diesem { -device } wurden gelöscht.
-accounts-picture-not-opened = Nimbra konnte diese Datei nicht öffnen. Wähle ein anderes Bild.
-accounts-picture-not-read = Nimbra konnte diese Datei nicht lesen. Wähle ein anderes Bild.
+accounts-picture-not-opened = Postal konnte diese Datei nicht öffnen. Wähle ein anderes Bild.
+accounts-picture-not-read = Postal konnte diese Datei nicht lesen. Wähle ein anderes Bild.
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -53,14 +53,14 @@ accounts-add-account = Konto hinzufügen
 accounts-card-google = Gmail und Google Workspace. Anmeldung auf der Seite von Google.
 accounts-card-google-app-password = Gmail, mit einem App-Passwort aus deinem Google-Konto.
 accounts-card-microsoft = Outlook.com, Hotmail und Microsoft 365. Anmeldung auf der Seite von Microsoft.
-accounts-card-other = Fastmail, iCloud, Zoho oder deine eigene Domain. Nimbra findet die Server.
+accounts-card-other = Fastmail, iCloud, Zoho oder deine eigene Domain. Postal findet die Server.
 accounts-fastmail-title = Fastmail meldet sich mit einem API-Token an
-accounts-fastmail-body = Erstelle eins in den Einstellungen von Fastmail, mit Zugriff auf Mail und auf Email submission, damit Nimbra senden kann. Dein Passwort bleibt bei Fastmail.
+accounts-fastmail-body = Erstelle eins in den Einstellungen von Fastmail, mit Zugriff auf Mail und auf Email submission, damit Postal senden kann. Dein Passwort bleibt bei Fastmail.
 accounts-jmap-title = Dieser Server hat JMAP
 accounts-jmap-body = Melde dich mit deinem Passwort an. Wenn dein Anbieter App-Passwörter oder API-Schlüssel anbietet, geht auch eines davon.
 accounts-jmap-foreign = Der für { $asked } angegebene JMAP-Server ist { $name }, der zu einer anderen Organisation gehört. Vielleicht gibt sich jemand als dein Anbieter aus, um an dein Passwort zu kommen. Fahre mit diesem Server nur fort, wenn dein Anbieter ihn dir genannt hat.
 accounts-make-api-token = API-Token erstellen
-accounts-google-review-title = Google prüft Nimbra noch
+accounts-google-review-title = Google prüft Postal noch
 accounts-google-review-body = Bis dahin füge Gmail mit einem App-Passwort hinzu. Das dauert eine Minute und braucht die Bestätigung in zwei Schritten.
 accounts-make-app-password = App-Passwort erstellen
 accounts-make-app-specific-password = App-spezifisches Passwort erstellen
@@ -124,22 +124,22 @@ accounts-kept-password = Gespeichert { $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = Nimbra konnte die Server dieses Kontos nicht finden. Prüfe sie oben.
+accounts-servers-not-found = Postal konnte die Server dieses Kontos nicht finden. Prüfe sie oben.
 accounts-whole-address = Gib deine vollständige E-Mail-Adresse ein.
 accounts-paste-token = Setze das API-Token ein.
 accounts-type-password = Gib das Passwort des Kontos ein.
 accounts-smtp-login-missing = Gib den Benutzernamen und das Passwort des Ausgangsservers ein.
 accounts-smtp-login-refused = Der Ausgangsserver (SMTP) hat seinen Benutzernamen und sein Passwort nicht angenommen.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = Konten von { $provider } brauchen die eigene Anmeldung von { $provider }, die Nimbra noch nicht hat.
+accounts-oauth-missing = Konten von { $provider } brauchen die eigene Anmeldung von { $provider }, die Postal noch nicht hat.
 accounts-microsoft-off = Die Anmeldung mit Microsoft ist in dieser Vorschauversion aus.
 accounts-microsoft-unreachable = Der Mailserver von Microsoft war nicht erreichbar. Prüfe die Verbindung und versuch es noch einmal.
-accounts-no-jmap = Nimbra hat für diese Adresse keinen JMAP-Server gefunden. Prüfe die Adresse oder füge sie unter „Andere Adresse“ mit einem Passwort hinzu.
-accounts-jmap-not-found = Nimbra hat für diese Adresse keinen JMAP-Server gefunden. Gib oben seine Adresse ein oder wechsle zu IMAP.
+accounts-no-jmap = Postal hat für diese Adresse keinen JMAP-Server gefunden. Prüfe die Adresse oder füge sie unter „Andere Adresse“ mit einem Passwort hinzu.
+accounts-jmap-not-found = Postal hat für diese Adresse keinen JMAP-Server gefunden. Gib oben seine Adresse ein oder wechsle zu IMAP.
 accounts-jmap-server-missing = Gib die Adresse des JMAP-Servers ein.
 accounts-jmap-server-https = Der JMAP-Server muss HTTPS verwenden.
 accounts-jmap-server-invalid = Das ist keine gültige Adresse für einen JMAP-Server.
-accounts-google-app-password-only = Gib ein App-Passwort aus deinem Google-Konto ein. Nimbra kann die Google-Anmeldung für neue Konten noch nicht nutzen.
+accounts-google-app-password-only = Gib ein App-Passwort aus deinem Google-Konto ein. Postal kann die Google-Anmeldung für neue Konten noch nicht nutzen.
 accounts-server-unreachable = Der Server war nicht erreichbar. Prüfe die Verbindung und versuch es noch einmal.
 accounts-icloud-custom-domain = iCloud meldet eine Adresse mit eigener Domain über deine iCloud-Adresse an, nicht über diese. Gib sie unten als Benutzername ein (sie endet auf @icloud.com, @me.com oder @mac.com) und nutze ein app-spezifisches Passwort von account.apple.com.
 accounts-use-app-password-google = Nutze ein App-Passwort aus deinem Google-Konto, nicht dein Google-Passwort.
@@ -166,11 +166,11 @@ accounts-port-number = { $which ->
         [incoming] Der Eingangsport ist eine Zahl, etwa 993 oder 465.
        *[outgoing] Der Ausgangsport ist eine Zahl, etwa 993 oder 465.
     }
-accounts-already-with-google = Diese Adresse ist bereits in Nimbra, mit Google.
+accounts-already-with-google = Diese Adresse ist bereits in Postal, mit Google.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] Das Zertifikat des Eingangsservers (IMAP) gilt für einen anderen Namen: { $name }. Nimbra kann diesen Namen verwenden und prüft das Zertifikat wie gewohnt.
-       *[outgoing] Das Zertifikat des Ausgangsservers (SMTP) gilt für einen anderen Namen: { $name }. Nimbra kann diesen Namen verwenden und prüft das Zertifikat wie gewohnt.
+        [incoming] Das Zertifikat des Eingangsservers (IMAP) gilt für einen anderen Namen: { $name }. Postal kann diesen Namen verwenden und prüft das Zertifikat wie gewohnt.
+       *[outgoing] Das Zertifikat des Ausgangsservers (SMTP) gilt für einen anderen Namen: { $name }. Postal kann diesen Namen verwenden und prüft das Zertifikat wie gewohnt.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

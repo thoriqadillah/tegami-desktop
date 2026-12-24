@@ -52,7 +52,6 @@ list-pull-done = Done
 list-filter-all = All
 # Filter: unread conversations only.
 list-filter-unread = Unread
-list-filter-needs-reply = Needs reply
 list-compose = Compose
 list-new-message = New message
 
@@ -172,3 +171,14 @@ list-loading-more-a11y = Loading more conversations
 # The same email came to other accounts too: the tooltip of the row's "+1", and what a screen
 # reader says for it. { $accounts } is their addresses, separated by commas.
 list-duplicate-also-in = Also in { $accounts }
+
+## The eye on a sent email's row (open tracking): opened, or not yet. { $when } is when
+## it was last opened, as the list says it ("14:23", "Yesterday", "Mon").
+
+list-opened-once = Opened once · { $when }
+list-opened-times = Opened { $count } times · last { $when }
+list-not-opened = Not opened yet
+# The notification when a sent email is opened (open tracking): its title, then its text.
+opened-notify = Your email was opened
+opened-notify-again = Your email was opened again · { $count } times
+opened-notify-by = “{ $subject }” · { $who }

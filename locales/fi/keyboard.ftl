@@ -55,7 +55,7 @@ keyboard-zoom = Viestien tekstin koko (lisää { $os ->
 keyboard-full-view = Lue koko näkymässä / takaisin listaan
 keyboard-settings = Asetukset / nämä pikanäppäimet
 keyboard-close = Sulje ikkuna / lopeta
-keyboard-minimise = Pienennä / kätke Nimbra
+keyboard-minimise = Pienennä / kätke Postal
 # Between keys: "G then I".
 keyboard-then = sitten
 # An action with no key set.

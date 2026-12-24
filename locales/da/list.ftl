@@ -52,7 +52,6 @@ list-pull-done = Færdig
 list-filter-all = Alle
 # Filter: unread threads only.
 list-filter-unread = Ulæste
-list-filter-needs-reply = Mangler svar
 list-compose = Skriv
 list-new-message = Ny besked
 

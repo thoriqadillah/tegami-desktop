@@ -81,7 +81,7 @@ shortcuts-action-print = Tisknout konverzaci
 shortcuts-action-print-message = Tisknout tuto zprávu
 shortcuts-action-close-window = Zavřít okno
 shortcuts-action-minimise = Minimalizovat
-shortcuts-action-hide-app = Skrýt Nimbru
+shortcuts-action-hide-app = Skrýt Postal
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -99,7 +99,7 @@ shortcuts-fixed-text-bigger = Větší text
 shortcuts-fixed-text-smaller = Menší text
 shortcuts-fixed-text-default = Výchozí velikost textu
 shortcuts-fixed-quit = Ukončit
-shortcuts-fixed-hide-app = Skrýt Nimbru
+shortcuts-fixed-hide-app = Skrýt Postal
 shortcuts-fixed-hide-others = Skrýt ostatní
 shortcuts-fixed-minimize = Minimalizovat
 shortcuts-fixed-open-settings = Nastavení

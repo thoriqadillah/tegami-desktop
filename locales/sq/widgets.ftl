@@ -26,4 +26,4 @@ widgets-gallery-sample-lunch = Drekë të enjten?
 widgets-gallery-sample-photos = Foto nga fundjava
 widgets-gallery-sample-notes = Shënime nga ky mëngjes
 # What a widget says while Nimbra is closed.
-widgets-closed = Hapni Nimbra-n për të parë mesazhet tuaja.
+widgets-closed = Hapni Postal-in për të parë mesazhet tuaja.

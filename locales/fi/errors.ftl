@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Olet offline-tilassa. Nimbra jatkaa, kun yhteys palaa.
+errors-offline = Olet offline-tilassa. Postal jatkaa, kun yhteys palaa.
 errors-signed-out = Kirjautumisesi on vanhentunut
 errors-rate-limited = Gmail on juuri nyt kiireinen (liian monta pyyntöä). Yritä uudelleen hetken päästä.
 errors-busy = Sähköpostipalvelin on kiireinen. Yritä hetken päästä uudelleen.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Tämä yhteinen postilaatikko on jo listal
 errors-shared-mailbox-not-microsoft = Vain Microsoft-tili voi avata yhteisen postilaatikon tällä tavalla.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Tili voi avata enintään { $most } yhteistä postilaatikkoa.
-errors-shared-mailbox-no-id = Nimbra ei voinut lisätä sitä. Yritä uudelleen.
+errors-shared-mailbox-no-id = Postal ei voinut lisätä sitä. Yritä uudelleen.
 errors-may-have-arrived = Gmailin vastaus ei tullut perille. Tarkista yhteys.
 errors-draft-gone = Luonnosta ei ole enää Gmailissa.
 # A password was refused where the provider takes only an app password. { $provider } is

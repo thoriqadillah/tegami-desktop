@@ -162,7 +162,7 @@ reading-show-images = 画像を表示
 reading-images-shown = リーダー表示で画像を表示しています。
 reading-hide-images = 画像を非表示
 reading-images-always-from = { $sender } は常に読み込む
-reading-images-unverified = Nimbra はこの送信者を確認できませんでした。
+reading-images-unverified = Postal はこの送信者を確認できませんでした。
 reading-images-failed = このメールは送信者の確認に合格しなかったため、画像は自動では読み込まれません。
 # An image that is not shown, with its description.
 reading-image-alt = 画像：{ $alt }
@@ -186,7 +186,7 @@ reading-still-loading = メッセージをまだ読み込み中です。しば�
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = { $date }にNimbraからプリント
+reading-printed-on = { $date }にPostalからプリント
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

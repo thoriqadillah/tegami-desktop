@@ -375,7 +375,7 @@ impl Nimbra {
                 let db = db.clone();
                 cx.background_spawn(async move {
                     if db.forget_messages().is_err() {
-                        eprintln!("nimbra: could not drop the kept lists of messages");
+                        eprintln!("postal: could not drop the kept lists of messages");
                     }
                 })
                 .detach();
@@ -927,7 +927,7 @@ impl Nimbra {
                         }
                         // Count only; never log subjects or addresses.
                         eprintln!(
-                            "nimbra: {view:?} synced ({} changed threads)",
+                            "postal: {view:?} synced ({} changed threads)",
                             updates.len()
                         );
                         if updates.is_empty() {
@@ -1133,7 +1133,7 @@ impl Nimbra {
                 }
                 if filled > 0 && this.mailbox == view {
                     // Count only; never log subjects or addresses.
-                    eprintln!("nimbra: read {filled} threads ahead");
+                    eprintln!("postal: read {filled} threads ahead");
                     this.cache.insert(view, this.listed_light());
                     this.persist(cx);
                     cx.notify();
@@ -1287,7 +1287,7 @@ impl Nimbra {
         };
         self.mail_views.keep_first_look(move |kept| {
             if store.save(crate::mail_views::KEPT_LOOK, &kept).is_err() {
-                eprintln!("nimbra: could not keep the open email's look");
+                eprintln!("postal: could not keep the open email's look");
             }
         });
     }
@@ -1317,7 +1317,7 @@ impl Nimbra {
             elsewhere,
         }) = opened
         else {
-            eprintln!("nimbra: mail store unavailable; continuing without it");
+            eprintln!("postal: mail store unavailable; continuing without it");
             self.inbox_saved_empty = false;
             self.tell_failure(store_unavailable());
             if !self.outbox.changes.is_empty() {
@@ -1431,7 +1431,7 @@ impl Nimbra {
                 // Known to be empty, so checking it again needs no loading screen.
                 self.cache.insert(view, Vec::new());
             }
-            eprintln!("nimbra: opened {} stored threads", mails.len());
+            eprintln!("postal: opened {} stored threads", mails.len());
             // Where the kept list goes on: "load more" works before any check.
             if let Some(next) = next {
                 self.next_pages.insert(view, next);
@@ -1964,7 +1964,7 @@ impl Nimbra {
                     .update(cx, |this, _| {
                         (
                             this.connection.is_some(),
-                            nimbra_core::watching::check_interval(this.settings.check_every),
+                            check_interval(this.settings.check_every),
                             this.cooling_left(&this.account_id),
                         )
                     })
@@ -1991,7 +1991,7 @@ impl Nimbra {
                     } else {
                         this.update(cx, |this, _| {
                             let every =
-                                nimbra_core::watching::check_interval(this.settings.check_every);
+                                check_interval(this.settings.check_every);
                             every.max(this.cooling_left(&this.account_id).unwrap_or_default())
                         })
                         .unwrap_or(wait)
@@ -2061,6 +2061,8 @@ impl Nimbra {
                         break;
                     }
                 }
+                // New opens of sent emails, from the pixel server, on every check (`opened`).
+                this.update(cx, |this, cx| this.watch_opens(cx)).ok();
                 let Ok(client) = this.update(cx, |this, _| {
                     this.connection
                         .clone()
@@ -2245,7 +2247,7 @@ impl Nimbra {
                 } else {
                     this.update(cx, |this, _| {
                         let every =
-                            nimbra_core::watching::check_interval(this.settings.check_every);
+                            check_interval(this.settings.check_every);
                         // Sooner while changes wait there for a connection.
                         let waiting = !this.away_waiting.is_empty();
                         if waiting {
@@ -3316,7 +3318,7 @@ impl Nimbra {
         }
         // Count only; never addresses or subjects.
         eprintln!(
-            "nimbra: every account's {:?} listed ({} threads, {} of {} accounts in)",
+            "postal: every account's {:?} listed ({} threads, {} of {} accounts in)",
             view.base(),
             self.mails.len(),
             listing.answered,
@@ -5399,13 +5401,13 @@ pub(super) fn deliver_new_mail(
     if news.more > 0 {
         show(
             &format!("acct:{account}:more"),
-            "Nimbra",
+            "Postal",
             &t!("app-mailbox-more-new", n = news.more),
             settings.notify_sound,
             None,
         );
     }
-    eprintln!("nimbra: {} new unread threads", news.fresh.len());
+    eprintln!("postal: {} new unread threads", news.fresh.len());
 }
 
 /// Where notification pictures are looked up, and the sources to ask.
@@ -5723,7 +5725,7 @@ impl Going {
             if let Some(store) = store
                 && outbox::setting_out(&store, &made).is_err()
             {
-                eprintln!("nimbra: could not write down a change on its way");
+                eprintln!("postal: could not write down a change on its way");
             }
         }
     }
@@ -5777,7 +5779,7 @@ impl StoreRead {
                 drop(reading);
                 let store = Arc::new(opened?);
                 if outbox::recover(&store).is_err() {
-                    eprintln!("nimbra: could not queue the changes left on their way");
+                    eprintln!("postal: could not queue the changes left on their way");
                 }
                 // The mail kept on this Mac, where the mailbox lists from; else (no
                 // database, or a mailbox it does not keep) its record.
@@ -5828,7 +5830,7 @@ impl StoreRead {
                 let left = older.mail;
                 let moved = store.update("outbox", |outbox: &mut Outbox| outbox.mail = left);
                 if moved.is_err() {
-                    eprintln!("nimbra: could not move the offline queue over");
+                    eprintln!("postal: could not move the offline queue over");
                 }
             }
             Job::recover(&account, &client, &store)
@@ -5873,7 +5875,7 @@ pub(super) fn catch_up_other(
     if changed && let Some(db) = db {
         match nimbra_core::mailstore::sync(client, db, ids) {
             Ok(synced) => counts = synced.counts.map(|c| kept::drafts_listed(Some(db), c)),
-            Err(_) => eprintln!("nimbra: could not bring an account's kept mail up to date"),
+            Err(_) => eprintln!("postal: could not bring an account's kept mail up to date"),
         }
     }
     if counts.is_none() && !ids.is_empty() && (changed || listing::counts_due(client, ids)) {
@@ -7124,4 +7126,10 @@ fn hash_saved<H: std::hash::Hasher>(hasher: &mut H, value: &impl serde::Serializ
     let _ = serde_json::to_writer(Hashing(&mut *hasher), value);
     // Where it ends, so the next value's bytes are not taken for this one's.
     hasher.write_u8(0xff);
+}
+
+/// How long to wait between two checks for mail, as set (seconds). Postal allows 5 s, below
+/// core's 10 (`nimbra_core::watching::FASTEST`).
+pub(super) fn check_interval(check_every: u32) -> Duration {
+    Duration::from_secs(check_every.clamp(5, nimbra_core::watching::SLOWEST) as u64)
 }

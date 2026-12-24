@@ -54,7 +54,6 @@ list-pull-done = Gata
 list-filter-all = Toate
 # Filter: unread threads only.
 list-filter-unread = Necitite
-list-filter-needs-reply = Fără răspuns
 list-compose = Compune
 list-new-message = Mesaj nou
 

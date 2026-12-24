@@ -66,12 +66,12 @@ sidebar-demo-accounts = Робота · 3 облікові записи
 sidebar-update-restart = Перезапустити
 sidebar-update-install = Оновити
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Nimbra { $version } готова
-sidebar-update-available = Доступна Nimbra { $version }
-sidebar-update-restart-detail = Перезапустіть Nimbra для оновлення
+sidebar-update-ready = Postal { $version } готова
+sidebar-update-available = Доступна Postal { $version }
+sidebar-update-restart-detail = Перезапустіть Postal для оновлення
 sidebar-update-install-detail = Установити оновлення
 # $version is the version just installed.
-sidebar-just-updated = Nimbra оновлено до { $version }
+sidebar-just-updated = Postal оновлено до { $version }
 sidebar-read-changelog = Читати журнал змін
 sidebar-open-release-notes = Відкрити нотатки до випуску
 sidebar-dismiss = Закрити

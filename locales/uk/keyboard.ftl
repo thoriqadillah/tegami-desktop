@@ -55,7 +55,7 @@ keyboard-zoom = Розмір тексту листів (додайте { $os ->
 keyboard-full-view = Читати на весь екран / назад до списку
 keyboard-settings = Параметри / ці скорочення
 keyboard-close = Закрити вікно / вийти
-keyboard-minimise = Згорнути / сховати Nimbra
+keyboard-minimise = Згорнути / сховати Postal
 # Between keys: "G then I".
 keyboard-then = потім
 # An action with no key set.

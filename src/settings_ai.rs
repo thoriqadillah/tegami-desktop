@@ -1114,7 +1114,7 @@ fn greyed_select(t: &Theme, text: SharedString) -> AnyElement {
 }
 
 /// A text field's frame, as Settings' other fields have it.
-fn field_box(t: &Theme, invalid: bool) -> Div {
+pub(super) fn field_box(t: &Theme, invalid: bool) -> Div {
     div()
         .relative()
         .flex()

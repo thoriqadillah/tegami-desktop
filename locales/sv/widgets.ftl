@@ -26,4 +26,4 @@ widgets-gallery-sample-lunch = Lunch på torsdag?
 widgets-gallery-sample-photos = Bilder från helgen
 widgets-gallery-sample-notes = Anteckningar från i morse
 # What a widget says while Nimbra is closed.
-widgets-closed = Öppna Nimbra för att se dina mejl.
+widgets-closed = Öppna Postal för att se dina mejl.

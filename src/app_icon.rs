@@ -321,7 +321,7 @@ fn give_finder() {
         }
     }
     if std::fs::write(&record, choice.key).is_err() {
-        eprintln!("nimbra: could not note the app icon given to Finder");
+        eprintln!("postal: could not note the app icon given to Finder");
     }
 }
 
@@ -463,7 +463,7 @@ fn save() {
         })
     });
     if written.is_err() {
-        eprintln!("nimbra: could not save the app icon");
+        eprintln!("postal: could not save the app icon");
     }
 }
 

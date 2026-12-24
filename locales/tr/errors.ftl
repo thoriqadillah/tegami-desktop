@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Çevrimdışısınız. Bağlantı geri geldiğinde Nimbra eksikleri tamamlayacak.
+errors-offline = Çevrimdışısınız. Bağlantı geri geldiğinde Postal eksikleri tamamlayacak.
 errors-signed-out = Oturumunuzun süresi doldu
 errors-rate-limited = Gmail şu anda meşgul (çok fazla istek). Bir dakika sonra yeniden deneyin.
 errors-busy = Posta sunucusu meşgul. Biraz sonra yeniden deneyin.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Bu paylaşılan posta kutusu zaten var.
 errors-shared-mailbox-not-microsoft = Paylaşılan bir posta kutusunu bu şekilde yalnızca bir Microsoft hesabı açabilir.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Bir hesap en fazla { $most } paylaşılan posta kutusu açabilir.
-errors-shared-mailbox-no-id = Nimbra onu ekleyemedi. Yeniden deneyin.
+errors-shared-mailbox-no-id = Postal onu ekleyemedi. Yeniden deneyin.
 errors-may-have-arrived = Gmail’den yanıt gelmedi. Bağlantınızı kontrol edin.
 errors-draft-gone = Bu taslak artık Gmail’de değil.
 # A password was refused where the provider takes only an app password. { $provider } is

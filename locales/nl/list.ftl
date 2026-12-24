@@ -52,7 +52,6 @@ list-pull-done = Klaar
 list-filter-all = Alles
 # Filter: unread threads only.
 list-filter-unread = Ongelezen
-list-filter-needs-reply = Wacht op antwoord
 list-compose = Opstellen
 list-new-message = Nieuw bericht
 

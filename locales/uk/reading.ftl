@@ -183,7 +183,7 @@ reading-show-images = Показати зображення
 reading-images-shown = Зображення показано в режимі читача.
 reading-hide-images = Приховати зображення
 reading-images-always-from = Завжди від { $sender }
-reading-images-unverified = Nimbra не вдалося перевірити цього відправника.
+reading-images-unverified = Postal не вдалося перевірити цього відправника.
 reading-images-failed = Цей лист не пройшов перевірку відправника, тому його зображення не завантажаться автоматично.
 # An image that is not shown, with its description.
 reading-image-alt = Зображення: { $alt }
@@ -210,7 +210,7 @@ reading-still-loading = Лист ще завантажується. Спробу
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Надруковано з Nimbra { $date }
+reading-printed-on = Надруковано з Postal { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

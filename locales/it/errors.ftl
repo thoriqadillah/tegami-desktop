@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Sei offline. Nimbra si aggiornerà quando torna la connessione.
+errors-offline = Sei offline. Postal si aggiornerà quando torna la connessione.
 errors-signed-out = Il tuo accesso è scaduto
 errors-rate-limited = Gmail è occupato in questo momento (troppe richieste). Riprova tra un minuto.
 errors-busy = Il server di posta è occupato. Riprova tra un momento.
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = Questa casella condivisa c’è già.
 errors-shared-mailbox-not-microsoft = Solo un account Microsoft può aprire una casella condivisa in questo modo.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Un account può aprire al massimo { $most } caselle condivise.
-errors-shared-mailbox-no-id = Nimbra non è riuscito ad aggiungerla. Riprova.
+errors-shared-mailbox-no-id = Postal non è riuscito ad aggiungerla. Riprova.
 errors-may-have-arrived = La risposta di Gmail non è arrivata. Controlla la connessione.
 errors-draft-gone = Quella bozza non è più in Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is

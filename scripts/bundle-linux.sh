@@ -160,7 +160,7 @@ fi
 if command -v gtk-update-icon-cache >/dev/null; then
   gtk-update-icon-cache -q -t "$PREFIX/share/icons/hicolor" || true
 fi
-echo "Nimbra is installed in $PREFIX. Uninstall with ./uninstall.sh"
+echo "Postal is installed in $PREFIX. Uninstall with ./uninstall.sh"
 EOF
 
 cat >"$tree/uninstall.sh" <<'EOF'
@@ -183,7 +183,7 @@ fi
 if command -v gtk-update-icon-cache >/dev/null && [ -d "$PREFIX/share/icons/hicolor" ]; then
   gtk-update-icon-cache -q -t "$PREFIX/share/icons/hicolor" || true
 fi
-echo "Nimbra is uninstalled from $PREFIX"
+echo "Postal is uninstalled from $PREFIX"
 EOF
 chmod 755 "$tree/install.sh" "$tree/uninstall.sh"
 

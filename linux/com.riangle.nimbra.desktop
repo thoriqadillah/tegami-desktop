@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Nimbra
+Name=Postal
 GenericName=Email Client
 Comment=A calm, fast email client
 Exec=nimbra %u

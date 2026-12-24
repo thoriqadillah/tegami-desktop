@@ -81,7 +81,7 @@ shortcuts-action-print = Printo bisedën
 shortcuts-action-print-message = Printo këtë mesazh
 shortcuts-action-close-window = Mbyll dritaren
 shortcuts-action-minimise = Minimizo
-shortcuts-action-hide-app = Fshih Nimbra
+shortcuts-action-hide-app = Fshih Postal
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -99,7 +99,7 @@ shortcuts-fixed-text-bigger = Tekst më i madh
 shortcuts-fixed-text-smaller = Tekst më i vogël
 shortcuts-fixed-text-default = Madhësia e parazgjedhur e tekstit
 shortcuts-fixed-quit = Dil
-shortcuts-fixed-hide-app = Fshih Nimbra
+shortcuts-fixed-hide-app = Fshih Postal
 shortcuts-fixed-hide-others = Fshih të tjerat
 shortcuts-fixed-minimize = Minimizo
 shortcuts-fixed-open-settings = Preferencat

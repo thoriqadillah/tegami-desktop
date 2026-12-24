@@ -102,7 +102,7 @@ pub(super) fn read_all() -> Result<Vec<SystemContact>> {
         bail!("Contacts are read off the main thread");
     }
     if status() != Access::Authorized {
-        bail!("Nimbra has no access to Contacts");
+        bail!("Postal has no access to Contacts");
     }
     let keys = keys();
     // SAFETY: a plain initializer, on this thread only.

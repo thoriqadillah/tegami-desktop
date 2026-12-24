@@ -5,7 +5,7 @@ accounts-convert-wait = Előbb fejezd be a piszkozatokat és a függő módosít
 accounts-convert-later = Előbb töröld az ütemezett és elhalasztott leveleket.
 accounts-convert-failed = A váltás nem sikerült. Az IMAP változatlan.
 accounts-convert-busy = Az előző váltás még folyamatban van. Próbáld újra egy kicsit később.
-accounts-convert-restart = Indítsd újra a Nimbrát az előző váltás befejezéséhez, majd próbáld újra.
+accounts-convert-restart = Indítsd újra a Postalt az előző váltás befejezéséhez, majd próbáld újra.
 accounts-convert-save = A váltás megszakadt. Az IMAP-adatok megmaradtak.
 accounts-check-jmap = JMAP keresése
 accounts-checking-jmap = JMAP keresése…
@@ -19,11 +19,11 @@ accounts-google-not-set-up = Gmail-fiók hozzáadásához előbb be kell állít
 accounts-sign-in-other = Jelentkezzen be a másik fiókba a böngészőben.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = Nem lett fiók hozzáadva: { $error }
-accounts-already-there = Ez a fiók már szerepel a Nimbrában.
-accounts-picture-not-yet = A Nimbra még nem tud képet tárolni ehhez a fiókhoz. Próbálja újra egy pillanat múlva.
+accounts-already-there = Ez a fiók már szerepel a Postalban.
+accounts-picture-not-yet = A Postal még nem tud képet tárolni ehhez a fiókhoz. Próbálja újra egy pillanat múlva.
 # The button of the file picker for an account’s picture.
 accounts-choose = Kiválasztás
-accounts-continues-in-browser = A Nimbra a fő ablakában és a böngészőben folytatódik.
+accounts-continues-in-browser = A Postal a fő ablakában és a böngészőben folytatódik.
 accounts-allow-profile = Engedélyezze a profilját a böngészőben, majd térjen vissza.
 accounts-photo-not-added = A fotó nem lett hozzáadva: { $error }
 accounts-allow-deletion = Engedélyezze a végleges törlést a böngészőben, majd térjen vissza.
@@ -37,8 +37,8 @@ accounts-turned-off = Kikapcsolva: { $email }. A Beállítások › Fiókok rés
 accounts-still-sending-off = Ebből a fiókból még küldés alatt van egy üzenet. Kapcsolja ki újra egy pillanat múlva.
 accounts-signed-out-other = Kijelentkezett abból a fiókból. A levelei törlődtek ezen a { -device }.
 accounts-signed-out = Kijelentkezett. Az ezen a { -device } tárolt levelek törlődtek.
-accounts-picture-not-opened = A Nimbra nem tudta megnyitni ezt a fájlt. Válasszon másik képet.
-accounts-picture-not-read = A Nimbra nem tudta beolvasni ezt a fájlt. Válasszon másik képet.
+accounts-picture-not-opened = A Postal nem tudta megnyitni ezt a fájlt. Válasszon másik képet.
+accounts-picture-not-read = A Postal nem tudta beolvasni ezt a fájlt. Válasszon másik képet.
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -53,14 +53,14 @@ accounts-add-account = Fiók hozzáadása
 accounts-card-google = Gmail és Google Workspace. Bejelentkezés a Google oldalán.
 accounts-card-google-app-password = Gmail, a Google-fiókjában létrehozott alkalmazásjelszóval.
 accounts-card-microsoft = Outlook.com, Hotmail és Microsoft 365. Bejelentkezés a Microsoft oldalán.
-accounts-card-other = Fastmail, iCloud, Zoho vagy saját domain. A Nimbra megkeresi a szervereket.
+accounts-card-other = Fastmail, iCloud, Zoho vagy saját domain. A Postal megkeresi a szervereket.
 accounts-fastmail-title = A Fastmail API-tokennel jelentkezik be
-accounts-fastmail-body = Hozzon létre egyet a Fastmail beállításaiban, hozzáféréssel a Mail és az Email submission részhez, hogy a Nimbra küldeni is tudjon. A jelszava a Fastmailnél marad.
+accounts-fastmail-body = Hozzon létre egyet a Fastmail beállításaiban, hozzáféréssel a Mail és az Email submission részhez, hogy a Postal küldeni is tudjon. A jelszava a Fastmailnél marad.
 accounts-jmap-title = Ez a szerver támogatja a JMAP-ot
 accounts-jmap-body = Jelentkezzen be a jelszavával. Ha a szolgáltatója alkalmazásjelszót vagy API-kulcsot ad, azokkal is működik.
 accounts-jmap-foreign = A(z) { $asked } címhez megadott JMAP-szerver a(z) { $name }, amely egy másik szervezeté. Lehet, hogy valaki az Ön szolgáltatójának adja ki magát, hogy megszerezze a jelszavát. Csak akkor folytassa ezzel a szerverrel, ha a szolgáltatója adta meg.
 accounts-make-api-token = API-token létrehozása
-accounts-google-review-title = A Google még ellenőrzi a Nimbrát
+accounts-google-review-title = A Google még ellenőrzi a Postalt
 accounts-google-review-body = Addig alkalmazásjelszóval adja hozzá a Gmailt. Egy percig tart, és be kell hozzá kapcsolni a kétlépcsős azonosítást.
 accounts-make-app-password = Alkalmazásjelszó létrehozása
 accounts-make-app-specific-password = Alkalmazásspecifikus jelszó létrehozása
@@ -124,22 +124,22 @@ accounts-kept-password = Tárolás helye: { $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = A Nimbra nem találta a fiók szervereit. Ellenőrizze őket fent.
+accounts-servers-not-found = A Postal nem találta a fiók szervereit. Ellenőrizze őket fent.
 accounts-whole-address = Írja be a teljes e-mail-címét.
 accounts-paste-token = Illessze be az API-tokent.
 accounts-type-password = Írja be a fiók jelszavát.
 accounts-smtp-login-missing = Írja be a kimenő szerver felhasználónevét és jelszavát.
 accounts-smtp-login-refused = A kimenő (SMTP) szerver nem fogadta el a felhasználónevét és a jelszavát.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = A(z) { $provider }-fiókokhoz a szolgáltató saját bejelentkezése kell, ami a Nimbrában még nincs meg.
+accounts-oauth-missing = A(z) { $provider }-fiókokhoz a szolgáltató saját bejelentkezése kell, ami a Postalban még nincs meg.
 accounts-microsoft-off = A Microsoft-bejelentkezés ki van kapcsolva ebben az előzetes verzióban.
 accounts-microsoft-unreachable = A Microsoft levelezőszervere nem érhető el. Ellenőrizze a kapcsolatot, és próbálja újra.
-accounts-no-jmap = A Nimbra nem talált JMAP-szervert ehhez a címhez. Ellenőrizze a címet, vagy adja hozzá jelszóval a Másik cím alatt.
-accounts-jmap-not-found = A Nimbra nem talált JMAP-szervert ehhez a címhez. Adja meg fent a címét, vagy váltson IMAP-ra.
+accounts-no-jmap = A Postal nem talált JMAP-szervert ehhez a címhez. Ellenőrizze a címet, vagy adja hozzá jelszóval a Másik cím alatt.
+accounts-jmap-not-found = A Postal nem talált JMAP-szervert ehhez a címhez. Adja meg fent a címét, vagy váltson IMAP-ra.
 accounts-jmap-server-missing = Írja be a JMAP-szerver címét.
 accounts-jmap-server-https = A JMAP-szervernek HTTPS-t kell használnia.
 accounts-jmap-server-invalid = Ez nem érvényes JMAP-szervercím.
-accounts-google-app-password-only = Írjon be egy alkalmazásjelszót a Google-fiókjából. A Nimbra új fiókokhoz még nem tudja használni a Google-bejelentkezést.
+accounts-google-app-password-only = Írjon be egy alkalmazásjelszót a Google-fiókjából. A Postal új fiókokhoz még nem tudja használni a Google-bejelentkezést.
 accounts-server-unreachable = A szerver nem érhető el. Ellenőrizze a kapcsolatot, és próbálja újra.
 accounts-icloud-custom-domain = Az iCloud a saját domainen lévő címet az iCloud-címével jelentkezteti be, nem ezzel. Írja be azt lent Felhasználónévként (@icloud.com, @me.com vagy @mac.com végű), és használjon alkalmazásspecifikus jelszót az account.apple.com oldalról.
 accounts-use-app-password-google = A Google-fiókjából származó alkalmazásjelszót használjon, ne a Google-jelszavát.
@@ -166,11 +166,11 @@ accounts-port-number = { $which ->
         [incoming] A bejövő port egy szám, például 993 vagy 465.
        *[outgoing] A kimenő port egy szám, például 993 vagy 465.
     }
-accounts-already-with-google = Ez a cím már szerepel a Nimbrában, Google-lal.
+accounts-already-with-google = Ez a cím már szerepel a Postalban, Google-lal.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] A bejövő (IMAP) szerver tanúsítványa egy másik névre szól: { $name }. A Nimbra használhatja ezt a nevet, és a tanúsítványt a szokásos módon ellenőrzi.
-       *[outgoing] A kimenő (SMTP) szerver tanúsítványa egy másik névre szól: { $name }. A Nimbra használhatja ezt a nevet, és a tanúsítványt a szokásos módon ellenőrzi.
+        [incoming] A bejövő (IMAP) szerver tanúsítványa egy másik névre szól: { $name }. A Postal használhatja ezt a nevet, és a tanúsítványt a szokásos módon ellenőrzi.
+       *[outgoing] A kimenő (SMTP) szerver tanúsítványa egy másik névre szól: { $name }. A Postal használhatja ezt a nevet, és a tanúsítványt a szokásos módon ellenőrzi.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

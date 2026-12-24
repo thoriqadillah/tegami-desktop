@@ -4,7 +4,7 @@
 
 news-overline = One question, asked once
 news-title = Want news about new features?
-news-body = We get email. We live in our inboxes too, so we know how fast a newsletter turns into noise. Say yes, and we’ll only write when something new lands in Nimbra.
+news-body = We get email. We live in our inboxes too, so we know how fast a newsletter turns into noise. Say yes, and we’ll only write when something new lands in Postal.
 news-promise-rare = A few notes a year, never a weekly digest
 news-promise-private = Never shared, never sold
 news-promise-leave = Unsubscribe in one click, from any of them
@@ -22,5 +22,5 @@ news-failed = Couldn’t reach nimbra.me. Check your connection and try again.
 # After subscribing.
 news-done-overline = You’re on the list
 news-done-title = Thanks. We’ll keep it short.
-news-done-body = Expect a short note when something new lands in Nimbra, and nothing in between. Every one has a link to unsubscribe.
+news-done-body = Expect a short note when something new lands in Postal, and nothing in between. Every one has a link to unsubscribe.
 news-done = Done

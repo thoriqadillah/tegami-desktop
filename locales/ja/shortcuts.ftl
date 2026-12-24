@@ -84,7 +84,7 @@ shortcuts-action-minimise = { $os ->
         [macos] しまう
        *[other] 最小化
     }
-shortcuts-action-hide-app = Nimbraを隠す
+shortcuts-action-hide-app = Postalを隠す
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -102,7 +102,7 @@ shortcuts-fixed-text-bigger = 文字を大きく
 shortcuts-fixed-text-smaller = 文字を小さく
 shortcuts-fixed-text-default = デフォルトの文字サイズ
 shortcuts-fixed-quit = 終了
-shortcuts-fixed-hide-app = Nimbraを隠す
+shortcuts-fixed-hide-app = Postalを隠す
 shortcuts-fixed-hide-others = ほかを隠す
 shortcuts-fixed-minimize = { $os ->
         [macos] しまう

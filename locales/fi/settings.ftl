@@ -34,7 +34,7 @@ settings-search-empty = Ei vastaavia asetuksia
 
 # Settings › Diagnostics
 
-settings-diagnostics-detail = Raportti Nimbran tilasta avuksi ongelmiin, kuten tiliin, jonka lataus ei valmistu. Se tehdään tällä tietokoneella eikä lähde minnekään, ennen kuin lähetät tai kopioit sen. Osoitteet, salasanat ja kirjautumiset on piilotettu, eikä siinä ole yhtään viestiäsi.
+settings-diagnostics-detail = Raportti Postalin tilasta avuksi ongelmiin, kuten tiliin, jonka lataus ei valmistu. Se tehdään tällä tietokoneella eikä lähde minnekään, ennen kuin lähetät tai kopioit sen. Osoitteet, salasanat ja kirjautumiset on piilotettu, eikä siinä ole yhtään viestiäsi.
 settings-diagnostics-making = Tehdään raporttia…
 settings-diagnostics-email = Lähetä tukeen
 # { $address } is support's email address.
@@ -45,7 +45,7 @@ settings-diagnostics-log = Näytä lokitiedosto
 settings-diagnostics-refresh = Päivitä
 # The page's explanation, and under it, beside a lock, what is never in the report
 # (settings-diagnostics-detail, in two).
-settings-diagnostics-intro = Raportti Nimbran tilasta avuksi ongelmiin, kuten tiliin, jonka lataus ei valmistu. Se tehdään tällä tietokoneella eikä lähde minnekään, ennen kuin lähetät tai kopioit sen.
+settings-diagnostics-intro = Raportti Postalin tilasta avuksi ongelmiin, kuten tiliin, jonka lataus ei valmistu. Se tehdään tällä tietokoneella eikä lähde minnekään, ennen kuin lähetät tai kopioit sen.
 settings-diagnostics-private = Osoitteet, salasanat ja kirjautumiset on piilotettu, eikä siinä ole yhtään viestiäsi.
 # The summary card: when the report was made, and the mailbox shown with its state.
 settings-diagnostics-made = Raportti tehty
@@ -110,7 +110,7 @@ settings-diagnostics-wrap = Rivitä
 # Clear log, in the log's title, and the question it asks first.
 settings-diagnostics-clear = Tyhjennä loki
 settings-diagnostics-clear-title = Tyhjennetäänkö loki?
-settings-diagnostics-clear-detail = Nimbran loki tällä tietokoneella tyhjennetään, ja uudet rivit alkavat tästä hetkestä. Tätä ei voi kumota.
+settings-diagnostics-clear-detail = Postalin loki tällä tietokoneella tyhjennetään, ja uudet rivit alkavat tästä hetkestä. Tätä ei voi kumota.
 settings-diagnostics-clear-confirm = Tyhjennä
 settings-diagnostics-clear-failed = Lokia ei voitu tyhjentää.
 
@@ -127,16 +127,16 @@ settings-blocked-count-none = Ei yhtään
 # A notice when the system refused to make Nimbra the default mail app.
 settings-mail-app-not-made =
     { $os ->
-        [macos] macOS ei asettanut Nimbraa oletussähköpostisovellukseksi. Yritä hetken päästä uudelleen.
-        [windows] Windows ei asettanut Nimbraa oletussähköpostisovellukseksi. Yritä hetken päästä uudelleen.
-       *[linux] Järjestelmäsi ei asettanut Nimbraa oletussähköpostisovellukseksi. Yritä hetken päästä uudelleen.
+        [macos] macOS ei asettanut Postalia oletussähköpostisovellukseksi. Yritä hetken päästä uudelleen.
+        [windows] Windows ei asettanut Postalia oletussähköpostisovellukseksi. Yritä hetken päästä uudelleen.
+       *[linux] Järjestelmäsi ei asettanut Postalia oletussähköpostisovellukseksi. Yritä hetken päästä uudelleen.
     }
 
 # The dialog before removing an account.
 settings-sign-out = Kirjaudu ulos
 # { $email } is the account's address.
 settings-sign-out-title = Kirjaudutaanko ulos tililtä { $email }?
-settings-sign-out-detail = Nimbra kirjautuu ulos tililtä ja poistaa sen viestit, joita säilytetään tässä { -device }. Sen viestit palvelimella ja muut tilisi pysyvät ennallaan.
+settings-sign-out-detail = Postal kirjautuu ulos tililtä ja poistaa sen viestit, joita säilytetään tässä { -device }. Sen viestit palvelimella ja muut tilisi pysyvät ennallaan.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Laita tili pois päältä
@@ -146,7 +146,7 @@ settings-account-last-on = Vähintään yksi tili pysyy päällä
 
 # Settings › General
 
-settings-login = Avaa Nimbra sisäänkirjautuessa
+settings-login = Avaa Postal sisäänkirjautuessa
 settings-check-every = Tarkista uudet viestit
 # The choices of how often to check: "10 s", "1 min".
 settings-seconds = { $n } s
@@ -163,28 +163,28 @@ settings-save-ask-detail = Kysyy jokaisen tiedoston kohdalla, alkaen kansiosta {
 # Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
-        [macos] Näytä Nimbra valikkorivillä
-       *[other] Pidä Nimbra ilmaisinalueella
+        [macos] Näytä Postal valikkorivillä
+       *[other] Pidä Postal ilmaisinalueella
     }
 settings-tray-detail =
     { $os ->
-        [macos] Avaa Nimbra, tarkista uudet viestit tai lopeta se valikkorivin kuvakkeesta.
-       *[other] Kun suljet ikkunan, Nimbra jää käyntiin ilmaisinalueelle, tarkistaa uudet viestit ja ilmoittaa sinulle. Lopeta kuvakkeen valikosta.
+        [macos] Avaa Postal, tarkista uudet viestit tai lopeta se valikkorivin kuvakkeesta.
+       *[other] Kun suljet ikkunan, Postal jää käyntiin ilmaisinalueelle, tarkistaa uudet viestit ja ilmoittaa sinulle. Lopeta kuvakkeen valikosta.
     }
 # Linux, on a desktop with no tray (GNOME without an extension).
-settings-tray-none = Työpöydälläsi ei ole ilmaisinaluetta, jolle Nimbra voisi jäädä, joten ikkunan sulkeminen lopettaa Nimbran.
+settings-tray-none = Työpöydälläsi ei ole ilmaisinaluetta, jolle Postal voisi jäädä, joten ikkunan sulkeminen lopettaa Postalin.
 settings-auto-update = Päivitä automaattisesti
 # What the update check does: where it looks differs (the Mac's feed is on nimbra.me,
 # Windows' on Nimbra's GitHub releases, Linux's package source).
 settings-auto-update-detail =
     { $os ->
         [macos] Tarkistaa muutaman tunnin välein, onko nimbra.me-sivustolla uusi versio, lataa sen taustalla ja pyytää sinua käynnistämään uudelleen. Tarkistus ei lähetä muuta kuin pyynnön.
-        [windows] Tarkistaa muutaman tunnin välein, onko Nimbran GitHub-julkaisuissa uusi versio, lataa sen taustalla ja pyytää sinua käynnistämään uudelleen. Tarkistus ei lähetä muuta kuin pyynnön.
-       *[linux] Tarkistaa muutaman tunnin välein, onko nimbra.me-sivustolla uusi versio, ja tarjoaa sitä. Järjestelmäsi asentaa sen Nimbran pakettilähteestä, minkä jälkeen käynnistät uudelleen. Tarkistus ei lähetä muuta kuin pyynnön.
+        [windows] Tarkistaa muutaman tunnin välein, onko Postalin GitHub-julkaisuissa uusi versio, lataa sen taustalla ja pyytää sinua käynnistämään uudelleen. Tarkistus ei lähetä muuta kuin pyynnön.
+       *[linux] Tarkistaa muutaman tunnin välein, onko nimbra.me-sivustolla uusi versio, ja tarjoaa sitä. Järjestelmäsi asentaa sen Postalin pakettilähteestä, minkä jälkeen käynnistät uudelleen. Tarkistus ei lähetä muuta kuin pyynnön.
     }
 settings-mail-app = Oletussähköpostisovellus
 settings-mail-app-make-default = Aseta oletukseksi
-settings-mail-app-windows = Avaa Windowsin asetukset, joissa valitset Nimbran sähköpostille.
+settings-mail-app-windows = Avaa Windowsin asetukset, joissa valitset Postalin sähköpostille.
 
 # Settings › Accounts
 
@@ -206,7 +206,7 @@ settings-account-photo-google = Näytä Google-kuvasi
 settings-account-photo-google-detail = Salli perusprofiilisi käyttö kerran selaimessa samalla tilillä.
 settings-account-photo-allow = Salli
 settings-account-photo-letter = Kirjain kuvasi sijaan?
-settings-account-photo-letter-detail = Google antaa tämän kuvan kaikille sovelluksille. Oma kuvasi vaatii, että People API on käytössä Nimbran Google Cloud -projektissa.
+settings-account-photo-letter-detail = Google antaa tämän kuvan kaikille sovelluksille. Oma kuvasi vaatii, että People API on käytössä Postalin Google Cloud -projektissa.
 settings-account-photo-check-again = Tarkista uudelleen
 settings-account-photo-none = Googlella ei ole kuvaa tälle tilille
 settings-account-photo-none-detail = Jos olet asettanut kuvan, Workspace-järjestelmänvalvojasi saattaa estää sen näkymisen sovelluksille.
@@ -219,7 +219,7 @@ settings-theme-light = Vaalea
 settings-theme-dark = Tumma
 settings-colors = Värit
 # The sets of colours' names.
-settings-colors-nimbra = Nimbra
+settings-colors-nimbra = Postal
 settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -248,7 +248,7 @@ settings-custom-hex-detail = Hex-väri tai jokin näistä
 settings-custom-low-contrast = Osa tekstistä voi olla vaikealukuista taustaansa vasten
 settings-custom-send = Lähetä
 settings-interface-size = Käyttöliittymän koko
-settings-interface-size-detail = Kaikki Nimbran ikkunoissa ({ -alt }{ -mod }+ ja { -alt }{ -mod }−)
+settings-interface-size-detail = Kaikki Postalin ikkunoissa ({ -alt }{ -mod }+ ja { -alt }{ -mod }−)
 settings-follow-text-size = Seuraa järjestelmän tekstikokoa
 settings-follow-text-size-detail = Käyttöliittymän koko kasvaa järjestelmän esteettömyysasetuksissa valitun tekstikoon mukana
 settings-text-size = Viestien tekstin koko
@@ -320,8 +320,8 @@ settings-text-size-back-to-default = Palauta oletus
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = Automaattinen
-settings-app-icon-nimbra-light = Nimbra vaalea
-settings-app-icon-nimbra-dark = Nimbra tumma
+settings-app-icon-nimbra-light = Postal vaalea
+settings-app-icon-nimbra-dark = Postal tumma
 settings-app-icon-daybreak = Aamunkoitto
 settings-app-icon-borealis = Revontulet
 settings-app-icon-ember = Hiillos
@@ -336,7 +336,7 @@ settings-app-icon-luxe = Luxe
 settings-app-icon-blue-moon = Sininen kuu
 settings-app-icon-lunar-tide = Kuun vuorovesi
 settings-app-icon-starlight = Tähtivalo
-settings-app-icon-detail = Näkyy { -dock }, myös kun Nimbra on suljettu.
+settings-app-icon-detail = Näkyy { -dock }, myös kun Postal on suljettu.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -415,13 +415,13 @@ settings-addresses-default-detail = Uudet viestit lähtevät siitä, tässä til
 settings-addresses-remove = Poista osoite
 settings-addresses-unaligned = Gmail lähettää sen omilta palvelimiltaan, joten jotkut vastaanottajat saattavat pitää sitä roskapostina. Lähetä se Gmailissa sen omalla SMTP-palvelimella tai lisää Gmail sen verkkotunnuksen SPF- ja DKIM-tietoihin.
 settings-addresses-add-gmail = Lisää osoite
-settings-addresses-add-gmail-detail = Gmail tarkistaa ensin, että se on sinun. Nimbra ottaa sen käyttöön, kun se on valmis.
+settings-addresses-add-gmail-detail = Gmail tarkistaa ensin, että se on sinun. Postal ottaa sen käyttöön, kun se on valmis.
 settings-addresses-open-gmail = Avaa Gmailin asetukset
 settings-addresses-add = Lisää
 # Under the card of addresses.
 settings-addresses-caption-gmail = Nämä tulevat Gmailin kohdasta Lähetä viesti osoitteesta ja pysyvät sen kanssa ajan tasalla. Gmail lähettää osoitteesta vasta, kun se on vahvistettu siellä.
-settings-addresses-caption-jmap = Lisää osoite ensin identiteetiksi palveluntarjoajasi asetuksissa. Nimbra ottaa sen käyttöön, kun se on valmis, ja lähettää kirjoitetusta osoitteesta vain, jos jokin identiteetti kattaa sen.
-settings-addresses-caption-other = Määritä osoite ensin sähköpostipalveluntarjoajasi luona. Nimbra lähettää siitä tämän tilin palvelimen kautta, ja palvelin, joka ei tunne osoitetta, saattaa hylätä viestin tai lähettää sen omasta osoitteestasi.
+settings-addresses-caption-jmap = Lisää osoite ensin identiteetiksi palveluntarjoajasi asetuksissa. Postal ottaa sen käyttöön, kun se on valmis, ja lähettää kirjoitetusta osoitteesta vain, jos jokin identiteetti kattaa sen.
+settings-addresses-caption-other = Määritä osoite ensin sähköpostipalveluntarjoajasi luona. Postal lähettää siitä tämän tilin palvelimen kautta, ja palvelin, joka ei tunne osoitetta, saattaa hylätä viestin tai lähettää sen omasta osoitteestasi.
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = Se ei ole sähköpostiosoite.
 settings-addresses-own-address = Se on tilin oma osoite.
@@ -441,7 +441,7 @@ settings-signatures-account = Jokaisella tilillä on omat allekirjoituksensa sek
 # A notice: { $n } is how many signatures an account can have.
 settings-signature-limit = Tilillä voi olla { $n } allekirjoitusta.
 settings-signature-new = Uusi allekirjoitus
-settings-signature-sent-with = Lähetetty Nimbra-sovelluksella
+settings-signature-sent-with = Lähetetty Postal-sovelluksella
 # Beside the default signature, and its badge.
 settings-signature-default = Oletus
 settings-signature-make-default = Aseta oletukseksi
@@ -489,7 +489,7 @@ settings-signature-picture-prompt = Valitse
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Tiedostoa ei voitu lukea.
 settings-signature-picture-too-large = Tiedosto on yli 10 Mt. Valitse pienempi.
-settings-signature-picture-not-picture = Nimbra ei voi käyttää tätä tiedostoa. Valitse PNG-, JPEG-, GIF- tai WebP-kuva.
+settings-signature-picture-not-picture = Postal ei voi käyttää tätä tiedostoa. Valitse PNG-, JPEG-, GIF- tai WebP-kuva.
 settings-signature-picture-too-detailed = Kuva on liian yksityiskohtainen allekirjoitukseen. Yksinkertaisempi logo toimii parhaiten.
 settings-signature-picture-not-saved = Kuvaa ei voitu tallentaa tässä { -device }.
 
@@ -538,37 +538,37 @@ settings-notify = Ilmoita uusista viesteistä
 settings-mute-new-mail = Mykistä uusien viestien ilmoitukset
 settings-mute-spaces = Mykistä tilat
 # Under a switch the system's settings keep from working.
-settings-notifications-blocked = Poistettu käytöstä Nimbralta { -notification-settings }.
+settings-notifications-blocked = Poistettu käytöstä Postalilta { -notification-settings }.
 # Setup in the macOS Notifications pane. Allow Notifications is the system switch.
 settings-notification-send-test = Lähetä testi
 settings-notification-testing = Odotetaan järjestelmää…
 settings-notification-failed = Ilmoitusta ei voitu lähettää. Tarkista järjestelmäasetukset.
 settings-guide-ask = Salli uusien viestien ilmoitukset
-settings-guide-ask-detail = { -device } kysyy, saako Nimbra lähettää sinulle ilmoituksia.
+settings-guide-ask-detail = { -device } kysyy, saako Postal lähettää sinulle ilmoituksia.
 settings-guide-allow = Pyydä lupaa
 settings-guide-prompt = Odotetaan lupaa
 settings-guide-prompt-detail = Valitse Salli { -os }-käyttöjärjestelmän pyynnössä.
 settings-guide-checking = Tarkistetaan ilmoitusasetuksia…
-settings-guide-bundle = Avaa Nimbra.app ottaaksesi ilmoitukset käyttöön.
+settings-guide-bundle = Avaa Postal.app ottaaksesi ilmoitukset käyttöön.
 settings-guide-unavailable = Ilmoitusasetuksia ei voitu avata
-settings-guide-manual = Avaa Järjestelmäasetukset › Ilmoitukset › Nimbra ja palaa sitten tänne.
-settings-guide-blocked = Nimbran ilmoitukset ovat pois päältä tässä laitteessa ({ -device })
+settings-guide-manual = Avaa Järjestelmäasetukset › Ilmoitukset › Postal ja palaa sitten tänne.
+settings-guide-blocked = Postalin ilmoitukset ovat pois päältä tässä laitteessa ({ -device })
 settings-guide-still-blocked = Ilmoitukset ovat yhä pois päältä Järjestelmäasetuksissa
 settings-guide-still-quiet = Bannerit ovat yhä pois päältä Järjestelmäasetuksissa
-settings-guide-allow-detail = Laita kohdassa Järjestelmäasetukset › Ilmoitukset › Nimbra päälle Salli ilmoitukset. Palaa tänne testaamaan.
+settings-guide-allow-detail = Laita kohdassa Järjestelmäasetukset › Ilmoitukset › Postal päälle Salli ilmoitukset. Palaa tänne testaamaan.
 settings-guide-quiet = Bannerit ovat pois päältä
-settings-guide-banner-detail = Valitse kohdassa Järjestelmäasetukset › Ilmoitukset › Nimbra Bannerit tai Hälytykset. Palaa tänne testaamaan.
+settings-guide-banner-detail = Valitse kohdassa Järjestelmäasetukset › Ilmoitukset › Postal Bannerit tai Hälytykset. Palaa tänne testaamaan.
 settings-guide-open = Avaa Järjestelmäasetukset
 settings-guide-check = Tarkista uudelleen
 settings-guide-ready = Ilmoitukset on sallittu
-settings-guide-sample = Tämä on Nimbran testi-ilmoitus.
+settings-guide-sample = Tämä on Postalin testi-ilmoitus.
 settings-guide-test-detail = Lähetä testibanneri käyttämättä viestejäsi.
 settings-guide-confirm = Näitkö testibannerin?
 settings-guide-seen = Kyllä, näin sen
 settings-guide-not-seen = En
 settings-guide-done = Ilmoitukset toimivat
 settings-guide-missing = Tarkista Keskittyminen ja bannerit
-settings-guide-focus = Tarkista Ohjauskeskuksesta, hiljentääkö keskittymistila Nimbran. Valitse kohdassa Järjestelmäasetukset › Ilmoitukset › Nimbra Bannerit tai Hälytykset. Yritä sitten uudelleen.
+settings-guide-focus = Tarkista Ohjauskeskuksesta, hiljentääkö keskittymistila Postalin. Valitse kohdassa Järjestelmäasetukset › Ilmoitukset › Postal Bannerit tai Hälytykset. Yritä sitten uudelleen.
 settings-notify-about = Ilmoita
 settings-notify-inbox = Saapuneet
 settings-notify-all-folders = Kaikki kansiot
@@ -581,7 +581,7 @@ settings-badge = Merkki sovelluksen kuvakkeessa
 # macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = Näytä lukemattomien määrä valikkorivillä
-settings-menu-bar-count-off = Käytä tätä laittamalla päälle Näytä Nimbra valikkorivillä kohdassa Yleiset.
+settings-menu-bar-count-off = Käytä tätä laittamalla päälle Näytä Postal valikkorivillä kohdassa Yleiset.
 settings-badge-counts = Merkin lukumäärä
 settings-badge-spaces = Tilat merkissä
 
@@ -609,7 +609,7 @@ settings-keep-years =
 settings-keep-everything = Kaikki
 settings-clear = Tyhjennä tässä { -device } säilytetyt viestit
 settings-clear-detail = Viestisi pysyvät palvelimella ja ladataan uudelleen tarpeen mukaan.
-settings-clear-detail-contacts = Viestisi pysyvät palvelimella ja ladataan uudelleen tarpeen mukaan. Myös se, mitä Nimbra säilyttää Applen Yhteystiedoista, poistetaan, ja Applen Yhteystiedot laitetaan pois käytöstä.
+settings-clear-detail-contacts = Viestisi pysyvät palvelimella ja ladataan uudelleen tarpeen mukaan. Myös se, mitä Postal säilyttää Applen Yhteystiedoista, poistetaan, ja Applen Yhteystiedot laitetaan pois käytöstä.
 settings-clear-button = Tyhjennä
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = Tyhjennä kaikki
@@ -630,13 +630,13 @@ settings-messages =
        *[other] { $count } viestiä
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Nimbra · { $size }
+settings-storage-nimbra = Postal · { $size }
 settings-storage-this-account = Tämä tili · { $size }
 settings-storage-other-accounts = Muut tilit · { $size }
 settings-storage-other-apps = Muut sovellukset · { $size }
 settings-storage-free = Vapaana · { $free }/{ $total }
 settings-usage-counts = Nimettömät käyttömäärät
-settings-usage-counts-detail = Jokainen käynnistys lähettää yhden merkinnän, jossa on sovelluksen ja käyttöjärjestelmän ({ -os }) versiot: ei tunnistetta, ei osoitetta, ei mitään viesteistäsi. Siitä näemme, kuinka moni käyttää Nimbraa.
+settings-usage-counts-detail = Jokainen käynnistys lähettää yhden merkinnän, jossa on sovelluksen ja käyttöjärjestelmän ({ -os }) versiot: ei tunnistetta, ei osoitetta, ei mitään viesteistäsi. Siitä näemme, kuinka moni käyttää Postalia.
 # What Nimbra does to keep mail private, under the settings.
 settings-fact-encrypted = Salattu levyllä
 settings-fact-encrypted-detail =
@@ -653,7 +653,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = Salasanoja ja kirjautumisia ei koskaan kirjoiteta tiedostoon.
 settings-fact-scopes = Vain mitä tarvitaan
-settings-fact-scopes-detail = Nimbra pyytää lupaa lukea, järjestää ja lähettää. Pysyvä poistaminen kysytään kerran.
+settings-fact-scopes-detail = Postal pyytää lupaa lukea, järjestää ja lähettää. Pysyvä poistaminen kysytään kerran.
 settings-fact-safe = Viestit näytetään turvallisesti
 settings-fact-safe-detail = Skriptejä ei koskaan suoriteta, ja linkit avautuvat selaimessa. Etäkuvat, jotka voivat kertoa lähettäjille viestin avaamisesta, ovat valintasi kohdassa Asetukset › Lukeminen.
 settings-shortcuts-how = Muuta pikanäppäintä klikkaamalla sitä. Esc peruu.
@@ -696,7 +696,7 @@ settings-about-check = Tarkista päivitykset
 settings-about-checking = Tarkistetaan…
 settings-about-website = Käy verkkosivustolla
 # Opens the newsletter question again.
-settings-about-news = Tilaa Nimbran uutiset
+settings-about-news = Tilaa Postalin uutiset
 settings-about-privacy = Tietosuoja
 settings-about-terms = Ehdot
 
@@ -751,7 +751,7 @@ settings-mailbox-use-spam = Käytä Roskapostina
 settings-account-sign-in = Kirjautuminen
 settings-account-change-servers = Vaihda palvelimet
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = Saapuva { $incoming }, lähtevä { $outgoing }. Vaihda ne tai salasana: Nimbra tarkistaa ne ennen tallentamista.
+settings-account-servers-detail = Saapuva { $incoming }, lähtevä { $outgoing }. Vaihda ne tai salasana: Postal tarkistaa ne ennen tallentamista.
 settings-account-token-detail = Kirjautuu Fastmailin API-tunnuksella. Luo uusi, jos vanha lakkasi toimimasta.
 settings-account-password-detail = Kirjautuu salasanallaan tai API-avaimella.
 settings-account-sign-in-microsoft = Kirjautuu Microsoftilla selaimessasi.
@@ -777,10 +777,10 @@ settings-account-clear-detail = Vapauttaa noin { $size }. Tilin viestit pysyvät
 ## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
 
 settings-assistants-loading = Ladataan…
-settings-assistants-on = Anna avustajien käyttää Nimbraa
+settings-assistants-on = Anna avustajien käyttää Postalia
 settings-assistants-on-detail = Claude, Cursor ja muut MCP:tä puhuvat sovellukset pääsevät tileille, jotka sallit alla. Mitään ei jaeta, ennen kuin valitset tilille tason.
 settings-assistants-accounts = Tilit
-settings-assistants-live = Käyttää Nimbraa nyt
+settings-assistants-live = Käyttää Postalia nyt
 settings-assistants-off = Pois
 settings-assistants-read = Luku
 settings-assistants-triage = Järjestely
@@ -790,7 +790,7 @@ settings-assistants-off-detail = Avustajat eivät näe tätä tiliä.
 settings-assistants-read-detail = Avustajat voivat hakea ja lukea tilin viestejä ja liitteitä.
 settings-assistants-triage-detail = Lisäksi arkistoida, siirtää roskakoriin, lisätä tähden tai tunnisteen ja merkitä viestejä luetuiksi tai lukemattomiksi.
 settings-assistants-drafts-detail = Lisäksi kirjoittaa luonnoksia. Ne tallennetaan vain Luonnoksiin.
-settings-assistants-send-detail = Lisäksi pyytää lähettämään luonnoksen. Nimbra näyttää sinulle jokaisen viestin, ja vain sinun kyllä-vastauksesi lähettää sen.
+settings-assistants-send-detail = Lisäksi pyytää lähettämään luonnoksen. Postal näyttää sinulle jokaisen viestin, ja vain sinun kyllä-vastauksesi lähettää sen.
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = Tiedostot tässä { -device }
 settings-assistants-files-label = Liitä luonnoksiin
@@ -806,15 +806,15 @@ settings-assistants-files-any-warning = Avustaja voi liittää luonnokseen mink�
 # The button of the system's folder picker.
 settings-assistants-files-choose = Salli
 settings-assistants-connect-title = Yhdistä avustaja
-settings-assistants-claude-code = Suorita tämä kerran päätteessä, niin Nimbra lisätään Claude Codeen.
+settings-assistants-claude-code = Suorita tämä kerran päätteessä, niin Postal lisätään Claude Codeen.
 settings-assistants-copy = Kopioi
 settings-assistants-copied = Kopioitu. Liitä se sinne, missä avustaja sitä pyytää.
 settings-assistants-connect = Yhdistä
 settings-assistants-disconnect = Katkaise yhteys
-settings-assistants-connected = { $name } on yhdistetty Nimbraan.
-settings-assistants-not-connected = Lisää Nimbran sovelluksen { $name } asetuksiin.
+settings-assistants-connected = { $name } on yhdistetty Postaliin.
+settings-assistants-not-connected = Lisää Postalin sovelluksen { $name } asetuksiin.
 settings-assistants-not-installed = Sovellusta { $name } ei ole vielä otettu käyttöön tässä tietokoneessa.
-settings-assistants-restart-app = Yhdistetty. Käynnistä sovellus uudelleen, niin Nimbra näkyy siinä.
+settings-assistants-restart-app = Yhdistetty. Käynnistä sovellus uudelleen, niin Postal näkyy siinä.
 settings-assistants-removed = Yhteys katkaistu.
 settings-assistants-status-connected = Yhdistetty
 settings-assistants-status-ready = Ei yhdistetty
@@ -849,9 +849,9 @@ settings-assistants-was-refused = Estetty
 settings-assistants-failed = Epäonnistui
 settings-assistants-facts = Yksityisyys ja turvallisuus
 settings-assistants-fact-provider-title = Viestisi menevät avustajan palveluntarjoajalle
-settings-assistants-fact-provider = Avustajan lukemia viestejä käsitellään sen palveluntarjoajan ehtojen mukaan. Nimbra ei koskaan kouluta malleja viesteilläsi.
+settings-assistants-fact-provider = Avustajan lukemia viestejä käsitellään sen palveluntarjoajan ehtojen mukaan. Postal ei koskaan kouluta malleja viesteilläsi.
 settings-assistants-fact-send-title = Hyväksyt jokaisen viestin
-settings-assistants-fact-send = Mitään ei lähetetä ilman hyväksyntääsi Nimbrassa, ja voit vielä kumota lähetyksen muutaman sekunnin ajan sen jälkeen.
+settings-assistants-fact-send = Mitään ei lähetetä ilman hyväksyntääsi Postalissa, ja voit vielä kumota lähetyksen muutaman sekunnin ajan sen jälkeen.
 settings-assistants-fact-never-title = Osa asioista on aina kielletty
 settings-assistants-fact-never = Avustajat eivät koskaan voi poistaa viestejä pysyvästi, muuttaa suodattimia tai asetuksia eivätkä nähdä kirjautumistietojasi.
 settings-assistants-fact-injection-title = Viestit voivat sisältää ohjeita
@@ -868,7 +868,7 @@ settings-smime-import-prompt = Tuo
 settings-smime-import-button = Tuo
 settings-smime-cancel = Peruuta
 settings-smime-password = Tiedoston { $file } salasana
-settings-smime-password-detail = Salasana, jolla tiedosto vietiin. Nimbra säilyttää varmenteen { $os ->
+settings-smime-password-detail = Salasana, jolla tiedosto vietiin. Postal säilyttää varmenteen { $os ->
         [macos] Avainnipussa
         [windows] Windowsin Tunnistetietojen hallinnassa
        *[linux] kirjautumisavainnipussa
@@ -881,7 +881,7 @@ settings-smime-remove-detail = Sille salatut viestit eivät aukea tässä { -dev
 settings-smime-sign = Allekirjoita uudet viestit
 settings-smime-sign-detail = Vastaanottajat näkevät, että viesti on sinulta eikä sitä ole muutettu.
 settings-smime-encrypt = Salaa uudet viestit
-settings-smime-encrypt-detail = Vain vastaanottajat, joilla on varmenne, voivat lukea ne. Nimbra saa vastaanottajan varmenteen, kun hän lähettää sinulle allekirjoitetun viestin.
+settings-smime-encrypt-detail = Vain vastaanottajat, joilla on varmenne, voivat lukea ne. Postal saa vastaanottajan varmenteen, kun hän lähettää sinulle allekirjoitetun viestin.
 settings-smime-unreadable = Tiedostoa ei voitu lukea.
 settings-smime-wrong-password = Salasana ei avaa tiedostoa.
 settings-smime-no-key = Tiedostossa on varmenne mutta ei yksityistä avainta. Vie se uudelleen avaimen kanssa.
@@ -903,7 +903,7 @@ settings-openpgp-import-prompt = Tuo
 settings-openpgp-import-button = Tuo
 settings-openpgp-cancel = Peruuta
 settings-openpgp-passphrase = Tiedoston { $file } salalause
-settings-openpgp-passphrase-detail = Tämä avain on suojattu salalauseella. Nimbra kysyy sen kerran ja säilyttää avaimen { $os ->
+settings-openpgp-passphrase-detail = Tämä avain on suojattu salalauseella. Postal kysyy sen kerran ja säilyttää avaimen { $os ->
         [macos] Avainnipussa
         [windows] Windowsin Tunnistetietojen hallinnassa
        *[linux] kirjautumisavainnipussa
@@ -932,7 +932,7 @@ settings-openpgp-scheme-detail = Tällä tilillä on S/MIME-varmenne ja OpenPGP-
 settings-openpgp-sign = Allekirjoita uudet viestit OpenPGP:llä
 settings-openpgp-sign-detail = Vastaanottajat näkevät, että viesti on sinulta eikä sitä ole muutettu.
 settings-openpgp-encrypt = Salaa uudet viestit OpenPGP:llä
-settings-openpgp-encrypt-detail = Vain vastaanottajat, joiden OpenPGP-avain Nimbralla on, voivat lukea ne.
+settings-openpgp-encrypt-detail = Vain vastaanottajat, joiden OpenPGP-avain Postalilla on, voivat lukea ne.
 settings-openpgp-unreadable = Tiedosto ei ole OpenPGP-avain.
 settings-openpgp-wrong-passphrase = Salalause ei avaa avainta.
 settings-openpgp-no-secret = Tämä on julkinen avain. Tuo salainen avain, niin voit allekirjoittaa ja lukea salattuja viestejä.
@@ -945,10 +945,10 @@ settings-openpgp-keychain = Avainta ei voitu tallentaa { $os ->
     }.
 settings-openpgp-not-created = Avainta ei voitu luoda: { $error }
 settings-openpgp-people = Muiden OpenPGP-avaimet
-settings-openpgp-people-detail = Avaimet, joilla Nimbra salaa viestit muille ja tarkistaa heidän allekirjoituksensa.
+settings-openpgp-people-detail = Avaimet, joilla Postal salaa viestit muille ja tarkistaa heidän allekirjoituksensa.
 settings-openpgp-people-import-title = Tuo julkinen avain
 settings-openpgp-people-empty = Ei vielä avaimia
-settings-openpgp-people-empty-detail = Nimbra lisää avaimen, kun tuot sen, löydät sen kirjoittaessasi tai lisäät sen viestistä.
+settings-openpgp-people-empty-detail = Postal lisää avaimen, kun tuot sen, löydät sen kirjoittaessasi tai lisäät sen viestistä.
 settings-openpgp-people-added =
     { $count ->
         [one] Lisättiin { $count } avain.
@@ -968,7 +968,7 @@ settings-openpgp-verify-ask = Vertaa tätä sormenjälkeä osoitteen { $address 
 settings-openpgp-verify-detail = Pyydä häntä lukemaan omansa sinulle, kasvokkain tai puhelussa. Merkitse se vahvistetuksi vain, jos jokainen ryhmä täsmää.
 settings-openpgp-mark-verified = Merkitse vahvistetuksi
 settings-openpgp-remove-key-ask = Poistetaanko osoitteen { $address } avain?
-settings-openpgp-remove-key-detail = Viestejä osoitteeseen { $address } ei voi salata, ennen kuin Nimbralla on taas avain sille.
+settings-openpgp-remove-key-detail = Viestejä osoitteeseen { $address } ei voi salata, ennen kuin Postalilla on taas avain sille.
 settings-attachment-reminder = Liitemuistutus
 settings-attachment-reminder-detail = Kysyy ennen lähettämistä, jos viesti mainitsee liitteen mutta siinä ei ole sitä.
 settings-compose-in-window = Avaa uudet viestit ja vastaukset uudessa ikkunassa

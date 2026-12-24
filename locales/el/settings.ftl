@@ -34,7 +34,7 @@ settings-search-empty = Καμία ρύθμιση δεν ταιριάζει
 
 # Settings › Diagnostics
 
-settings-diagnostics-detail = Μια αναφορά για το πώς λειτουργεί το Nimbra, που βοηθά με προβλήματα όπως έναν λογαριασμό που δεν ολοκληρώνει τη φόρτωση. Δημιουργείται σε αυτόν τον υπολογιστή και δεν πηγαίνει πουθενά μέχρι να τη στείλετε ή να την αντιγράψετε. Οι διευθύνσεις, τα συνθηματικά και οι συνδέσεις αποκρύπτονται και δεν περιέχει κανένα μήνυμά σας.
+settings-diagnostics-detail = Μια αναφορά για το πώς λειτουργεί το Postal, που βοηθά με προβλήματα όπως έναν λογαριασμό που δεν ολοκληρώνει τη φόρτωση. Δημιουργείται σε αυτόν τον υπολογιστή και δεν πηγαίνει πουθενά μέχρι να τη στείλετε ή να την αντιγράψετε. Οι διευθύνσεις, τα συνθηματικά και οι συνδέσεις αποκρύπτονται και δεν περιέχει κανένα μήνυμά σας.
 settings-diagnostics-making = Δημιουργία αναφοράς…
 settings-diagnostics-email = Email στην υποστήριξη
 # { $address } is support's email address.
@@ -45,7 +45,7 @@ settings-diagnostics-log = Εμφάνιση αρχείου καταγραφής
 settings-diagnostics-refresh = Ανανέωση
 # The page's explanation, and under it, beside a lock, what is never in the report
 # (settings-diagnostics-detail, in two).
-settings-diagnostics-intro = Μια αναφορά για το πώς λειτουργεί το Nimbra, που βοηθά με προβλήματα όπως έναν λογαριασμό που δεν ολοκληρώνει τη φόρτωση. Δημιουργείται σε αυτόν τον υπολογιστή και δεν πηγαίνει πουθενά μέχρι να τη στείλετε ή να την αντιγράψετε.
+settings-diagnostics-intro = Μια αναφορά για το πώς λειτουργεί το Postal, που βοηθά με προβλήματα όπως έναν λογαριασμό που δεν ολοκληρώνει τη φόρτωση. Δημιουργείται σε αυτόν τον υπολογιστή και δεν πηγαίνει πουθενά μέχρι να τη στείλετε ή να την αντιγράψετε.
 settings-diagnostics-private = Οι διευθύνσεις, τα συνθηματικά και οι συνδέσεις αποκρύπτονται και δεν περιέχει κανένα μήνυμά σας.
 # The summary card: when the report was made, and the mailbox shown with its state.
 settings-diagnostics-made = Δημιουργία αναφοράς
@@ -110,7 +110,7 @@ settings-diagnostics-wrap = Αναδίπλωση γραμμών
 # Clear log, in the log's title, and the question it asks first.
 settings-diagnostics-clear = Εκκαθάριση αρχείου καταγραφής
 settings-diagnostics-clear-title = Εκκαθάριση του αρχείου καταγραφής;
-settings-diagnostics-clear-detail = Το αρχείο καταγραφής του Nimbra σε αυτόν τον υπολογιστή αδειάζει και οι νέες γραμμές ξεκινούν από τώρα. Αυτό δεν αναιρείται.
+settings-diagnostics-clear-detail = Το αρχείο καταγραφής του Postal σε αυτόν τον υπολογιστή αδειάζει και οι νέες γραμμές ξεκινούν από τώρα. Αυτό δεν αναιρείται.
 settings-diagnostics-clear-confirm = Εκκαθάριση
 settings-diagnostics-clear-failed = Δεν ήταν δυνατή η εκκαθάριση του αρχείου καταγραφής.
 
@@ -127,16 +127,16 @@ settings-blocked-count-none = Κανένας
 # A notice when the system refused to make Nimbra the default mail app.
 settings-mail-app-not-made =
     { $os ->
-        [macos] Το macOS δεν όρισε το Nimbra ως προεπιλεγμένη εφαρμογή αλληλογραφίας. Δοκιμάστε ξανά σε λίγο.
-        [windows] Τα Windows δεν όρισαν το Nimbra ως προεπιλεγμένη εφαρμογή αλληλογραφίας. Δοκιμάστε ξανά σε λίγο.
-       *[linux] Το σύστημά σας δεν όρισε το Nimbra ως προεπιλεγμένη εφαρμογή αλληλογραφίας. Δοκιμάστε ξανά σε λίγο.
+        [macos] Το macOS δεν όρισε το Postal ως προεπιλεγμένη εφαρμογή αλληλογραφίας. Δοκιμάστε ξανά σε λίγο.
+        [windows] Τα Windows δεν όρισαν το Postal ως προεπιλεγμένη εφαρμογή αλληλογραφίας. Δοκιμάστε ξανά σε λίγο.
+       *[linux] Το σύστημά σας δεν όρισε το Postal ως προεπιλεγμένη εφαρμογή αλληλογραφίας. Δοκιμάστε ξανά σε λίγο.
     }
 
 # The dialog before removing an account.
 settings-sign-out = Αποσύνδεση
 # { $email } is the account's address.
 settings-sign-out-title = Αποσύνδεση από το { $email };
-settings-sign-out-detail = Το Nimbra αποσυνδέεται από αυτόν και διαγράφει τα μηνύματά του από αυτόν τον { -device }. Τα μηνύματά του στον διακομιστή και οι άλλοι λογαριασμοί σας μένουν όπως είναι.
+settings-sign-out-detail = Το Postal αποσυνδέεται από αυτόν και διαγράφει τα μηνύματά του από αυτόν τον { -device }. Τα μηνύματά του στον διακομιστή και οι άλλοι λογαριασμοί σας μένουν όπως είναι.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Απενεργοποίηση λογαριασμού
@@ -146,7 +146,7 @@ settings-account-last-on = Τουλάχιστον ένας λογαριασμό�
 
 # Settings › General
 
-settings-login = Άνοιγμα του Nimbra κατά τη σύνδεση
+settings-login = Άνοιγμα του Postal κατά τη σύνδεση
 settings-check-every = Έλεγχος για νέα μηνύματα
 # The choices of how often to check: "10 s", "1 min".
 settings-seconds = { $n } δευτ.
@@ -163,28 +163,28 @@ settings-save-ask-detail = Ρωτά για κάθε αρχείο, ξεκινών
 # Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
-        [macos] Εμφάνιση του Nimbra στη γραμμή μενού
-       *[other] Διατήρηση του Nimbra στην περιοχή ειδοποιήσεων
+        [macos] Εμφάνιση του Postal στη γραμμή μενού
+       *[other] Διατήρηση του Postal στην περιοχή ειδοποιήσεων
     }
 settings-tray-detail =
     { $os ->
-        [macos] Ανοίξτε το Nimbra, ελέγξτε για νέα μηνύματα ή κλείστε το από το εικονίδιό του στη γραμμή μενού.
-       *[other] Όταν κλείνετε το παράθυρο, το Nimbra συνεχίζει να εκτελείται στην περιοχή ειδοποιήσεων, ελέγχει για νέα μηνύματα και σας ειδοποιεί. Για έξοδο, χρησιμοποιήστε το μενού του εικονιδίου.
+        [macos] Ανοίξτε το Postal, ελέγξτε για νέα μηνύματα ή κλείστε το από το εικονίδιό του στη γραμμή μενού.
+       *[other] Όταν κλείνετε το παράθυρο, το Postal συνεχίζει να εκτελείται στην περιοχή ειδοποιήσεων, ελέγχει για νέα μηνύματα και σας ειδοποιεί. Για έξοδο, χρησιμοποιήστε το μενού του εικονιδίου.
     }
 # Linux, on a desktop with no tray (GNOME without an extension).
-settings-tray-none = Η επιφάνεια εργασίας σας δεν έχει περιοχή ειδοποιήσεων για το Nimbra, οπότε το κλείσιμο του παραθύρου κλείνει και το Nimbra.
+settings-tray-none = Η επιφάνεια εργασίας σας δεν έχει περιοχή ειδοποιήσεων για το Postal, οπότε το κλείσιμο του παραθύρου κλείνει και το Postal.
 settings-auto-update = Αυτόματη ενημέρωση
 # What the update check does: where it looks differs (the Mac's feed is on nimbra.me,
 # Windows' on Nimbra's GitHub releases, Linux's package source).
 settings-auto-update-detail =
     { $os ->
         [macos] Ελέγχει το nimbra.me για νέα έκδοση κάθε λίγες ώρες, τη λαμβάνει στο παρασκήνιο και σας ζητά επανεκκίνηση. Ο έλεγχος δεν στέλνει τίποτα πέρα από το αίτημα.
-        [windows] Ελέγχει τις εκδόσεις του Nimbra στο GitHub για νέα έκδοση κάθε λίγες ώρες, τη λαμβάνει στο παρασκήνιο και σας ζητά επανεκκίνηση. Ο έλεγχος δεν στέλνει τίποτα πέρα από το αίτημα.
-       *[linux] Ελέγχει το nimbra.me για νέα έκδοση κάθε λίγες ώρες και την προσφέρει. Το σύστημά σας την εγκαθιστά από την πηγή πακέτων του Nimbra και μετά κάνετε επανεκκίνηση. Ο έλεγχος δεν στέλνει τίποτα πέρα από το αίτημα.
+        [windows] Ελέγχει τις εκδόσεις του Postal στο GitHub για νέα έκδοση κάθε λίγες ώρες, τη λαμβάνει στο παρασκήνιο και σας ζητά επανεκκίνηση. Ο έλεγχος δεν στέλνει τίποτα πέρα από το αίτημα.
+       *[linux] Ελέγχει το nimbra.me για νέα έκδοση κάθε λίγες ώρες και την προσφέρει. Το σύστημά σας την εγκαθιστά από την πηγή πακέτων του Postal και μετά κάνετε επανεκκίνηση. Ο έλεγχος δεν στέλνει τίποτα πέρα από το αίτημα.
     }
 settings-mail-app = Προεπιλεγμένη εφαρμογή αλληλογραφίας
 settings-mail-app-make-default = Ορισμός ως προεπιλογής
-settings-mail-app-windows = Ανοίγει τις Ρυθμίσεις των Windows, όπου επιλέγετε το Nimbra για το email.
+settings-mail-app-windows = Ανοίγει τις Ρυθμίσεις των Windows, όπου επιλέγετε το Postal για το email.
 
 # Settings › Accounts
 
@@ -206,7 +206,7 @@ settings-account-photo-google = Εμφάνιση της φωτογραφίας �
 settings-account-photo-google-detail = Επιτρέψτε μία φορά το βασικό σας προφίλ στο πρόγραμμα περιήγησης, με τον ίδιο λογαριασμό.
 settings-account-photo-allow = Να επιτρέπεται
 settings-account-photo-letter = Ένα γράμμα αντί για τη φωτογραφία σας;
-settings-account-photo-letter-detail = Η Google δίνει αυτή την εικόνα σε κάθε εφαρμογή. Για τη δική σας χρειάζεται ενεργό το People API στο έργο Google Cloud του Nimbra.
+settings-account-photo-letter-detail = Η Google δίνει αυτή την εικόνα σε κάθε εφαρμογή. Για τη δική σας χρειάζεται ενεργό το People API στο έργο Google Cloud του Postal.
 settings-account-photo-check-again = Νέος έλεγχος
 settings-account-photo-none = Η Google δεν έχει φωτογραφία για αυτόν τον λογαριασμό
 settings-account-photo-none-detail = Αν έχετε ορίσει μία, ο διαχειριστής του Workspace ίσως την αποκρύπτει από τις εφαρμογές.
@@ -219,7 +219,7 @@ settings-theme-light = Ανοιχτόχρωμο
 settings-theme-dark = Σκουρόχρωμο
 settings-colors = Χρώματα
 # The sets of colours' names.
-settings-colors-nimbra = Nimbra
+settings-colors-nimbra = Postal
 settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -248,7 +248,7 @@ settings-custom-hex-detail = Ένα χρώμα hex, ή ένα από αυτά
 settings-custom-low-contrast = Κάποιο κείμενο ίσως διαβάζεται δύσκολα στο φόντο του
 settings-custom-send = Αποστολή
 settings-interface-size = Μέγεθος περιβάλλοντος
-settings-interface-size-detail = Όλα όσα υπάρχουν στα παράθυρα του Nimbra ({ -alt }{ -mod }+ και { -alt }{ -mod }−)
+settings-interface-size-detail = Όλα όσα υπάρχουν στα παράθυρα του Postal ({ -alt }{ -mod }+ και { -alt }{ -mod }−)
 settings-follow-text-size = Ακολούθηση μεγέθους κειμένου συστήματος
 settings-follow-text-size-detail = Το μέγεθος περιβάλλοντος μεγαλώνει με το μέγεθος κειμένου που ορίζεται στις ρυθμίσεις προσβασιμότητας του συστήματος
 settings-text-size = Μέγεθος κειμένου μηνυμάτων
@@ -320,8 +320,8 @@ settings-text-size-back-to-default = Επαναφορά στην προεπιλ�
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = Αυτόματο
-settings-app-icon-nimbra-light = Nimbra ανοιχτόχρωμο
-settings-app-icon-nimbra-dark = Nimbra σκουρόχρωμο
+settings-app-icon-nimbra-light = Postal ανοιχτόχρωμο
+settings-app-icon-nimbra-dark = Postal σκουρόχρωμο
 settings-app-icon-daybreak = Daybreak
 settings-app-icon-borealis = Borealis
 settings-app-icon-ember = Ember
@@ -336,7 +336,7 @@ settings-app-icon-luxe = Luxe
 settings-app-icon-blue-moon = Blue Moon
 settings-app-icon-lunar-tide = Lunar Tide
 settings-app-icon-starlight = Starlight
-settings-app-icon-detail = Εμφανίζεται { -dock }, ακόμη και όταν το Nimbra είναι κλειστό.
+settings-app-icon-detail = Εμφανίζεται { -dock }, ακόμη και όταν το Postal είναι κλειστό.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -415,13 +415,13 @@ settings-addresses-default-detail = Τα νέα μηνύματα ξεκινού�
 settings-addresses-remove = Αφαίρεση διεύθυνσης
 settings-addresses-unaligned = Το Gmail τη στέλνει από τους δικούς του διακομιστές, οπότε κάποιοι παραλήπτες ίσως τη θεωρήσουν ανεπιθύμητη. Στο Gmail, στείλτε τη μέσω του δικού της διακομιστή SMTP ή προσθέστε το Gmail στα SPF και DKIM του τομέα της.
 settings-addresses-add-gmail = Προσθήκη διεύθυνσης
-settings-addresses-add-gmail-detail = Το Gmail ελέγχει πρώτα ότι είναι δική σας. Το Nimbra την εντοπίζει μόλις είναι έτοιμη.
+settings-addresses-add-gmail-detail = Το Gmail ελέγχει πρώτα ότι είναι δική σας. Το Postal την εντοπίζει μόλις είναι έτοιμη.
 settings-addresses-open-gmail = Άνοιγμα ρυθμίσεων Gmail
 settings-addresses-add = Προσθήκη
 # Under the card of addresses.
 settings-addresses-caption-gmail = Αυτές προέρχονται από την «Αποστολή μηνυμάτων ως» στο Gmail και συγχρονίζονται με αυτό. Το Gmail στέλνει από μια διεύθυνση μόνο αφού επιβεβαιωθεί εκεί.
-settings-addresses-caption-jmap = Προσθέστε πρώτα τη διεύθυνση ως ταυτότητα στις ρυθμίσεις του παρόχου σας. Το Nimbra την εντοπίζει μόλις είναι έτοιμη και στέλνει από πληκτρολογημένη διεύθυνση μόνο όταν την καλύπτει μια ταυτότητα.
-settings-addresses-caption-other = Ρυθμίστε πρώτα τη διεύθυνση στον πάροχο αλληλογραφίας σας. Το Nimbra στέλνει από αυτή μέσω του διακομιστή αυτού του λογαριασμού και ένας διακομιστής που δεν τη γνωρίζει ίσως απορρίψει το μήνυμα ή το στείλει από τη δική σας διεύθυνση.
+settings-addresses-caption-jmap = Προσθέστε πρώτα τη διεύθυνση ως ταυτότητα στις ρυθμίσεις του παρόχου σας. Το Postal την εντοπίζει μόλις είναι έτοιμη και στέλνει από πληκτρολογημένη διεύθυνση μόνο όταν την καλύπτει μια ταυτότητα.
+settings-addresses-caption-other = Ρυθμίστε πρώτα τη διεύθυνση στον πάροχο αλληλογραφίας σας. Το Postal στέλνει από αυτή μέσω του διακομιστή αυτού του λογαριασμού και ένας διακομιστής που δεν τη γνωρίζει ίσως απορρίψει το μήνυμα ή το στείλει από τη δική σας διεύθυνση.
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = Αυτή δεν είναι διεύθυνση email.
 settings-addresses-own-address = Αυτή είναι η διεύθυνση του ίδιου του λογαριασμού.
@@ -441,7 +441,7 @@ settings-signatures-account = Κάθε λογαριασμός έχει τις υ
 # A notice: { $n } is how many signatures an account can have.
 settings-signature-limit = Ένας λογαριασμός μπορεί να έχει { $n } υπογραφές.
 settings-signature-new = Νέα υπογραφή
-settings-signature-sent-with = Στάλθηκε με το Nimbra
+settings-signature-sent-with = Στάλθηκε με το Postal
 # Beside the default signature, and its badge.
 settings-signature-default = Προεπιλογή
 settings-signature-make-default = Ορισμός ως προεπιλογής
@@ -489,7 +489,7 @@ settings-signature-picture-prompt = Επιλογή
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Δεν ήταν δυνατή η ανάγνωση του αρχείου.
 settings-signature-picture-too-large = Αυτό το αρχείο ξεπερνά τα 10 MB. Επιλέξτε ένα μικρότερο.
-settings-signature-picture-not-picture = Το Nimbra δεν μπορεί να χρησιμοποιήσει αυτό το αρχείο. Επιλέξτε μια εικόνα PNG, JPEG, GIF ή WebP.
+settings-signature-picture-not-picture = Το Postal δεν μπορεί να χρησιμοποιήσει αυτό το αρχείο. Επιλέξτε μια εικόνα PNG, JPEG, GIF ή WebP.
 settings-signature-picture-too-detailed = Αυτή η εικόνα έχει πολλές λεπτομέρειες για υπογραφή. Ένα πιο απλό λογότυπο ταιριάζει καλύτερα.
 settings-signature-picture-not-saved = Δεν ήταν δυνατή η αποθήκευση της εικόνας σε αυτόν τον { -device }.
 
@@ -538,37 +538,37 @@ settings-notify = Γνωστοποίηση για νέα μηνύματα
 settings-mute-new-mail = Σίγαση ειδοποιήσεων για νέα μηνύματα
 settings-mute-spaces = Σίγαση χώρων
 # Under a switch the system's settings keep from working.
-settings-notifications-blocked = Απενεργοποιημένες για το Nimbra στις { -notification-settings }.
+settings-notifications-blocked = Απενεργοποιημένες για το Postal στις { -notification-settings }.
 # Setup in the macOS Notifications pane. Allow Notifications is the system switch.
 settings-notification-send-test = Αποστολή δοκιμής
 settings-notification-testing = Αναμονή για το σύστημα…
 settings-notification-failed = Δεν ήταν δυνατή η αποστολή γνωστοποίησης. Ελέγξτε τις ρυθμίσεις συστήματος.
 settings-guide-ask = Να επιτρέπονται ειδοποιήσεις για νέα μηνύματα
-settings-guide-ask-detail = Το { -device } θα ρωτήσει αν το Nimbra μπορεί να σας στέλνει γνωστοποιήσεις.
+settings-guide-ask-detail = Το { -device } θα ρωτήσει αν το Postal μπορεί να σας στέλνει γνωστοποιήσεις.
 settings-guide-allow = Αίτημα άδειας
 settings-guide-prompt = Αναμονή για άδεια
 settings-guide-prompt-detail = Επιλέξτε «Αποδοχή» στο αίτημα του { -os }.
 settings-guide-checking = Έλεγχος ρυθμίσεων γνωστοποιήσεων…
-settings-guide-bundle = Ανοίξτε το Nimbra.app για να ρυθμίσετε τις γνωστοποιήσεις.
+settings-guide-bundle = Ανοίξτε το Postal.app για να ρυθμίσετε τις γνωστοποιήσεις.
 settings-guide-unavailable = Δεν ήταν δυνατή η πρόσβαση στις ρυθμίσεις γνωστοποιήσεων
-settings-guide-manual = Ανοίξτε Ρυθμίσεις συστήματος › Γνωστοποιήσεις › Nimbra και επιστρέψτε εδώ.
-settings-guide-blocked = Οι γνωστοποιήσεις του Nimbra είναι απενεργοποιημένες σε αυτό το { -device }
+settings-guide-manual = Ανοίξτε Ρυθμίσεις συστήματος › Γνωστοποιήσεις › Postal και επιστρέψτε εδώ.
+settings-guide-blocked = Οι γνωστοποιήσεις του Postal είναι απενεργοποιημένες σε αυτό το { -device }
 settings-guide-still-blocked = Οι γνωστοποιήσεις είναι ακόμη απενεργοποιημένες στις Ρυθμίσεις συστήματος
 settings-guide-still-quiet = Τα πλαίσια είναι ακόμη απενεργοποιημένα στις Ρυθμίσεις συστήματος
-settings-guide-allow-detail = Στις Ρυθμίσεις συστήματος › Γνωστοποιήσεις › Nimbra, ενεργοποιήστε το «Να επιτρέπονται οι γνωστοποιήσεις». Επιστρέψτε εδώ για δοκιμή.
+settings-guide-allow-detail = Στις Ρυθμίσεις συστήματος › Γνωστοποιήσεις › Postal, ενεργοποιήστε το «Να επιτρέπονται οι γνωστοποιήσεις». Επιστρέψτε εδώ για δοκιμή.
 settings-guide-quiet = Τα πλαίσια είναι απενεργοποιημένα
-settings-guide-banner-detail = Στις Ρυθμίσεις συστήματος › Γνωστοποιήσεις › Nimbra, επιλέξτε «Πλαίσια» ή «Ειδοποιήσεις». Επιστρέψτε εδώ για δοκιμή.
+settings-guide-banner-detail = Στις Ρυθμίσεις συστήματος › Γνωστοποιήσεις › Postal, επιλέξτε «Πλαίσια» ή «Ειδοποιήσεις». Επιστρέψτε εδώ για δοκιμή.
 settings-guide-open = Άνοιγμα Ρυθμίσεων συστήματος
 settings-guide-check = Νέος έλεγχος
 settings-guide-ready = Οι γνωστοποιήσεις επιτρέπονται
-settings-guide-sample = Αυτή είναι μια δοκιμαστική γνωστοποίηση από το Nimbra.
+settings-guide-sample = Αυτή είναι μια δοκιμαστική γνωστοποίηση από το Postal.
 settings-guide-test-detail = Στείλτε ένα δοκιμαστικό πλαίσιο χωρίς να χρησιμοποιηθεί η αλληλογραφία σας.
 settings-guide-confirm = Είδατε το δοκιμαστικό πλαίσιο;
 settings-guide-seen = Ναι, το είδα
 settings-guide-not-seen = Όχι
 settings-guide-done = Οι γνωστοποιήσεις λειτουργούν
 settings-guide-missing = Ελέγξτε την Εστίαση και τα πλαίσια
-settings-guide-focus = Στο Κέντρο ελέγχου, ελέγξτε αν μια Εστίαση σιγάζει το Nimbra. Στις Ρυθμίσεις συστήματος › Γνωστοποιήσεις › Nimbra, επιλέξτε «Πλαίσια» ή «Ειδοποιήσεις». Μετά δοκιμάστε ξανά.
+settings-guide-focus = Στο Κέντρο ελέγχου, ελέγξτε αν μια Εστίαση σιγάζει το Postal. Στις Ρυθμίσεις συστήματος › Γνωστοποιήσεις › Postal, επιλέξτε «Πλαίσια» ή «Ειδοποιήσεις». Μετά δοκιμάστε ξανά.
 settings-notify-about = Γνωστοποίηση για
 settings-notify-inbox = Εισερχόμενα
 settings-notify-all-folders = Όλους τους φακέλους
@@ -581,7 +581,7 @@ settings-badge = Σήμα στο εικονίδιο εφαρμογής
 # macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = Εμφάνιση αδιάβαστων στη γραμμή μενού
-settings-menu-bar-count-off = Ενεργοποιήστε την Εμφάνιση του Nimbra στη γραμμή μενού, στα Γενικά, για να το χρησιμοποιήσετε.
+settings-menu-bar-count-off = Ενεργοποιήστε την Εμφάνιση του Postal στη γραμμή μενού, στα Γενικά, για να το χρησιμοποιήσετε.
 settings-badge-counts = Πλήθος στο σήμα
 settings-badge-spaces = Χώροι στο σήμα
 
@@ -609,7 +609,7 @@ settings-keep-years =
 settings-keep-everything = Όλα
 settings-clear = Διαγραφή μηνυμάτων που φυλάσσονται σε αυτόν τον { -device }
 settings-clear-detail = Τα μηνύματά σας μένουν στον διακομιστή και λαμβάνονται ξανά όταν χρειαστεί.
-settings-clear-detail-contacts = Τα μηνύματά σας μένουν στον διακομιστή και λαμβάνονται ξανά όταν χρειαστεί. Όσα κρατά το Nimbra από τις Επαφές Apple διαγράφονται επίσης και οι Επαφές Apple απενεργοποιούνται.
+settings-clear-detail-contacts = Τα μηνύματά σας μένουν στον διακομιστή και λαμβάνονται ξανά όταν χρειαστεί. Όσα κρατά το Postal από τις Επαφές Apple διαγράφονται επίσης και οι Επαφές Apple απενεργοποιούνται.
 settings-clear-button = Διαγραφή
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = Διαγραφή όλων
@@ -630,13 +630,13 @@ settings-messages =
        *[other] { $count } μηνύματα
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Nimbra · { $size }
+settings-storage-nimbra = Postal · { $size }
 settings-storage-this-account = Αυτός ο λογαριασμός · { $size }
 settings-storage-other-accounts = Άλλοι λογαριασμοί · { $size }
 settings-storage-other-apps = Άλλες εφαρμογές · { $size }
 settings-storage-free = Ελεύθερα · { $free } από { $total }
 settings-usage-counts = Ανώνυμες μετρήσεις χρήσης
-settings-usage-counts-detail = Κάθε εκκίνηση στέλνει μία μέτρηση με τις εκδόσεις της εφαρμογής και του { -os }: χωρίς αναγνωριστικό, χωρίς διεύθυνση, τίποτα για τα μηνύματά σας. Μας λέει πόσοι χρησιμοποιούν το Nimbra.
+settings-usage-counts-detail = Κάθε εκκίνηση στέλνει μία μέτρηση με τις εκδόσεις της εφαρμογής και του { -os }: χωρίς αναγνωριστικό, χωρίς διεύθυνση, τίποτα για τα μηνύματά σας. Μας λέει πόσοι χρησιμοποιούν το Postal.
 # What Nimbra does to keep mail private, under the settings.
 settings-fact-encrypted = Κρυπτογραφημένα στον δίσκο
 settings-fact-encrypted-detail =
@@ -653,7 +653,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = Τα συνθηματικά και οι συνδέσεις δεν γράφονται ποτέ σε αρχείο.
 settings-fact-scopes = Μόνο όσα χρειάζεται
-settings-fact-scopes-detail = Το Nimbra ζητά να διαβάζει, να οργανώνει και να στέλνει. Για οριστική διαγραφή ρωτά μία φορά.
+settings-fact-scopes-detail = Το Postal ζητά να διαβάζει, να οργανώνει και να στέλνει. Για οριστική διαγραφή ρωτά μία φορά.
 settings-fact-safe = Ασφαλής εμφάνιση μηνυμάτων
 settings-fact-safe-detail = Τα σενάρια δεν εκτελούνται ποτέ και οι σύνδεσμοι ανοίγουν στο πρόγραμμα περιήγησης. Οι απομακρυσμένες εικόνες, που μπορούν να δείξουν στους αποστολείς ότι ανοίξατε το μήνυμά τους, είναι δική σας επιλογή στις Ρυθμίσεις › Ανάγνωση.
 settings-shortcuts-how = Κάντε κλικ σε μια συντόμευση για να την αλλάξετε. Το Esc ακυρώνει.
@@ -696,7 +696,7 @@ settings-about-check = Έλεγχος για ενημερώσεις
 settings-about-checking = Έλεγχος…
 settings-about-website = Επίσκεψη ιστότοπου
 # Opens the newsletter question again.
-settings-about-news = Νέα από το Nimbra
+settings-about-news = Νέα από το Postal
 settings-about-privacy = Απόρρητο
 settings-about-terms = Όροι
 
@@ -751,7 +751,7 @@ settings-mailbox-use-spam = Χρήση για Ανεπιθύμητα
 settings-account-sign-in = Σύνδεση
 settings-account-change-servers = Αλλαγή διακομιστών
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = Εισερχόμενα { $incoming }, εξερχόμενα { $outgoing }. Αλλάξτε τους ή τον κωδικό: το Nimbra τους ελέγχει πριν τους κρατήσει.
+settings-account-servers-detail = Εισερχόμενα { $incoming }, εξερχόμενα { $outgoing }. Αλλάξτε τους ή τον κωδικό: το Postal τους ελέγχει πριν τους κρατήσει.
 settings-account-token-detail = Συνδέεται με διακριτικό API από το Fastmail. Δημιουργήστε νέο αν το παλιό σταμάτησε να λειτουργεί.
 settings-account-password-detail = Συνδέεται με τον κωδικό του ή ένα κλειδί API.
 settings-account-sign-in-microsoft = Συνδέεται με τη Microsoft, στο πρόγραμμα περιήγησης.
@@ -777,10 +777,10 @@ settings-account-clear-detail = Απελευθερώνει περίπου { $siz
 ## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
 
 settings-assistants-loading = Φόρτωση…
-settings-assistants-on = Να επιτρέπεται στους βοηθούς να χρησιμοποιούν το Nimbra
+settings-assistants-on = Να επιτρέπεται στους βοηθούς να χρησιμοποιούν το Postal
 settings-assistants-on-detail = Το Claude, το Cursor και άλλες εφαρμογές που μιλούν MCP έχουν πρόσβαση στους λογαριασμούς που επιτρέπετε παρακάτω. Τίποτα δεν κοινοποιείται μέχρι να επιλέξετε το επίπεδο ενός λογαριασμού.
 settings-assistants-accounts = Λογαριασμοί
-settings-assistants-live = Χρησιμοποιούν τώρα το Nimbra
+settings-assistants-live = Χρησιμοποιούν τώρα το Postal
 settings-assistants-off = Ανενεργό
 settings-assistants-read = Ανάγνωση
 settings-assistants-triage = Διαλογή
@@ -790,7 +790,7 @@ settings-assistants-off-detail = Οι βοηθοί δεν βλέπουν αυτ�
 settings-assistants-read-detail = Οι βοηθοί μπορούν να αναζητούν και να διαβάζουν τα μηνύματα και τα συνημμένα του.
 settings-assistants-triage-detail = Επίσης αρχειοθέτηση, μετακίνηση στον κάδο, αστέρι, ετικέτες και σήμανση ως αναγνωσμένων ή μη αναγνωσμένων.
 settings-assistants-drafts-detail = Επίσης σύνταξη πρόχειρων. Αποθηκεύονται μόνο στα Πρόχειρα.
-settings-assistants-send-detail = Επίσης αίτημα αποστολής πρόχειρου. Το Nimbra σάς δείχνει κάθε μήνυμα και μόνο το δικό σας «ναι» το στέλνει.
+settings-assistants-send-detail = Επίσης αίτημα αποστολής πρόχειρου. Το Postal σάς δείχνει κάθε μήνυμα και μόνο το δικό σας «ναι» το στέλνει.
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = Αρχεία σε αυτόν τον { -device }
 settings-assistants-files-label = Επισύναψη σε πρόχειρα
@@ -806,15 +806,15 @@ settings-assistants-files-any-warning = Ένας βοηθός μπορεί να 
 # The button of the system's folder picker.
 settings-assistants-files-choose = Να επιτρέπεται
 settings-assistants-connect-title = Σύνδεση βοηθού
-settings-assistants-claude-code = Εκτελέστε αυτό μία φορά σε ένα τερματικό για να προσθέσετε το Nimbra στο Claude Code.
+settings-assistants-claude-code = Εκτελέστε αυτό μία φορά σε ένα τερματικό για να προσθέσετε το Postal στο Claude Code.
 settings-assistants-copy = Αντιγραφή
 settings-assistants-copied = Αντιγράφηκε. Επικολλήστε το εκεί που το ζητά ο βοηθός.
 settings-assistants-connect = Σύνδεση
 settings-assistants-disconnect = Αποσύνδεση
-settings-assistants-connected = Το { $name } είναι συνδεδεμένο στο Nimbra.
-settings-assistants-not-connected = Προσθέτει το Nimbra στις ρυθμίσεις του { $name }.
+settings-assistants-connected = Το { $name } είναι συνδεδεμένο στο Postal.
+settings-assistants-not-connected = Προσθέτει το Postal στις ρυθμίσεις του { $name }.
 settings-assistants-not-installed = Το { $name } δεν έχει ρυθμιστεί ακόμη σε αυτόν τον υπολογιστή.
-settings-assistants-restart-app = Συνδέθηκε. Επανεκκινήστε την εφαρμογή για να δείτε το Nimbra σε αυτήν.
+settings-assistants-restart-app = Συνδέθηκε. Επανεκκινήστε την εφαρμογή για να δείτε το Postal σε αυτήν.
 settings-assistants-removed = Αποσυνδέθηκε.
 settings-assistants-status-connected = Συνδεδεμένο
 settings-assistants-status-ready = Μη συνδεδεμένο
@@ -849,9 +849,9 @@ settings-assistants-was-refused = Απορρίφθηκε
 settings-assistants-failed = Απέτυχε
 settings-assistants-facts = Απόρρητο και ασφάλεια
 settings-assistants-fact-provider-title = Τα μηνύματά σας πηγαίνουν στον πάροχο του βοηθού
-settings-assistants-fact-provider = Τα μηνύματα που διαβάζει ένας βοηθός διέπονται από τους όρους αυτού του παρόχου. Το Nimbra δεν εκπαιδεύεται ποτέ με τα μηνύματά σας.
+settings-assistants-fact-provider = Τα μηνύματα που διαβάζει ένας βοηθός διέπονται από τους όρους αυτού του παρόχου. Το Postal δεν εκπαιδεύεται ποτέ με τα μηνύματά σας.
 settings-assistants-fact-send-title = Εγκρίνετε κάθε μήνυμα
-settings-assistants-fact-send = Τίποτα δεν στέλνεται χωρίς το «ναι» σας στο Nimbra, και μπορείτε ακόμη να το αναιρέσετε για λίγα δευτερόλεπτα μετά.
+settings-assistants-fact-send = Τίποτα δεν στέλνεται χωρίς το «ναι» σας στο Postal, και μπορείτε ακόμη να το αναιρέσετε για λίγα δευτερόλεπτα μετά.
 settings-assistants-fact-never-title = Ορισμένα πράγματα μένουν εκτός ορίων
 settings-assistants-fact-never = Οι βοηθοί δεν μπορούν ποτέ να διαγράψουν οριστικά μηνύματα, να αλλάξουν φίλτρα ή ρυθμίσεις, ούτε να δουν τις συνδέσεις σας.
 settings-assistants-fact-injection-title = Τα μηνύματα μπορεί να περιέχουν οδηγίες
@@ -868,7 +868,7 @@ settings-smime-import-prompt = Εισαγωγή
 settings-smime-import-button = Εισαγωγή
 settings-smime-cancel = Ακύρωση
 settings-smime-password = Συνθηματικό για { $file }
-settings-smime-password-detail = Το συνθηματικό με το οποίο εξήχθη το αρχείο. Το Nimbra φυλάσσει το πιστοποιητικό { $os ->
+settings-smime-password-detail = Το συνθηματικό με το οποίο εξήχθη το αρχείο. Το Postal φυλάσσει το πιστοποιητικό { $os ->
         [macos] στην Κλειδοθήκη
         [windows] στη Διαχείριση διαπιστευτηρίων των Windows
        *[linux] στην κλειδοθήκη σύνδεσης
@@ -881,7 +881,7 @@ settings-smime-remove-detail = Τα μηνύματα που κρυπτογραφ
 settings-smime-sign = Υπογραφή νέων μηνυμάτων
 settings-smime-sign-detail = Οι παραλήπτες βλέπουν ότι το μήνυμα είναι από εσάς και ότι δεν έχει αλλάξει.
 settings-smime-encrypt = Κρυπτογράφηση νέων μηνυμάτων
-settings-smime-encrypt-detail = Μόνο παραλήπτες με πιστοποιητικό μπορούν να τα διαβάσουν. Το Nimbra έχει το πιστοποιητικό ενός παραλήπτη μόλις σας στείλει υπογεγραμμένο μήνυμα.
+settings-smime-encrypt-detail = Μόνο παραλήπτες με πιστοποιητικό μπορούν να τα διαβάσουν. Το Postal έχει το πιστοποιητικό ενός παραλήπτη μόλις σας στείλει υπογεγραμμένο μήνυμα.
 settings-smime-unreadable = Δεν ήταν δυνατή η ανάγνωση του αρχείου.
 settings-smime-wrong-password = Αυτό το συνθηματικό δεν ανοίγει το αρχείο.
 settings-smime-no-key = Το αρχείο έχει πιστοποιητικό αλλά όχι ιδιωτικό κλειδί. Εξαγάγετέ το ξανά μαζί με το κλειδί του.
@@ -903,7 +903,7 @@ settings-openpgp-import-prompt = Εισαγωγή
 settings-openpgp-import-button = Εισαγωγή
 settings-openpgp-cancel = Ακύρωση
 settings-openpgp-passphrase = Φράση πρόσβασης για { $file }
-settings-openpgp-passphrase-detail = Αυτό το κλειδί προστατεύεται με φράση πρόσβασης. Το Nimbra τη ζητά μία φορά και φυλάσσει το κλειδί { $os ->
+settings-openpgp-passphrase-detail = Αυτό το κλειδί προστατεύεται με φράση πρόσβασης. Το Postal τη ζητά μία φορά και φυλάσσει το κλειδί { $os ->
         [macos] στην Κλειδοθήκη
         [windows] στη Διαχείριση διαπιστευτηρίων των Windows
        *[linux] στην κλειδοθήκη σύνδεσης
@@ -932,7 +932,7 @@ settings-openpgp-scheme-detail = Αυτός ο λογαριασμός έχει �
 settings-openpgp-sign = Υπογραφή νέων μηνυμάτων με OpenPGP
 settings-openpgp-sign-detail = Οι παραλήπτες βλέπουν ότι το μήνυμα είναι από εσάς και ότι δεν έχει αλλάξει.
 settings-openpgp-encrypt = Κρυπτογράφηση νέων μηνυμάτων με OpenPGP
-settings-openpgp-encrypt-detail = Μόνο οι παραλήπτες των οποίων το κλειδί OpenPGP έχει το Nimbra μπορούν να τα διαβάσουν.
+settings-openpgp-encrypt-detail = Μόνο οι παραλήπτες των οποίων το κλειδί OpenPGP έχει το Postal μπορούν να τα διαβάσουν.
 settings-openpgp-unreadable = Αυτό το αρχείο δεν είναι κλειδί OpenPGP.
 settings-openpgp-wrong-passphrase = Αυτή η φράση πρόσβασης δεν ξεκλειδώνει το κλειδί.
 settings-openpgp-no-secret = Αυτό είναι δημόσιο κλειδί. Εισαγάγετε το μυστικό κλειδί για να υπογράφετε και να διαβάζετε κρυπτογραφημένα μηνύματα.
@@ -945,10 +945,10 @@ settings-openpgp-keychain = Δεν ήταν δυνατή η αποθήκευση
     }.
 settings-openpgp-not-created = Δεν ήταν δυνατή η δημιουργία του κλειδιού: { $error }
 settings-openpgp-people = Κλειδιά OpenPGP άλλων
-settings-openpgp-people-detail = Τα κλειδιά με τα οποία το Nimbra κρυπτογραφεί μηνύματα προς άλλους και ελέγχει τις υπογραφές τους.
+settings-openpgp-people-detail = Τα κλειδιά με τα οποία το Postal κρυπτογραφεί μηνύματα προς άλλους και ελέγχει τις υπογραφές τους.
 settings-openpgp-people-import-title = Εισαγωγή δημόσιου κλειδιού
 settings-openpgp-people-empty = Δεν υπάρχουν ακόμα κλειδιά
-settings-openpgp-people-empty-detail = Το Nimbra προσθέτει ένα όταν το εισαγάγετε, το βρείτε ενώ γράφετε ή το προσθέσετε από ένα μήνυμα.
+settings-openpgp-people-empty-detail = Το Postal προσθέτει ένα όταν το εισαγάγετε, το βρείτε ενώ γράφετε ή το προσθέσετε από ένα μήνυμα.
 settings-openpgp-people-added =
     { $count ->
         [one] Προστέθηκε { $count } κλειδί.
@@ -968,7 +968,7 @@ settings-openpgp-verify-ask = Συγκρίνετε αυτό το αποτύπω�
 settings-openpgp-verify-detail = Ζητήστε από τον κάτοχο να σας διαβάσει το δικό του, από κοντά ή σε κλήση. Επισημάνετέ το ως επαληθευμένο μόνο αν ταιριάζει κάθε ομάδα.
 settings-openpgp-mark-verified = Επισήμανση ως επαληθευμένο
 settings-openpgp-remove-key-ask = Αφαίρεση του κλειδιού για { $address };
-settings-openpgp-remove-key-detail = Τα μηνύματα προς { $address } δεν μπορούν να κρυπτογραφηθούν μέχρι το Nimbra να έχει ξανά κλειδί για αυτή τη διεύθυνση.
+settings-openpgp-remove-key-detail = Τα μηνύματα προς { $address } δεν μπορούν να κρυπτογραφηθούν μέχρι το Postal να έχει ξανά κλειδί για αυτή τη διεύθυνση.
 settings-attachment-reminder = Υπενθύμιση συνημμένου
 settings-attachment-reminder-detail = Πριν την αποστολή, ρωτά όταν το μήνυμα αναφέρει συνημμένο αλλά δεν έχει.
 settings-compose-in-window = Άνοιγμα νέων μηνυμάτων και απαντήσεων σε νέο παράθυρο

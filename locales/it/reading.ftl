@@ -169,7 +169,7 @@ reading-show-images = Mostra immagini
 reading-images-shown = Le immagini sono mostrate nella vista lettura.
 reading-hide-images = Nascondi immagini
 reading-images-always-from = Sempre da { $sender }
-reading-images-unverified = Nimbra non è riuscita a verificare questo mittente.
+reading-images-unverified = Postal non è riuscita a verificare questo mittente.
 reading-images-failed = Questa email non ha superato il controllo del suo mittente, quindi le sue immagini non si caricheranno automaticamente.
 # An image that is not shown, with its description.
 reading-image-alt = Immagine: { $alt }
@@ -194,7 +194,7 @@ reading-still-loading = Il messaggio è ancora in caricamento. Riprova tra un mo
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Stampato da Nimbra il { $date }
+reading-printed-on = Stampato da Postal il { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

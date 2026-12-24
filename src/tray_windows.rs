@@ -159,9 +159,9 @@ unsafe fn icon_data(window: HWND) -> NOTIFYICONDATAW {
         ..Default::default()
     };
     let tip = if count == 0 {
-        "Nimbra".to_string()
+        "Postal".to_string()
     } else {
-        format!("Nimbra\n{unread}")
+        format!("Postal\n{unread}")
     };
     // The last one stays zero, the end of the text.
     let room = data.szTip.len() - 1;

@@ -93,7 +93,7 @@ impl Nimbra {
                         } else {
                             "download failed"
                         };
-                        eprintln!("nimbra: could not open an attached message: {kind}");
+                        eprintln!("postal: could not open an attached message: {kind}");
                         this.say_failure_in(
                             shown_in,
                             t!("reading-download-failed", error = error_text(&error)),
@@ -124,15 +124,15 @@ impl Nimbra {
                 return;
             }
             Err(Unread::TooBig) => {
-                eprintln!("nimbra: could not open an email: too big");
+                eprintln!("postal: could not open an email: too big");
                 t!("system-eml-too-big", name = name)
             }
             Err(Unread::Missing) => {
-                eprintln!("nimbra: could not open an email: missing");
+                eprintln!("postal: could not open an email: missing");
                 t!("system-eml-unreadable", name = name)
             }
             Err(Unread::NotMail) => {
-                eprintln!("nimbra: could not open an email: not one");
+                eprintln!("postal: could not open an email: not one");
                 t!("system-eml-unreadable", name = name)
             }
         };

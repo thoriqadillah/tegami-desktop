@@ -4,7 +4,7 @@
 
 news-overline = Egy kérdés, csak egyszer
 news-title = Szeretne hírt kapni az új funkciókról?
-news-body = Értünk az e-mailhez. Mi is a postafiókunkban élünk, így tudjuk, milyen gyorsan válik zajjá egy hírlevél. Ha igent mond, csak akkor írunk, ha valami új érkezik a Nimbrába.
+news-body = Értünk az e-mailhez. Mi is a postafiókunkban élünk, így tudjuk, milyen gyorsan válik zajjá egy hírlevél. Ha igent mond, csak akkor írunk, ha valami új érkezik a Postalba.
 news-promise-rare = Évente csak néhány levél, heti összefoglaló soha
 news-promise-private = Soha nem adjuk tovább, soha nem adjuk el
 news-promise-leave = Egy kattintással leiratkozhat bármelyikből
@@ -22,5 +22,5 @@ news-failed = A nimbra.me nem érhető el. Ellenőrizze a kapcsolatot, és prób
 # After subscribing.
 news-done-overline = Feliratkozott
 news-done-title = Köszönjük. Rövidek leszünk.
-news-done-body = Rövid levelet küldünk, amikor valami új érkezik a Nimbrába, közben semmit. Mindegyikben van leiratkozási link.
+news-done-body = Rövid levelet küldünk, amikor valami új érkezik a Postalba, közben semmit. Mindegyikben van leiratkozási link.
 news-done = Kész

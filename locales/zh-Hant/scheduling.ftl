@@ -7,7 +7,7 @@ scheduling-tomorrow-morning = 明天早上
 scheduling-monday-morning = 星期一早上
 
 # { $when } is a day and time, like "tomorrow at 9:00 AM".
-scheduling-notice = 已排程於 { $when } 寄出。請保持 Nimbra 開啟以寄出。
+scheduling-notice = 已排程於 { $when } 寄出。請保持 Postal 開啟以寄出。
 scheduling-sample-mode = 範例模式：不會排程任何郵件。
 scheduling-sample-mode-send = 範例模式：不會寄出任何郵件。
 # { $subject } is the message's subject, shortened.

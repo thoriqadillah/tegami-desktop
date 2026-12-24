@@ -2416,7 +2416,7 @@ fn find_and_check(
     let (incoming, took) = incoming;
     if let Err(error) = incoming {
         eprintln!(
-            "nimbra: adding an account: {whose} incoming server (IMAP, port {}) refused or \
+            "postal: adding an account: {whose} incoming server (IMAP, port {}) refused or \
              failed after {} ms: {error:#}",
             servers.imap.port,
             took.as_millis()
@@ -2424,7 +2424,7 @@ fn find_and_check(
         return failed(email, servers, &error, "incoming");
     }
     eprintln!(
-        "nimbra: adding an account: signed in to {whose} incoming server (IMAP, port {}) in \
+        "postal: adding an account: signed in to {whose} incoming server (IMAP, port {}) in \
          {} ms",
         servers.imap.port,
         took.as_millis()
@@ -2432,7 +2432,7 @@ fn find_and_check(
     let (outgoing, took) = outgoing;
     if let Err(error) = outgoing {
         eprintln!(
-            "nimbra: adding an account: {whose} outgoing server (SMTP, port {}) refused or \
+            "postal: adding an account: {whose} outgoing server (SMTP, port {}) refused or \
              failed after {} ms: {error:#}",
             servers.smtp.port,
             took.as_millis()
@@ -2440,7 +2440,7 @@ fn find_and_check(
         return failed(email, servers, &error, "outgoing");
     }
     eprintln!(
-        "nimbra: adding an account: signed in to {whose} outgoing server (SMTP, port {}) in \
+        "postal: adding an account: signed in to {whose} outgoing server (SMTP, port {}) in \
          {} ms",
         servers.smtp.port,
         took.as_millis()
@@ -4559,8 +4559,8 @@ mod tests {
             ],
             ..Settings::default()
         };
-        let google = Some("That address is already in Nimbra, with Google.".into());
-        let there = Some("That account is already in Nimbra.".into());
+        let google = Some("That address is already in Postal, with Google.".into());
+        let there = Some("That account is already in Postal.".into());
         assert_eq!(
             already_here(&settings, "first@example.com", Kind::Imap),
             google

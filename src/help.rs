@@ -13,7 +13,7 @@ pub fn report_problem_url(nimbra: &str, system: &str, version: &str) -> String {
     };
     let body = format!(
         "**What happened?**\n\n\n**What did you expect?**\n\n\n**Steps to reproduce**\n\n1. \n\n\
-         ---\nNimbra {nimbra} · {system} {version}\n"
+         ---\nPostal {nimbra} · {system} {version}\n"
     );
     let mut url = url::Url::parse(NEW_ISSUE).expect("a valid address");
     url.query_pairs_mut().append_pair("body", &body);
@@ -50,7 +50,7 @@ mod tests {
             .map(|(_, v)| v.into_owned())
             .unwrap();
         assert!(body.starts_with("**What happened?**"));
-        assert!(body.ends_with("Nimbra 0.1.8 · macOS 26\n"));
+        assert!(body.ends_with("Postal 0.1.8 · macOS 26\n"));
     }
 
     #[test]

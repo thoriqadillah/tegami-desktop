@@ -499,7 +499,7 @@ impl WpeView {
 
     /// Printing through WPE is not done here yet (WPE has no print dialog).
     pub fn print(&self) {
-        eprintln!("nimbra: printing is not available with WPE web views yet");
+        eprintln!("postal: printing is not available with WPE web views yet");
     }
 
     /// Makes the page see a light or dark colour scheme, following the app's theme; with

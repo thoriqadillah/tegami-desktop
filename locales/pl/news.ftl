@@ -4,7 +4,7 @@
 
 news-overline = Jedno pytanie, tylko raz
 news-title = Chcesz wiedzieć o nowych funkcjach?
-news-body = Znamy się na poczcie. Sami żyjemy w swoich skrzynkach, więc wiemy, jak szybko newsletter zamienia się w szum. Powiedz tak, a napiszemy tylko wtedy, gdy w Nimbrze pojawi się coś nowego.
+news-body = Znamy się na poczcie. Sami żyjemy w swoich skrzynkach, więc wiemy, jak szybko newsletter zamienia się w szum. Powiedz tak, a napiszemy tylko wtedy, gdy w Postalu pojawi się coś nowego.
 news-promise-rare = Kilka wiadomości w roku, nigdy cotygodniowy przegląd
 news-promise-private = Nigdy nie udostępniamy, nigdy nie sprzedajemy
 news-promise-leave = Wypiszesz się jednym kliknięciem z każdej z nich
@@ -22,5 +22,5 @@ news-failed = Nie udało się połączyć z nimbra.me. Sprawdź połączenie i s
 # After subscribing.
 news-done-overline = Jesteś na liście
 news-done-title = Dzięki. Będziemy zwięźli.
-news-done-body = Spodziewaj się krótkiej wiadomości, gdy w Nimbrze pojawi się coś nowego, a pomiędzy niczego. Każda zawiera link do wypisania się.
+news-done-body = Spodziewaj się krótkiej wiadomości, gdy w Postalu pojawi się coś nowego, a pomiędzy niczego. Każda zawiera link do wypisania się.
 news-done = Gotowe

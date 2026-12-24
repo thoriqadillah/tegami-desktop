@@ -103,7 +103,7 @@ impl Nimbra {
         } else {
             "the mail service asked to slow down"
         };
-        eprintln!("nimbra: {why}; trying again in {} s", wait.as_secs());
+        eprintln!("postal: {why}; trying again in {} s", wait.as_secs());
         let generation = self.account_gen;
         cx.spawn(async move |this, cx| {
             cx.background_executor().timer(wait).await;
@@ -161,7 +161,7 @@ impl Nimbra {
         self.cooldowns
             .insert(account.to_string(), (strikes, now + wait));
         eprintln!(
-            "nimbra: an account hit its mail service's limit ({strikes} in a row); checking it again in {} s",
+            "postal: an account hit its mail service's limit ({strikes} in a row); checking it again in {} s",
             wait.as_secs()
         );
         if strikes == 1
@@ -232,7 +232,7 @@ impl Nimbra {
             // No limit holds it now: the card would wait on nothing.
             return self.cooled(account, cx);
         }
-        eprintln!("nimbra: checking for new mail failed: {error:#}");
+        eprintln!("postal: checking for new mail failed: {error:#}");
         if self.limited(account, error) {
             self.cool_down(account, cx);
         }
@@ -241,7 +241,7 @@ impl Nimbra {
     /// `account` answered, or is offline: its cooldown, if any, is over.
     pub(super) fn cooled(&mut self, account: &str, cx: &mut Context<Self>) {
         if self.cooldowns.remove(account).is_some() {
-            eprintln!("nimbra: an account held back by a limit is no longer waited on");
+            eprintln!("postal: an account held back by a limit is no longer waited on");
             self.tend_fills(cx);
             cx.notify();
         }
@@ -273,7 +273,7 @@ impl Nimbra {
     pub(super) fn start_first_sync(&mut self, account: &str, cx: &mut Context<Self>) {
         if let Some(added) = self.settings.accounts.iter().find(|a| a.id == account) {
             eprintln!(
-                "nimbra: account added ({}); downloading its mail",
+                "postal: account added ({}); downloading its mail",
                 diagnostics::kind_of(added)
             );
         }
@@ -295,7 +295,7 @@ impl Nimbra {
                             .is_some_and(|fill| fill.progress().listed);
                         if done {
                             this.first_sync = None;
-                            eprintln!("nimbra: the new account's first download is done");
+                            eprintln!("postal: the new account's first download is done");
                         }
                         cx.notify();
                         !done

@@ -22,4 +22,4 @@ widgets-gallery-sample-lunch = 週四一起吃午餐？
 widgets-gallery-sample-photos = 週末的照片
 widgets-gallery-sample-notes = 今早的筆記
 # What a widget says while Nimbra is closed.
-widgets-closed = 打開 Nimbra 查看郵件。
+widgets-closed = 打開 Postal 查看郵件。

@@ -5,7 +5,7 @@ accounts-convert-wait = Rond eerst concepten en wachtende wijzigingen af.
 accounts-convert-later = Verwijder eerst geplande en uitgestelde berichten.
 accounts-convert-failed = Overstappen lukte niet. IMAP is ongewijzigd.
 accounts-convert-busy = De vorige overstap wordt nog afgerond. Probeer het zo opnieuw.
-accounts-convert-restart = Herstart Nimbra om de vorige overstap af te ronden en probeer het dan opnieuw.
+accounts-convert-restart = Herstart Postal om de vorige overstap af te ronden en probeer het dan opnieuw.
 accounts-convert-save = Overstap onderbroken. IMAP-gegevens zijn bewaard.
 accounts-check-jmap = Zoeken naar JMAP
 accounts-checking-jmap = Zoeken naar JMAP…
@@ -19,11 +19,11 @@ accounts-google-not-set-up = Voor een Gmail-account moet eerst inloggen met Goog
 accounts-sign-in-other = Log in je browser in bij het andere account.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = Er is geen account toegevoegd: { $error }
-accounts-already-there = Dat account staat al in Nimbra.
-accounts-picture-not-yet = Nimbra kan nog geen afbeelding voor dit account bewaren. Probeer het zo opnieuw.
+accounts-already-there = Dat account staat al in Postal.
+accounts-picture-not-yet = Postal kan nog geen afbeelding voor dit account bewaren. Probeer het zo opnieuw.
 # The button of the file picker for an account’s picture.
 accounts-choose = Kies
-accounts-continues-in-browser = Nimbra gaat verder in het hoofdvenster en in je browser.
+accounts-continues-in-browser = Postal gaat verder in het hoofdvenster en in je browser.
 accounts-allow-profile = Sta je profiel toe in je browser en kom dan terug.
 accounts-photo-not-added = De foto is niet toegevoegd: { $error }
 accounts-allow-deletion = Sta definitief verwijderen toe in je browser en kom dan terug.
@@ -37,8 +37,8 @@ accounts-turned-off = { $email } staat uit. Zet het weer aan in Instellingen ›
 accounts-still-sending-off = Er wordt nog een bericht van dit account verstuurd. Zet het zo opnieuw uit.
 accounts-signed-out-other = Uitgelogd bij dat account. De e-mail ervan is van deze { -device } verwijderd.
 accounts-signed-out = Uitgelogd. De e-mail op deze { -device } is verwijderd.
-accounts-picture-not-opened = Nimbra kon dat bestand niet openen. Kies een andere afbeelding.
-accounts-picture-not-read = Nimbra kon dat bestand niet lezen. Kies een andere afbeelding.
+accounts-picture-not-opened = Postal kon dat bestand niet openen. Kies een andere afbeelding.
+accounts-picture-not-read = Postal kon dat bestand niet lezen. Kies een andere afbeelding.
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -53,14 +53,14 @@ accounts-add-account = Voeg account toe
 accounts-card-google = Gmail en Google Workspace. Log in op de pagina van Google.
 accounts-card-google-app-password = Gmail, met een appwachtwoord uit je Google-account.
 accounts-card-microsoft = Outlook.com, Hotmail en Microsoft 365. Log in op de pagina van Microsoft.
-accounts-card-other = Fastmail, iCloud, Zoho of je eigen domein. Nimbra vindt de servers.
+accounts-card-other = Fastmail, iCloud, Zoho of je eigen domein. Postal vindt de servers.
 accounts-fastmail-title = Fastmail logt in met een API-token
-accounts-fastmail-body = Maak er een aan in de instellingen van Fastmail, met toegang tot Mail en tot Email submission zodat Nimbra kan versturen. Je wachtwoord blijft bij Fastmail.
+accounts-fastmail-body = Maak er een aan in de instellingen van Fastmail, met toegang tot Mail en tot Email submission zodat Postal kan versturen. Je wachtwoord blijft bij Fastmail.
 accounts-jmap-title = Deze server ondersteunt JMAP
 accounts-jmap-body = Log in met je wachtwoord. Als je provider appwachtwoorden of API-sleutels aanbiedt, werkt een daarvan ook.
 accounts-jmap-foreign = De JMAP-server die voor { $asked } is opgegeven, is { $name }, van een andere organisatie. Misschien doet iemand zich voor als je provider om je wachtwoord te krijgen. Ga alleen verder met die server als je provider hem je heeft gegeven.
 accounts-make-api-token = Maak een API-token aan
-accounts-google-review-title = Google beoordeelt Nimbra nog
+accounts-google-review-title = Google beoordeelt Postal nog
 accounts-google-review-body = Voeg tot die tijd Gmail toe met een appwachtwoord. Dat duurt een minuut en vereist dat verificatie in twee stappen aan staat.
 accounts-make-app-password = Maak een appwachtwoord aan
 accounts-make-app-specific-password = Maak een appspecifiek wachtwoord aan
@@ -124,22 +124,22 @@ accounts-kept-password = Bewaard in { $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = Nimbra kon de servers van dit account niet vinden. Controleer ze hierboven.
+accounts-servers-not-found = Postal kon de servers van dit account niet vinden. Controleer ze hierboven.
 accounts-whole-address = Typ je volledige e-mailadres.
 accounts-paste-token = Plak de API-token.
 accounts-type-password = Typ het wachtwoord van het account.
 accounts-smtp-login-missing = Typ de gebruikersnaam en het wachtwoord van de uitgaande server.
 accounts-smtp-login-refused = De uitgaande (SMTP-)server accepteerde zijn gebruikersnaam en wachtwoord niet.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = Accounts van { $provider } hebben de eigen inlog van { $provider } nodig, en die heeft Nimbra nog niet.
+accounts-oauth-missing = Accounts van { $provider } hebben de eigen inlog van { $provider } nodig, en die heeft Postal nog niet.
 accounts-microsoft-off = Inloggen met Microsoft staat uit in deze previewversie.
 accounts-microsoft-unreachable = De mailserver van Microsoft was niet bereikbaar. Controleer de verbinding en probeer het opnieuw.
-accounts-no-jmap = Nimbra kon geen JMAP-server voor dit adres vinden. Controleer het adres, of voeg het toe onder Ander adres met een wachtwoord.
-accounts-jmap-not-found = Nimbra kon geen JMAP-server voor dit adres vinden. Vul hierboven het adres van de server in, of schakel over naar IMAP.
+accounts-no-jmap = Postal kon geen JMAP-server voor dit adres vinden. Controleer het adres, of voeg het toe onder Ander adres met een wachtwoord.
+accounts-jmap-not-found = Postal kon geen JMAP-server voor dit adres vinden. Vul hierboven het adres van de server in, of schakel over naar IMAP.
 accounts-jmap-server-missing = Typ het adres van de JMAP-server.
 accounts-jmap-server-https = De JMAP-server moet HTTPS gebruiken.
 accounts-jmap-server-invalid = Dat is geen geldig adres voor een JMAP-server.
-accounts-google-app-password-only = Typ een appwachtwoord uit je Google-account. Nimbra kan inloggen met Google nog niet gebruiken voor nieuwe accounts.
+accounts-google-app-password-only = Typ een appwachtwoord uit je Google-account. Postal kan inloggen met Google nog niet gebruiken voor nieuwe accounts.
 accounts-server-unreachable = De server was niet bereikbaar. Controleer de verbinding en probeer het opnieuw.
 accounts-icloud-custom-domain = iCloud logt een adres op je eigen domein in met je iCloud-adres, niet met dit adres. Typ dat hieronder als gebruikersnaam (het eindigt op @icloud.com, @me.com of @mac.com) en gebruik een appspecifiek wachtwoord van account.apple.com.
 accounts-use-app-password-google = Gebruik een appwachtwoord uit je Google-account, niet je Google-wachtwoord.
@@ -166,11 +166,11 @@ accounts-port-number = { $which ->
         [incoming] De inkomende poort is een getal, zoals 993 of 465.
        *[outgoing] De uitgaande poort is een getal, zoals 993 of 465.
     }
-accounts-already-with-google = Dat adres staat al in Nimbra, met Google.
+accounts-already-with-google = Dat adres staat al in Postal, met Google.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] Het certificaat van de inkomende (IMAP-)server is voor een andere naam: { $name }. Nimbra kan die naam gebruiken en controleert het certificaat zoals altijd.
-       *[outgoing] Het certificaat van de uitgaande (SMTP-)server is voor een andere naam: { $name }. Nimbra kan die naam gebruiken en controleert het certificaat zoals altijd.
+        [incoming] Het certificaat van de inkomende (IMAP-)server is voor een andere naam: { $name }. Postal kan die naam gebruiken en controleert het certificaat zoals altijd.
+       *[outgoing] Het certificaat van de uitgaande (SMTP-)server is voor een andere naam: { $name }. Postal kan die naam gebruiken en controleert het certificaat zoals altijd.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

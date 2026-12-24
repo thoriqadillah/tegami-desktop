@@ -675,7 +675,7 @@ impl Nimbra {
             Keychain::Refused => {
                 let why = match &connection {
                     Err(error) => {
-                        eprintln!("nimbra: {error:#}");
+                        eprintln!("postal: {error:#}");
                         crate::app::keyring_unavailable(error)
                     }
                     Ok(_) => None,
@@ -856,7 +856,7 @@ impl Nimbra {
                 .spawn(async move {
                     let store = Arc::new(crate::store::Store::open_quietly(&key)?);
                     if nimbra_core::outbox::recover(&store).is_err() {
-                        eprintln!("nimbra: could not queue the changes left on their way");
+                        eprintln!("postal: could not queue the changes left on their way");
                     }
                     client.keep_rows_in(&store);
                     let waiting = super::queue::Waiting::of(
@@ -966,7 +966,7 @@ impl Nimbra {
                     Ok(true) => {}
                     Ok(false) => break,
                     Err(error) => {
-                        eprintln!("nimbra: could not read the people of past mail: {error:#}");
+                        eprintln!("postal: could not read the people of past mail: {error:#}");
                         break;
                     }
                 }
@@ -1353,7 +1353,7 @@ impl Nimbra {
                     Ok(answered) => answered,
                     Err(error) => {
                         // Never the address or the photo's link.
-                        eprintln!("nimbra: profile photo not loaded ({error})");
+                        eprintln!("postal: profile photo not loaded ({error})");
                         this.photos_asked.remove(&account); // asked again next time
                         return;
                     }
@@ -1804,7 +1804,7 @@ impl Nimbra {
         }
         // Counts only; never log addresses, subjects or message text.
         eprintln!(
-            "nimbra: {:?} listed ({} threads, {} already in memory, {} sidebar counts)",
+            "postal: {:?} listed ({} threads, {} already in memory, {} sidebar counts)",
             self.mailbox,
             self.mails.len(),
             self.mails.iter().filter(|m| m.loaded).count(),
@@ -2688,7 +2688,7 @@ mod tests {
         // A file that is not there is said plainly.
         let error = read_picture(&dir.join("gone.png")).unwrap_err().to_string();
         assert!(
-            error.starts_with("Nimbra could not open that file."),
+            error.starts_with("Postal could not open that file."),
             "{error}"
         );
         std::fs::remove_dir_all(&dir).ok();

@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = 你目前離線。連線恢復後，Nimbra 會自動同步。
+errors-offline = 你目前離線。連線恢復後，Postal 會自動同步。
 errors-signed-out = 你的登入已過期
 errors-rate-limited = Gmail 目前忙碌中（請求過多）。請過一分鐘再試一次。
 errors-busy = 郵件伺服器忙碌中。請稍後再試一次。
@@ -15,7 +15,7 @@ errors-shared-mailbox-already-there = 此共用信箱已存在。
 errors-shared-mailbox-not-microsoft = 只有 Microsoft 帳號能以這種方式開啟共用信箱。
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = 一個帳號最多可以開啟 { $most } 個共用信箱。
-errors-shared-mailbox-no-id = Nimbra 無法加入它。請再試一次。
+errors-shared-mailbox-no-id = Postal 無法加入它。請再試一次。
 errors-may-have-arrived = 沒有收到 Gmail 的回應。請檢查你的連線。
 errors-draft-gone = 該草稿已不在 Gmail 中。
 # A password was refused where the provider takes only an app password. { $provider } is

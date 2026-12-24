@@ -55,7 +55,7 @@ keyboard-zoom = Tekstgrootte van e-mails (voeg { $os ->
 keyboard-full-view = Lees in volledige weergave / terug naar de lijst
 keyboard-settings = Instellingen / deze sneltoetsen
 keyboard-close = Sluit het venster / stop
-keyboard-minimise = Minimaliseer / verberg Nimbra
+keyboard-minimise = Minimaliseer / verberg Postal
 # Between keys: "G then I".
 keyboard-then = dan
 # An action with no key set.

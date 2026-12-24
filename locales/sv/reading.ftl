@@ -169,7 +169,7 @@ reading-show-images = Visa bilder
 reading-images-shown = Bilder visas i läsläge.
 reading-hide-images = Dölj bilder
 reading-images-always-from = Alltid från { $sender }
-reading-images-unverified = Nimbra kunde inte verifiera den här avsändaren.
+reading-images-unverified = Postal kunde inte verifiera den här avsändaren.
 reading-images-failed = Det här mejlet klarade inte avsändarens kontroll, så bilderna läses inte in automatiskt.
 # An image that is not shown, with its description.
 reading-image-alt = Bild: { $alt }
@@ -194,7 +194,7 @@ reading-still-loading = Meddelandet läses fortfarande in. Försök igen om en s
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Utskrivet från Nimbra { $date }
+reading-printed-on = Utskrivet från Postal { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

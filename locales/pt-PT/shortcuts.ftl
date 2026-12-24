@@ -81,7 +81,7 @@ shortcuts-action-print = Imprimir conversa
 shortcuts-action-print-message = Imprimir esta mensagem
 shortcuts-action-close-window = Fechar janela
 shortcuts-action-minimise = Minimizar
-shortcuts-action-hide-app = Ocultar o Nimbra
+shortcuts-action-hide-app = Ocultar o Postal
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -99,7 +99,7 @@ shortcuts-fixed-text-bigger = Texto maior
 shortcuts-fixed-text-smaller = Texto menor
 shortcuts-fixed-text-default = Tamanho de texto predefinido
 shortcuts-fixed-quit = Sair
-shortcuts-fixed-hide-app = Ocultar o Nimbra
+shortcuts-fixed-hide-app = Ocultar o Postal
 shortcuts-fixed-hide-others = Ocultar outras
 shortcuts-fixed-minimize = Minimizar
 shortcuts-fixed-open-settings = Definições

@@ -157,6 +157,7 @@ impl Menu {
             Menu::Copy | Menu::Email => t!("actions-menu-copy"),
             Menu::Ai(_) => t!("settings-ai-on"),
             Menu::Queue => t!("queue-title"),
+            Menu::Activity => t!("activity-title"),
             Menu::AvatarColor(_) => t!("actions-menu-avatar-color"),
             Menu::Category(_) => t!("actions-menu-always-show-in"),
         }
@@ -207,6 +208,9 @@ pub(super) enum Menu {
     Ai(super::ai_compose::AiPage),
     /// Actions: the action queue, from the list header's pill (`queue.rs`).
     Queue,
+    /// Activity: the sent emails that were opened, from the list header's button
+    /// (`activity.rs`).
+    Activity,
     /// A message's own ⋯ in the reader, by its place there (0 the latest, k + 1 is
     /// `earlier[k]`).
     Message(usize),
@@ -818,6 +822,8 @@ pub(super) struct MenuPopup {
     /// from the owner as it is drawn: a window of its own draws as it opens, while the
     /// owner is still being changed.
     pub(super) queue: Option<super::queue::Rows>,
+    /// Activity: its list, which draws and pages itself (`activity.rs`).
+    pub(super) activity: Option<Entity<super::activity::Activity>>,
     /// The keys, while it is open: ↑ and ↓ move, Return or Space picks, Esc closes. A
     /// pop-up never has the keyboard itself, so they are taken on their way to the window
     /// that has it, before its own keys (Esc would close the composer too).
@@ -2324,6 +2330,17 @@ impl Render for MenuPopup {
                 .aria_label(self.menu.a11y_name())
                 .into_any_element();
         }
+        if let Some(list) = self.activity.clone() {
+            return div()
+                .size_full()
+                .p(dp(card_margin(self.inline)))
+                .child(list)
+                .id("menu-popup")
+                .track_focus(&self.focus)
+                .role(gpui::Role::Dialog)
+                .aria_label(self.menu.a11y_name())
+                .into_any_element();
+        }
         if self.menu == Menu::Queue {
             return self
                 .draw_queue(&t, window)
@@ -2892,7 +2909,7 @@ impl Nimbra {
             // Drawn from `accounts` below, with their photos.
             Menu::From => Vec::new(),
             // Drawn from the queue (`queue.rs`).
-            Menu::Queue => Vec::new(),
+            Menu::Queue | Menu::Activity => Vec::new(),
             Menu::Copy => vec![("copy", t!("actions-menu-copy"), t.text2)],
             Menu::Ai(page) => {
                 self.ai_menu_window = Some(window.window_handle());
@@ -3264,6 +3281,8 @@ impl Nimbra {
         // so it keeps the same space on its right as on its left.
         let width = if menu == Menu::Queue {
             super::queue::QUEUE_WIDTH
+        } else if menu == Menu::Activity {
+            super::activity::ACTIVITY_WIDTH
         } else if colors.is_some() {
             super::space_menu::COLOR_STRIP + 2. * (6. + 1.)
         } else if menu == Menu::From {
@@ -3313,6 +3332,8 @@ impl Nimbra {
                 + 14.
         } else if menu == Menu::Queue {
             self.queue_rows().height()
+        } else if menu == Menu::Activity {
+            super::activity::ACTIVITY_HEIGHT
         } else if menu == Menu::From {
             let dividers = (0..from_rows.len())
                 .filter(|&i| divider_before(&from_rows, i))
@@ -3342,6 +3363,11 @@ impl Nimbra {
             // Under the list header's pill, from its left edge.
             Menu::Queue => match anchored {
                 Some((left, bottom, _)) => (left, bottom + 6.),
+                None => (pane_left, 50.),
+            },
+            // Under its button, ending at its right edge (it sits near the list's).
+            Menu::Activity => match anchored {
+                Some((_, bottom, right)) => (right - width, bottom + 6.),
                 None => (pane_left, 50.),
             },
             // Under the avatar, from its left edge.
@@ -3404,6 +3430,7 @@ impl Nimbra {
                 | Menu::More
                 | Menu::Message(_)
                 | Menu::Queue
+                | Menu::Activity
                 | Menu::AvatarColor(_)
         ) && beside.is_none()
         {
@@ -3427,6 +3454,7 @@ impl Nimbra {
         let dark = self.dark;
         let display_id = crate::popup::display_of(window, cx);
         let queue_rows = (menu == Menu::Queue).then(|| self.queue_rows());
+        let activity_list = (menu == Menu::Activity).then(|| self.activity_list(cx));
         // A row's menu: the keys of what its items do, for a screen reader.
         let item_keys: Vec<SharedString> = if matches!(menu, Menu::Row(_)) {
             self.row_actions.iter().map(|a| a.key()).collect()
@@ -3507,6 +3535,7 @@ impl Nimbra {
                     focus,
                     picker,
                     queue: queue_rows,
+                    activity: activity_list,
                     owner,
                     menu,
                     items,
@@ -4406,7 +4435,7 @@ impl Nimbra {
             }
             // Actions has no items: its rows have buttons of their own; nor the colours,
             // whose swatches pick (`MenuPopup::pick_color`).
-            (Menu::Queue | Menu::AvatarColor(_), _) => {}
+            (Menu::Queue | Menu::Activity | Menu::AvatarColor(_), _) => {}
         }
     }
 
@@ -5323,6 +5352,7 @@ impl Nimbra {
             | Menu::Mailbox(_)
             | Menu::Hidden(_)
             | Menu::Queue
+            | Menu::Activity
             | Menu::AvatarColor(_) => {
                 return None;
             }

@@ -4,7 +4,7 @@
 
 news-overline = Ét spørgsmål, kun én gang
 news-title = Vil du have nyt om nye funktioner?
-news-body = Vi forstår e-mail. Vi lever også i vores indbakker, så vi ved, hvor hurtigt et nyhedsbrev bliver til støj. Sig ja, så skriver vi kun, når der kommer noget nyt i Nimbra.
+news-body = Vi forstår e-mail. Vi lever også i vores indbakker, så vi ved, hvor hurtigt et nyhedsbrev bliver til støj. Sig ja, så skriver vi kun, når der kommer noget nyt i Postal.
 news-promise-rare = Et par beskeder om året, aldrig et ugentligt overblik
 news-promise-private = Aldrig delt, aldrig solgt
 news-promise-leave = Afmeld med ét klik, fra hver eneste af dem
@@ -22,5 +22,5 @@ news-failed = Kunne ikke få forbindelse til nimbra.me. Tjek din forbindelse, og
 # After subscribing.
 news-done-overline = Du er tilmeldt
 news-done-title = Tak. Vi fatter os i korthed.
-news-done-body = Forvent en kort besked, når der kommer noget nyt i Nimbra, og intet ind imellem. Hver eneste har et link til at afmelde.
+news-done-body = Forvent en kort besked, når der kommer noget nyt i Postal, og intet ind imellem. Hver eneste har et link til at afmelde.
 news-done = Færdig

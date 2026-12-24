@@ -81,7 +81,7 @@ shortcuts-action-print = Εκτύπωση συζήτησης
 shortcuts-action-print-message = Εκτύπωση αυτού του μηνύματος
 shortcuts-action-close-window = Κλείσιμο παραθύρου
 shortcuts-action-minimise = Ελαχιστοποίηση
-shortcuts-action-hide-app = Απόκρυψη του Nimbra
+shortcuts-action-hide-app = Απόκρυψη του Postal
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -99,7 +99,7 @@ shortcuts-fixed-text-bigger = Μεγαλύτερο κείμενο
 shortcuts-fixed-text-smaller = Μικρότερο κείμενο
 shortcuts-fixed-text-default = Προεπιλεγμένο μέγεθος κειμένου
 shortcuts-fixed-quit = Έξοδος
-shortcuts-fixed-hide-app = Απόκρυψη του Nimbra
+shortcuts-fixed-hide-app = Απόκρυψη του Postal
 shortcuts-fixed-hide-others = Απόκρυψη άλλων
 shortcuts-fixed-minimize = Ελαχιστοποίηση
 shortcuts-fixed-open-settings = Ρυθμίσεις

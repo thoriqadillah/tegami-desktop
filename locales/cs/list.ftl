@@ -56,7 +56,6 @@ list-pull-done = Hotovo
 list-filter-all = Vše
 # Filter: unread threads only.
 list-filter-unread = Nepřečtené
-list-filter-needs-reply = Vyžaduje odpověď
 list-compose = Napsat
 list-new-message = Nová zpráva
 

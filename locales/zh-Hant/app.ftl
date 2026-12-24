@@ -8,20 +8,20 @@ app-settings-window = 設定
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra 無法從{ -secrets }讀取你的登入資訊。沒有刪除任何資料，你仍保持登入。請再試一次，如果{ $os ->
+app-keychain-refused = Postal 無法從{ -secrets }讀取你的登入資訊。沒有刪除任何資料，你仍保持登入。請再試一次，如果{ $os ->
         [linux] 你的桌面環境
        *[other] {" "}{ -os }{" "}
     }詢問，請允許存取。
 app-keychain-waiting = { $os ->
         [linux] 你的桌面環境
        *[other] { -os }{" "}
-    }可能正在要求你輸入密碼或授予權限，視窗也許在其他視窗後方。一收到回應，Nimbra 就會繼續。
-app-store-unavailable = Nimbra 無法打開保存在這部{ -device }上的資料。沒有刪除任何資料。請允許存取{ $os ->
+    }可能正在要求你輸入密碼或授予權限，視窗也許在其他視窗後方。一收到回應，Postal 就會繼續。
+app-store-unavailable = Postal 無法打開保存在這部{ -device }上的資料。沒有刪除任何資料。請允許存取{ $os ->
         [macos] 鑰匙圈
         [windows] 認證管理員
        *[linux] 金鑰圈
-    }，然後重新打開 Nimbra。
-app-keyring-unavailable = Nimbra 無法儲存或讀取你的登入資訊：金鑰圈沒有啟動。請安裝或啟動提供 Secret Service 的金鑰圈，例如 GNOME Keyring、KWallet 或 KeePassXC，然後再試一次。
+    }，然後重新打開 Postal。
+app-keyring-unavailable = Postal 無法儲存或讀取你的登入資訊：金鑰圈沒有啟動。請安裝或啟動提供 Secret Service 的金鑰圈，例如 GNOME Keyring、KWallet 或 KeePassXC，然後再試一次。
 
 ## Mailbox names, as titles.
 
@@ -61,7 +61,7 @@ app-list-changed = 列表在此期間有所變動，因此未執行任何動作�
 # { $whose } is the account’s address.
 app-other-sign-in-expired = { $whose } 的登入已過期。切換至該帳號以重新連線。
 app-another-sign-in-expired = 另一個帳號的登入已過期。切換至該帳號以重新連線。
-app-portable-unguarded = Nimbra 無法將它在此磁碟機上的資料夾設為僅限你使用。使用這台電腦的其他人可以開啟和變更它們。
+app-portable-unguarded = Postal 無法將它在此磁碟機上的資料夾設為僅限你使用。使用這台電腦的其他人可以開啟和變更它們。
 app-microsoft-expired = 你的 Microsoft 登入已過期。請重新登入以繼續。
 app-password-refused = 伺服器不再接受此帳號的密碼。請重新登入以繼續。
 app-token-refused = 伺服器不再接受此帳號的 API 權杖。請重新登入以繼續。
@@ -78,7 +78,7 @@ app-delete-forever-body = 它們會從伺服器上永久刪除。此動作無法
 app-delete-forever = 永久刪除
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = 要允許 { $name } 嗎？
-app-allow-assistant-body = { $name } 想要使用 Nimbra 的助理工具。它只能存取你在「設定 › 助理 MCP」中開啟的帳號，而且在寄出任何郵件之前，Nimbra 都會先詢問你。它讀取的郵件會傳送給該助理的供應商。
+app-allow-assistant-body = { $name } 想要使用 Postal 的助理工具。它只能存取你在「設定 › 助理 MCP」中開啟的帳號，而且在寄出任何郵件之前，Postal 都會先詢問你。它讀取的郵件會傳送給該助理的供應商。
 app-allow-assistant = 允許
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = 要代替 { $name } 寄出嗎？
@@ -95,7 +95,7 @@ app-assistant-send-files = 檔案
 app-assistant-sending = 正在代替 { $name } 寄出…
 app-assistant-unsent = 尚未寄出。草稿仍在「草稿」中。
 app-full-access-title = 還需要一項權限
-app-full-access-body = 永久刪除需要 Google 的完整郵件存取權，Nimbra 在需要之前不會要求此權限。Google 會在你的瀏覽器中打開以進行授權；在你允許之前，不會刪除任何郵件。
+app-full-access-body = 永久刪除需要 Google 的完整郵件存取權，Postal 在需要之前不會要求此權限。Google 會在你的瀏覽器中打開以進行授權；在你允許之前，不會刪除任何郵件。
 app-full-access-continue = 在瀏覽器中繼續
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -138,7 +138,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = 重新登入
 app-status-sign-in = 登入
-app-status-microsoft-ended = Microsoft 已結束此帳號的登入。Nimbra 會在你的瀏覽器中打開 Microsoft 以重新登入。
+app-status-microsoft-ended = Microsoft 已結束此帳號的登入。Postal 會在你的瀏覽器中打開 Microsoft 以重新登入。
 app-status-waiting-microsoft = 正在等待 Microsoft
 app-status-waiting-google = 正在等待 Google
 app-status-finish-in-browser = 請在瀏覽器中完成登入，然後回到這裡。
@@ -149,7 +149,7 @@ app-status-own-servers = 郵件伺服器不再接受此帳號的密碼。請重�
 app-status-connect = 連接你的收件匣
 app-status-first-gmail = 使用你 Google 帳戶的應用程式密碼加入 Gmail，或加入任何其他地址。你的郵件會加密保存在這部{ -device }上。
 app-status-add-gmail = 加入 Gmail
-app-status-google = Nimbra 會在你的瀏覽器中打開 Google 以登入。它可以讀取和封存你的郵件，並寄出你撰寫的內容。永久刪除郵件前，會先向 Google 請求你的許可。
+app-status-google = Postal 會在你的瀏覽器中打開 Google 以登入。它可以讀取和封存你的郵件，並寄出你撰寫的內容。永久刪除郵件前，會先向 Google 請求你的許可。
 app-status-connect-gmail = 連接 Gmail
 app-status-failed = 發生問題
 app-status-try-again = 再試一次
@@ -160,7 +160,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = 正在取得你的收件匣
 app-status-few-seconds = 這需要幾秒鐘。
-app-welcome-private = Nimbra 透過你的服務供應商登入。你的郵件會加密保存在這部{ -device }上。
+app-welcome-private = Postal 透過你的服務供應商登入。你的郵件會加密保存在這部{ -device }上。
 app-status-other-address = 使用其他地址
 app-google-before = 之前用 Google 登入過？
 app-use-google-sign-in = 使用 Google 登入
@@ -199,8 +199,8 @@ app-diagnostics-body =
 
 app-contacts-about = 根據這部 Mac 上的聯絡人建議地址、在搜尋中找到聯絡人並顯示他們的照片。不會傳送任何資料。
 app-contacts-restricted = 這部 Mac 無法使用 Apple「聯絡人」。
-app-contacts-denied = Nimbra 未獲允許讀取你的聯絡人。你可以在「系統設定」中允許。
-app-contacts-not-asked = Nimbra 需要你的許可才能讀取你的聯絡人。
+app-contacts-denied = Postal 未獲允許讀取你的聯絡人。你可以在「系統設定」中允許。
+app-contacts-not-asked = Postal 需要你的許可才能讀取你的聯絡人。
 app-contacts-waiting = 正在等待 macOS 向你請求存取權。
 app-contacts-not-read = 無法讀取你的聯絡人。
 app-contacts-reading = 正在讀取你的聯絡人。
@@ -247,8 +247,8 @@ app-downloads = { $os ->
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = 郵件伺服器需要一些時間回應：大型信箱首次載入可能需要幾分鐘。Nimbra 會自動持續嘗試，你不需要做任何事。
-app-loading-rate-limited = 郵件服務要求 Nimbra 暫時放慢速度。它會自動持續嘗試，你不需要做任何事。
+app-loading-slow = 郵件伺服器需要一些時間回應：大型信箱首次載入可能需要幾分鐘。Postal 會自動持續嘗試，你不需要做任何事。
+app-loading-rate-limited = 郵件服務要求 Postal 暫時放慢速度。它會自動持續嘗試，你不需要做任何事。
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -259,7 +259,7 @@ app-cooldown-left = { $time } 後重試
 app-cooldown-now = 正在重試…
 # The notification when that starts.
 app-cooldown-title = 同步已暫停
-app-cooldown-body = { $account } 已達到其郵件服務的限制。Nimbra 會在 { $time } 後自動重試。
+app-cooldown-body = { $account } 已達到其郵件服務的限制。Postal 會在 { $time } 後自動重試。
 
 ## For screen readers: the main window's panes.
 

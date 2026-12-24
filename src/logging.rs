@@ -31,7 +31,7 @@ impl log::Log for Stderr {
     fn log(&self, record: &log::Record) {
         if self.enabled(record.metadata()) {
             eprintln!(
-                "nimbra [{} {}] {}",
+                "postal [{} {}] {}",
                 record.level(),
                 record.target(),
                 record.args()
@@ -92,7 +92,7 @@ pub fn keep_in_file() {
     let terminal = std::io::stderr().is_terminal() || cfg!(debug_assertions);
     if copy_lines(log, terminal) {
         eprintln!(
-            "nimbra {} started ({} {})",
+            "postal {} started ({} {})",
             env!("CARGO_PKG_VERSION"),
             crate::usage::system_name(),
             crate::usage::system_version()
@@ -355,7 +355,7 @@ pub fn reveal() {
         command.spawn()
     };
     if let Err(error) = opened {
-        eprintln!("nimbra: the debug log could not be shown ({error})");
+        eprintln!("postal: the debug log could not be shown ({error})");
     }
 }
 

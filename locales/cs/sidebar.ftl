@@ -66,12 +66,12 @@ sidebar-demo-accounts = Práce · 3 účty
 sidebar-update-restart = Restartovat
 sidebar-update-install = Aktualizovat
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Nimbra { $version } je připravená
-sidebar-update-available = Je k dispozici Nimbra { $version }
-sidebar-update-restart-detail = Restartuj Nimbru a aktualizuj
+sidebar-update-ready = Postal { $version } je připravená
+sidebar-update-available = Je k dispozici Postal { $version }
+sidebar-update-restart-detail = Restartuj Postal a aktualizuj
 sidebar-update-install-detail = Nainstalovat aktualizaci
 # $version is the version just installed.
-sidebar-just-updated = Nimbra byla právě aktualizována na { $version }
+sidebar-just-updated = Postal byla právě aktualizována na { $version }
 sidebar-read-changelog = Přečíst seznam změn
 sidebar-open-release-notes = Otevřít poznámky k verzi
 sidebar-dismiss = Zavřít

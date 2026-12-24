@@ -5,7 +5,7 @@ accounts-convert-wait = Önce taslakları ve bekleyen değişiklikleri tamamlay�
 accounts-convert-later = Önce planlanan ve ertelenen iletileri kaldırın.
 accounts-convert-failed = Geçiş yapılamadı. IMAP değişmedi.
 accounts-convert-busy = Önceki geçiş hâlâ tamamlanıyor. Biraz sonra yeniden deneyin.
-accounts-convert-restart = Önceki geçişi tamamlamak için Nimbra’yı yeniden başlatın, ardından yeniden deneyin.
+accounts-convert-restart = Önceki geçişi tamamlamak için Postal’ı yeniden başlatın, ardından yeniden deneyin.
 accounts-convert-save = Geçiş yarıda kaldı. IMAP verileri korundu.
 accounts-check-jmap = JMAP’i denetle
 accounts-checking-jmap = JMAP denetleniyor…
@@ -19,11 +19,11 @@ accounts-google-not-set-up = Gmail hesabı eklemek için önce Google ile oturum
 accounts-sign-in-other = Tarayıcınızda diğer hesapta oturum açın.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = Hesap eklenmedi: { $error }
-accounts-already-there = Bu hesap zaten Nimbra’da.
-accounts-picture-not-yet = Nimbra bu hesap için henüz resim saklayamıyor. Birazdan yeniden deneyin.
+accounts-already-there = Bu hesap zaten Postal’da.
+accounts-picture-not-yet = Postal bu hesap için henüz resim saklayamıyor. Birazdan yeniden deneyin.
 # The button of the file picker for an account’s picture.
 accounts-choose = Seç
-accounts-continues-in-browser = Nimbra ana penceresinde ve tarayıcınızda devam ediyor.
+accounts-continues-in-browser = Postal ana penceresinde ve tarayıcınızda devam ediyor.
 accounts-allow-profile = Tarayıcınızda profilinize izin verin, sonra geri dönün.
 accounts-photo-not-added = Fotoğraf eklenmedi: { $error }
 accounts-allow-deletion = Tarayıcınızda kalıcı silmeye izin verin, sonra geri dönün.
@@ -37,8 +37,8 @@ accounts-turned-off = Devre dışı bırakıldı: { $email }. Ayarlar › Hesapl
 accounts-still-sending-off = Bu hesaptan bir ileti hâlâ gönderiliyor. Birazdan yeniden devre dışı bırakın.
 accounts-signed-out-other = O hesabın oturumu kapatıldı. E-postaları bu { -device } üzerinden silindi.
 accounts-signed-out = Oturum kapatıldı. Bu { -device } üzerinde tutulan e-postalar silindi.
-accounts-picture-not-opened = Nimbra bu dosyayı açamadı. Başka bir resim seçin.
-accounts-picture-not-read = Nimbra bu dosyayı okuyamadı. Başka bir resim seçin.
+accounts-picture-not-opened = Postal bu dosyayı açamadı. Başka bir resim seçin.
+accounts-picture-not-read = Postal bu dosyayı okuyamadı. Başka bir resim seçin.
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -53,14 +53,14 @@ accounts-add-account = Hesap ekle
 accounts-card-google = Gmail ve Google Workspace. Google’ın sayfasında oturum açın.
 accounts-card-google-app-password = Gmail, Google Hesabınızdan alınan bir uygulama parolasıyla.
 accounts-card-microsoft = Outlook.com, Hotmail ve Microsoft 365. Microsoft’un sayfasında oturum açın.
-accounts-card-other = Fastmail, iCloud, Zoho veya kendi alan adınız. Nimbra sunucuları bulur.
+accounts-card-other = Fastmail, iCloud, Zoho veya kendi alan adınız. Postal sunucuları bulur.
 accounts-fastmail-title = Fastmail, API belirteciyle oturum açar
-accounts-fastmail-body = Fastmail ayarlarında, Posta erişimi ve Nimbra’nın gönderebilmesi için E-posta gönderimi erişimi olan bir belirteç oluşturun. Parolanız Fastmail’de kalır.
+accounts-fastmail-body = Fastmail ayarlarında, Posta erişimi ve Postal’ın gönderebilmesi için E-posta gönderimi erişimi olan bir belirteç oluşturun. Parolanız Fastmail’de kalır.
 accounts-jmap-title = Bu sunucuda JMAP var
 accounts-jmap-body = Parolanızla oturum açın. Sağlayıcınız uygulama parolası veya API anahtarı sunuyorsa bunlar da olur.
 accounts-jmap-foreign = { $asked } için belirtilen JMAP sunucusu, başka bir kuruluşa ait olan { $name }. Birisi parolanızı almak için sağlayıcınız gibi davranıyor olabilir. Bu sunucuyla yalnızca sağlayıcınız size verdiyse devam edin.
 accounts-make-api-token = API belirteci oluştur
-accounts-google-review-title = Google, Nimbra’yı hâlâ inceliyor
+accounts-google-review-title = Google, Postal’ı hâlâ inceliyor
 accounts-google-review-body = O zamana kadar Gmail’i bir uygulama parolasıyla ekleyin. Bir dakika sürer ve 2 Adımlı Doğrulama’nın açık olması gerekir.
 accounts-make-app-password = Uygulama parolası oluştur
 accounts-make-app-specific-password = Uygulamaya özel parola oluştur
@@ -124,22 +124,22 @@ accounts-kept-password = { $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = Nimbra bu hesabın sunucularını bulamadı. Yukarıdan kontrol edin.
+accounts-servers-not-found = Postal bu hesabın sunucularını bulamadı. Yukarıdan kontrol edin.
 accounts-whole-address = E-posta adresinizin tamamını yazın.
 accounts-paste-token = API belirtecini yapıştırın.
 accounts-type-password = Hesabın parolasını yazın.
 accounts-smtp-login-missing = Giden sunucunun kullanıcı adını ve parolasını yazın.
 accounts-smtp-login-refused = Giden (SMTP) sunucusu kendi kullanıcı adını ve parolasını kabul etmedi.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = { $provider } hesapları sağlayıcının kendi oturum açma yöntemini gerektirir ve Nimbra’da bu henüz yok.
+accounts-oauth-missing = { $provider } hesapları sağlayıcının kendi oturum açma yöntemini gerektirir ve Postal’da bu henüz yok.
 accounts-microsoft-off = Bu önizleme kopyasında Microsoft ile oturum açma kapalı.
 accounts-microsoft-unreachable = Microsoft’un posta sunucusuna ulaşılamadı. Bağlantıyı kontrol edip yeniden deneyin.
-accounts-no-jmap = Nimbra bu adres için bir JMAP sunucusu bulamadı. Adresi kontrol edin veya Başka bir adres altında parolayla ekleyin.
-accounts-jmap-not-found = Nimbra bu adres için bir JMAP sunucusu bulamadı. Sunucunun adresini yukarıya girin veya IMAP'a geçin.
+accounts-no-jmap = Postal bu adres için bir JMAP sunucusu bulamadı. Adresi kontrol edin veya Başka bir adres altında parolayla ekleyin.
+accounts-jmap-not-found = Postal bu adres için bir JMAP sunucusu bulamadı. Sunucunun adresini yukarıya girin veya IMAP'a geçin.
 accounts-jmap-server-missing = JMAP sunucusunun adresini yazın.
 accounts-jmap-server-https = JMAP sunucusu HTTPS kullanmalıdır.
 accounts-jmap-server-invalid = Bu geçerli bir JMAP sunucusu adresi değil.
-accounts-google-app-password-only = Google Hesabınızdan bir uygulama parolası yazın. Nimbra yeni hesaplar için henüz Google ile oturum açmayı kullanamıyor.
+accounts-google-app-password-only = Google Hesabınızdan bir uygulama parolası yazın. Postal yeni hesaplar için henüz Google ile oturum açmayı kullanamıyor.
 accounts-server-unreachable = Sunucuya ulaşılamadı. Bağlantıyı kontrol edip yeniden deneyin.
 accounts-icloud-custom-domain = iCloud, kendi alan adınızdaki bir adres için bu adresle değil, iCloud adresinizle oturum açar. Onu aşağıya Kullanıcı adı olarak yazın (@icloud.com, @me.com veya @mac.com ile biter) ve account.apple.com’dan alınan uygulamaya özel bir parola kullanın.
 accounts-use-app-password-google = Google parolanızı değil, Google Hesabınızdan bir uygulama parolası kullanın.
@@ -166,11 +166,11 @@ accounts-port-number = { $which ->
         [incoming] Gelen bağlantı noktası 993 veya 465 gibi bir sayıdır.
        *[outgoing] Giden bağlantı noktası 993 veya 465 gibi bir sayıdır.
     }
-accounts-already-with-google = Bu adres zaten Nimbra’da, Google ile.
+accounts-already-with-google = Bu adres zaten Postal’da, Google ile.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] Gelen (IMAP) sunucusunun sertifikası başka bir ad için: { $name }. Nimbra bu adı kullanabilir ve sertifikayı her zamanki gibi denetler.
-       *[outgoing] Giden (SMTP) sunucusunun sertifikası başka bir ad için: { $name }. Nimbra bu adı kullanabilir ve sertifikayı her zamanki gibi denetler.
+        [incoming] Gelen (IMAP) sunucusunun sertifikası başka bir ad için: { $name }. Postal bu adı kullanabilir ve sertifikayı her zamanki gibi denetler.
+       *[outgoing] Giden (SMTP) sunucusunun sertifikası başka bir ad için: { $name }. Postal bu adı kullanabilir ve sertifikayı her zamanki gibi denetler.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

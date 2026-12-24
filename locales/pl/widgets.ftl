@@ -22,4 +22,4 @@ widgets-gallery-sample-lunch = Obiad w czwartek?
 widgets-gallery-sample-photos = Zdjęcia z weekendu
 widgets-gallery-sample-notes = Notatki z dzisiejszego poranka
 # What a widget says while Nimbra is closed.
-widgets-closed = Otwórz Nimbrę, aby zobaczyć swoją pocztę.
+widgets-closed = Otwórz Postala, aby zobaczyć swoją pocztę.

@@ -58,7 +58,7 @@ compose-status-sample = Eksempeltilstand: intet sendes.
 compose-status-drop = Slip filer her for at vedhæfte dem.
 compose-discard-draft = Kassér kladde
 compose-send-later = Send senere
-compose-send-later-tip = Sendes fra denne { -device }, mens Nimbra kører
+compose-send-later-tip = Sendes fra denne { -device }, mens Postal kører
 compose-send = Send
 
 # Asked when a composer with something written is closed.

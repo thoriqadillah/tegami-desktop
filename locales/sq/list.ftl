@@ -52,7 +52,6 @@ list-pull-done = Gati
 list-filter-all = Të gjitha
 # Filter: unread threads only.
 list-filter-unread = Të palexuara
-list-filter-needs-reply = Pa përgjigje
 list-compose = Shkruaj
 list-new-message = Mesazh i ri
 

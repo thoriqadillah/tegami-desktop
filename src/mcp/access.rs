@@ -275,7 +275,7 @@ pub fn log(entry: Entry) {
         })
     });
     if let Err(error) = saved {
-        eprintln!("nimbra: assistants' log: {error:#}");
+        eprintln!("postal: assistants' log: {error:#}");
     }
 }
 

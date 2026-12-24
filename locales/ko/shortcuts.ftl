@@ -81,7 +81,7 @@ shortcuts-action-print = 대화 프린트
 shortcuts-action-print-message = 이 메시지 프린트
 shortcuts-action-close-window = 윈도우 닫기
 shortcuts-action-minimise = 최소화
-shortcuts-action-hide-app = Nimbra 가리기
+shortcuts-action-hide-app = Postal 가리기
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -99,7 +99,7 @@ shortcuts-fixed-text-bigger = 텍스트 크게
 shortcuts-fixed-text-smaller = 텍스트 작게
 shortcuts-fixed-text-default = 기본 텍스트 크기
 shortcuts-fixed-quit = 종료
-shortcuts-fixed-hide-app = Nimbra 가리기
+shortcuts-fixed-hide-app = Postal 가리기
 shortcuts-fixed-hide-others = 기타 가리기
 shortcuts-fixed-minimize = 최소화
 shortcuts-fixed-open-settings = 설정

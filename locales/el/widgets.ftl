@@ -26,4 +26,4 @@ widgets-gallery-sample-lunch = Γεύμα την Πέμπτη;
 widgets-gallery-sample-photos = Φωτογραφίες από το Σαββατοκύριακο
 widgets-gallery-sample-notes = Σημειώσεις από σήμερα το πρωί
 # What a widget says while Nimbra is closed.
-widgets-closed = Ανοίξτε το Nimbra για να δείτε τα μηνύματά σας.
+widgets-closed = Ανοίξτε το Postal για να δείτε τα μηνύματά σας.

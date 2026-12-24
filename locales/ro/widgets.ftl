@@ -22,4 +22,4 @@ widgets-gallery-sample-lunch = Prânz joi?
 widgets-gallery-sample-photos = Poze din weekend
 widgets-gallery-sample-notes = Notițe de azi-dimineață
 # What a widget says while Nimbra is closed.
-widgets-closed = Deschideți Nimbra pentru a vedea e-mailurile.
+widgets-closed = Deschideți Postal pentru a vedea e-mailurile.

@@ -182,7 +182,7 @@ reading-hide-images = Hide images
 # A button by remote images held back: they load for every email from this sender from now on. $sender is an email address or a domain, such as news@example.com or example.com.
 reading-images-always-from = Always from { $sender }
 # Under the Always from buttons, for an email whose sender couldn't be checked: its sender is trusted by address all the same.
-reading-images-unverified = Nimbra couldn't verify this sender.
+reading-images-unverified = Postal couldn't verify this sender.
 # Over held images of an email that failed its sender's check (DMARC): why there are no Always from buttons.
 reading-images-failed = This email didn't pass its sender's check, so its images won't load automatically.
 # An image that is not shown, with its description.
@@ -208,7 +208,7 @@ reading-still-loading = The message is still loading. Try again in a moment.
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Printed from Nimbra on { $date }
+reading-printed-on = Printed from Postal on { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

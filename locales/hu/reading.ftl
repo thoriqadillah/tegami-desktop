@@ -169,7 +169,7 @@ reading-show-images = Képek mutatása
 reading-images-shown = A képek láthatók olvasónézetben.
 reading-hide-images = Képek elrejtése
 reading-images-always-from = Mindig ettől: { $sender }
-reading-images-unverified = A Nimbra nem tudta ellenőrizni ezt a feladót.
+reading-images-unverified = A Postal nem tudta ellenőrizni ezt a feladót.
 reading-images-failed = Ez az e-mail nem felelt meg a feladója ellenőrzésének, ezért a képei nem töltődnek be automatikusan.
 # An image that is not shown, with its description.
 reading-image-alt = Kép: { $alt }
@@ -194,7 +194,7 @@ reading-still-loading = Az üzenet még töltődik. Próbálja újra egy pillana
 ## Printing
 
 # At the foot of a printed page; { $date } is today's date.
-reading-printed-on = Nyomtatva a Nimbrából: { $date }
+reading-printed-on = Nyomtatva a Postalból: { $date }
 # The top of a printed page: what is printed.
 reading-print-conversation =
     { $n ->

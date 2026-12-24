@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Invio…
-sending-recovery-incomplete = Nimbra non ha potuto controllare tutti i messaggi in attesa. Guarda in Inviati e Bozze prima di inviare di nuovo.
+sending-recovery-incomplete = Postal non ha potuto controllare tutti i messaggi in attesa. Guarda in Inviati e Bozze prima di inviare di nuovo.
 sending-sent = Messaggio inviato.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = «{ $subject }», che era in attesa, è stato inviato.
-sending-copy-later = Nimbra ne tiene una copia e la mette in Inviati appena il server lo consente.
-sending-copy-unconfirmed = Nimbra non è riuscita a verificare che Inviati ne abbia una copia.
-sending-copy-no-sent = Questo account non ha una cartella Inviati, quindi Nimbra ne tiene una copia. Scegline una in Impostazioni › Account e Nimbra la metterà lì.
+sending-copy-later = Postal ne tiene una copia e la mette in Inviati appena il server lo consente.
+sending-copy-unconfirmed = Postal non è riuscita a verificare che Inviati ne abbia una copia.
+sending-copy-no-sent = Questo account non ha una cartella Inviati, quindi Postal ne tiene una copia. Scegline una in Impostazioni › Account e Postal la metterà lì.
 sending-choose-sent = Scegli la cartella Inviati
 
 # Send, while the From address is changing and the files are still being moved.
@@ -62,5 +62,5 @@ sending-why-lost = { $why } Non è stato possibile salvarlo da nessuna parte, qu
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Un messaggio
 sending-quoted-subject = «{ $subject }»
-sending-quit-writing = { $what } era in scrittura quando Nimbra si è chiuso.
-sending-quit-unscheduled = { $what } non era stato programmato quando Nimbra si è chiuso.
+sending-quit-writing = { $what } era in scrittura quando Postal si è chiuso.
+sending-quit-unscheduled = { $what } non era stato programmato quando Postal si è chiuso.

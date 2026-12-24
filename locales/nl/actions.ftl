@@ -26,13 +26,13 @@ actions-menu-first-sync-count =
     }
 
 # The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+actions-menu-version = Postal { $version }
 actions-menu-restart = Herstart
 actions-menu-update = Werk bij
-actions-menu-updating = Bijwerken naar Nimbra { $version }…
+actions-menu-updating = Bijwerken naar Postal { $version }…
 # How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
 actions-menu-downloaded = { $size } MB
-actions-menu-checking = Nimbra { $version } controleren…
+actions-menu-checking = Postal { $version } controleren…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Sluit
@@ -61,7 +61,7 @@ actions-menu-nowhere = Nog nergens om dit naartoe te verplaatsen.
 actions-menu-copy = Kopieer
 actions-menu-open-link = Open link
 actions-menu-copy-link = Kopieer link
-actions-menu-copy-nimbra-link = Kopieer Nimbra-link
+actions-menu-copy-nimbra-link = Kopieer Postal-link
 actions-link-copied = Link gekopieerd
 actions-address-copied = Adres gekopieerd
 

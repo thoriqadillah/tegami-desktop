@@ -55,7 +55,7 @@ keyboard-zoom = Tamaño del texto de los correos (añade { $os ->
 keyboard-full-view = Leer a pantalla completa / volver a la lista
 keyboard-settings = Ajustes / estos atajos
 keyboard-close = Cerrar la ventana / salir
-keyboard-minimise = Minimizar / ocultar Nimbra
+keyboard-minimise = Minimizar / ocultar Postal
 # Between keys: "G then I".
 keyboard-then = y luego
 # An action with no key set.

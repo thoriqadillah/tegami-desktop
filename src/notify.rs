@@ -283,7 +283,7 @@ pub fn query_settings(log: bool) -> futures::channel::oneshot::Receiver<Access> 
         };
         if log {
             eprintln!(
-                "nimbra: notification permission status={status} alerts={alert} style={style:?}"
+                "postal: notification permission status={status} alerts={alert} style={style:?}"
             );
         }
         finish(
@@ -520,7 +520,7 @@ unsafe fn log_error(step: &str, error: *mut objc2::runtime::AnyObject) {
     unsafe {
         let code: isize = msg_send![error, code];
         let domain = rust_string(msg_send![error, domain]).unwrap_or_default();
-        eprintln!("nimbra: notification {step} failed ({domain} {code})");
+        eprintln!("postal: notification {step} failed ({domain} {code})");
     }
 }
 
@@ -534,7 +534,7 @@ pub async fn authorize() -> Option<bool> {
 pub async fn start_notifications(test: bool) {
     let allowed = authorize().await;
     if should_test(test, allowed) {
-        show("test", "Nimbra", &t!("app-mailbox-notify-test"), true);
+        show("test", "Postal", &t!("app-mailbox-notify-test"), true);
     }
 }
 
@@ -672,7 +672,7 @@ pub async fn send_test(sound: bool) -> TestStatus {
     let (done, answer) = futures::channel::oneshot::channel();
     submit(
         "test",
-        "Nimbra",
+        "Postal",
         &t!("settings-guide-sample"),
         sound,
         None,

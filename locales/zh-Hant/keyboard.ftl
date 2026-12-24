@@ -55,7 +55,7 @@ keyboard-zoom = 郵件文字大小（加上 { $os ->
 keyboard-full-view = 以完整檢視閱讀／返回列表
 keyboard-settings = 設定／這些快速鍵
 keyboard-close = 關閉視窗／結束
-keyboard-minimise = 縮到最小／隱藏 Nimbra
+keyboard-minimise = 縮到最小／隱藏 Postal
 # Between keys: "G then I".
 keyboard-then = 然後
 # An action with no key set.

@@ -96,6 +96,7 @@ mod taskbar;
 mod theme;
 mod toast;
 mod tooltip;
+mod tracking;
 mod tray;
 mod turns;
 mod ui;
@@ -539,7 +540,7 @@ fn app_menus() -> Vec<gpui::Menu> {
     vec![
         Menu {
             disabled: false,
-            name: "Nimbra".into(),
+            name: "Postal".into(),
             windows_menu: false,
             items: vec![
                 MenuItem::action(t!("menu-app-about-nimbra"), AboutNimbra),
@@ -802,7 +803,7 @@ fn main() {
     logging::keep_in_file();
     #[cfg(target_os = "linux")]
     if software_gl {
-        eprintln!("nimbra: virtio GPU: software OpenGL (LIBGL_ALWAYS_SOFTWARE=1)");
+        eprintln!("postal: virtio GPU: software OpenGL (LIBGL_ALWAYS_SOFTWARE=1)");
     }
     // The engine's folders, before it opens anything.
     folders::install();
@@ -1004,7 +1005,7 @@ pub(crate) fn open_main_window(cx: &mut App, app: Option<gpui::Entity<Nimbra>>) 
                 window_background: crate::ui::main_window_background(),
                 window_min_size: Some(least),
                 ..crate::ui::app_window(
-                    "Nimbra",
+                    "Postal",
                     window_bounds,
                     saved.map(|(display, _)| display),
                     18.,

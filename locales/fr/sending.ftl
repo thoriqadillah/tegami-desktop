@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Envoi…
-sending-recovery-incomplete = Nimbra n’a pas pu vérifier tous les messages en attente. Regardez dans Envoyés et Brouillons avant de renvoyer.
+sending-recovery-incomplete = Postal n’a pas pu vérifier tous les messages en attente. Regardez dans Envoyés et Brouillons avant de renvoyer.
 sending-sent = Message envoyé.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = « { $subject } », en attente, a été envoyé.
-sending-copy-later = Nimbra garde une copie et la range dans Envoyés dès que le serveur le permet.
-sending-copy-unconfirmed = Nimbra n’a pas pu vérifier qu’Envoyés en a une copie.
-sending-copy-no-sent = Ce compte n’a pas de dossier Envoyés, Nimbra garde donc une copie. Choisissez-en un dans Réglages › Comptes et Nimbra l’y rangera.
+sending-copy-later = Postal garde une copie et la range dans Envoyés dès que le serveur le permet.
+sending-copy-unconfirmed = Postal n’a pas pu vérifier qu’Envoyés en a une copie.
+sending-copy-no-sent = Ce compte n’a pas de dossier Envoyés, Postal garde donc une copie. Choisissez-en un dans Réglages › Comptes et Postal l’y rangera.
 sending-choose-sent = Choisir le dossier Envoyés
 
 # Send, while the From address is changing and the files are still being moved.
@@ -23,7 +23,7 @@ sending-not-sent-error = Non envoyé : { $error }
 
 # Offline
 sending-offline-queued = Vous êtes hors ligne. Le message sera envoyé au retour de la connexion.
-sending-offline-not-kept = Vous êtes hors ligne et le message ne peut pas être conservé sur votre { -device }. Ne quittez pas Nimbra avant son envoi.
+sending-offline-not-kept = Vous êtes hors ligne et le message ne peut pas être conservé sur votre { -device }. Ne quittez pas Postal avant son envoi.
 sending-busy-queued = Le serveur de messagerie est occupé. Le message sera envoyé dans un instant.
 sending-when-account-opens = « { $subject } » sera envoyé à la prochaine ouverture de son compte.
 
@@ -57,10 +57,10 @@ sending-forwarded-gone = « { $subject } » n’a pas été envoyé : le message
 # { $why } is one of the sentences above; these say where the message is now.
 sending-why-in-drafts = { $why } Il est dans Brouillons.
 sending-why-kept = { $why } Il est conservé sur votre { -device }.
-sending-why-lost = { $why } Il n’a pu être enregistré nulle part : quitter Nimbra le fera perdre.
+sending-why-lost = { $why } Il n’a pu être enregistré nulle part : quitter Postal le fera perdre.
 
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Un message
 sending-quoted-subject = « { $subject } »
-sending-quit-writing = { $what } était en cours de rédaction quand Nimbra a quitté.
-sending-quit-unscheduled = { $what } n’avait pas été programmé quand Nimbra a quitté.
+sending-quit-writing = { $what } était en cours de rédaction quand Postal a quitté.
+sending-quit-unscheduled = { $what } n’avait pas été programmé quand Postal a quitté.

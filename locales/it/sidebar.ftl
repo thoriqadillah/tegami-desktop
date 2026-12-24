@@ -70,12 +70,12 @@ sidebar-demo-accounts = Lavoro · 3 account
 sidebar-update-restart = Riavvia
 sidebar-update-install = Aggiorna
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Nimbra { $version } è pronto
-sidebar-update-available = Nimbra { $version } è disponibile
-sidebar-update-restart-detail = Riavvia Nimbra per aggiornare
+sidebar-update-ready = Postal { $version } è pronto
+sidebar-update-available = Postal { $version } è disponibile
+sidebar-update-restart-detail = Riavvia Postal per aggiornare
 sidebar-update-install-detail = Installa l’aggiornamento
 # $version is the version just installed.
-sidebar-just-updated = Nimbra è stato aggiornato a { $version }
+sidebar-just-updated = Postal è stato aggiornato a { $version }
 sidebar-read-changelog = Leggi le novità
 sidebar-open-release-notes = Apri le note di rilascio
 sidebar-dismiss = Chiudi

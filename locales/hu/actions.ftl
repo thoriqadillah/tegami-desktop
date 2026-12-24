@@ -26,13 +26,13 @@ actions-menu-first-sync-count =
     }
 
 # The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+actions-menu-version = Postal { $version }
 actions-menu-restart = Újraindítás
 actions-menu-update = Frissítés
-actions-menu-updating = Frissítés erre: Nimbra { $version }…
+actions-menu-updating = Frissítés erre: Postal { $version }…
 # How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
 actions-menu-downloaded = { $size } MB
-actions-menu-checking = Ellenőrzés: Nimbra { $version }…
+actions-menu-checking = Ellenőrzés: Postal { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Elvetés
@@ -61,7 +61,7 @@ actions-menu-nowhere = Még nincs hová áthelyezni.
 actions-menu-copy = Másolás
 actions-menu-open-link = Hivatkozás megnyitása
 actions-menu-copy-link = Hivatkozás másolása
-actions-menu-copy-nimbra-link = Nimbra-hivatkozás másolása
+actions-menu-copy-nimbra-link = Postal-hivatkozás másolása
 actions-link-copied = Hivatkozás másolva
 actions-address-copied = Cím másolva
 

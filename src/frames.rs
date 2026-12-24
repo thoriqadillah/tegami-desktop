@@ -130,7 +130,7 @@ fn finish() {
 
 fn report(run: &[Frame]) {
     if let Some(line) = summary(run) {
-        eprintln!("nimbra: {line}");
+        eprintln!("postal: {line}");
     }
 }
 

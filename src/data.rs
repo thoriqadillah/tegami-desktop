@@ -741,7 +741,6 @@ fn sample_threads() -> Vec<Mail> {
             );
             m.thread = Some("3".into());
             m.unread = true;
-            m.tag = Some(("Needs reply".into(), Accent::Rose));
             m.rich = true;
             m.header = Header {
                 from: person("Mira Kovač", "mira@northwind.studio"),
