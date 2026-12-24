@@ -5,6 +5,7 @@ use super::server_waits::{Away, Listening, Waited};
 use super::*;
 use crate::data::Row;
 use futures::StreamExt as _;
+use gpui::FutureExt as _;
 use nimbra_core::listing;
 use nimbra_core::outbox;
 
@@ -1482,6 +1483,13 @@ impl Nimbra {
         } else {
             None
         };
+        // Every account's category that none of them lists any more: All inboxes instead.
+        let view = view.map(|view| {
+            let gone = view.is_every()
+                && in_split(view.base())
+                && !self.split_of(true).contains(&view.base());
+            if gone { View::ALL_INBOXES } else { view }
+        });
         // An inbox category the account no longer lists (`shown_split`): not opened.
         let listed =
             |view: &View| view.is_every() || !in_split(*view) || self.shown_split().contains(view);
@@ -2683,9 +2691,24 @@ impl Nimbra {
         let stamp = self.tally.stamp();
         let store = self.store.clone();
         let stop = self.checks.stop_for(check);
+        // A search finds conversations by their notes too, or with has:note only those.
+        let notes = (view == View::Search)
+            .then(|| crate::notes::Asks::of(&self.query))
+            .map(|asks| (self.account_id.clone(), asks));
         cx.spawn(async move |this, cx| {
             let result = within_unless(cx.background_executor(), stop, move || {
                 let mut page = crate::checking::interactive_if(interactive, || {
+                    if let Some((account, asks @ crate::notes::Asks::Only(_))) = &notes {
+                        let (email, history_id) = client.profile()?;
+                        return anyhow::Ok(listing::FirstPage {
+                            email,
+                            history_id,
+                            threads: crate::notes::found(&*client, account, asks),
+                            labels: None,
+                            counts: HashMap::new(),
+                            next_page: None,
+                        });
+                    }
                     let first = if messages {
                         first_messages_page
                     } else {
@@ -2701,6 +2724,14 @@ impl Nimbra {
                         count,
                     )
                 })?;
+                if let Some((account, asks)) = &notes
+                    && matches!(asks, crate::notes::Asks::Also(_))
+                {
+                    crate::notes::add_found(
+                        &mut page.threads,
+                        crate::notes::found(&*client, account, asks),
+                    );
+                }
                 if let Some(store) = &store {
                     crate::blocking::Screen::load(store).drop_threads(view, &mut page.threads);
                 }
@@ -2963,6 +2994,21 @@ impl Nimbra {
         let generation = self.account_gen;
         let counted = self.every_count_ids();
         let messages = self.messages_in(view);
+        // Each account's kept mail and its kind, for one that does not answer.
+        let kept_here: HashMap<String, (KeptHere, AccountKind)> = accounts
+            .iter()
+            .filter_map(|(id, _, label, _, db, store)| {
+                let kind = self.settings.accounts.iter().find(|a| a.id == *id)?.kind();
+                let kept = KeptHere {
+                    db: db.clone()?,
+                    store: store.clone(),
+                    view: view.base(),
+                    label: label.clone(),
+                    messages,
+                };
+                Some((id.clone(), (kept, kind)))
+            })
+            .collect();
         let mut listing = EveryListing {
             view,
             check,
@@ -2976,6 +3022,7 @@ impl Nimbra {
             listed: false,
             carried: HashSet::new(),
             unchecked: HashSet::new(),
+            saved: HashMap::new(),
         };
         cx.spawn(async move |this, cx| {
             let executor = cx.background_executor().clone();
@@ -2992,8 +3039,22 @@ impl Nimbra {
                     // them grew with every check.
                     let count = listing::all_inboxes_count(listed);
                     let listing = within_unless(&executor, stop, move || {
+                        // A search finds conversations by their notes too, or with
+                        // has:note only those.
+                        let asks = label
+                            .as_deref()
+                            .filter(|_| view.base() == View::Search)
+                            .map_or(crate::notes::Asks::Nothing, crate::notes::Asks::of);
+                        let noted = || {
+                            crate::notes::found(&*client, &account, &asks)
+                                .into_iter()
+                                .map(|summary| listing::of_account::<Mail>(summary, &account))
+                        };
                         let kept_mail = db.clone();
                         let (mut part, refills) = match db {
+                            _ if matches!(asks, crate::notes::Asks::Only(_)) => {
+                                ((noted().collect(), None, 0), false)
+                            }
                             // Kept: the account's feed applied, then its kept rows.
                             Some(db)
                                 if nimbra_core::mailstore::stored_name(
@@ -3021,9 +3082,18 @@ impl Nimbra {
                                     .map(|part| (part, false))
                             })?,
                         };
+                        if matches!(asks, crate::notes::Asks::Also(_)) {
+                            for mail in noted() {
+                                if !part.0.iter().any(|m| m.id == mail.id) {
+                                    part.0.push(mail);
+                                }
+                            }
+                        }
                         screened(store.as_deref(), view, &mut part.0);
                         // The sidebar's counts of every account's mailboxes, while here.
-                        let counts = kept::counts_of(&*client, kept_mail.as_deref(), &ids);
+                        let counts = timed_step("counting the sidebar", || {
+                            kept::counts_of(&*client, kept_mail.as_deref(), &ids)
+                        });
                         Ok((part, counts, refills))
                     });
                     async move { (order, id, listing.await) }
@@ -3038,7 +3108,41 @@ impl Nimbra {
             };
             let mut answers =
                 crate::checking::answered_within(&executor, &mut pending, grace).await;
+            // The accounts still to answer, or that failed: what is kept of them here.
+            if view.base() != View::Search {
+                let lacking: Vec<_> = kept_here
+                    .iter()
+                    .filter(|(id, _)| !answers.iter().any(|(_, a, r)| a == *id && r.is_ok()))
+                    .map(|(id, (kept, _))| (id.clone(), kept.clone()))
+                    .collect();
+                if !lacking.is_empty() {
+                    listing.saved = executor
+                        .spawn(async move {
+                            lacking
+                                .into_iter()
+                                .filter_map(|(id, kept)| Some((id.clone(), kept.read(&id)?)))
+                                .collect()
+                        })
+                        .with_timeout(SAVED_WITHIN, &executor)
+                        .await
+                        .unwrap_or_default();
+                }
+            }
             loop {
+                for (_, id, result) in &answers {
+                    if let (Err(error), Some((_, kind))) = (result, kept_here.get(id)) {
+                        // Which kind and whether out of time only: the error's text may be
+                        // the server's.
+                        eprintln!(
+                            "nimbra: a {kind:?} account could not be checked ({})",
+                            if error.is::<crate::checking::TooSlow>() {
+                                "out of time"
+                            } else {
+                                "an error"
+                            }
+                        );
+                    }
+                }
                 // In the accounts' order, whatever order they answered in.
                 answers.sort_by_key(|(order, _, _)| *order);
                 let results = answers.into_iter().map(|(_, id, result)| (id, result));
@@ -3252,6 +3356,23 @@ impl Nimbra {
                         )
                     })
                     .collect();
+                let mut waiting = waiting;
+                // One with no rows on screen to keep: its kept mail, never a list without
+                // it for as long as it cannot be checked.
+                for (id, (saved, next)) in std::mem::take(&mut listing.saved) {
+                    if fresh.contains(&id) || waiting.iter().any(|m| self.account_of(m) == id) {
+                        continue;
+                    }
+                    waiting.extend(saved);
+                    if let Some(next) = next {
+                        self.all_next
+                            .entry(view)
+                            .or_default()
+                            .entry(id)
+                            .or_insert(next);
+                    }
+                }
+                listing::sort_newest_first(&mut waiting);
                 listing.carried = waiting
                     .iter()
                     .map(|m| self.account_of(m).to_string())
@@ -5145,6 +5266,60 @@ struct EveryListing {
     /// The accounts that could not be checked (an error, or out of time): their rows from
     /// before stay on screen (`listing::earlier_rows_stay`).
     unchecked: HashSet<String>,
+    /// What is kept here of the accounts not in the first answers, for those with no rows
+    /// on screen: their rows, and where the page after them starts.
+    saved: HashMap<String, (Vec<Mail>, Option<String>)>,
+}
+
+/// The longest the kept mail of accounts that did not answer is waited for.
+const SAVED_WITHIN: Duration = Duration::from_secs(2);
+
+/// An account's kept mail for one of every account's mailboxes.
+#[derive(Clone)]
+struct KeptHere {
+    db: Arc<nimbra_core::mailstore::MailStore>,
+    store: Option<Arc<crate::store::Store>>,
+    view: View,
+    label: Option<String>,
+    messages: bool,
+}
+
+impl KeptHere {
+    /// Its first page, marked with the `account`: `None` when it keeps nothing of the
+    /// mailbox. Blocking (disk).
+    fn read(self, account: &str) -> Option<(Vec<Mail>, Option<String>)> {
+        nimbra_core::mailstore::stored_name(self.view, self.label.as_deref())?;
+        let mut page = self
+            .db
+            .page_of(
+                self.view,
+                self.label.as_deref(),
+                None,
+                listing::PAGE,
+                self.messages,
+            )
+            .ok()?;
+        screened(self.store.as_deref(), self.view, &mut page.rows);
+        let rows: Vec<Mail> = page
+            .rows
+            .into_iter()
+            .map(|row| kept::kept_mail(row, Some(account)))
+            .collect();
+        let next = kept::next_token(!page.end, page.cursor);
+        (!rows.is_empty()).then_some((rows, next))
+    }
+}
+
+/// Runs a step of an account's check, saying in the log when it took long: what holds up
+/// an account that is out of time.
+fn timed_step<T>(step: &str, work: impl FnOnce() -> T) -> T {
+    let began = std::time::Instant::now();
+    let done = work();
+    let took = began.elapsed().as_secs();
+    if took >= 10 {
+        eprintln!("nimbra: checking an account: {step} took {took} s");
+    }
+    done
 }
 
 /// The records (`record_of`) of every account's mailboxes, with `labels` of their labels
@@ -5173,10 +5348,16 @@ fn every_kept(
     messages: bool,
 ) -> anyhow::Result<(EveryPart, bool)> {
     let view = view.base();
-    nimbra_core::mailstore::sync(client, db, &[])?;
-    let page = kept::rows_down_to(client, db, view, label_id, count, messages)?;
+    timed_step("reading what changed", || {
+        nimbra_core::mailstore::sync(client, db, &[])
+    })?;
+    let page = timed_step("reading its rows", || {
+        kept::rows_down_to(client, db, view, label_id, count, messages)
+    })?;
     let refills = kept::refills(&page, messages);
-    let unread = listing::mailbox_count(client, view, label_id);
+    let unread = timed_step("counting its unread mail", || {
+        listing::mailbox_count(client, view, label_id)
+    });
     let rows = page
         .rows
         .into_iter()

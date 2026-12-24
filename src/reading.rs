@@ -348,10 +348,13 @@ fn shown_start(blocks: &[Block]) -> Option<Vec<Block>> {
     None
 }
 
+/// The room between a message's recipients line and the focus ring round it, at its sides.
+const RING_ROOM: f32 = 6.;
+
 /// Follows a link in a message's text, clicked or pressed with Return on its stop: a
 /// `mailto:` writes from `account`, anything else opens in the browser. Only http, https
 /// and mailto links reach the reader's text.
-fn open_mail_link(link: &str, account: &str, window: &mut Window, cx: &mut App) {
+pub(super) fn open_mail_link(link: &str, account: &str, window: &mut Window, cx: &mut App) {
     let from = Some(account.to_string());
     let here = Some(window.window_handle());
     if !crate::integration::mailto_from_mail(link, from, here) {
@@ -485,15 +488,41 @@ fn link_parts(link: &str) -> (String, String, String) {
 /// and did not fail DMARC for its sender, a domain only for mail that passed
 /// (`remote_images::trusted`), so a From forged where it can be told never loads a tracking
 /// pixel in the name of someone trusted. The account's own copy (Sent, and
-/// anything in Drafts, `own`) is not mail received: its images follow Load remote images
-/// alone.
-pub(super) fn sender_trusted(images_from: &[String], header: &Header, own: bool) -> bool {
-    !(own || header.own_copy)
+/// anything in Drafts) is not mail received: its images follow Load remote images alone.
+/// Those of mail in Spam or Trash (`in_bin`) always wait. Both are `unlisted`: the list is not for
+/// them.
+pub(super) fn sender_trusted(images_from: &[String], header: &Header, unlisted: bool) -> bool {
+    !(unlisted || header.own_copy)
         && nimbra_core::remote_images::trusted(
             images_from,
             &header.from.address,
             header.authenticity,
         )
+}
+
+/// Whether a conversation is in Spam, or a message of it is, or what is shown of it is all
+/// in Trash, wherever it is shown (a search finds it too). Trash counts because spam is
+/// deleted into it, and most servers then forget that it was spam. One with only some
+/// message deleted does not, but where Trash lists that one.
+pub(super) fn in_bin(mail: &Mail) -> bool {
+    let has = |labels: &[String], label: &str| labels.iter().any(|l| l == label);
+    let shown = std::iter::once(&mail.header).chain(mail.earlier.iter().map(|e| &e.header));
+    has(&mail.labels, "SPAM")
+        || (!mail.message_labels.is_empty() && mail.message_labels.iter().all(|m| has(m, "TRASH")))
+        || shown.into_iter().all(|header| header.bin.is_some())
+}
+
+/// Whether the remote images of a message of `mail` load without being asked for: as Load
+/// remote images says, or its sender's always do (`sender_trusted`, `own`: in Drafts). Never
+/// in Spam or Trash (`in_bin`), where loading one tells a spammer that someone reads the
+/// address.
+fn loads_unasked(
+    settings: &nimbra_core::settings::Settings,
+    mail: &Mail,
+    header: &Header,
+    own: bool,
+) -> bool {
+    !in_bin(mail) && (settings.load_images || sender_trusted(&settings.images_from, header, own))
 }
 
 /// What the strip over a message with its images held back offers besides loading them
@@ -516,9 +545,10 @@ pub(super) enum Offer {
 }
 
 /// What the strip offers for `header`'s sender (`Offer`): nothing for the account's own
-/// copy (Sent, and anything in Drafts, `own`), which is not mail received.
-pub(super) fn always_offer(header: &Header, own: bool) -> Option<Offer> {
-    if own || header.own_copy {
+/// copy (Sent, and anything in Drafts), which is not mail received, nor for mail in Spam or Trash
+/// (`unlisted`, as `sender_trusted` has it).
+pub(super) fn always_offer(header: &Header, unlisted: bool) -> Option<Offer> {
+    if unlisted || header.own_copy {
         return None;
     }
     let address = &header.from.address;
@@ -1135,8 +1165,33 @@ impl Nimbra {
         let held = self.held.as_ref()?;
         let now = self.mails.get(self.selected).filter(|m| !m.loaded)?;
         let same = self.thread_key(held) == self.thread_key(now);
-        let draft = crate::data::has_draft(held) || crate::data::has_draft(now);
-        (same && !draft).then(|| crate::data::with_messages_of(held, now))?
+        if !same {
+            return None;
+        }
+        // A draft in it may have been written on, or sent, since: its old text is not shown.
+        // The reply written here is no message of it yet (`leave_out_own_drafts`): saved, or
+        // on its way, it leaves the others as they are.
+        let messages = held.messages();
+        let draft = self.mailbox.base() == View::Drafts
+            || messages.iter().any(|m| m.header.draft)
+            || (crate::data::has_draft(held) || crate::data::has_draft(now))
+                && !self.answered_here(&self.thread_key(now), &messages);
+        (!draft).then(|| crate::data::with_messages_of(held, now))?
+    }
+
+    /// Whether a reply to `thread` is being written here, is on its way, or was just sent:
+    /// its own copy is among the conversation's `messages`.
+    fn answered_here(&self, thread: &ThreadKey, messages: &[crate::data::Earlier]) -> bool {
+        let (id, account) = thread;
+        self.composers()
+            .chain(self.parked.iter().map(|(_, c)| c))
+            .filter_map(|c| c.answers.as_ref())
+            .any(|(of, answered)| of == account && answered == id)
+            || self.on_its_way_to(account, id)
+            || messages.iter().any(|m| {
+                let sent = &m.header.message_id;
+                self.sent_copies.iter().any(|(_, copy)| copy == sent)
+            })
     }
 
     /// The open conversation as the reader shows it: what a click in it is about. Its row
@@ -1151,7 +1206,7 @@ impl Nimbra {
 
     /// Draws with the open conversation as it was, while it is read again (`held`): in its
     /// row for as long as `draw` runs and no longer, so nothing saves or copies the old
-    /// content as the new. Not a draft, whose old text is no longer it.
+    /// content as the new. Not one showing a draft, whose old text may no longer be it.
     pub(super) fn with_held<R>(&mut self, draw: impl FnOnce(&mut Self) -> R) -> R {
         let row = self.selected;
         let Some(shown) = self.held_open() else {
@@ -1240,13 +1295,14 @@ impl Nimbra {
         };
         let thread = self.original_thread(mail);
         // A different thread starts with its own images setting.
+        let bin = in_bin(mail);
         if self.html_shown.as_ref() != Some(&thread) {
-            self.original_images = self.settings.load_images;
+            self.original_images = self.settings.load_images && !bin;
             self.html_shown = Some(thread.clone());
         }
         // Each message's images load as the thread's setting says, or by its sender's.
         let (images_from, drafts) = (&self.settings.images_from, self.in_drafts());
-        let trusted = |header: &Header| sender_trusted(images_from, header, drafts);
+        let trusted = |header: &Header| sender_trusted(images_from, header, drafts || bin);
         let latest_images = trusted(&mail.header);
         let mut wanted = crate::mail_views::wanted(
             mail,
@@ -1278,7 +1334,7 @@ impl Nimbra {
                     // By field (not `account_of`): the views are changed below.
                     account: Some(other.account.as_deref().unwrap_or(&self.account_id)),
                     history: false,
-                    images: trusted(&other.header),
+                    images: sender_trusted(images_from, &other.header, drafts || in_bin(other)),
                     ahead: true,
                 });
             }
@@ -1338,6 +1394,7 @@ impl Nimbra {
         );
         let notches = self.notches(viewport);
         self.mail_views.set_notches(notches);
+        self.mail_views.take_over(&self.sent_copies);
         if !self
             .mail_views
             .sync(wanted, look, &account, zoom, shown, cover, window)
@@ -1423,36 +1480,7 @@ impl Nimbra {
             .iter()
             .map(|&index| self.print_message(mail, index, original))
             .collect();
-        // Remote images as the reading view has them: the original view's setting (or
-        // every one printed from a sender whose images always load: the page allows them
-        // all or none), or in the reader only when every one printed has been loaded
-        // already.
-        // An email from a file prints without its remote images: no one vouches for it.
-        let images = if crate::eml_files::is_file_mail(mail) {
-            false
-        } else if original {
-            let drafts = self.in_drafts();
-            self.original_images
-                || messages
-                    .iter()
-                    .all(|m| sender_trusted(&self.settings.images_from, m.header, drafts))
-        } else {
-            let mut remote = messages
-                .iter()
-                .filter_map(|m| match m.body {
-                    print::Body::Blocks(blocks) => Some(blocks),
-                    print::Body::Html(_) => None,
-                })
-                .flatten()
-                .filter_map(|block| match &block.kind {
-                    Kind::Image { src, .. } if src.starts_with("https:") => Some(src),
-                    _ => None,
-                })
-                .peekable();
-            self.reader_images_shown(&self.original_thread(mail))
-                && remote.peek().is_some()
-                && remote.all(|src| self.images.contains_key(src))
-        };
+        let images = self.prints_images(mail, &messages, original);
         self.print_job += 1;
         let job = self.print_job;
         let subject = mail.shown_subject();
@@ -1543,8 +1571,52 @@ impl Nimbra {
         .detach();
     }
 
+    /// Whether `messages` of `mail` print with their remote images: as the reading view has
+    /// them. In the original view that is its setting (or every one printed from a sender
+    /// whose images always load: the page allows them all or none), in the reader only when
+    /// every one printed has been loaded already. An email from a file prints without its
+    /// remote images: no one vouches for it.
+    pub(super) fn prints_images(
+        &self,
+        mail: &Mail,
+        messages: &[print::Message],
+        original: bool,
+    ) -> bool {
+        if crate::eml_files::is_file_mail(mail) {
+            false
+        } else if original {
+            let (bin, drafts) = (in_bin(mail), self.in_drafts());
+            // Asked for in the open conversation, not in one printed from its own window.
+            let shown = if self.html_shown.as_ref() == Some(&self.original_thread(mail)) {
+                self.original_images
+            } else {
+                self.settings.load_images && !bin
+            };
+            shown
+                || messages
+                    .iter()
+                    .all(|m| sender_trusted(&self.settings.images_from, m.header, drafts || bin))
+        } else {
+            let mut remote = messages
+                .iter()
+                .filter_map(|m| match m.body {
+                    print::Body::Blocks(blocks) => Some(blocks),
+                    print::Body::Html(_) => None,
+                })
+                .flatten()
+                .filter_map(|block| match &block.kind {
+                    Kind::Image { src, .. } if src.starts_with("https:") => Some(src),
+                    _ => None,
+                })
+                .peekable();
+            self.reader_images_shown(&self.original_thread(mail))
+                && remote.peek().is_some()
+                && remote.all(|src| self.images.contains_key(src))
+        }
+    }
+
     /// One message of `mail` for the printed page (`index` as in `print_selected`).
-    fn print_message<'a>(
+    pub(super) fn print_message<'a>(
         &self,
         mail: &'a Mail,
         index: usize,
@@ -1941,10 +2013,10 @@ impl Nimbra {
     pub(super) fn always_from(
         &self,
         header: &Header,
-        own: bool,
+        unlisted: bool,
         cx: &mut Context<Self>,
     ) -> Option<Trust> {
-        let offer = always_offer(header, own)?;
+        let offer = always_offer(header, unlisted)?;
         let sender = header.from.address.clone();
         let owner = cx.entity().downgrade();
         Some(Trust::of(
@@ -2162,7 +2234,8 @@ impl Nimbra {
     /// A message's text, selectable where it is drawn (`selectable`).
     /// `header` is its message's. Remote images load as in the message's own formatting:
     /// by themselves when Settings loads them (`load_images`) or the sender's always do
-    /// (`sender_trusted`), otherwise with the button. With images left out of the reader
+    /// (`sender_trusted`), otherwise, and always in Spam and Trash (`mail`, the conversation it is
+    /// of), with the button. With images left out of the reader
     /// (`Settings::reader_images` off), none is fetched or drawn, and a strip offers its
     /// conversation's (`thread`, as `original_thread` names it): asking for them is asking
     /// for them to load as well.
@@ -2174,6 +2247,7 @@ impl Nimbra {
         base: usize,
         selectable: &super::selection::Selectable,
         account: &str,
+        mail: &Mail,
         header: &Header,
         thread: &str,
         cx: &mut Context<Self>,
@@ -2183,11 +2257,7 @@ impl Nimbra {
         let asked = shown && !self.settings.reader_images;
         let mut pending = shown && sources.iter().any(|src| self.image_waits(src));
         let drafts = self.in_drafts();
-        if pending
-            && (self.settings.load_images
-                || asked
-                || sender_trusted(&self.settings.images_from, header, drafts))
-        {
+        if pending && (asked || loads_unasked(&self.settings, mail, header, drafts)) {
             // Fetched as the button would, once this frame is drawn (drawing cannot).
             let sources = sources.clone();
             cx.spawn(async move |this, cx| {
@@ -2198,7 +2268,7 @@ impl Nimbra {
             pending = false;
         }
         let always = pending
-            .then(|| self.always_from(header, drafts, cx))
+            .then(|| self.always_from(header, drafts || in_bin(mail), cx))
             .flatten();
         // A strip only where the images are not as usual: hidden (by Settings or ⋯ Hide
         // images), or shown against Settings, with the way back. Never with the privacy
@@ -2219,8 +2289,11 @@ impl Nimbra {
             .when(switch, |d| {
                 let thread = thread.to_string();
                 // The other way for this conversation; back to Settings' way, nothing kept.
-                let flip =
-                    cx.listener(move |this, _, _, cx| this.flip_reader_images(thread.clone(), cx));
+                let flip = cx.listener(move |this, _, _, cx| {
+                    // Not a click on a draft's text, which would open it.
+                    cx.stop_propagation();
+                    this.flip_reader_images(thread.clone(), cx)
+                });
                 d.child(if shown {
                     images_on(t, ("hide-images", base), flip, cx)
                 } else {
@@ -2231,7 +2304,10 @@ impl Nimbra {
                 d.child(images_hidden(
                     t,
                     ("load-images", base),
-                    cx.listener(move |this, _, _, cx| this.load_images(sources.clone(), cx)),
+                    cx.listener(move |this, _, _, cx| {
+                        cx.stop_propagation();
+                        this.load_images(sources.clone(), cx)
+                    }),
                     always,
                     cx,
                 ))
@@ -3112,11 +3188,11 @@ impl Nimbra {
         // for this conversation (the next one starts held back again), and the ones that
         // load its newest held message's sender's from now on. Those of senders whose
         // images always load are in already.
-        let drafts = self.in_drafts();
+        let unlisted = self.in_drafts() || in_bin(m);
         let held = (original && !self.original_images)
             .then(|| {
                 first_held(m, |header| {
-                    sender_trusted(&self.settings.images_from, header, drafts)
+                    sender_trusted(&self.settings.images_from, header, unlisted)
                 })
             })
             .flatten();
@@ -3129,7 +3205,7 @@ impl Nimbra {
                         this.original_images = true;
                         cx.notify();
                     }),
-                    self.always_from(header, drafts, cx),
+                    self.always_from(header, unlisted, cx),
                     cx,
                 )
                 .into_any_element(),
@@ -3268,13 +3344,7 @@ impl Nimbra {
                                 }
                             }))
                         })
-                        // Clicking a draft's text opens it in the editor (in the reader: a
-                        // web view keeps its clicks).
-                        .when(is_draft, |d| {
-                            d.cursor_pointer().on_click(cx.listener(|this, _, _, cx| {
-                                this.open_draft(this.selected, false, cx)
-                            }))
-                        })
+                        // (A draft's own text opens it in the editor: `edits_on_click`.)
                         .child(self.conversation(t, &conversation, under, reply, cx)),
                 )
                 .child(crate::scrollbars::bar(t, &self.reader_scroll))
@@ -3473,6 +3543,13 @@ impl Nimbra {
                 self.subject_row(t, m, 24., column - 2. * READER_SIDE, conv.selectable, cx)
             })
             .children(self.thread_banners(t, m, cx))
+            .children(self.note_card(
+                t,
+                m,
+                column - 2. * if original { ORIGINAL_SIDE } else { READER_SIDE },
+                &conv.selectable.place,
+                cx,
+            ))
             .children(self.code_card(t, m, cx))
             .children(self.event_cards(t, m, cx))
             .children(under)
@@ -4276,9 +4353,13 @@ impl Nimbra {
                                     .items_center()
                                     .gap(dp(4.))
                                     // Shrinks with the column (a narrow pane, a large interface
-                                    // size) instead of running under the reply buttons.
+                                    // size) instead of running under the reply buttons. Its
+                                    // words clip themselves: clipped here, the line would cut
+                                    // off its own focus ring, which goes round it with some
+                                    // room beside the words.
                                     .min_w(dp(0.))
-                                    .overflow_hidden()
+                                    .mx(dp(-RING_ROOM))
+                                    .px(dp(RING_ROOM))
                                     .when(has_details, |d| d.cursor_pointer())
                                     .on_click(cx.listener(move |this, _, _, cx| {
                                         if !has_details {
@@ -4312,7 +4393,8 @@ impl Nimbra {
                                     .child(
                                         gpui::canvas(
                                             move |bounds, window, _| {
-                                                let width = from_screen(bounds.size.width);
+                                                let width =
+                                                    from_screen(bounds.size.width) - 2. * RING_ROOM;
                                                 let old = summary_rooms
                                                     .borrow_mut()
                                                     .insert(summary_key, width);
@@ -6270,8 +6352,11 @@ impl Nimbra {
                         ),
                 );
         }
+        let edits = self.draft_message(m) == Some(index);
         let (body, history, indent) = match slot {
             Some(slot) => {
+                // A draft's clicks are the app's, which opens it (`edits_on_click`).
+                slot.view.set_click_through(edits);
                 let has = slot.has_history();
                 // The email's words for a screen reader, its own and its quoted history's
                 // apart as its views show them, wherever the page itself is not read in its
@@ -6373,6 +6458,8 @@ impl Nimbra {
                 let show_whole = start.is_some().then(|| {
                     let key = key.clone();
                     cx.listener(move |this, _: &gpui::ClickEvent, _, cx| {
+                        // Not a click on a draft's text, which would open it.
+                        cx.stop_propagation();
                         this.whole_shown.insert(key.clone());
                         cx.notify();
                     })
@@ -6386,6 +6473,7 @@ impl Nimbra {
                         base,
                         conv.selectable,
                         account,
+                        m,
                         header,
                         &thread,
                         cx,
@@ -6393,12 +6481,13 @@ impl Nimbra {
                     .pl(dp(40.))
                 };
                 if let (Some(start), Some(show_whole)) = (start, show_whole) {
-                    return body(&start, index * BLOCK_IDS).child(clipped_note(
+                    let body = body(&start, index * BLOCK_IDS).child(clipped_note(
                         t,
                         ("show-whole", index),
                         self.key_stop(("show-whole", index), cx),
                         show_whole,
                     ));
+                    return edits_on_click(body, edits, index, &conv.selectable.place, cx);
                 }
                 match self.text_cuts.history(&key, blocks) {
                     Some(cut) => (
@@ -6410,6 +6499,7 @@ impl Nimbra {
                 }
             }
         };
+        let body = edits_on_click(body, edits, index, &conv.selectable.place, cx);
         let Some(history) = history else {
             return body;
         };
@@ -6450,6 +6540,29 @@ impl Nimbra {
             .child(body)
             .child(div().flex().pl(dp(indent)).child(toggle))
             .children(history)
+    }
+
+    /// The message of `mail` that Edit draft opens, by its place (0 the latest, k + 1 is
+    /// `earlier[k]`): its newest draft, in whichever mailbox. In Drafts the latest message
+    /// when none says it is one (kept before `Header::draft` was). None in Scheduled, whose
+    /// rows have their own actions.
+    pub(super) fn draft_message(&self, mail: &Mail) -> Option<usize> {
+        if self.is_demo() || self.in_scheduled() || crate::eml_files::is_file_mail(mail) {
+            return None;
+        }
+        std::iter::once(&mail.header)
+            .chain(mail.earlier.iter().map(|e| &e.header))
+            .position(|header| header.draft && header.bin.is_none())
+            .or_else(|| (self.in_drafts() && mail.loaded).then_some(0))
+    }
+
+    /// Opens message `at` of the open conversation in the editor, when it is its draft
+    /// (`draft_message`); `in_window`: in a window of its own.
+    pub(super) fn edit_message(&mut self, at: usize, in_window: bool, cx: &mut Context<Self>) {
+        let draft = self.open_mail().and_then(|mail| self.draft_message(&mail));
+        if draft == Some(at) {
+            self.on_desk(None, cx, |n, cx| n.open_draft(n.selected, in_window, cx));
+        }
     }
 
     /// The latest message's blocks as the reader draws them. In Drafts, the thread's draft
@@ -7482,6 +7595,45 @@ pub(super) fn attachments_indent(under_email: bool) -> f32 {
 /// The blank edge inside a 16pt icon (Lucide draws in 2 of its 24 units from each side).
 const GLYPH_INSET: f32 = 16. * 2. / 24.;
 
+/// A draft's text (`edits`), as message `index` of the conversation in `place`: a click on
+/// it opens it in the editor. Not one on a link in it, nor the end of a drag that picked
+/// some of its text.
+fn edits_on_click(
+    body: Stateful<Div>,
+    edits: bool,
+    index: usize,
+    place: &super::selection::Place,
+    cx: &mut Context<Nimbra>,
+) -> Stateful<Div> {
+    let body = body.debug_selector(|| format!("message-body-{index}"));
+    if !edits {
+        return body;
+    }
+    let place = place.clone();
+    body.cursor_pointer()
+        .on_click(cx.listener(move |this, _, window, cx| {
+            let picked = this.selection_in(&place).is_some_and(|s| !s.is_empty());
+            if picked || this.peeked_link(&place).is_some() {
+                return;
+            }
+            cx.stop_propagation();
+            let Some(host) = window.root::<MessageWindow>().flatten() else {
+                return this.edit_message(index, false, cx);
+            };
+            // In a message window: its thread is made the open one first, once this click
+            // is over, as for its menus (`menu_from_reader`).
+            let here = window.window_handle();
+            cx.defer(move |cx| {
+                here.update(cx, |_, window, cx| {
+                    host.update(cx, |host, cx| {
+                        host.on_thread(window, cx, |n, _, cx| n.edit_message(index, true, cx))
+                    })
+                })
+                .ok();
+            });
+        }))
+}
+
 /// A divider in a toolbar, with as much room on each side as Compose has from the list's
 /// line (LIST_RIGHT), counted to the glyphs: `before` and `after` are the inner padding of
 /// the buttons beside it, and the toolbar's 2pt gap is on both sides too.
@@ -8183,6 +8335,46 @@ mod tests {
             authenticity,
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn images_in_spam_and_trash_never_load_unasked() {
+        use mail::Authenticity::Pass;
+        let mut settings = nimbra_core::settings::Settings {
+            load_images: true,
+            ..Default::default()
+        };
+        let mut mail = crate::data::inbox().remove(0);
+        mail.header = from("news@shop.com", Pass);
+        let loads = |settings: &nimbra_core::settings::Settings, mail: &Mail| {
+            loads_unasked(settings, mail, &mail.header, false)
+        };
+        mail.row.labels = vec!["INBOX".into()];
+        assert!(loads(&settings, &mail));
+        // Wherever it is shown, and with another label on it.
+        mail.row.labels = vec!["Label_1".into(), "SPAM".into()];
+        assert!(!loads(&settings, &mail));
+        // Deleted from Spam; not a conversation with only some message deleted.
+        mail.row.labels = vec!["TRASH".into()];
+        mail.row.message_labels = vec![vec!["TRASH".into()]];
+        assert!(!loads(&settings, &mail));
+        mail.row.labels = vec!["INBOX".into(), "TRASH".into()];
+        mail.row.message_labels = vec![vec!["INBOX".into()], vec!["TRASH".into()]];
+        assert!(loads(&settings, &mail));
+        // Where Trash lists that message alone.
+        mail.earlier.clear();
+        mail.header.bin = Some(mail::Bin::Trash);
+        assert!(!loads(&settings, &mail));
+        mail.header.bin = None;
+        mail.row.message_labels.clear();
+        mail.row.labels = vec!["SPAM".into()];
+        // Nor when its sender's always load: a spammer writes as anyone.
+        settings.load_images = false;
+        settings.images_from = vec!["news@shop.com".into()];
+        assert!(!loads(&settings, &mail));
+        assert!(always_offer(&mail.header, in_bin(&mail)).is_none());
+        mail.row.labels = vec!["INBOX".into()];
+        assert!(loads(&settings, &mail));
     }
 
     #[test]

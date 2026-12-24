@@ -136,7 +136,7 @@ settings-mail-app-not-made =
 settings-sign-out = Logga ut
 # { $email } is the account's address.
 settings-sign-out-title = Logga ut från { $email }?
-settings-sign-out-detail = Postal loggar ut från kontot och raderar dess e-post från din { -device }. E-posten på servern och dina andra konton påverkas inte.
+settings-sign-out-detail = Postal loggar ut från kontot och raderar dess e-post och dina anteckningar om den från din { -device }. E-posten på servern och dina andra konton påverkas inte.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Slå av konto
@@ -953,6 +953,11 @@ settings-openpgp-verify-detail = Be personen läsa upp sitt för dig, på plats 
 settings-openpgp-mark-verified = Markera som verifierad
 settings-openpgp-remove-key-ask = Vill du ta bort nyckeln för { $address }?
 settings-openpgp-remove-key-detail = E-post till { $address } kan inte krypteras förrän Postal har en nyckel för adressen igen.
+settings-notes = Anteckningar
+settings-row-notes = Visa anteckningar i listvyn
+settings-row-notes-detail = Visar varje anteckning under dess mejl i listan.
+settings-note-color = Anteckningsfärg
+settings-note-color-detail = För anteckningar i listan och i öppnade mejl.
 settings-attachment-reminder = Påminnelse om bilaga
 settings-attachment-reminder-detail = Frågar innan du skickar om meddelandet nämner en bilaga men saknar en.
 settings-compose-in-window = Öppna nya meddelanden och svar i ett nytt fönster

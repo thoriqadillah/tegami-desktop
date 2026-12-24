@@ -131,6 +131,23 @@ pub(super) fn as_microsoft(nimbra: &Entity<Nimbra>, cx: &mut gpui::VisualTestCon
     })
 }
 
+/// Makes the account shown Gmail's with an app password (over IMAP, its servers Gmail's),
+/// still connected to the server in memory it was launched on. Its id.
+pub(super) fn as_gmail_imap(nimbra: &Entity<Nimbra>, cx: &mut gpui::VisualTestContext) -> String {
+    nimbra.update(cx, |nimbra, cx| {
+        let id = nimbra.account_id.clone();
+        let entry = nimbra
+            .settings
+            .accounts
+            .iter_mut()
+            .find(|a| a.id == id)
+            .expect("the account shown");
+        entry.servers = Some(crate::servers::gmail(&entry.email));
+        nimbra.save_settings(cx);
+        id
+    })
+}
+
 /// The app launched with an account for each of `servers`, as an earlier run saved them:
 /// accounts of their own servers (IMAP), each with its sign-in saved, the first shown. Their
 /// ids, in that order.
@@ -1327,6 +1344,24 @@ fn a_launch_left_on_all_inboxes_opens_there_at_once() {
 }
 
 #[test]
+fn a_launch_left_on_a_category_no_account_has_opens_all_inboxes() {
+    let (work, home) = (
+        server_with("me@work.example", "w1"),
+        server_with("me@home.example", "h1"),
+    );
+    let mut app = gpui::TestAppContext::single();
+    let (_one, _, nimbra, cx) = launched_after(&mut app, &[work, home], |ids| {
+        let people = View::every(View::Primary);
+        let place = crate::place::Place::of(&ids[0], people, None).expect("a place");
+        crate::place::save(place);
+    });
+    assert_eq!(nimbra.read_with(cx, |n, _| n.mailbox), View::ALL_INBOXES);
+    let mut listed = rows(&nimbra, cx);
+    listed.sort();
+    assert_eq!(listed, ["h1", "w1"]);
+}
+
+#[test]
 fn undo_in_all_inboxes_puts_back_each_accounts_copy_of_the_same_thread() {
     // One email to both addresses: an IMAP thread id is the root message's, the same in both.
     let (work, home) = (
@@ -1623,6 +1658,28 @@ fn signing_out_shows_the_other_account() {
     // Still said once the other account's list is in.
     assert_eq!(notice(&nimbra, cx), Some(t!("accounts-signed-out-other")));
     assert_eq!(saved_accounts(), [ids[1].clone()]);
+}
+
+#[test]
+fn signing_out_deletes_the_accounts_notes_and_keeps_the_others() {
+    let (work, home) = (
+        server_with("me@work.example", "w1"),
+        server_with("me@home.example", "h1"),
+    );
+    let mut app = gpui::TestAppContext::single();
+    let (_one, ids, nimbra, cx) = launched_with(&mut app, &[work, home]);
+    crate::notes::load();
+    crate::notes::set(&ids[0], "w1", "Goes", "");
+    crate::notes::set(&ids[1], "h1", "Stays", "");
+    nimbra.update(cx, |nimbra, cx| nimbra.sign_out(cx));
+    cx.run_until_parked();
+    // On a thread of its own, with the rest of what is kept of the account.
+    let until = std::time::Instant::now() + Duration::from_secs(10);
+    while crate::notes::get(&ids[0], "w1").is_some() {
+        assert!(std::time::Instant::now() < until, "its note is still here");
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    assert_eq!(crate::notes::get(&ids[1], "h1").unwrap().text, "Stays");
 }
 
 #[test]
@@ -3291,6 +3348,44 @@ fn a_reply_s_conversation_shows_the_message_as_it_went_once_it_is_sent() {
             std::borrow::Cow::Borrowed(_)
         ));
     });
+}
+
+#[test]
+fn a_reply_s_conversation_never_goes_blank_as_it_is_sent() {
+    let fake = Fake::new("me@example.com");
+    fake.add_message("t1", "m1", &["INBOX"], 1_000);
+    let mut app = gpui::TestAppContext::single();
+    let (_one, nimbra, cx) = signed_in(&mut app, fake.clone());
+    let (_, draft) = reply_waiting_to_go(&fake, &nimbra, cx);
+    // Every step of the app's work from here: what the reader draws of the conversation.
+    let watch = |cx: &mut gpui::VisualTestContext, when: &str| {
+        for _ in 0..5_000 {
+            let m1 = nimbra.update(cx, |n, _| {
+                n.with_held(|n| {
+                    let mail = &n.mails[n.selected];
+                    mail.loaded && mail.messages().iter().any(|m| m.header.key == "m1")
+                })
+            });
+            assert!(m1, "blank {when}");
+            if !cx.executor().tick() {
+                return;
+            }
+        }
+    };
+    // Listed again with its saved draft while Undo waits.
+    nimbra.update(cx, |n, cx| n.refresh(cx));
+    watch(cx, "listed with its draft");
+    // Sent, and listed again without it.
+    fake.add_message("t1", &draft, &["SENT"], 2_000);
+    let undo = undo_time(&nimbra, cx);
+    for _ in 0..(undo.as_millis() / 250 + 8) {
+        cx.executor().advance_clock(Duration::from_millis(250));
+        watch(cx, "being sent");
+    }
+    assert_eq!(sent(&fake).len(), 1);
+    nimbra.update(cx, |n, cx| n.refresh(cx));
+    watch(cx, "listed as sent");
+    assert!(shown_in_t1(&nimbra, cx).contains(&draft));
 }
 
 #[test]
@@ -5245,6 +5340,24 @@ fn choosing_a_sent_folder_files_the_kept_copies_at_once() {
 }
 
 #[test]
+fn a_first_launch_with_no_account_shows_the_welcome() {
+    let mut app = gpui::TestAppContext::single();
+    let (_one, nimbra, cx) = open(&mut app);
+    // As `Nimbra::new` leaves a release build (Google's sign-in set up) with no account.
+    nimbra.update(cx, |n, cx| {
+        n.config = gmail::Config::new("test.apps.googleusercontent.com", None);
+        assert!(n.config.is_some());
+        n.settings.accounts.clear();
+        n.mails.clear();
+        n.status = Status::Loading;
+        n.connect(false, cx);
+    });
+    frames(cx, 3);
+    assert!(nimbra.read_with(cx, |n, _| n.status == Status::SignedOut));
+    assert!(cx.debug_bounds("status-welcome").is_some(), "the welcome");
+}
+
+#[test]
 fn the_welcome_and_add_account_fit_a_narrow_tile() {
     use gpui::px;
     let mut app = gpui::TestAppContext::single();
@@ -6135,4 +6248,45 @@ fn a_message_menu_left_open_acts_on_its_message_once_a_newer_one_comes() {
         n.menu_message = Some("gone".into());
         assert_eq!(n.menu_message_at(0), None);
     });
+}
+
+/// Opens a conversation with `labels` in `view`, with Load remote images on, and says
+/// whether its images load as it opens, and whether they do as it is printed.
+fn images_load_in(view: View, labels: &[&str]) -> (bool, bool) {
+    let mut app = gpui::TestAppContext::single();
+    let fake = Fake::new("me@example.com");
+    fake.add(Fake::thread("t1", labels, 1));
+    let (_one, nimbra, cx) = signed_in(&mut app, fake);
+    nimbra.update(cx, |n, cx| {
+        n.settings.load_images = true;
+        n.select_mailbox(view, cx);
+    });
+    cx.run_until_parked();
+    open_the_top(cx);
+    nimbra.update(cx, |n, cx| {
+        n.original = true;
+        let mail = &mut n.mails[n.selected];
+        assert_eq!(mail.id.as_deref(), Some("t1"));
+        mail.loaded = true;
+        mail.html = Some("<img src=\"https://track.example/seen.gif\">".into());
+        cx.notify();
+    });
+    cx.run_until_parked();
+    nimbra.update(cx, |n, _| {
+        let mail = &n.mails[n.selected];
+        let printed = [n.print_message(mail, 0, true)];
+        (n.original_images, n.prints_images(mail, &printed, true))
+    })
+}
+
+#[test]
+fn remote_images_wait_in_spam_with_load_remote_images_on() {
+    assert_eq!(images_load_in(View::Inbox, &["INBOX"]), (true, true));
+    assert_eq!(images_load_in(View::Spam, &["SPAM"]), (false, false));
+}
+
+/// Most servers forget that a deleted email was in Spam: it is only in Trash then.
+#[test]
+fn remote_images_wait_in_trash_where_deleted_spam_goes() {
+    assert_eq!(images_load_in(View::Trash, &["TRASH"]), (false, false));
 }

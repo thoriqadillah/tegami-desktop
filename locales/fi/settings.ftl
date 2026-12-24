@@ -136,7 +136,7 @@ settings-mail-app-not-made =
 settings-sign-out = Kirjaudu ulos
 # { $email } is the account's address.
 settings-sign-out-title = Kirjaudutaanko ulos tililtä { $email }?
-settings-sign-out-detail = Postal kirjautuu ulos tililtä ja poistaa sen viestit, joita säilytetään tässä { -device }. Sen viestit palvelimella ja muut tilisi pysyvät ennallaan.
+settings-sign-out-detail = Postal kirjautuu ulos tililtä ja poistaa sen viestit ja niihin liittyvät muistiinpanosi, joita säilytetään tässä { -device }. Sen viestit palvelimella ja muut tilisi pysyvät ennallaan.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Laita tili pois päältä
@@ -969,6 +969,11 @@ settings-openpgp-verify-detail = Pyydä häntä lukemaan omansa sinulle, kasvokk
 settings-openpgp-mark-verified = Merkitse vahvistetuksi
 settings-openpgp-remove-key-ask = Poistetaanko osoitteen { $address } avain?
 settings-openpgp-remove-key-detail = Viestejä osoitteeseen { $address } ei voi salata, ennen kuin Postalilla on taas avain sille.
+settings-notes = Muistiinpanot
+settings-row-notes = Näytä muistiinpanot luettelossa
+settings-row-notes-detail = Näyttää kunkin muistiinpanon sen sähköpostin alla luettelossa.
+settings-note-color = Muistiinpanojen väri
+settings-note-color-detail = Luettelon ja avattujen sähköpostien muistiinpanoille.
 settings-attachment-reminder = Liitemuistutus
 settings-attachment-reminder-detail = Kysyy ennen lähettämistä, jos viesti mainitsee liitteen mutta siinä ei ole sitä.
 settings-compose-in-window = Avaa uudet viestit ja vastaukset uudessa ikkunassa

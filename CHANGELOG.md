@@ -1,6 +1,29 @@
 # Nimbra changelog
 
-## [Unreleased]
+## [0.1.85] - 2026-12-24
+
+### New
+
+- **A see-through sidebar on Linux.** The desktop now shows softly blurred through the sidebar, as on the Mac. It needs a Wayland desktop that blurs behind windows, such as KDE Plasma, GNOME 51, Hyprland, niri or COSMIC. On X11, with the desktop's blur turned off or with increased contrast, the sidebar stays solid.
+- **A see-through sidebar on Windows.** Your desktop picture now shows softly blurred through the sidebar, as on the Mac, and stays in place as you move the window. It follows the picture when you change it, on each monitor. With Windows' Transparency effects turned off, or with a contrast theme or increased contrast, the sidebar stays solid.
+
+### Changed
+
+- **Inbox categories are off until you pick them, on Gmail too.** Gmail accounts showed People, Notifications and Newsletters in the sidebar unasked. If you never picked a style for an account, its mail is now all in Inbox; to have them back, choose Categories in Settings › Accounts, on the account's page. A style you picked stays.
+
+### Fixed
+
+- **A first launch opens on Connect your inbox again.** With no account added yet, Nimbra stayed on the loading screen instead of asking which account to connect. Thanks, [SpaceMan2049](https://github.com/SpaceMan2049), for the report.
+- **Typing right after R no longer changes who a reply goes to.** Until the message was ready to write in, an A typed there could turn the reply into Reply all, and an F into a forward.
+- **Counting mail no longer looks stuck.** While Nimbra counted an account's mail, the bar in the sidebar stayed empty and gray. It now moves back and forth until there is a total to show. While the server asks Nimbra to wait, only the reason shows.
+- **Keys pressed while an email opens count on Windows.** A shortcut typed quickly, such as J several times or S right after opening an email, could be lost while the email was being drawn. Thanks, [kurrat](https://github.com/kurrat).
+- **Pasting a long text no longer freezes the message you're writing.** Several hundred lines could take ten seconds or more to appear. They now show at once. Thanks, [thoriqadillah](https://github.com/thoriqadillah), for the report.
+- **Opening spam no longer tells its sender.** With Load remote images on, as it is unless you turn it off, an email opened in Spam loaded its images, which can tell a spammer that your address is read, when, and from which IP address. In Spam and in Trash, where deleted spam goes, images now always wait for Load images, also when printing. Thanks, [kurrat](https://github.com/kurrat).
+- **Labels on Gmail added with an app password.** These accounts showed your Gmail labels as folders, with no Label button, so filing an email always took it out of the inbox. They now have Labels, as with Google's sign-in: press L to put one or more on a conversation, and it stays in the inbox. Thanks, Pathik, for the report.
+- **Sent shows people's names.** An email written in Nimbra was listed in Sent and Drafts by the address alone. It now shows the person's name from Apple Contacts, when that is on, or else as Nimbra learned it from your mail, for emails you already sent too. This changes only what you see: the names are not added to the emails you send.
+- **Emails with emoji show on Fedora again.** On Linux systems whose color emoji come in the newer font format, as Fedora's do, an email with an emoji in it failed to show, and one in a message you wrote made the editor start over. Thanks, [thoriqadillah](https://github.com/thoriqadillah), for the report.
+
+## [0.1.84] - 2026-12-24
 
 ### New
 
@@ -10,15 +33,18 @@
 - **Inbox categories on every account.** Pick them for each account in Settings › Accounts: People, Notifications and Newsletters, or Important and Other, each with its unread count in the sidebar, and be notified only for important mail if you like. Always show in…, in a message's ⋯ menu, puts a sender's mail in the category you choose. Gmail's own categories now go by these names too, with Social under Notifications, and nothing moves in Gmail itself unless you turn on Sort on Gmail too. Thanks, [kwinchester531](https://github.com/kwinchester531).
 - **Attachments above the message.** Settings › Reading › Show attachments can put an email's files between its sender and its text, so a long email no longer hides them at its end. More than two rows fold behind a button that shows the rest. Thanks, [kwinchester531](https://github.com/kwinchester531).
 - **Combine duplicate emails.** When the same email reaches several of your accounts, All inboxes can show it as one row and alert you once. What you do to it, such as Done, Delete, read or a star, applies to every copy, and one Undo brings them all back. Off by default: turn it on in Settings › Reading, with two or more accounts. Thanks, [Tsopic](https://github.com/Tsopic).
+- **Private notes on conversations.** Press N, or choose Add note from a conversation's menu, to keep a note to yourself on it. It shows at the top of the conversation and under its row in the list, searches find its words, and `has:note` lists every conversation with one. Notes stay on your computer, encrypted, and are never sent to the mail server; Settings › Appearance › Notes sets their color and whether the list shows them. Thanks, [kwinchester531](https://github.com/kwinchester531).
 
 ### Changed
 
 - **New mail arrives at once on your other accounts too.** Only the account you were looking at heard of new mail the moment it came; the others waited for their next check, up to 30 seconds with the default setting. Now up to five accounts, the one shown among them, hear at once where their server can say so (IMAP and JMAP), and so do their notifications. Gmail accounts, and any past the fifth, are checked as often as you set in Settings, as before. Thanks, [MDrueke](https://github.com/MDrueke).
 - **A row keeps saying Draft after an answer comes in.** The list said Draft only while the draft was the latest message, so one you had started was easy to forget once someone wrote back. It now says so until the draft is sent or deleted. Thanks, [corentinclichy](https://github.com/corentinclichy).
 - **Make a Space from the keyboard alone.** In New Space and Edit Space, Tab now goes through the icons, the colors, the accounts and the buttons. The arrows pick an icon or a color and move between accounts, Space ticks one, and Enter creates or saves.
+- **Edit a draft from its own text or its menu, in any mailbox.** A draft's ⋯ menu now starts with Edit draft, and a click on a draft's text opens it in the editor wherever its conversation is, a reply waiting in an Inbox conversation too, even when it shows in its original formatting. With several drafts, the newest opens; from a message window, in a window of its own.
 
 ### Fixed
 
+- **Opening another email in a draft's conversation no longer opens the editor.** In Drafts, a click anywhere in the conversation opened the draft, even one that only opened or folded another email. Now only a click on the draft's own text does.
 - **A click no longer leaves the keyboard's focus ring showing.** After you moved through a sheet such as New label with Tab, clicking in it kept the ring around what you clicked. It now shows only while you use the keyboard.
 - **On Linux, the email you're reading stays in view behind menus and sheets.** Its text disappeared while New Space, New label, the command palette or a question was open.
 - **The messages you have open in a conversation stay open.** After you sent a reply, or when a new message came in, the ones you were reading folded away by themselves.
@@ -41,6 +67,10 @@
 - **Checking for mail no longer fails on some IMAP servers.** Coremail and similar servers answered "Bad Response" each time a folder was opened or checked. Thanks, [xfblue](https://github.com/xfblue), for the report.
 - **Send later sends from every account.** A message scheduled while one account was shown went out only while that account was on screen, so it could be late after you switched, or after Nimbra opened on another account. It now goes out on time whichever account you're looking at, and one that came due while Nimbra was closed goes out as soon as you open it.
 - **The Snooze and Send later menus line up.** The suggestion under the field, and the times below it, are now as wide as the field.
+- **The focus ring shows whole around a message's recipients.** Moving to the "to" line under a sender's name with Tab showed only the ring's corners.
+- **On Windows, Nimbra stays in front after you pick a language to translate into.** Choosing one from the ⋯ menu's Translate list could drop the window behind your other apps.
+- **All inboxes keeps an account's mail when it can't be checked.** When an account was slow to answer or couldn't be reached, its emails could be missing from All inboxes. The ones saved on your computer now show until it answers.
+- **Sending a reply no longer makes the open conversation reload and flash.** Its messages stay in place, and your reply shows once.
 
 ## [0.1.83] - 2026-12-23
 

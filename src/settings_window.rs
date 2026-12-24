@@ -2761,6 +2761,52 @@ impl SettingsWindow {
         })
     }
 
+    /// A colour to pick (`ui::color_swatches`), named `label`; `pick` receives it, None for
+    /// the `automatic` one. One stop for the keyboard, as a segmented choice: ← and → pick
+    /// the colour beside the one picked.
+    #[allow(clippy::too_many_arguments)]
+    fn color_choice(
+        &self,
+        t: &Theme,
+        id: &'static str,
+        label: &SharedString,
+        automatic: bool,
+        picked: Option<&str>,
+        cx: &mut Context<Self>,
+        pick: impl Fn(&mut Self, Option<&'static str>, &mut Context<Self>) + Clone + 'static,
+    ) -> AnyElement {
+        let palette = nimbra_core::label_colors::PALETTE.iter();
+        let colors: Vec<Option<&'static str>> = automatic
+            .then_some(None)
+            .into_iter()
+            .chain(palette.map(|(_, color)| Some(*color)))
+            .collect();
+        let at = colors.iter().position(|color| *color == picked);
+        let step = {
+            let pick = pick.clone();
+            move |this: &mut Self, by: isize, cx: &mut Context<Self>| {
+                let last = colors.len() as isize - 1;
+                let to = at.map_or(0, |at| (at as isize + by).clamp(0, last) as usize);
+                if Some(to) != at {
+                    pick(this, colors[to], cx)
+                }
+            }
+        };
+        let back = step.clone();
+        crate::ui::color_swatches(t, id, automatic, picked, |color| {
+            let pick = pick.clone();
+            Box::new(cx.listener(move |this, _, _, cx| pick(this, color, cx)))
+        })
+        .id((id, usize::MAX))
+        .role(Role::RadioGroup)
+        .aria_label(label.clone())
+        .stop(self.stops.get(id, cx), t)
+        .key_context("SettingsChoice")
+        .on_action(cx.listener(move |this, _: &OptionNext, _, cx| step(this, 1, cx)))
+        .on_action(cx.listener(move |this, _: &OptionPrev, _, cx| back(this, -1, cx)))
+        .into_any_element()
+    }
+
     /// A segmented choice; `pick` receives the index chosen. Like the inbox's All/Unread
     /// switch, the highlight slides from the old option to the new one. `beside` is the
     /// label it sits next to in its row ("" when it has the row's width): when it does not
@@ -4791,6 +4837,53 @@ impl SettingsWindow {
                 look.account_colors = !look.account_colors
             })
         });
+        // Conversations' notes (`note_card.rs`): under their rows too, and their colour.
+        let row_notes_row = self.look_toggle(
+            t,
+            setting!(
+                Appearance,
+                "row-notes",
+                "settings-row-notes",
+                "settings-row-notes-detail",
+                keywords = ["notes", "note"]
+            ),
+            !look.hide_row_notes,
+            cx,
+            |look| look.hide_row_notes = !look.hide_row_notes,
+        );
+        let note_color = format!("#{:06x}", look.note_color.unwrap_or(crate::notes::YELLOW));
+        let note_color_label = setting!(
+            Appearance,
+            "note-color",
+            "settings-note-color",
+            "settings-note-color-detail",
+            keywords = ["notes", "colour", "yellow"],
+            target_id = |_| "row-notes".into()
+        )
+        .label();
+        let note_color_row = stacked_row(
+            t,
+            &note_color_label,
+            &t!("settings-note-color-detail"),
+            self.color_choice(
+                t,
+                "note-color",
+                &note_color_label,
+                false,
+                Some(&note_color),
+                cx,
+                |this, color, cx| {
+                    let color = color
+                        .and_then(|c| u32::from_str_radix(&c[1..], 16).ok())
+                        .filter(|&c| c != crate::notes::YELLOW);
+                    this.owner.update(cx, |n, cx| {
+                        let mut next = n.look;
+                        next.note_color = color;
+                        n.set_look(next, cx);
+                    });
+                },
+            ),
+        );
         // The mail list is listed again the other way at once (`Nimbra::set_conversations`).
         let conversations_row = self.setting_row(
             t,
@@ -5057,6 +5150,19 @@ impl SettingsWindow {
                     .chain(account_colors_row)
                     .chain([order_row, conversations_row])
                     .collect(),
+            ),
+            group(
+                t,
+                Some(
+                    &setting!(
+                        Appearance,
+                        "notes",
+                        "settings-notes",
+                        target_id = |_| "row-notes".into()
+                    )
+                    .label(),
+                ),
+                vec![row_notes_row, note_color_row],
             ),
             group(
                 t,
@@ -6142,7 +6248,9 @@ impl SettingsWindow {
                 cx,
                 |n| {
                     n.settings.load_images = !n.settings.load_images;
-                    n.original_images = n.settings.load_images;
+                    // The open conversation's follow, except in Spam and Trash.
+                    n.original_images = n.settings.load_images
+                        && !n.mails.get(n.selected).is_some_and(super::reading::in_bin);
                 },
             ),
             self.toggle(
@@ -6941,20 +7049,6 @@ impl SettingsWindow {
                 .child(div().w_full().child(self.nickname.clone()))
                 .child(self.stops.reveal_for(&focus, 9., t)),
         );
-        let swatches = {
-            let id = account.id.clone();
-            crate::ui::color_swatches(t, "account-color", account.color.as_deref(), |color| {
-                let id = id.clone();
-                Box::new(cx.listener(move |this, _, _, cx| {
-                    let id = id.clone();
-                    this.set(cx, move |n| {
-                        if let Some(entry) = n.settings.accounts.iter_mut().find(|a| a.id == id) {
-                            entry.set_color(color);
-                        }
-                    });
-                }))
-            })
-        };
         let color_label = setting!(
             Accounts,
             "account-color",
@@ -6969,31 +7063,35 @@ impl SettingsWindow {
             t,
             &color_label,
             &t!("settings-account-color-detail"),
-            swatches
-                .id("account-color-swatches")
-                .role(Role::RadioGroup)
-                .aria_label(color_label.clone()),
+            self.color_choice(
+                t,
+                "account-color",
+                &color_label,
+                true,
+                account.color.as_deref(),
+                cx,
+                {
+                    let id = account.id.clone();
+                    move |this, color, cx| {
+                        let id = id.clone();
+                        this.set(cx, move |n| {
+                            if let Some(entry) = n.settings.accounts.iter_mut().find(|a| a.id == id)
+                            {
+                                entry.set_color(color);
+                            }
+                        });
+                    }
+                },
+            ),
         );
         // The colour behind its initials wherever it shows without a photo (its mail
         // included), as a sender's from a click on their avatar.
-        let face_swatches = {
-            let email = account.email.clone();
-            let picked = self
-                .owner
-                .read(cx)
-                .settings
-                .avatar_color(&email)
-                .map(str::to_string);
-            crate::ui::color_swatches(t, "account-face-color", picked.as_deref(), |color| {
-                let email = email.clone();
-                Box::new(cx.listener(move |this, _, _, cx| {
-                    let email = email.clone();
-                    this.set(cx, move |n| {
-                        n.settings.set_avatar_color(&email, color);
-                    });
-                }))
-            })
-        };
+        let face_picked = self
+            .owner
+            .read(cx)
+            .settings
+            .avatar_color(&account.email)
+            .map(str::to_string);
         let face_label = setting!(
             Accounts,
             "account-avatar-color",
@@ -7008,10 +7106,23 @@ impl SettingsWindow {
             t,
             &face_label,
             &t!("settings-account-avatar-color-detail"),
-            face_swatches
-                .id("account-face-swatches")
-                .role(Role::RadioGroup)
-                .aria_label(face_label.clone()),
+            self.color_choice(
+                t,
+                "account-face-color",
+                &face_label,
+                true,
+                face_picked.as_deref(),
+                cx,
+                {
+                    let email = account.email.clone();
+                    move |this, color, cx| {
+                        let email = email.clone();
+                        this.set(cx, move |n| {
+                            n.settings.set_avatar_color(&email, color);
+                        });
+                    }
+                },
+            ),
         );
         // Signing in again: the provider's sign-in, its servers and password, or a token.
         let (provider, provider_name) = provider_of(&account);

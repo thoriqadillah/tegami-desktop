@@ -136,7 +136,7 @@ settings-mail-app-not-made =
 settings-sign-out = Sair
 # { $email } is the account's address.
 settings-sign-out-title = Sair de { $email }?
-settings-sign-out-detail = O Postal sai da conta e exclui os e-mails dela deste { -device }. Os e-mails no servidor e suas outras contas continuam como estão.
+settings-sign-out-detail = O Postal sai da conta e exclui os e-mails dela e suas notas sobre eles deste { -device }. Os e-mails no servidor e suas outras contas continuam como estão.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Desativar conta
@@ -957,6 +957,11 @@ settings-openpgp-verify-detail = Peça que a pessoa leia a dela para você, pess
 settings-openpgp-mark-verified = Marcar como verificada
 settings-openpgp-remove-key-ask = Remover a chave de { $address }?
 settings-openpgp-remove-key-detail = Os e-mails para { $address } não podem ser criptografados até o Postal ter de novo uma chave para esse endereço.
+settings-notes = Notas
+settings-row-notes = Mostrar notas na lista
+settings-row-notes-detail = Mostra cada nota abaixo do e-mail na lista.
+settings-note-color = Cor das notas
+settings-note-color-detail = Para as notas na lista e nos e-mails abertos.
 settings-attachment-reminder = Lembrete de anexo
 settings-attachment-reminder-detail = Antes de enviar, pergunta quando a mensagem menciona um anexo mas não tem nenhum.
 settings-compose-in-window = Abrir novas mensagens e respostas em uma nova janela

@@ -150,7 +150,7 @@ settings-mail-app-not-made =
 settings-sign-out = Odhlásit se
 # { $email } is the account's address.
 settings-sign-out-title = Odhlásit se z účtu { $email }?
-settings-sign-out-detail = Postal se z něj odhlásí a smaže jeho poštu z { $os ->
+settings-sign-out-detail = Postal se z něj odhlásí a smaže jeho poštu a vaše poznámky k ní z { $os ->
         [macos] tohoto Macu
         [windows] tohoto PC
        *[linux] tohoto počítače
@@ -1059,6 +1059,11 @@ settings-openpgp-verify-detail = Popros majitele, ať ti přečte svůj, osobně
 settings-openpgp-mark-verified = Označit jako ověřený
 settings-openpgp-remove-key-ask = Odebrat klíč pro { $address }?
 settings-openpgp-remove-key-detail = Poštu pro { $address } nepůjde šifrovat, dokud Postal nebude mít pro tuto adresu znovu klíč.
+settings-notes = Poznámky
+settings-row-notes = Zobrazovat poznámky v seznamu
+settings-row-notes-detail = Pod každým e-mailem v seznamu ukazuje jeho poznámku.
+settings-note-color = Barva poznámek
+settings-note-color-detail = Pro poznámky v seznamu i v otevřených e-mailech.
 settings-attachment-reminder = Připomínka přílohy
 settings-attachment-reminder-detail = Před odesláním se zeptá, když zpráva zmiňuje přílohu, ale žádnou nemá.
 settings-compose-in-window = Otevírat nové zprávy a odpovědi v novém okně

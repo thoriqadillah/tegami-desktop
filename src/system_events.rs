@@ -614,6 +614,9 @@ impl Nimbra {
             }
             Event::Woke | Event::Online => self.check_when_settled(cx),
             Event::DisplayOptions => self.display_options_changed(cx),
+            #[cfg(target_os = "windows")]
+            Event::Wallpaper => self.notify_sidebar(cx),
+            Event::Notes => cx.refresh_windows(),
             Event::Appearance => self.apply_theme(cx),
             // Settings says when macOS has turned these off.
             Event::BadgeSetting => {
@@ -1235,6 +1238,8 @@ impl Nimbra {
             cx.defer(move |cx| {
                 main.update(cx, |_, window, _| {
                     crate::blur::apply(window, crate::ui::sidebar_blur());
+                    #[cfg(target_os = "linux")]
+                    window.set_background_appearance(crate::ui::main_window_background());
                 })
                 .ok();
             });

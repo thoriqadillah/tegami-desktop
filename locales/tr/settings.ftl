@@ -136,7 +136,7 @@ settings-mail-app-not-made =
 settings-sign-out = Oturumu kapat
 # { $email } is the account's address.
 settings-sign-out-title = { $email } hesabının oturumu kapatılsın mı?
-settings-sign-out-detail = Postal bu hesabın oturumunu kapatır ve postalarını bu { -device } üzerinden siler. Sunucudaki postaları ve diğer hesaplarınız olduğu gibi kalır.
+settings-sign-out-detail = Postal bu hesabın oturumunu kapatır ve postalarını ve onlara eklediğiniz notları bu { -device } üzerinden siler. Sunucudaki postaları ve diğer hesaplarınız olduğu gibi kalır.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Hesabı devre dışı bırak
@@ -953,6 +953,11 @@ settings-openpgp-verify-detail = Kişiden kendi parmak izini size yüz yüze ya 
 settings-openpgp-mark-verified = Doğrulandı olarak işaretle
 settings-openpgp-remove-key-ask = { $address } için anahtar kaldırılsın mı?
 settings-openpgp-remove-key-detail = Postal’da yeniden bir anahtar olana kadar { $address } adresine giden postalar şifrelenemez.
+settings-notes = Notlar
+settings-row-notes = Notları listede göster
+settings-row-notes-detail = Listede her notu e-postasının altında gösterir.
+settings-note-color = Not rengi
+settings-note-color-detail = Listedeki ve açık e-postalardaki notlar için.
 settings-attachment-reminder = Ek anımsatıcısı
 settings-attachment-reminder-detail = Göndermeden önce, ileti bir ekten bahsedip ek içermediğinde sorar.
 settings-compose-in-window = Yeni iletileri ve yanıtları yeni bir pencerede aç

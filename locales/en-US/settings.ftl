@@ -136,7 +136,7 @@ settings-mail-app-not-made =
 settings-sign-out = Sign out
 # { $email } is the account's address.
 settings-sign-out-title = Sign out of { $email }?
-settings-sign-out-detail = Postal signs out of it and deletes its mail from this { -device }. Its mail on the server, and your other accounts, stay as they are.
+settings-sign-out-detail = Postal signs out of it and deletes its mail and your notes on it from this { -device }. Its mail on the server, and your other accounts, stay as they are.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Turn off account
@@ -980,6 +980,13 @@ settings-openpgp-verify-detail = Ask them to read theirs to you, in person or on
 settings-openpgp-mark-verified = Mark verified
 settings-openpgp-remove-key-ask = Remove the key for { $address }?
 settings-openpgp-remove-key-detail = Mail to { $address } can’t be encrypted until Postal has a key for them again.
+
+## Conversations' notes (Appearance).
+settings-notes = Notes
+settings-row-notes = Show notes in list view
+settings-row-notes-detail = Shows each note under its email in the list.
+settings-note-color = Note color
+settings-note-color-detail = Used for notes in the list and in open emails.
 
 ## Privacy › Open tracking (the pixel server that records when sent emails are opened)
 

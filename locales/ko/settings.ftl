@@ -131,7 +131,7 @@ settings-mail-app-not-made =
 settings-sign-out = 로그아웃
 # { $email } is the account's address.
 settings-sign-out-title = { $email }에서 로그아웃하겠습니까?
-settings-sign-out-detail = Postal이 이 계정에서 로그아웃하고 이 { -device }에서 해당 메일을 삭제합니다. 서버에 있는 메일과 다른 계정은 그대로 유지됩니다.
+settings-sign-out-detail = Postal이 이 계정에서 로그아웃하고 이 { -device }에서 해당 메일과 메일에 남긴 메모를 삭제합니다. 서버에 있는 메일과 다른 계정은 그대로 유지됩니다.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = 계정 끄기
@@ -937,6 +937,11 @@ settings-openpgp-verify-detail = 직접 만나거나 통화하면서 상대방�
 settings-openpgp-mark-verified = 확인됨으로 표시
 settings-openpgp-remove-key-ask = { $address }의 키를 삭제하시겠습니까?
 settings-openpgp-remove-key-detail = Postal에 그 사람의 키가 다시 생길 때까지 { $address }에 보내는 메일을 암호화할 수 없습니다.
+settings-notes = 메모
+settings-row-notes = 목록에 메모 표시
+settings-row-notes-detail = 목록에서 각 메일 아래에 메모를 보여 줍니다.
+settings-note-color = 메모 색상
+settings-note-color-detail = 목록과 열어 본 메일의 메모에 쓰입니다.
 settings-attachment-reminder = 첨부 파일 알림
 settings-attachment-reminder-detail = 보내기 전에 메시지에서 첨부를 언급했는데 첨부 파일이 없으면 확인합니다.
 settings-compose-in-window = 새 메시지와 답장을 새 창에서 열기

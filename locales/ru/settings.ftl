@@ -146,7 +146,7 @@ settings-mail-app-not-made =
 settings-sign-out = Выйти
 # { $email } is the account's address.
 settings-sign-out-title = Выйти из { $email }?
-settings-sign-out-detail = Postal выйдет из аккаунта и удалит его почту с этого { -device }. Почта на сервере и другие ваши аккаунты останутся как есть.
+settings-sign-out-detail = Postal выйдет из аккаунта и удалит его почту и ваши заметки к ней с этого { -device }. Почта на сервере и другие ваши аккаунты останутся как есть.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Отключить аккаунт
@@ -1002,6 +1002,11 @@ settings-openpgp-verify-detail = Попросите владельца проч�
 settings-openpgp-mark-verified = Отметить как проверенный
 settings-openpgp-remove-key-ask = Удалить ключ для { $address }?
 settings-openpgp-remove-key-detail = Письма для { $address } нельзя будет зашифровать, пока в Postal снова не появится ключ для этого адреса.
+settings-notes = Заметки
+settings-row-notes = Показывать заметки в списке
+settings-row-notes-detail = Показывает каждую заметку под её письмом в списке.
+settings-note-color = Цвет заметок
+settings-note-color-detail = Для заметок в списке и в открытых письмах.
 settings-attachment-reminder = Напоминание о вложении
 settings-attachment-reminder-detail = Перед отправкой спрашивает, если письмо упоминает вложение, но его нет.
 settings-compose-in-window = Открывать новые письма и ответы в новом окне

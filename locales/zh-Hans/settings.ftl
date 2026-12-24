@@ -131,7 +131,7 @@ settings-mail-app-not-made =
 settings-sign-out = 退出登录
 # { $email } is the account's address.
 settings-sign-out-title = 要退出 { $email } 吗？
-settings-sign-out-detail = Postal 会退出该账户，并从这台{ -device }上删除其邮件。服务器上的邮件以及你的其他账户将保持不变。
+settings-sign-out-detail = Postal 会退出该账户，并从这台{ -device }上删除其邮件和你为邮件添加的备注。服务器上的邮件以及你的其他账户将保持不变。
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = 停用账户
@@ -941,6 +941,11 @@ settings-openpgp-verify-detail = 请对方当面或在通话中把他们的指�
 settings-openpgp-mark-verified = 标记为已验证
 settings-openpgp-remove-key-ask = 要移除 { $address } 的密钥吗？
 settings-openpgp-remove-key-detail = 在 Postal 再次拥有对方的密钥之前，无法加密发给 { $address } 的邮件。
+settings-notes = 备注
+settings-row-notes = 在列表中显示备注
+settings-row-notes-detail = 在列表中每封邮件下方显示其备注。
+settings-note-color = 备注颜色
+settings-note-color-detail = 用于列表和已打开邮件中的备注。
 settings-attachment-reminder = 附件提醒
 settings-attachment-reminder-detail = 发送前，如果邮件提到附件却没有附件，会先询问。
 settings-compose-in-window = 在新窗口中打开新邮件和回复

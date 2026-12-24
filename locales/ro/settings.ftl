@@ -141,7 +141,7 @@ settings-mail-app-not-made =
 settings-sign-out = Deconectează
 # { $email } is the account's address.
 settings-sign-out-title = Vă deconectați de la { $email }?
-settings-sign-out-detail = Postal se deconectează de la cont și îi șterge mesajele de pe acest { -device }. Mesajele de pe server și celelalte conturi rămân neschimbate.
+settings-sign-out-detail = Postal se deconectează de la cont și îi șterge mesajele și notele tale despre ele de pe acest { -device }. Mesajele de pe server și celelalte conturi rămân neschimbate.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Dezactivați contul
@@ -969,6 +969,11 @@ settings-openpgp-verify-detail = Rugați persoana să vi-o citească pe a sa, î
 settings-openpgp-mark-verified = Marchează ca verificată
 settings-openpgp-remove-key-ask = Eliminați cheia pentru { $address }?
 settings-openpgp-remove-key-detail = Mesajele către { $address } nu pot fi criptate până când Postal nu are din nou o cheie pentru această adresă.
+settings-notes = Note
+settings-row-notes = Afișează notele în listă
+settings-row-notes-detail = Arată fiecare notă sub e-mailul ei din listă.
+settings-note-color = Culoarea notelor
+settings-note-color-detail = Pentru notele din listă și din e-mailurile deschise.
 settings-attachment-reminder = Memento pentru atașamente
 settings-attachment-reminder-detail = Înainte de trimitere, întreabă când mesajul pomenește un atașament, dar nu are.
 settings-compose-in-window = Deschide mesajele noi și răspunsurile într-o fereastră nouă

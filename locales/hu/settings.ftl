@@ -136,7 +136,7 @@ settings-mail-app-not-made =
 settings-sign-out = Kijelentkezés
 # { $email } is the account's address.
 settings-sign-out-title = Kijelentkezik ebből: { $email }?
-settings-sign-out-detail = A Postal kijelentkezik belőle, és törli a leveleit ezen a { -device }. A szerveren lévő levelei és a többi fiókja változatlanok maradnak.
+settings-sign-out-detail = A Postal kijelentkezik belőle, és törli a leveleit és a hozzájuk írt jegyzeteit ezen a { -device }. A szerveren lévő levelei és a többi fiókja változatlanok maradnak.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Fiók kikapcsolása
@@ -969,6 +969,11 @@ settings-openpgp-verify-detail = Kérje meg, hogy olvassa fel Önnek a sajátjá
 settings-openpgp-mark-verified = Megjelölés ellenőrzöttként
 settings-openpgp-remove-key-ask = Eltávolítja ennek a címnek a kulcsát: { $address }?
 settings-openpgp-remove-key-detail = Nem lehet titkosítani a leveleket ide: { $address }, amíg a Postalnak nem lesz újra kulcsa ehhez a címhez.
+settings-notes = Jegyzetek
+settings-row-notes = Jegyzetek megjelenítése a listában
+settings-row-notes-detail = A listában minden levél alatt megmutatja a jegyzetét.
+settings-note-color = Jegyzetek színe
+settings-note-color-detail = A listában és a megnyitott levelekben lévő jegyzetekhez.
 settings-attachment-reminder = Csatolmány-emlékeztető
 settings-attachment-reminder-detail = Küldés előtt rákérdez, ha az üzenet csatolmányt említ, de nincs benne.
 settings-compose-in-window = Új üzenetek és válaszok megnyitása új ablakban

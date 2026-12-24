@@ -56,6 +56,7 @@ mod mail_views;
 mod mcp;
 mod memory;
 mod news;
+mod notes;
 mod notify;
 mod one_instance;
 mod paste_media;
@@ -103,6 +104,9 @@ mod ui;
 mod update;
 mod usage;
 mod wallpaper;
+// The same on Windows, drawn by the app (its tests run everywhere).
+#[cfg(any(test, target_os = "windows"))]
+mod wallpaper_windows;
 mod webkeys;
 // Tests have the stand-in web view on the Mac (`webview`), and leave the real one's helpers unused.
 #[cfg_attr(all(target_os = "macos", test), allow(dead_code))]
@@ -164,6 +168,7 @@ static ICONS: &[(&str, &[u8])] = icons![
     "code",
     "layers",
     "pencil",
+    "sticky-note",
     "palette",
     "bell-off",
     "eye-off",
@@ -1173,6 +1178,20 @@ mod tests {
             run(&keymap, &[shortcuts::MODAL, "TextInput"], &["escape"]),
             ["nimbra::Dismiss"]
         );
+    }
+
+    #[test]
+    fn letters_typed_while_the_editor_loads_are_not_answers() {
+        let keymap = keymap();
+        for key in ["r", "a", "f"] {
+            let loading = ["Composer", shortcuts::EDITOR_LOADING];
+            assert!(run(&keymap, &loading, &[key]).is_empty(), "{key}");
+            // Outside the message, or with the editor there (an email clicked keeps the
+            // app's own focus in it), they answer.
+            for path in [&["Composer"][..], &["Composer", shortcuts::EDITOR]] {
+                assert_eq!(run(&keymap, path, &[key]).len(), 1, "{key} {path:?}");
+            }
+        }
     }
 
     #[test]

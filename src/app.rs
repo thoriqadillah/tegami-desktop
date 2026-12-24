@@ -173,6 +173,9 @@ use sidebar::*;
 mod list;
 use list::*;
 
+#[path = "note_card.rs"]
+mod note_card;
+
 // Spaces: groups of accounts, and switching between them (`spaces.rs`).
 #[path = "space_menu.rs"]
 mod space_menu;
@@ -297,6 +300,8 @@ actions!(
         MoveTo,
         /// L: the tag button's menu of labels.
         AddLabel,
+        /// N: the open conversation's note, to write or change (`note_card.rs`).
+        AddNote,
         Dismiss,
         Confirm,
         ToggleTheme,
@@ -435,6 +440,8 @@ pub enum NoticeAction {
     /// Opens this IMAP account's Sent in Settings › Accounts › Mailbox behaviors: it has no
     /// Sent folder, so the copies of what it sends wait on this device until one is chosen.
     ChooseSent(String),
+    /// Brings back a conversation's note just deleted.
+    RestoreNote(ThreadKey, crate::notes::Note),
 }
 
 impl NoticeAction {
@@ -444,6 +451,7 @@ impl NoticeAction {
             NoticeAction::ViewScheduled => t!("app-notice-view"),
             NoticeAction::SignInToSend(_) => t!("settings-account-sign-in-again"),
             NoticeAction::ChooseSent(_) => t!("sending-choose-sent"),
+            NoticeAction::RestoreNote(..) => t!("actions-menu-undo"),
         }
     }
 }
@@ -1668,6 +1676,8 @@ pub struct Nimbra {
     /// account, or one; none elsewhere (the account shown, or the threads' own).
     label_account: Option<LabelAccounts>,
     _new_label_subscription: Option<gpui::Subscription>,
+    /// The notes being written, one in each window at most (`note_card.rs`).
+    note_edits: Vec<note_card::NoteEdit>,
     /// What each item of the open Move to menu does.
     move_targets: Vec<MoveTarget>,
     /// A thread to open once it appears in the list (from a clicked notification or a
@@ -1772,6 +1782,9 @@ pub struct Nimbra {
     undo_sending: Option<u64>,
     /// Replies shown in their conversations from Send until listed there (`OnItsWay`).
     on_its_way: Vec<outgoing::OnItsWay>,
+    /// The replies whose own copy took their place in their conversation, newest last: the
+    /// Message-ID each showed with, and its copy's (`MailViews::take_over`).
+    sent_copies: Vec<(String, String)>,
     undo_gen: usize,
     /// The pill in `undo_window` was offered by the command being handled and follows no
     /// action yet: an action that command begins shows in it (`toast_job`).
@@ -2541,6 +2554,7 @@ impl Nimbra {
             label_stops: Default::default(),
             label_account: None,
             _new_label_subscription: None,
+            note_edits: Vec::new(),
             move_targets: Vec::new(),
             editor: None,
             editor_failed: false,
@@ -2718,6 +2732,7 @@ impl Nimbra {
             undo_window: None,
             undo_sending: None,
             on_its_way: Vec::new(),
+            sent_copies: Vec::new(),
             undo_gen: 0,
             undo_free: false,
             frame: None,
@@ -3333,6 +3348,7 @@ impl Nimbra {
             this.notice = Some(t!("app-portable-unguarded"));
         }
         this.watch_news(cx);
+        cx.background_spawn(async { crate::notes::load() }).detach();
         // Already signed in on a previous run: go straight to the inbox. The keychain is
         // read off the main thread because macOS may show a permission prompt for it, and
         // the window should not freeze (or fail to appear) while that is open.
@@ -4614,7 +4630,12 @@ impl Nimbra {
         match (self.is_demo(), self.mailbox) {
             (true, View::Done) => self.done[i] && !self.mails[i].is_sample_draft(),
             (true, View::Search) => {
-                !self.done[i] && finder::sample_found(&self.mails[i], demo_query)
+                let asks = crate::notes::Asks::of(demo_query);
+                let found = match asks {
+                    crate::notes::Asks::Only(_) => false,
+                    _ => finder::sample_found(&self.mails[i], demo_query),
+                };
+                !self.done[i] && (found || self.note_found(&self.mails[i], &asks))
             }
             (true, View::Drafts) => self.mails[i].is_sample_draft(),
             (true, View::Inbox | View::ALL_INBOXES) if self.mails[i].is_sample_draft() => false,
@@ -4757,6 +4778,9 @@ impl Nimbra {
     /// Opens a thread and records the previous one so Back can return to it.
     fn open(&mut self, i: usize) {
         if i != self.selected {
+            // A note being written in the reader stays with its conversation, to go on with
+            // when it is open again (`note_card.rs`).
+            self.leave_note_edits();
             self.back.push(self.selected);
             self.forward.clear();
             self.selected = i;
@@ -5720,6 +5744,11 @@ impl Nimbra {
                     this.refit_zoom(cx);
                 }
                 this.display = display;
+                // The desktop picture stays where it is on screen (`wallpaper_windows`).
+                #[cfg(target_os = "windows")]
+                if !crate::display_prefs::opaque_sidebar() {
+                    this.notify_sidebar(cx);
+                }
             }));
         }
         // Its panes, as views of their own (`panes.rs`): before anything below asks for a
@@ -5735,7 +5764,7 @@ impl Nimbra {
             self._stop_lost = Some(cx.on_focus_lost(window, |this, window, cx| {
                 if window
                     .focused(cx)
-                    .is_some_and(|focus| this.reader_stops.owns(&focus))
+                    .is_some_and(|f| this.reader_stops.owns(&f) || this.owns_note_field(&f, cx))
                 {
                     window.focus(&this.focus, cx);
                 }
@@ -6053,6 +6082,10 @@ impl Nimbra {
         self.watch_edge(window, cx);
         self.open_new_unread(cx);
         let place = self.sidebar_place(0.);
+        if place.is_none() {
+            // Nothing see-through to blur behind (`erase::sidebar` says where it is).
+            window.set_background_blur_bounds(gpui::Bounds::default());
+        }
         // 1 while the sidebar floats, down to 0 as it docks.
         let afloat = place.map_or(0., |place| place.inset / FLOAT_INSET);
         // The traffic lights travel with the sidebar (the inset is macOS's, the sidebar's
@@ -6316,6 +6349,11 @@ impl Nimbra {
             }))
             // L: the tag button's menu, where the mail has labels (not on a server of folders
             // only, `targets_in_folders`).
+            .on_action(cx.listener(|this, _: &AddNote, _, cx| {
+                if !this.palette && this.aim(cx) {
+                    this.edit_open_note(cx);
+                }
+            }))
             .on_action(cx.listener(|this, _: &AddLabel, window, cx| {
                 if !this.palette && this.aim(cx) && !this.targets_in_folders() {
                     this.toggle_menu(Menu::Labels, window, cx);
@@ -6402,6 +6440,7 @@ impl Nimbra {
                     this.close_palette(cx);
                 } else if this.menu.take().is_some() {
                     cx.notify();
+                } else if this.close_note_with_keys(window, cx) {
                 } else if this.finder_open {
                     this.close_finder(cx);
                 } else if this.confirm.take().is_some() {
@@ -6620,16 +6659,27 @@ impl Nimbra {
                             .rounded(dp(radius))
                             .shadow(vec![shadow(t.shadow.opacity(afloat), 10., 30., -6.)]),
                     )
-                    .child(
-                        div()
-                            .absolute()
-                            .left(dp(place.x))
-                            .top(dp(place.inset))
-                            .w(dp(self.side_w()))
-                            .h(dp(height))
-                            .child(crate::erase::rounded(radius, t.surface)),
-                    )
                 })
+                // On Linux, docked too, while it is see-through: the window has its own colour
+                // under everything there (`ui::backdrop`), and its frame's shadow (`csd`).
+                .when(
+                    if cfg!(target_os = "linux") {
+                        t.sidebar.a < 1.
+                    } else {
+                        floating
+                    },
+                    |d| {
+                        d.child(
+                            div()
+                                .absolute()
+                                .left(dp(place.x))
+                                .top(dp(place.inset))
+                                .w(dp(self.side_w()))
+                                .h(dp(height))
+                                .child(crate::erase::sidebar(radius, t.surface)),
+                        )
+                    },
+                )
                 .child(
                     div()
                         .absolute()

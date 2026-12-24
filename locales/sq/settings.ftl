@@ -136,7 +136,7 @@ settings-mail-app-not-made =
 settings-sign-out = Dil
 # { $email } is the account's address.
 settings-sign-out-title = Të dilet nga { $email }?
-settings-sign-out-detail = Postal del nga llogaria dhe fshin postën e saj nga ky { -device }. Posta e saj në server dhe llogaritë e tjera tuajat mbeten siç janë.
+settings-sign-out-detail = Postal del nga llogaria dhe fshin postën e saj dhe shënimet tuaja për të nga ky { -device }. Posta e saj në server dhe llogaritë e tjera tuajat mbeten siç janë.
 # The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Çaktivizo llogarinë
@@ -956,6 +956,11 @@ settings-openpgp-verify-detail = Kërkojini t’jua lexojë të vetën, ballë p
 settings-openpgp-mark-verified = Shëno si të verifikuar
 settings-openpgp-remove-key-ask = Të hiqet çelësi për { $address }?
 settings-openpgp-remove-key-detail = Posta për { $address } nuk mund të enkriptohet derisa Postal të ketë sërish një çelës për të.
+settings-notes = Shënime
+settings-row-notes = Shfaq shënimet në listë
+settings-row-notes-detail = Shfaq çdo shënim nën email-in e tij në listë.
+settings-note-color = Ngjyra e shënimeve
+settings-note-color-detail = Për shënimet në listë dhe në email-et e hapura.
 settings-attachment-reminder = Kujtues për bashkëngjitje
 settings-attachment-reminder-detail = Para dërgimit, pyet kur mesazhi përmend një bashkëngjitje, por nuk ka asnjë.
 settings-compose-in-window = Hapi mesazhet e reja dhe përgjigjet në një dritare të re
