@@ -181,7 +181,11 @@ jobs:
   release:
     name: Publish the release
     needs: [linux, macos, windows]
-    if: startsWith(github.ref, 'refs/tags/v')
+    # Published with Linux and Windows even when no macOS runner was free (GitHub's capacity):
+    # re-running the macOS job later (`gh run rerun <id> --failed`) adds its zips here.
+    if: >-
+      always() && startsWith(github.ref, 'refs/tags/v') &&
+      needs.linux.result == 'success' && needs.windows.result == 'success'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -196,9 +200,9 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          (cd files && sha256sum * > SHA256SUMS.txt)
           cat > notes.md <<'EOF'
-          Personal builds of Postal: unsigned, and they don't update themselves.
+          Personal builds of Postal, unsigned. Linux updates itself from these releases; macOS and
+          Windows say when there's a new one, and Update opens this page.
 
           **macOS:** unzip, move Postal to Applications. The first time, macOS says it can't
           check the app: open System Settings › Privacy & Security and click **Open Anyway**
@@ -213,4 +217,13 @@ jobs:
           Or unpack the tarball and run its `./install.sh`.
           EOF
           sed -i 's/^          //' notes.md
-          gh release create "$TAG" files/* -R "$GITHUB_REPOSITORY" --title "Postal $TAG" --notes-file notes.md
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # A re-run (macOS later): the files already there count in the checksums too.
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D files --skip-existing
+            rm -f files/SHA256SUMS.txt
+            (cd files && sha256sum * > SHA256SUMS.txt)
+            gh release upload "$TAG" files/* -R "$GITHUB_REPOSITORY" --clobber
+          else
+            (cd files && sha256sum * > SHA256SUMS.txt)
+            gh release create "$TAG" files/* -R "$GITHUB_REPOSITORY" --title "Postal $TAG" --notes-file notes.md
+          fi
