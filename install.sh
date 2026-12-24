@@ -21,10 +21,14 @@ done
 tag="${POSTAL_VERSION:-}"
 if [ -z "$tag" ]; then
   tag="$(curl -fsSL -H 'Accept: application/vnd.github+json' \
-    "https://api.github.com/repos/$REPO/releases/latest" \
-    | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)"
+    "https://api.github.com/repos/$REPO/releases/latest" 2>/dev/null \
+    | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)" || true
 fi
-[ -n "$tag" ] || { echo "Couldn't find Postal's newest release." >&2; exit 1; }
+[ -n "$tag" ] || {
+  echo "Couldn't find a published Postal release (https://github.com/$REPO/releases)." >&2
+  echo "If one is being built, try again once it's published." >&2
+  exit 1
+}
 
 name="Postal-$tag-linux-$arch.tar.gz"
 base="https://github.com/$REPO/releases/download/$tag"
