@@ -1,10 +1,10 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/icon-dark.png" />
-    <img src=".github/assets/icon-light.png" alt="Nimbra" width="128" height="128" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png" />
+    <img src="assets/app-icon.png" alt="Tegami" width="128" height="128" />
   </picture>
 
-  <h1>Nimbra</h1>
+  <h1>Tegami</h1>
 
   <p>
     <strong>English</strong> ·
@@ -62,6 +62,7 @@
 - **[Spaces](https://nimbra.me/spaces).** Work, Personal and more, each with its own inbox.
 - **Inbox categories.** People, Notifications and Newsletters, or Important and Other, each with a count, per account.
 - **Snooze, reminders,** undo send and send later.
+- **Open tracking.** See when your emails are opened, and by whom: an eye on sent rows, an Activity list, and a notification on each open. With your own pixel server ([tegami-pixel](https://github.com/thoriqadillah/tegami-pixel), a free Cloudflare Worker), off until you set it up.
 - **Private.** Your mail stays on your computer, encrypted, offline too.
 - **[AI writing help](https://nimbra.me/ai).** With the model you choose, off until you want it.
 - **[Assistants](https://nimbra.me/assistants).** Claude, Cursor or any MCP app, in the accounts you allow.
@@ -208,6 +209,114 @@ Every key can be changed in **Settings › Shortcuts**. The full list is in [doc
 - [Privacy and security](docs/privacy.md)
 - [Assistants (MCP)](docs/assistants.md)
 - [Developing Nimbra](docs/development.md) and [testing](docs/testing.md)
+
+## Tegami: change, update and release
+
+Tegami is a personal fork of Nimbra with open tracking. It uses three repos, cloned side by side:
+
+```
+tegami/
+  tegami-core/      the mail engine (fork of nimbra-mail/core)
+  tegami-desktop/   this app (fork of nimbra-mail/desktop)
+  tegami-pixel/     the open-tracking server (Cloudflare Worker), see its README
+```
+
+### Versions
+
+Tegami counts its own releases on top of upstream's version: `0.1.85-tegami-1`,
+`0.1.85-tegami-2`, … then `0.1.86-tegami-1` after merging upstream's 0.1.86. The tag is the
+same with a `v` in front (`v0.1.85-tegami-2`).
+
+- A new tag must be higher than the installed version, or nobody is offered the update.
+- Use only the `-tegami-N` suffix. Any other one (`-beta`, `-p1`) never counts as an update.
+
+### Make a change
+
+1. If the change touches the engine, build against your local copy of core:
+   ```sh
+   scripts/local-core.sh on       # uses ../tegami-core; `status` tells which is in use
+   ```
+2. Run and test:
+   ```sh
+   cargo run
+   cargo test -q                  # or a part: cargo test -q --bin nimbra -- opened
+   ```
+   For core: `cd ../tegami-core && cargo test -q -p nimbra-core --lib`.
+
+### Release
+
+1. **Pixel server first,** if the app needs something new from it: `bun run deploy` in
+   `tegami-pixel` (see its README). The new server must work with the old app too.
+2. **Core,** if it changed: commit and push.
+   ```sh
+   cd ../tegami-core
+   git add -A && git commit -m "…" && git push origin main
+   ```
+3. **Switch back to the pushed core** and take its newest commit. Never commit
+   `Cargo.lock` while `local-core.sh` is on (CI refuses it).
+   ```sh
+   cd ../tegami-desktop
+   scripts/local-core.sh off
+   cargo update -p nimbra-core -p imap-proto
+   cargo build
+   ```
+4. **Bump the version** in `Cargo.toml`, e.g. `version = "0.1.85-tegami-3"`.
+5. **Commit and push:**
+   ```sh
+   git add -A && git commit -m "0.1.85-tegami-3: …" && git push origin main
+   ```
+6. **Tag and push the tag.** This starts `.github/workflows/release.yml`:
+   ```sh
+   git tag v0.1.85-tegami-3 && git push origin v0.1.85-tegami-3
+   ```
+7. **Watch it** (about 45 minutes). Say which repo: plain `gh` shows upstream's runs.
+   ```sh
+   gh run list -R thoriqadillah/tegami-desktop --limit 3
+   gh run watch -R thoriqadillah/tegami-desktop
+   ```
+   It creates a GitHub release with the Linux tarball, the macOS zips, the Windows setup
+   and `SHA256SUMS.txt`.
+8. **Updating:** Linux installs from `install.sh` offer the update in the app. macOS and
+   Windows only say a new version is out and open the releases page.
+
+If a build fails, fix it, push, delete the tag and push it again:
+```sh
+git tag -d v0.1.85-tegami-3 && git push origin :refs/tags/v0.1.85-tegami-3
+git tag v0.1.85-tegami-3 && git push origin v0.1.85-tegami-3
+```
+
+### Update from upstream Nimbra
+
+Each upstream desktop release pins its core release in `Cargo.toml` (`tag = "v0.1.12x"`).
+Merge both together.
+
+```sh
+# once
+git -C ../tegami-core remote add upstream https://github.com/nimbra-mail/core.git
+git remote add upstream https://github.com/nimbra-mail/desktop.git
+
+# each upstream release, say desktop v0.1.86
+git fetch upstream --tags
+git show v0.1.86:Cargo.toml | grep 'nimbra-core = '   # → its core tag, say v0.1.125
+git -C ../tegami-core fetch upstream --tags
+git -C ../tegami-core merge v0.1.125 && git -C ../tegami-core push origin main
+git merge v0.1.86
+```
+
+When resolving conflicts, keep Tegami's side for:
+- `Cargo.toml`: the fork's git URL with `branch = "main"`, and the Tegami `version`
+  (now `0.1.86-tegami-1`). Then run `cargo update -p nimbra-core -p imap-proto` and
+  `cargo build`.
+- `.github/`: only `release.yml` stays; upstream's other workflows stay deleted.
+- Icons (`assets/app-icon*`, `assets/app-icons/`, `linux/icons`, the `.ico`, tray icons).
+- `src/update.rs`, `src/update_linux.rs`, `src/system_events.rs`: Tegami's update paths.
+
+After merging:
+- `python3 ../branding/rebrand-locales.py`: new upstream text says Nimbra again. It's safe to
+  run more than once.
+- Look for new visible "Nimbra" text: `rg '"[^"]*Nimbra' src --glob '!*tests*'`. Most
+  hits are IDs or test data.
+- Run `cargo test -q`, then release as above with `-tegami-1`.
 
 ## Contributing
 
