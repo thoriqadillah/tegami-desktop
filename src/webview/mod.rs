@@ -120,7 +120,10 @@ fn document_with(body: &str, images: bool, head: &str) -> String {
          <meta http-equiv=\"x-dns-prefetch-control\" content=\"off\">\
          <style>{}</style><style>{DEFAULTS}</style>{head}{}",
         geist(),
-        without_loading_tags(&nimbra_core::rich::link_bare_urls(&shallow(body)))
+        // Our own open-tracking pixel never loads: reading it would count as an open.
+        without_loading_tags(&nimbra_core::rich::link_bare_urls(&shallow(
+            &nimbra_core::pixel::scrub(body)
+        )))
     )
 }
 

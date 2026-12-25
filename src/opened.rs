@@ -1,6 +1,8 @@
 //! Whether an email the user sent was opened: an eye on its row in the list, in the accent
 //! colour once opened, muted until then. Only with a tracking server set up (Settings ›
-//! Privacy › Open tracking), and only on rows whose latest message is the user's.
+//! Privacy › Open tracking), and only on rows the user wrote in: in Sent, or whose latest
+//! message is theirs. A row stands for its thread's latest messages (`sent_ids`), so one
+//! answered since still shows the user's email was opened.
 //!
 //! The rows in view are asked about together (`/opens` on the pixel server), again at
 //! most once a minute while the list is drawn.
@@ -97,8 +99,12 @@ impl Nimbra {
                             let at = kept.iter().find_map(|(account, db)| {
                                 let db = db.as_ref()?;
                                 let thread = db.find_message(&o.message_id).ok()??;
-                                let subject = db.thread(&thread).ok()??.subject;
-                                Some((format!("acct:{account}:{thread}"), subject))
+                                let row = db.thread(&thread).ok()??;
+                                Some((
+                                    format!("acct:{account}:{thread}"),
+                                    row.subject,
+                                    row.participants,
+                                ))
                             });
                             (o.clone(), at)
                         })
@@ -120,10 +126,11 @@ impl Nimbra {
                         .seen
                         .insert(tracking::bare(&opened.message_id).to_string(), Some(seen));
                     if this.settings.notifications {
-                        let (id, subject) = at.unwrap_or_else(|| {
-                            (opened.message_id.clone(), opened.subject.clone().unwrap_or_default())
+                        let (id, subject, to) = at.unwrap_or_else(|| {
+                            let subject = opened.subject.clone().unwrap_or_default();
+                            (opened.message_id.clone(), subject, String::new())
                         });
-                        let (title, body) = announced(&opened, &subject);
+                        let (title, body) = announced(&opened, &subject, &to);
                         crate::notify::show(&id, &title, &body, this.settings.notify_sound);
                     }
                 }
@@ -133,15 +140,34 @@ impl Nimbra {
         .detach();
     }
 
-    /// The bare Message-ID of a row's latest message when the user sent it.
-    pub(super) fn sent_by_me(&self, m: &Mail) -> Option<String> {
-        let latest = m.cast.senders.first()?;
-        let own = self.own_addresses(self.account_of(m));
-        if !own.iter().any(|a| a.eq_ignore_ascii_case(&latest.address)) {
-            return None;
+    /// The bare Message-IDs to ask the server about for a row the user wrote in (in Sent,
+    /// or its latest message theirs): its thread's latest few. Only tracked emails are on
+    /// the server, so whichever of them it knows is one the user sent. Empty for others.
+    pub(super) fn sent_ids(&self, m: &Mail) -> Vec<String> {
+        /// Enough for a back-and-forth: the server takes 100 ids a request, for every row
+        /// in view.
+        const LATEST: usize = 5;
+        let mine = self.mailbox.base() == View::Sent
+            || m.cast.senders.first().is_some_and(|latest| {
+                self.own_addresses(self.account_of(m))
+                    .iter()
+                    .any(|a| a.eq_ignore_ascii_case(&latest.address))
+            });
+        if !mine {
+            return Vec::new();
         }
-        let id = m.latest_message_id.as_deref().or(m.message_ids.last().map(String::as_str))?;
-        Some(tracking::bare(id).to_string()).filter(|id| !id.is_empty())
+        let mut ids: Vec<String> = m
+            .message_ids
+            .iter()
+            .rev()
+            .take(LATEST)
+            .chain(m.latest_message_id.as_ref())
+            .map(|id| tracking::bare(id).to_string())
+            .filter(|id| !id.is_empty())
+            .collect();
+        ids.sort();
+        ids.dedup();
+        ids
     }
 
     /// Asks the server about the rows in view (their bare ids), when that is due.
@@ -175,7 +201,7 @@ impl Nimbra {
         if !self.opens.on {
             return None;
         }
-        let seen = *self.opens.seen.get(&self.sent_by_me(m)?)?;
+        let seen = together(self.sent_ids(m).iter().filter_map(|id| self.opens.seen.get(id)))?;
         let words = said(seen);
         let colour = if seen.is_some() { t.violet } else { t.faint };
         Some(
@@ -192,8 +218,24 @@ impl Nimbra {
     }
 }
 
-/// A new open's notification: its title and text.
-fn announced(opened: &tracking::Opened, subject: &str) -> (String, String) {
+/// A row's answers together: every open of its emails, the latest last. `None` until the
+/// server answered for one; `Some(None)` when none was opened.
+fn together<'a>(answers: impl Iterator<Item = &'a Option<Seen>>) -> Option<Option<Seen>> {
+    answers.fold(None, |all, answer| {
+        Some(match (all.flatten(), *answer) {
+            (Some(a), Some(b)) => Some(Seen {
+                opens: a.opens + b.opens,
+                last_at: a.last_at.max(b.last_at),
+            }),
+            (a, b) => a.or(b),
+        })
+    })
+}
+
+/// A new open's notification: its title, and "subject @ who" for its text: who opened it
+/// when the server knows (each had their own copy), else who it went to (`to`, from the
+/// copy on this computer).
+fn announced(opened: &tracking::Opened, subject: &str, to: &str) -> (String, String) {
     let title = if opened.opens > 1 {
         t!("opened-notify-again", count = opened.opens)
     } else {
@@ -204,10 +246,15 @@ fn announced(opened: &tracking::Opened, subject: &str) -> (String, String) {
     } else {
         subject.to_string()
     };
-    let body = if opened.recipients.is_empty() {
+    let who = if opened.recipients.is_empty() {
+        to.trim().to_string()
+    } else {
+        opened.recipients.join(", ")
+    };
+    let body = if who.is_empty() {
         subject
     } else {
-        t!("opened-notify-by", subject = subject, who = opened.recipients.join(", ")).to_string()
+        t!("opened-notify-by", subject = subject, who = who).to_string()
     };
     (title.to_string(), body)
 }
@@ -285,14 +332,28 @@ mod tests {
             recipients: vec!["sam@example.com".into()],
             subject: None,
         };
-        let (title, body) = announced(&o, "Q4 plan");
+        let (title, body) = announced(&o, "Q4 plan", "Ana");
         assert_eq!(title, t!("opened-notify").to_string());
-        assert!(body.contains("Q4 plan") && body.contains("sam@example.com"));
-        o.opens = 3;
+        assert_eq!(body, "Q4 plan @ sam@example.com");
         o.recipients.clear();
-        let (title, body) = announced(&o, "");
+        // A shared pixel: who it went to, from the copy here.
+        assert_eq!(announced(&o, "Q4 plan", "Ana, Bo").1, "Q4 plan @ Ana, Bo");
+        assert_eq!(announced(&o, "Q4 plan", "").1, "Q4 plan");
+        o.opens = 3;
+        let (title, body) = announced(&o, "", "");
         assert!(title.contains('3'));
         assert_eq!(body, t!("activity-unknown-subject").to_string());
+    }
+
+    #[test]
+    fn a_row_adds_up_its_emails_opens() {
+        let opened = |opens, last_at| Some(Seen { opens, last_at });
+        assert_eq!(together([].iter()), None);
+        assert_eq!(together([None, None].iter()), Some(None));
+        assert_eq!(
+            together([opened(1, 5), None, opened(2, 9)].iter()),
+            Some(opened(3, 9))
+        );
     }
 
     #[test]

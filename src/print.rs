@@ -154,7 +154,8 @@ pub fn document(page: &Page) -> String {
         "<footer class=\"np-foot\">{}</footer></body></html>",
         esc(&page.printed)
     ));
-    out
+    // Our own open-tracking pixel never loads: printing would count as an open.
+    nimbra_core::pixel::scrub(&out).into_owned()
 }
 
 /// A message in a conversation: avatar, sender, recipients and date over its text.

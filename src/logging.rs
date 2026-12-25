@@ -157,22 +157,22 @@ mod crash {
     const SIGNALS: [(libc::c_int, &[u8]); 6] = [
         (
             libc::SIGSEGV,
-            b"\nnimbra: crashed (SIGSEGV: bad memory access)\n",
+            b"\ntegami: crashed (SIGSEGV: bad memory access)\n",
         ),
         (
             libc::SIGBUS,
-            b"\nnimbra: crashed (SIGBUS: bad memory access)\n",
+            b"\ntegami: crashed (SIGBUS: bad memory access)\n",
         ),
         (
             libc::SIGILL,
-            b"\nnimbra: crashed (SIGILL: illegal instruction)\n",
+            b"\ntegami: crashed (SIGILL: illegal instruction)\n",
         ),
         (
             libc::SIGFPE,
-            b"\nnimbra: crashed (SIGFPE: arithmetic error)\n",
+            b"\ntegami: crashed (SIGFPE: arithmetic error)\n",
         ),
-        (libc::SIGABRT, b"\nnimbra: crashed (SIGABRT: aborted)\n"),
-        (libc::SIGTRAP, b"\nnimbra: crashed (SIGTRAP: fatal error)\n"),
+        (libc::SIGABRT, b"\ntegami: crashed (SIGABRT: aborted)\n"),
+        (libc::SIGTRAP, b"\ntegami: crashed (SIGTRAP: fatal error)\n"),
     ];
 
     /// What each signal did before: set once, before the handler is, and only read after.
@@ -366,14 +366,14 @@ mod tests {
     #[test]
     fn each_line_starts_with_its_time_however_it_was_cut() {
         let mut line_start = true;
-        let mut out = stamped(b"nimbra: one\nnimbra: tw", "10:00:01", &mut line_start);
+        let mut out = stamped(b"tegami: one\ntegami: tw", "10:00:01", &mut line_start);
         assert!(!line_start);
         out.extend(stamped(b"o\n", "10:00:02", &mut line_start));
         assert!(line_start);
         out.extend(stamped(b"three\n", "10:00:03", &mut line_start));
         assert_eq!(
             String::from_utf8(out).unwrap(),
-            "10:00:01 nimbra: one\n10:00:01 nimbra: two\n10:00:03 three\n"
+            "10:00:01 tegami: one\n10:00:01 tegami: two\n10:00:03 three\n"
         );
     }
 

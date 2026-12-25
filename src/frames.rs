@@ -2,7 +2,7 @@
 //! Off unless `NIMBRA_FRAMES=1`: then each run of frames (a scroll, an animation) prints one
 //! line when it ends, or every `REPORT_EVERY` frames while it lasts:
 //!
-//! `nimbra: frames 240 at 118/s, work 3.1/6.4/9.8 ms (build 1.2, layout 1.5, paint 0.4 at p95), 2 over 8.3 ms, 1 late`
+//! `tegami: frames 240 at 118/s, work 3.1/6.4/9.8 ms (build 1.2, layout 1.5, paint 0.4 at p95), 2 over 8.3 ms, 1 late`
 //!
 //! Work is the window's own CPU time for a frame, from the start of the root's `render` to
 //! the end of its paint, as p50/p95/max; the three parts are their p95s: build is the root's

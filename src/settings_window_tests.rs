@@ -2753,7 +2753,7 @@ fn diagnostics_log_scrolls_inside_its_block() {
             } else {
                 String::new()
             };
-            format!("09:{:02}:{:02} nimbra: line {i} {long}", i / 60, i % 60)
+            format!("09:{:02}:{:02} tegami: line {i} {long}", i / 60, i % 60)
         })
         .collect();
     let wheel = |scx: &mut VisualTestContext, x: f32, y: f32| {
@@ -2949,7 +2949,7 @@ fn diagnostics_opens_without_a_jump_and_refreshes_in_place() {
     assert!(!reading(&mut scx));
     assert!(scx.debug_bounds("diagnostics-log-loading").is_none());
     let lines: Vec<String> = (0..200)
-        .map(|i| format!("09:{:02}:{:02} nimbra: line {i}", i / 60, i % 60))
+        .map(|i| format!("09:{:02}:{:02} tegami: line {i}", i / 60, i % 60))
         .collect();
     settings
         .update(&mut scx, |s, _, cx| {
@@ -3014,8 +3014,8 @@ fn clear_log_asks_first_and_empties_both_logs() {
     let path = crate::logging::file().expect("a log file");
     let old = path.with_extension("old.log");
     std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-    std::fs::write(&path, "09:41:07 nimbra: listed Inbox\n").unwrap();
-    std::fs::write(&old, "09:00:00 nimbra: started\n").unwrap();
+    std::fs::write(&path, "09:41:07 tegami: listed Inbox\n").unwrap();
+    std::fs::write(&old, "09:00:00 tegami: started\n").unwrap();
     let settings = open_settings(&nimbra, cx);
     settings
         .update(cx, |s, _, cx| {
@@ -3039,11 +3039,11 @@ fn clear_log_asks_first_and_empties_both_logs() {
     assert!(!asking(&mut scx));
     assert_eq!(
         std::fs::read_to_string(&path).unwrap(),
-        "09:41:07 nimbra: listed Inbox\n"
+        "09:41:07 tegami: listed Inbox\n"
     );
     assert_eq!(
         std::fs::read_to_string(&old).unwrap(),
-        "09:00:00 nimbra: started\n"
+        "09:00:00 tegami: started\n"
     );
     click(&mut scx, "diagnostics-clear");
     click(&mut scx, "confirm-clear-log");

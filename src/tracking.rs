@@ -64,7 +64,19 @@ pub fn change(edit: impl FnOnce(&mut Settings)) -> Settings {
     {
         eprintln!("tegami: could not save the tracking settings ({e})");
     }
+    if !cfg!(test) {
+        std::thread::spawn(arm);
+    }
     settings
+}
+
+/// Hands the server and secret to the mail engine, which adds the pixel to the mail sent
+/// from now on (`nimbra_core::pixel`), or stops when either is missing. Blocking (the
+/// secret): off the main thread.
+pub fn arm() {
+    let server = load().server().map(str::to_string);
+    let secret = server.as_ref().and_then(|_| secret());
+    nimbra_core::pixel::set(server.as_deref().zip(secret.as_deref()));
 }
 
 /// The store the secret is kept in, opened once. Blocking (the keychain may ask): never on
@@ -99,7 +111,9 @@ pub fn set_secret(secret: &str) -> Result<(), Error> {
     store()
         .ok_or(Error::Failed)?
         .save(SECRET, &secret.trim().to_string())
-        .map_err(|_| Error::Failed)
+        .map_err(|_| Error::Failed)?;
+    arm();
+    Ok(())
 }
 
 /// A sent email that was opened, as the pixel server tells it.
@@ -193,18 +207,23 @@ pub fn opens(ids: &[String]) -> Result<std::collections::HashMap<String, Seen>, 
             .timeout_global(Some(Duration::from_secs(15)))
             .build(),
     );
-    // The pixel carries the Message-ID as the header has it, in angle brackets.
-    let mut request = agent
-        .get(format!("{server}/opens"))
-        .header("Authorization", format!("Bearer {secret}"));
-    for id in ids.iter().take(100) {
-        request = request.query("message_id", format!("<{}>", bare(id)));
+    let mut found: Vec<Open> = Vec::new();
+    // 100 a request, which keeps its address short.
+    for ids in ids.chunks(100) {
+        // The pixel carries the Message-ID as the header has it, in angle brackets.
+        let mut request = agent
+            .get(format!("{server}/opens"))
+            .header("Authorization", format!("Bearer {secret}"));
+        for id in ids {
+            request = request.query("message_id", format!("<{}>", bare(id)));
+        }
+        let page: Vec<Open> = match request.call() {
+            Ok(mut answer) => answer.body_mut().read_json().map_err(|_| Error::Failed)?,
+            Err(ureq::Error::StatusCode(401)) => return Err(Error::Refused),
+            Err(_) => return Err(Error::Failed),
+        };
+        found.extend(page);
     }
-    let found: Vec<Open> = match request.call() {
-        Ok(mut answer) => answer.body_mut().read_json().map_err(|_| Error::Failed)?,
-        Err(ureq::Error::StatusCode(401)) => return Err(Error::Refused),
-        Err(_) => return Err(Error::Failed),
-    };
     Ok(tally(found))
 }
 

@@ -495,12 +495,12 @@ pub(super) fn report(summary: &str) -> Report {
 /// The screenshot state's report: `summary`, then a few lines such as a log has.
 pub(super) fn sample_report(summary: &str) -> Report {
     let lines = [
-        "09:40:58 nimbra: started, version 1.6.2",
-        "09:40:59 nimbra: opened the mail kept on this computer in 84 ms",
-        "09:41:01 nimbra: listed Inbox (50 of 2841 conversations) in 312 ms",
-        "09:41:03 nimbra: downloading Microsoft mail, 1204 conversations so far",
-        "09:41:05 nimbra: IMAP server did not answer, trying again in 30 s",
-        "09:41:07 nimbra: 3 changes wait to go out for JMAP",
+        "09:40:58 tegami: started, version 1.6.2",
+        "09:40:59 tegami: opened the mail kept on this computer in 84 ms",
+        "09:41:01 tegami: listed Inbox (50 of 2841 conversations) in 312 ms",
+        "09:41:03 tegami: downloading Microsoft mail, 1204 conversations so far",
+        "09:41:05 tegami: IMAP server did not answer, trying again in 30 s",
+        "09:41:07 tegami: 3 changes wait to go out for JMAP",
     ];
     report_of(
         summary,
@@ -906,19 +906,19 @@ mod tests {
     fn the_report_is_the_summary_then_the_log_redacted_as_one() {
         let summary = "Tegami 1.6.2 · Linux\n";
         let log = Log::Lines(vec![
-            "09:41:07 nimbra: signed in as ann@x.org".into(),
+            "09:41:07 tegami: signed in as ann@x.org".into(),
             "09:41:08 token: abc".into(),
         ]);
         let report = report_of(summary, log, "/home/ann");
         assert_eq!(
             report.text,
-            "Tegami 1.6.2 · Linux\n\nLog\n  09:41:07 nimbra: signed in as [address]\n  \
+            "Tegami 1.6.2 · Linux\n\nLog\n  09:41:07 tegami: signed in as [address]\n  \
              09:41:08 token: [hidden]\n"
         );
         assert_eq!(
             report.log,
             Log::Lines(vec![
-                "09:41:07 nimbra: signed in as [address]".into(),
+                "09:41:07 tegami: signed in as [address]".into(),
                 "09:41:08 token: [hidden]".into(),
             ])
         );
@@ -935,8 +935,8 @@ mod tests {
     #[test]
     fn a_log_line_is_its_time_and_what_was_printed() {
         assert_eq!(
-            log_line("09:41:07 nimbra: listed Inbox"),
-            (Some("09:41:07"), "nimbra: listed Inbox")
+            log_line("09:41:07 tegami: listed Inbox"),
+            (Some("09:41:07"), "tegami: listed Inbox")
         );
         assert_eq!(log_line("  at main.rs:12"), (None, "  at main.rs:12"));
         assert_eq!(log_line("09:41"), (None, "09:41"));

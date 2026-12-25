@@ -2132,9 +2132,9 @@ impl Nimbra {
         // The sent emails in view: whether they were opened, asked for together.
         let sent: Vec<String> = slots[range.clone()]
             .iter()
-            .filter_map(|slot| match *slot {
-                Slot::Row(i) => self.sent_by_me(&self.mails[i]),
-                _ => None,
+            .flat_map(|slot| match *slot {
+                Slot::Row(i) => self.sent_ids(&self.mails[i]),
+                _ => Vec::new(),
             })
             .collect();
         self.want_opens(sent, cx);

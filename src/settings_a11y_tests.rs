@@ -362,7 +362,7 @@ fn diagnostics_reads_its_facts_accounts_and_log() {
     assert!(lines.iter().all(|l| l.role() == "Label"));
     assert_eq!(
         lines[0].label(),
-        Some(crate::a11y::spoken_join(["09:40:58", "nimbra: started, version 1.6.2"]).as_str())
+        Some(crate::a11y::spoken_join(["09:40:58", "tegami: started, version 1.6.2"]).as_str())
     );
 }
 

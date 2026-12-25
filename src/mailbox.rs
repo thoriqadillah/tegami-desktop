@@ -3134,7 +3134,7 @@ impl Nimbra {
                         // Which kind and whether out of time only: the error's text may be
                         // the server's.
                         eprintln!(
-                            "nimbra: a {kind:?} account could not be checked ({})",
+                            "tegami: a {kind:?} account could not be checked ({})",
                             if error.is::<crate::checking::TooSlow>() {
                                 "out of time"
                             } else {
@@ -5317,7 +5317,7 @@ fn timed_step<T>(step: &str, work: impl FnOnce() -> T) -> T {
     let done = work();
     let took = began.elapsed().as_secs();
     if took >= 10 {
-        eprintln!("nimbra: checking an account: {step} took {took} s");
+        eprintln!("tegami: checking an account: {step} took {took} s");
     }
     done
 }

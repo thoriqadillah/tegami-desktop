@@ -819,6 +819,8 @@ fn main() {
     app::prefetch();
     // Assistants, if the user turned them on (`mcp`): their own thread.
     mcp::start_if_on();
+    // Open tracking's pixel, for the mail sent from now on (reads the keychain).
+    std::thread::spawn(tracking::arm);
     // The desktop widgets ask the running app what to show.
     #[cfg(target_os = "macos")]
     widgets::start();

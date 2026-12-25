@@ -183,4 +183,4 @@ list-not-opened = Not opened yet
 # The notification when a sent email is opened (open tracking): its title, then its text.
 opened-notify = Your email was opened
 opened-notify-again = Your email was opened again · { $count } times
-opened-notify-by = “{ $subject }” · { $who }
+opened-notify-by = { $subject } @ { $who }
