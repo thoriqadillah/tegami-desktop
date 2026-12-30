@@ -49,6 +49,7 @@ app-view-trash = Roskakori
 app-view-search = Haku
 # A label whose name is not known yet.
 app-view-label = Tunniste
+app-view-blocked = Estetyt
 
 ## Search fields.
 
@@ -80,7 +81,7 @@ app-delete-forever-body = Ne poistetaan palvelimelta lopullisesti. Tätä ei voi
 app-delete-forever = Poista pysyvästi
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Sallitaanko { $name }?
-app-allow-assistant-body = { $name } haluaa käyttää Tegamin avustajatyökaluja. Se pääsee vain tileille, jotka otat käyttöön kohdassa Asetukset › Avustajat MCP, ja Tegami kysyy sinulta ennen kuin mitään lähetetään. Sen lukemat viestit menevät avustajan palveluntarjoajalle.
+app-allow-assistant-body = { $name } haluaa käyttää Tegamin avustajatyökaluja. Se pääsee vain tileille, jotka otat käyttöön kohdassa Asetukset › MCP-avustajat, ja Tegami kysyy sinulta ennen kuin mitään lähetetään. Sen lukemat viestit menevät avustajan palveluntarjoajalle.
 app-allow-assistant = Salli
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Lähetetäänkö { $name } -avustajan viesti?
@@ -94,8 +95,19 @@ app-assistant-send-cc = Kopio
 app-assistant-send-bcc = Piilokopio
 app-assistant-send-subject = Aihe
 app-assistant-send-files = Tiedostot
+app-assistant-delete-title = Poistetaanko tämä luonnos?
+app-assistant-send-unknown = Et ole koskaan kirjoittanut osoitteeseen { $people }.
+app-assistant-send-in = Lähetetään { $n } s kuluttua
 app-assistant-sending = Lähetetään { $name } -avustajan viestiä…
 app-assistant-unsent = Ei lähetetty. Luonnos on yhä Luonnoksissa.
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = Viimeistele tai sulje ensin se, mikä Tegamissa on auki, ja muokkaa sitten tätä viestiä.
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = Tätä luonnosta on sillä välin muutettu. Tässä se on nykyisellään, ilman keskustelussa tekemiäsi muutoksia.
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = Vastaa avustajan kysymykseen
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people = { $n } vastaanottajaa
 app-assistant-filter-title = Saako { $name } lisätä suodattimen?
 app-assistant-filter-body = { $name } haluaa lisätä tämän suodattimen tilille { $account }. Se lajittelee siellä uudet viestit tästä lähtien. Voit muuttaa sitä kohdassa Asetukset › Suodattimet.
 app-assistant-filter-delete-title = Saako { $name } poistaa suodattimen?
@@ -263,13 +275,14 @@ app-loading-slow = Sähköpostipalvelimen vastaus kestää: suuren postilaatikon
 app-loading-rate-limited = Sähköpostipalvelu pyysi Tegamia hidastamaan hetkeksi. Se yrittää itse uudelleen, sinun ei tarvitse tehdä mitään.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Synkronointi keskeytetty tilillä { $account }: sähköpostipalvelun raja täyttyi
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Sähköpostipalvelun raja täyttyi: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Yritetään uudelleen { $time } kuluttua
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Yritetään uudelleen…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Synkronointi keskeytetty
 app-cooldown-body = { $account } saavutti sähköpostipalvelunsa rajan. Tegami yrittää itse uudelleen { $time } kuluttua.
 

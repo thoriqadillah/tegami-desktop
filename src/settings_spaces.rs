@@ -331,7 +331,7 @@ impl SettingsWindow {
         // The content's width: a card row's room with its padding and border.
         let width = self.room + 2. * 16. + 2. * 1.;
         let layout = super::settings_spaces_intro::IntroLayout::at(width);
-        let with_spaces = spaces.len() >= 2;
+        let with_spaces = !spaces.is_empty();
         let mut out = Vec::new();
         if with_spaces {
             out.push(self.spaces_intro_row(t, cx));
@@ -956,19 +956,14 @@ impl SettingsWindow {
         let id = self.confirm_space_delete.as_ref()?;
         let n = self.owner.read(cx);
         let name = n.settings.spaces.iter().find(|s| &s.id == id)?.name.clone();
-        let first = n
-            .settings
-            .spaces
-            .iter()
-            .find(|s| &s.id != id)
-            .map(|s| s.name.clone())
-            .unwrap_or_default();
+        let first = n.space_heir(id);
         Some(self.question_dialog(
             t,
             Question {
                 id: "delete-space",
                 title: t!("spaces-delete-title", name = name),
                 detail: Some(t!("spaces-delete-detail", first = first)),
+                warnings: Vec::new(),
                 confirm: t!("spaces-delete-confirm"),
                 on_cancel: Self::cancel_delete_space,
                 on_confirm: Self::confirm_delete_space,

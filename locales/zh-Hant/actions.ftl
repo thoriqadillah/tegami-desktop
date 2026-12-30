@@ -29,8 +29,6 @@ actions-menu-version = Tegami { $version }
 actions-menu-restart = 重新啟動
 actions-menu-update = 更新
 actions-menu-updating = 正在更新至 Tegami { $version }…
-# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
-actions-menu-downloaded = { $size } MB
 actions-menu-checking = 正在檢查 Tegami { $version }…
 
 # Notices and the Undo pill.
@@ -60,6 +58,9 @@ actions-menu-nowhere = 目前沒有可移動到的位置。
 actions-menu-copy = 拷貝
 actions-menu-open-link = 打開連結
 actions-menu-copy-link = 拷貝連結
+actions-menu-save-image = 將圖片儲存為…
+actions-menu-copy-image = 拷貝圖片
+actions-menu-open-image = 打開圖片
 actions-menu-copy-nimbra-link = 拷貝 Tegami 連結
 actions-link-copied = 已拷貝連結
 actions-address-copied = 已拷貝地址
@@ -80,6 +81,8 @@ actions-menu-delete-label = 刪除標籤…
 actions-menu-delete-tag = 刪除標記…
 actions-menu-move-up = 上移
 actions-menu-move-down = 下移
+actions-menu-mute-notifications = 將通知設為靜音
+actions-menu-unmute-notifications = 取消通知靜音
 
 # A mailbox's right-click menu in the sidebar.
 actions-menu-show-in-sidebar = 在側邊欄中顯示
@@ -92,6 +95,7 @@ actions-menu-reset-order =
     { $section ->
         [split] 重置收件匣類別順序
         [labels] 重置標籤順序
+        [folders] 重置資料夾順序
        *[other] 重置信箱順序
     }
 # Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
@@ -107,6 +111,7 @@ actions-menu-original = 原始檢視
 actions-menu-forward-attachment = 以附件形式轉寄
 actions-menu-print-conversation = 列印對話
 actions-menu-print = 列印
+actions-menu-save-all-attachments = 儲存所有附件
 actions-menu-avatar-color = 頭像顏色
 actions-menu-always-show-in = 一律顯示於…
 actions-menu-category-automatic = 自動
@@ -169,11 +174,19 @@ actions-snooze-next-week = 下週
 actions-snooze-no-reply-three-days = 3 天內沒有回覆時提醒我
 actions-snooze-no-reply-week = 一週內沒有回覆時提醒我
 
-# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
+# After snoozing. { $when } is when it comes back, as said in a sentence: "today at 9:41 PM",
+# "tomorrow at 9:00 AM", "Mon 9:00 AM" or "Fri, Nov 21, 9:41 PM".
 actions-snoozed-reminder = 如果沒有人回覆，我會在 { $when } 把它帶回來
 actions-snoozed-until = 已延後至 { $when }
 # The same, as a notice: { $said } is one of the two above.
 actions-snoozed-notice = { $said }。
+# The server refused a change (Archive, Star, a move). { $error } is its own explanation, often in
+# English; { $back } is "yes" when the conversation had left the list and is in it again.
+actions-change-refused =
+    { $back ->
+        [yes] 「{ $subject }」無法變更，已放回清單：{ $error }
+       *[no] 「{ $subject }」無法變更：{ $error }
+    }
 
 # A snoozed conversation coming back: the notification's title.
 actions-woke-no-reply = 尚未收到回覆
@@ -232,6 +245,7 @@ actions-menu-conversation-a11y = 對話動作
 actions-menu-mailbox-a11y = 信箱動作
 actions-menu-account-a11y = 帳號動作
 actions-menu-label-a11y = 標籤動作
+actions-menu-image-a11y = 圖片動作
 # For screen readers: the arrows beside the month in the Snooze and Send later calendar.
 actions-snooze-previous-month-a11y = 上個月
 actions-snooze-next-month-a11y = 下個月

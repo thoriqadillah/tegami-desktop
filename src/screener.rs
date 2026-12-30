@@ -319,10 +319,10 @@ impl Nimbra {
 
     /// Puts the Screener's rows on screen, keeping the open one.
     pub(super) fn show_screener(&mut self, cx: &mut Context<Self>) {
-        let notice = self.notice.clone();
+        let said = self.said_now();
         let rows = self.screener_rows(self.mailbox.is_every());
         self.install(rows, cx);
-        self.notice = notice;
+        self.say_again(said);
     }
 
     /// The Screener opened: what waits is listed again from the servers.
@@ -361,7 +361,7 @@ impl Nimbra {
         self.screeners_changed(cx);
         let account = account.to_string();
         let working = self.writes.begin();
-        let now = chrono::Utc::now().timestamp_millis();
+        let now = crate::when::now_ms();
         cx.spawn(async move |this, cx| {
             let saved = cx
                 .background_executor()
@@ -445,17 +445,33 @@ impl Nimbra {
         let_in: bool,
         cx: &mut Context<Self>,
     ) {
+        self.answer_and_tell(account, address, name, let_in, |_| {}, cx);
+    }
+
+    /// `answer`, and `tell` hears whether it was done, or why not.
+    pub(super) fn answer_and_tell(
+        &mut self,
+        account: &str,
+        address: &str,
+        name: &str,
+        let_in: bool,
+        tell: impl FnOnce(Result<(), String>) + 'static,
+        cx: &mut Context<Self>,
+    ) {
         let (account, address) = (account.to_string(), address.to_string());
         let anchor = self.list_anchor();
         let (Some(client), Some(store)) =
             (self.client_for(Some(&account)), self.store_of(&account))
         else {
-            return;
+            return tell(Err(
+                "that account isn't connected in Tegami right now".into()
+            ));
         };
         if !let_in && self.offline {
             // Their mail is moved, which needs the server.
             self.notice = Some(t!("screener-offline"));
             cx.notify();
+            tell(Err(t!("screener-offline").to_string()));
             return;
         }
         let rows = self.take_waiting_from(&account, &address);
@@ -507,6 +523,7 @@ impl Nimbra {
                     done
                 })
                 .await;
+            tell(done.as_ref().map(|_| ()).map_err(|e| format!("{e:#}")));
             this.update(cx, |this, cx| {
                 match done {
                     // Undone meanwhile: it waits again.
@@ -688,20 +705,12 @@ impl Nimbra {
                     this.answer_sender(this.selected, let_in, cx)
                 }))
         };
-        div()
-            .flex()
+        super::reading::notice(t, None)
             .flex_wrap()
             .items_center()
-            .gap(dp(10.))
-            .px(dp(12.))
-            .py(dp(10.))
-            .rounded(dp(10.))
-            .border_1()
-            .border_color(t.border)
-            .bg(t.hover)
             .text_size(dp(13.))
             .line_height(dp(18.))
-            .child(icon("eye", 16., t.text3))
+            .child(icon("hat-glasses", 16., t.text3))
             .child(
                 div()
                     .flex_1()

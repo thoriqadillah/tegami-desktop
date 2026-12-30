@@ -49,6 +49,7 @@ app-view-trash = 휴지통
 app-view-search = 검색
 # A label whose name is not known yet.
 app-view-label = 라벨
+app-view-blocked = 차단됨
 
 ## Search fields.
 
@@ -80,7 +81,7 @@ app-delete-forever-body = 서버에서 영구적으로 삭제됩니다. 이 작�
 app-delete-forever = 영구적으로 삭제
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = { $name }의 접근을 허용하겠습니까?
-app-allow-assistant-body = { $name }에서 Tegami의 어시스턴트 도구를 사용하려고 합니다. 설정 › 어시스턴트 MCP에서 켠 계정에만 접근할 수 있으며, 무엇이든 보내기 전에 Tegami가 먼저 묻습니다. 읽은 메일은 해당 어시스턴트의 제공업체로 전송됩니다.
+app-allow-assistant-body = { $name }에서 Tegami의 어시스턴트 도구를 사용하려고 합니다. 설정 › MCP 어시스턴트에서 켠 계정에만 접근할 수 있으며, 무엇이든 보내기 전에 Tegami가 먼저 묻습니다. 읽은 메일은 해당 어시스턴트의 제공업체로 전송됩니다.
 app-allow-assistant = 허용
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = { $name } 대신 보내겠습니까?
@@ -94,8 +95,22 @@ app-assistant-send-cc = 참조
 app-assistant-send-bcc = 숨은 참조
 app-assistant-send-subject = 제목
 app-assistant-send-files = 파일
+app-assistant-delete-title = 이 임시 저장 메일을 삭제할까요?
+app-assistant-send-unknown = { $people }(으)로 메일을 보낸 적이 없습니다.
+app-assistant-send-in = { $n }초 후 보냄
 app-assistant-sending = { $name } 대신 보내는 중…
 app-assistant-unsent = 보내지 않았습니다. 임시 저장 메일은 임시 보관함에 그대로 있습니다.
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = 먼저 Tegami에 열려 있는 항목을 마치거나 닫은 다음 이 메시지를 편집하십시오.
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = 그사이 이 임시 저장 메일이 변경되었습니다. 지금 표시된 것은 현재 내용이며, 대화에서 변경한 내용은 포함되어 있지 않습니다.
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = 어시스턴트의 질문에 답하기
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people =
+    { $n ->
+       *[other] 받는 사람 { $n }명
+    }
 app-assistant-filter-title = { $name }에서 필터를 추가하도록 허용하겠습니까?
 app-assistant-filter-body = { $name }에서 { $account } 계정에 이 필터를 추가하려고 합니다. 이제부터 그 계정의 새 메일을 분류합니다. 설정 › 필터에서 변경할 수 있습니다.
 app-assistant-filter-delete-title = { $name }에서 필터를 삭제하도록 허용하겠습니까?
@@ -223,7 +238,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = { $date }까지 보관됨
+app-kept-through = { $date }부터 보관됨
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
        *[other] 메일 세는 중: 지금까지 대화 { $count }개
@@ -258,13 +273,14 @@ app-loading-slow = 메일 서버의 응답이 늦어지고 있습니다. 편지�
 app-loading-rate-limited = 메일 서비스에서 Tegami에 잠시 속도를 늦추도록 요청했습니다. 자동으로 계속 시도하므로 따로 하실 일은 없습니다.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = { $account } 동기화 일시 중지됨: 메일 서비스 한도에 도달함
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = 메일 서비스 한도에 도달함: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = { $time } 후 다시 시도
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = 다시 시도하는 중…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = 동기화 일시 중지됨
 app-cooldown-body = { $account } 계정이 메일 서비스 한도에 도달했습니다. Tegami가 { $time } 후 자동으로 다시 시도합니다.
 

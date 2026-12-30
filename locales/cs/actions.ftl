@@ -32,13 +32,11 @@ actions-menu-version = Tegami { $version }
 actions-menu-restart = Restartovat
 actions-menu-update = Aktualizovat
 actions-menu-updating = Aktualizace na Tegami { $version }…
-# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
-actions-menu-downloaded = { $size } MB
 actions-menu-checking = Ověřování Tegami { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Zavřít
-actions-notice-in-palette-a11y = { $action } najdete také v paletě příkazů, { $key }.
+actions-notice-in-palette-a11y = { $action } najdeš také v paletě příkazů, { $key }.
 actions-menu-undo = Zpět
 actions-menu-undo-key = { -mod }Z
 # In the Undo pill once a message went.
@@ -63,6 +61,9 @@ actions-menu-nowhere = Zatím to není kam přesunout.
 actions-menu-copy = Kopírovat
 actions-menu-open-link = Otevřít odkaz
 actions-menu-copy-link = Kopírovat odkaz
+actions-menu-save-image = Uložit obrázek jako…
+actions-menu-copy-image = Kopírovat obrázek
+actions-menu-open-image = Otevřít obrázek
 actions-menu-copy-nimbra-link = Kopírovat odkaz Tegami
 actions-link-copied = Odkaz zkopírován
 actions-address-copied = Adresa zkopírována
@@ -83,6 +84,8 @@ actions-menu-delete-label = Smazat štítek…
 actions-menu-delete-tag = Smazat značku…
 actions-menu-move-up = Posunout nahoru
 actions-menu-move-down = Posunout dolů
+actions-menu-mute-notifications = Ztlumit oznámení
+actions-menu-unmute-notifications = Zrušit ztlumení oznámení
 
 # A mailbox's right-click menu in the sidebar.
 actions-menu-show-in-sidebar = Zobrazit v postranním panelu
@@ -95,6 +98,7 @@ actions-menu-reset-order =
     { $section ->
         [split] Obnovit pořadí kategorií doručené pošty
         [labels] Obnovit pořadí štítků
+        [folders] Obnovit pořadí složek
        *[other] Obnovit pořadí schránek
     }
 # Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
@@ -110,6 +114,7 @@ actions-menu-original = Původní zobrazení
 actions-menu-forward-attachment = Přeposlat jako přílohu
 actions-menu-print-conversation = Tisknout konverzaci
 actions-menu-print = Tisknout
+actions-menu-save-all-attachments = Uložit všechny přílohy
 actions-menu-avatar-color = Barva avataru
 actions-menu-always-show-in = Vždy zobrazit v…
 actions-menu-category-automatic = Automaticky
@@ -178,11 +183,19 @@ actions-snooze-next-week = Příští týden
 actions-snooze-no-reply-three-days = Připomenout, když do 3 dnů nikdo neodpoví
 actions-snooze-no-reply-week = Připomenout, když do týdne nikdo neodpoví
 
-# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
+# After snoozing. { $when } is when it comes back, as said in a sentence: "today at 9:41 PM",
+# "tomorrow at 9:00 AM", "Mon 9:00 AM" or "Fri, Nov 21, 9:41 PM".
 actions-snoozed-reminder = Pokud nikdo neodpoví, vrátím ji zpět: { $when }
 actions-snoozed-until = Odloženo do: { $when }
 # The same, as a notice: { $said } is one of the two above.
 actions-snoozed-notice = { $said }.
+# The server refused a change (Archive, Star, a move). { $error } is its own explanation, often in
+# English; { $back } is "yes" when the conversation had left the list and is in it again.
+actions-change-refused =
+    { $back ->
+        [yes] „{ $subject }“ se nepodařilo změnit, je zpět v seznamu: { $error }
+       *[no] „{ $subject }“ se nepodařilo změnit: { $error }
+    }
 
 # A snoozed conversation coming back: the notification's title.
 actions-woke-no-reply = Zatím bez odpovědi
@@ -243,6 +256,7 @@ actions-menu-conversation-a11y = Akce konverzace
 actions-menu-mailbox-a11y = Akce schránky
 actions-menu-account-a11y = Akce účtu
 actions-menu-label-a11y = Akce štítku
+actions-menu-image-a11y = Akce obrázku
 # For screen readers: the arrows beside the month in the Snooze and Send later calendar.
 actions-snooze-previous-month-a11y = Předchozí měsíc
 actions-snooze-next-month-a11y = Další měsíc

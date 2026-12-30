@@ -49,10 +49,16 @@ mod settings_assistants;
 #[path = "settings_filters.rs"]
 mod settings_filters;
 pub(in crate::app) use settings_filters::does_line;
+// Notify about › Except: the muted labels and folders.
+#[path = "settings_muted.rs"]
+mod settings_muted;
 #[path = "settings_spaces.rs"]
 mod settings_spaces;
 #[path = "settings_spaces_intro.rs"]
 mod settings_spaces_intro;
+// Settings › Appearance › Color rules (`crate::color_rules`).
+#[path = "settings_color_rules.rs"]
+mod settings_color_rules;
 // Settings › AI: writing help and where its requests go (`crate::ai`).
 #[path = "settings_ai.rs"]
 pub(super) mod settings_ai;
@@ -225,7 +231,7 @@ impl Tab {
         Tab::Diagnostics,
     ];
 
-    fn label(self) -> SharedString {
+    pub(super) fn label(self) -> SharedString {
         crate::i18n::lookup(self.key(), None)
     }
 
@@ -287,6 +293,8 @@ struct Question {
     id: &'static str,
     title: SharedString,
     detail: Option<SharedString>,
+    /// What would be lost with it, a line each, in the colour of a warning.
+    warnings: Vec<SharedString>,
     /// The words on the button that does it.
     confirm: SharedString,
     on_cancel: fn(&mut SettingsWindow, &mut Context<SettingsWindow>),
@@ -338,6 +346,8 @@ pub(super) struct SettingsWindow {
     /// An account dragged over a Space's card in Settings › Spaces: that Space's id and the
     /// account's, where a slot opens for it (`settings_spaces.rs`).
     space_drop: Option<(String, String)>,
+    /// Appearance › Color rules: the open menu, the rule asking to be deleted and so on.
+    color_rules: settings_color_rules::Pane,
     /// The chips for the next list opened (`open_list`): the account page's Spaces.
     list_chips: Vec<crate::settings::Space>,
     /// The folder tree for the next list opened (`open_list`, `choice_tree`).
@@ -563,9 +573,10 @@ pub(super) struct SettingsWindow {
     /// The result ↑ and ↓ moved to, or `None` while the field itself is the place.
     search_at: Option<usize>,
     search_scroll: gpui::ScrollHandle,
-    /// The control a result chosen with the keyboard focused. Return still held down from
-    /// choosing it repeats on that control, and is kept from pressing it (`held_on_jump`).
-    search_jump: Option<FocusHandle>,
+    /// The control a key just gave the focus: a search result's, chosen with Return, or the
+    /// one a colour rule's menu, question or form was opened from. The key still held down
+    /// repeats on that control, and is kept from pressing it (`held_on_target`).
+    held_target: Option<FocusHandle>,
     /// The sections' focus: on the section shown, ↑ and ↓ going through them.
     sidebar_focus: FocusHandle,
     /// A segmented choice that just changed: the option it slides from, when, and a
@@ -772,6 +783,12 @@ impl SettingsWindow {
         subscriptions.push(cx.on_release(move |this: &mut SettingsWindow, cx| {
             this.owner
                 .update(cx, |owner, cx| owner.cancel_jmap_conversion(window, cx));
+            // The colour rule being set up in it goes with it.
+            this.owner.update(cx, |owner, cx| {
+                if owner.rule_sheet_in_settings() {
+                    owner.close_rule_sheet(cx);
+                }
+            });
             if this.record.is_some() {
                 crate::apply_shortcuts(cx);
             }
@@ -915,6 +932,7 @@ impl SettingsWindow {
             editing_account,
             confirm_space_delete: None,
             space_drop: None,
+            color_rules: Default::default(),
             list_chips: Vec::new(),
             list_tree: None,
             nickname,
@@ -992,7 +1010,7 @@ impl SettingsWindow {
             search_hits: Vec::new(),
             search_at: None,
             search_scroll: gpui::ScrollHandle::new(),
-            search_jump: None,
+            held_target: None,
             sidebar_focus,
             slides: std::collections::HashMap::new(),
             mail_app: None,
@@ -1101,6 +1119,7 @@ impl SettingsWindow {
             crate::notify::refresh_settings();
         }
         self.listing = false;
+        self.leave_color_rules(cx);
         if tab == Tab::Diagnostics {
             self.read_diagnostics(cx);
         }
@@ -1622,13 +1641,18 @@ impl SettingsWindow {
             id,
             title,
             detail,
+            warnings,
             confirm,
             on_cancel,
             on_confirm,
         } = question;
         let named = |part: &str| SharedString::from(format!("{part}-{id}"));
+        // All it says under its title, for a screen reader.
+        let said: Vec<&str> = detail.iter().chain(&warnings).map(|s| s.as_ref()).collect();
+        let said = (!said.is_empty()).then(|| said.join(" "));
         let danger = div()
             .id(named("confirm"))
+            .debug_selector(|| format!("confirm-{id}"))
             .a11y_button(confirm.clone())
             .flex()
             .flex_none()
@@ -1636,8 +1660,8 @@ impl SettingsWindow {
             .px(dp(14.))
             .py(dp(6.))
             .rounded(dp(9.))
-            .bg(t.rose)
-            .text_color(gpui::white())
+            .bg(t.removing().0)
+            .text_color(t.removing().1)
             .font_weight(FontWeight::SEMIBOLD)
             .cursor_pointer()
             .hover(|s| s.opacity(0.9))
@@ -1645,6 +1669,7 @@ impl SettingsWindow {
             .on_click(cx.listener(move |this, _, _, cx| on_confirm(this, cx)));
         let cancel = button(t, ButtonKind::Secondary, &t!("settings-cancel"), None)
             .id(named("cancel"))
+            .debug_selector(|| format!("cancel-{id}"))
             .a11y_button(t!("settings-cancel"))
             .map(|b| self.dialog_button(b, 0, t))
             .press_soft()
@@ -1654,7 +1679,7 @@ impl SettingsWindow {
             // It has the keyboard while it is up: the dialog a screen reader hears.
             .role(Role::AlertDialog)
             .aria_label(title.clone())
-            .when_some(detail.clone(), |d, detail| d.aria_description(detail))
+            .when_some(said, |d, said| d.aria_description(said))
             .absolute()
             .inset_0()
             .flex()
@@ -1663,10 +1688,13 @@ impl SettingsWindow {
             .bg(t.scrim)
             .occlude()
             .track_focus(&self.dialog_focus)
+            // Escape is the app's Dismiss (bound before the keys get here): the dialog
+            // takes it first, being deeper than the window's own.
             .on_action(cx.listener(move |this, _: &Dismiss, _, cx| on_cancel(this, cx)))
             .on_key_down(
                 cx.listener(move |this, event: &gpui::KeyDownEvent, window, cx| {
                     match event.keystroke.key.as_str() {
+                        // Return does the button with the focus: Cancel, or the other.
                         "enter" if this.dialog_buttons[0].is_focused(window) => on_cancel(this, cx),
                         "enter" => on_confirm(this, cx),
                         _ => {}
@@ -1705,6 +1733,11 @@ impl SettingsWindow {
                             .child(title),
                     )
                     .children(detail.map(|detail| div().text_color(t.text2).child(detail)))
+                    .children(
+                        warnings
+                            .into_iter()
+                            .map(|line| div().text_color(t.rose).child(line)),
+                    )
                     .child(
                         crate::ui::dialog_buttons(
                             None,
@@ -1722,115 +1755,19 @@ impl SettingsWindow {
     /// The dialog over the window: what goes and what stays, Cancel and Remove.
     fn remove_dialog(&self, t: &Theme, cx: &mut Context<Self>) -> Option<AnyElement> {
         let (_, email) = self.confirm_remove.as_ref()?;
-        let unsent = self.unsent.lines();
-        let mut detail = vec![t!("settings-sign-out-detail")];
-        detail.extend(unsent.iter().cloned());
-        let danger = div()
-            .id("confirm-remove")
-            .a11y_button(t!("settings-sign-out"))
-            .flex()
-            .flex_none()
-            .items_center()
-            .px(dp(14.))
-            .py(dp(6.))
-            .rounded(dp(9.))
-            .bg(t.rose)
-            .text_color(gpui::white())
-            .font_weight(FontWeight::SEMIBOLD)
-            .cursor_pointer()
-            .hover(|s| s.opacity(0.9))
-            .child(t!("settings-sign-out"))
-            .on_click(cx.listener(|this, _, _, cx| this.confirm_remove(cx)));
-        Some(
-            div()
-                .id("remove-dialog-scrim")
-                .absolute()
-                .inset_0()
-                .flex()
-                .items_center()
-                .justify_center()
-                .bg(t.scrim)
-                .occlude()
-                .track_focus(&self.dialog_focus)
-                // Escape is the app's Dismiss (bound before the keys get here): the dialog
-                // takes it first, being deeper than the window's own.
-                .on_action(cx.listener(|this, _: &Dismiss, _, cx| this.cancel_remove(cx)))
-                .on_key_down(cx.listener(|this, event: &gpui::KeyDownEvent, window, cx| {
-                    match event.keystroke.key.as_str() {
-                        // Return does the button with the focus: Cancel, or the other.
-                        "enter" if this.dialog_buttons[0].is_focused(window) => {
-                            this.cancel_remove(cx)
-                        }
-                        "enter" => this.confirm_remove(cx),
-                        _ => {}
-                    }
-                }))
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|this, _, _, cx| this.cancel_remove(cx)),
-                )
-                .child(
-                    div()
-                        .id("remove-dialog")
-                        // A question for a screen reader: what goes, Cancel or Sign out.
-                        .role(Role::AlertDialog)
-                        .aria_label(t!("settings-sign-out-title", email = email))
-                        .aria_description(detail.join(" "))
-                        .w(dp(400.))
-                        .max_w(gpui::relative(0.9))
-                        .flex()
-                        .flex_col()
-                        .gap(dp(10.))
-                        .p(dp(24.))
-                        .rounded(dp(16.))
-                        .bg(t.raised)
-                        .border_1()
-                        .border_color(t.border_strong)
-                        .shadow(vec![shadow(
-                            c(0x000000, if t.dark { 0.6 } else { 0.2 }),
-                            24.,
-                            60.,
-                            -10.,
-                        )])
-                        .own_press()
-                        .child(
-                            div()
-                                .text_size(dp(15.))
-                                .line_height(dp(20.))
-                                .font_weight(FontWeight::SEMIBOLD)
-                                .child(t!("settings-sign-out-title", email = email)),
-                        )
-                        .child(
-                            div()
-                                .text_color(t.text2)
-                                .child(t!("settings-sign-out-detail")),
-                        )
-                        .children(
-                            unsent
-                                .into_iter()
-                                .map(|line| div().text_color(t.rose).child(line)),
-                        )
-                        .child(
-                            crate::ui::dialog_buttons(
-                                None,
-                                [
-                                    button(t, ButtonKind::Secondary, &t!("settings-cancel"), None)
-                                        .id("cancel-remove")
-                                        .a11y_button(t!("settings-cancel"))
-                                        .map(|b| self.dialog_button(b, 0, t))
-                                        .press_soft()
-                                        .on_click(
-                                            cx.listener(|this, _, _, cx| this.cancel_remove(cx)),
-                                        )
-                                        .into_any_element(),
-                                    self.dialog_button(danger, 1, t).into_any_element(),
-                                ],
-                            )
-                            .pt(dp(10.)),
-                        ),
-                )
-                .into_any_element(),
-        )
+        Some(self.question_dialog(
+            t,
+            Question {
+                id: "remove",
+                title: t!("settings-sign-out-title", email = email),
+                detail: Some(t!("settings-sign-out-detail")),
+                warnings: self.unsent.lines(),
+                confirm: t!("settings-sign-out"),
+                on_cancel: Self::cancel_remove,
+                on_confirm: Self::confirm_remove,
+            },
+            cx,
+        ))
     }
 
     fn arm(&mut self, key: &'static str, cx: &mut Context<Self>) -> bool {
@@ -1871,6 +1808,7 @@ impl Render for SettingsWindow {
                 }
             }));
         }
+        self.follow_color_rules(cx);
         if let Some(focus) = self.pending_focus.take() {
             window.focus(&focus, cx);
         }
@@ -1924,6 +1862,7 @@ impl Render for SettingsWindow {
         let content = match tab {
             Tab::General => self.general(&t, cx),
             Tab::Accounts => self.accounts(&t, cx),
+            Tab::Appearance if self.on_color_rules() => self.color_rules_page(&t, cx),
             Tab::Appearance => self.appearance(&t, cx),
             Tab::Reading => self.reading(&t, cx),
             Tab::Composing => self.composing(&t, cx),
@@ -1941,6 +1880,9 @@ impl Render for SettingsWindow {
         // A page under the section: the back link's label and the page's title.
         let subpage = match tab {
             Tab::Privacy if self.blocked_page => Some((tab.label(), t!("settings-blocked"))),
+            Tab::Appearance if self.on_color_rules() => {
+                Some((tab.label(), t!("settings-color-rules")))
+            }
             Tab::Shortcuts if self.quick.is_some() => {
                 self.quick_title().map(|title| (tab.label(), title))
             }
@@ -1970,6 +1912,9 @@ impl Render for SettingsWindow {
             .or_else(|| self.filter_delete_dialog(&t, cx))
             .or_else(|| self.mailbox_dialog(&t, cx))
             .or_else(|| self.space_sheet_view(&t, cx))
+            .or_else(|| self.color_rule_delete_dialog(&t, cx))
+            .or_else(|| self.rule_sheet_view(&t, cx))
+            .or_else(|| self.color_rule_menu(&t, cx))
             .or_else(|| self.reset_shortcuts_dialog(&t, cx))
             .or_else(|| self.clear_log_dialog(&t, cx))
             .or_else(|| self.import_dialog(&t, cx));
@@ -1987,9 +1932,10 @@ impl Render for SettingsWindow {
             .on_action(
                 cx.listener(|this, _: &FocusSearch, window, cx| this.focus_search(window, cx)),
             )
-            // Before the focused control sees it: a held Return that chose a result.
+            // Before the focused control sees it: a Return still held that gave it the
+            // focus.
             .capture_key_down(cx.listener(|this, event: &gpui::KeyDownEvent, window, _| {
-                this.held_on_jump(event, window)
+                this.held_on_target(event, window)
             }))
             .on_action(cx.listener(|this, _: &PageNext, window, cx| this.step_page(1, window, cx)))
             .on_action(cx.listener(|this, _: &PagePrev, window, cx| this.step_page(-1, window, cx)))
@@ -2031,6 +1977,9 @@ impl Render for SettingsWindow {
             // Escape goes back from a page, as its back link does, and closes the window
             // from a section, as ⌘W does.
             .on_action(cx.listener(|this, _: &Dismiss, window, cx| {
+                if this.close_over_color_rules(cx) {
+                    return;
+                }
                 // Naming a template: Escape keeps its old name.
                 if this.template_renaming.is_some() {
                     this.finish_renaming(false, cx);
@@ -2113,7 +2062,8 @@ impl Render for SettingsWindow {
                                     .items_center()
                                     .gap(dp(10.))
                                     .px(dp(10.))
-                                    .h(dp(32.))
+                                    .min_h(dp(32.))
+                                    .py(dp(5.))
                                     .rounded(dp(8.))
                                     .cursor_pointer()
                                     .when(on, |d| d.bg(t.selected).font_weight(FontWeight::MEDIUM))
@@ -2135,15 +2085,12 @@ impl Render for SettingsWindow {
                                         16.,
                                         if on { t.violet } else { t.text2 },
                                     ))
-                                    // A long name (some languages' Privacy & Security) ends in … within
-                                    // the row instead of running past it.
+                                    // A long name (some languages' Privacy & Security) goes on under
+                                    // itself, whole, and its row grows.
                                     .child(
                                         div()
                                             .flex_1()
                                             .min_w(dp(0.))
-                                            .overflow_hidden()
-                                            .whitespace_nowrap()
-                                            .text_ellipsis()
                                             .text_color(if on { t.text } else { t.text2 })
                                             .child(item.label()),
                                     )
@@ -2278,6 +2225,47 @@ impl Render for SettingsWindow {
 }
 
 // ---------------------------------------------------------------- building blocks
+
+/// Settings › General › Update automatically. `own_downloads` is Linux's tarball and
+/// AppImage, which fetch their updates from GitHub: the same switch, in other words.
+fn auto_update_setting(own_downloads: bool) -> &'static SettingMeta {
+    let updates = setting!(
+        General,
+        "auto-update",
+        "settings-auto-update",
+        "settings-auto-update-detail",
+        available = |_| {
+            cfg!(target_os = "macos")
+                || (!crate::update::downloads_own() && crate::update::enabled())
+        },
+    );
+    let own_updates = setting!(
+        General,
+        "auto-update-github",
+        "settings-auto-update",
+        "settings-auto-update-detail-github",
+        available = |_| crate::update::downloads_own() && crate::update::enabled(),
+    );
+    if own_downloads { own_updates } else { updates }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod auto_update_tests {
+    use super::auto_update_setting;
+    use crate::i18n::{self, Language};
+
+    #[test]
+    fn a_copy_that_downloads_its_updates_does_not_name_the_package_source() {
+        let detail = |own| {
+            let key = auto_update_setting(own).detail.unwrap();
+            i18n::lookup_in(Language::English, key).unwrap()
+        };
+        assert!(detail(true).contains("GitHub"));
+        assert!(!detail(true).contains("package source"));
+        // Tegami: install.sh, once Update is clicked, rather than a package source.
+        assert!(detail(false).contains("Update installs it"));
+    }
+}
 
 #[cfg(test)]
 thread_local! {
@@ -3338,50 +3326,14 @@ impl SettingsWindow {
             detail.to_string().into()
         };
         let expanded = self.sig_picker.is_some() && self.list_from == Some(id);
-        div()
-            .id(id)
-            // A pop-up list for a screen reader: named by its row, the option picked its
-            // value.
-            .role(Role::ComboBox)
+        // A pop-up list for a screen reader: named by its row, the option picked its value.
+        list_field(t, id, self.stops.get(id, cx), current.clone(), place)
+            .flex_none()
+            .whitespace_nowrap()
             .spoken(name, detail)
-            .aria_value(current.clone())
+            .aria_value(current)
             .aria_expanded(expanded)
             .aria_disabled(disabled)
-            .stop(self.stops.get(id, cx), t)
-            .flex()
-            .flex_none()
-            .items_center()
-            .gap(dp(8.))
-            .h(dp(30.))
-            .pl(dp(12.))
-            .pr(dp(10.))
-            .rounded(dp(8.))
-            .bg(t.hover)
-            .border_1()
-            .border_color(t.border)
-            .cursor_pointer()
-            .hover(|s| s.border_color(t.border_strong))
-            .press(t)
-            .text_size(dp(12.5))
-            .font_weight(FontWeight::MEDIUM)
-            .whitespace_nowrap()
-            .child(current)
-            .child(icon("down", 14., t.text2))
-            .child(
-                gpui::canvas(
-                    move |bounds, _, _| {
-                        place.set((
-                            from_screen(bounds.origin.x),
-                            from_screen(bounds.origin.y + bounds.size.height),
-                            from_screen(bounds.size.width),
-                            from_screen(bounds.size.height),
-                        ));
-                    },
-                    |_, _, _, _| {},
-                )
-                .absolute()
-                .inset_0(),
-            )
             .on_click(cx.listener(move |this, _, window, cx| {
                 let pick = pick.clone();
                 let pick: OptionPick = std::rc::Rc::new(move |this, i, cx| pick(this, i, cx));
@@ -3567,13 +3519,7 @@ impl SettingsWindow {
         if crate::system::can_open_at_login() {
             rows.insert(0, login_row);
         }
-        let updates = setting!(
-            General,
-            "auto-update",
-            "settings-auto-update",
-            "settings-auto-update-detail",
-            available = |_| cfg!(target_os = "macos") || crate::update::enabled(),
-        );
+        let updates = auto_update_setting(crate::update::downloads_own());
         if updates.is_available(self.owner.read(cx)) {
             rows.push(self.toggle(t, updates, updating, cx, |n| {
                 n.settings.auto_update = !n.settings.auto_update
@@ -3821,7 +3767,11 @@ impl SettingsWindow {
     /// open, its Cancel and its other button in turn.
     fn tab_on(&mut self, back: bool, window: &mut Window, cx: &mut Context<Self>) {
         crate::ui::set_keyboard_focus(true);
-        if self.dialog_open() {
+        if self.owner.read(cx).rule_sheet_in_settings() {
+            // Its own keys go through it: these had left it.
+            self.owner
+                .update(cx, |n, cx| n.rule_sheet_keys_back(window, cx));
+        } else if self.dialog_open() {
             let [cancel, confirm] = &self.dialog_buttons;
             let next = if cancel.is_focused(window) {
                 confirm
@@ -3846,6 +3796,7 @@ impl SettingsWindow {
         self.confirm_remove.is_some()
             || self.confirm_delete.is_some()
             || self.confirm_space_delete.is_some()
+            || self.color_rules.asks()
             || self.quick_delete.is_some()
             || self.filters.deleting.is_some()
             || self.confirm_mailbox.is_some()
@@ -3856,7 +3807,7 @@ impl SettingsWindow {
 
     /// A section from the keyboard (⌘1-9 or Ctrl+1-9), the sections keeping the focus.
     fn go_to_page(&mut self, tab: Tab, window: &mut Window, cx: &mut Context<Self>) {
-        if self.dialog_open() || self.record.is_some() {
+        if self.dialog_open() || self.record.is_some() || self.over_color_rules(cx) {
             return;
         }
         crate::ui::set_keyboard_focus(true);
@@ -3923,7 +3874,9 @@ impl SettingsWindow {
         // to the list.
         let editing = !adding && self.editing_account.take().is_some();
         let quick = self.close_quick(cx);
+        let color_rules = self.close_color_rules(cx);
         let on_page = self.blocked_page
+            || color_rules
             || self.activity_page
             || adding
             || editing
@@ -4055,7 +4008,7 @@ impl SettingsWindow {
         {
             return self
                 .owner
-                .update(cx, |n, cx| n.account_settings_page(t, cx));
+                .update(cx, |n, cx| n.account_settings_page(t, &self.stops, cx));
         }
         // An account's page, while it is still here.
         if let Some(id) = self.editing_account.clone() {
@@ -5375,6 +5328,7 @@ impl SettingsWindow {
         );
         let row_buttons = self.row_buttons(t, cx);
         let pictures = self.profile_pictures(t, cx);
+        let color_rules = self.color_rules_row(t, cx);
         // Only the Mac's Dock takes another icon from a running app: Windows' shortcuts and a
         // Linux desktop's dock read the installed program's own.
         let icons = cfg!(target_os = "macos").then(|| {
@@ -5543,6 +5497,9 @@ impl SettingsWindow {
                 ),
                 vec![row_notes_row, note_color_row],
             ),
+        ])
+        .chain(color_rules)
+        .chain([
             group(
                 t,
                 Some(
@@ -5615,25 +5572,26 @@ impl SettingsWindow {
             "sidebar-show-22",
             "sidebar-show-23",
         ];
-        let (entries, hidden_row) = {
+        let (entries, hidden_row, titles_in_view) = {
             let owner = self.owner.read(cx);
             let bar = owner.sidebar_now();
-            let entries: Vec<(View, SharedString, bool, bool)> = ["split", "mailbox"]
+            let entries: Vec<(Listed, SharedString, bool, bool)> = ["split", "mailbox"]
                 .into_iter()
-                .flat_map(|section| bar.all_views(section))
-                .map(|view| {
+                .flat_map(|section| bar.arranged(section))
+                .map(|row| {
                     (
-                        view,
-                        owner.title(view),
-                        !bar.is_hidden(view),
-                        bar.can_hide(view),
+                        row,
+                        owner.listed_title(row),
+                        !bar.is_hidden(row),
+                        bar.can_hide(row),
                     )
                 })
                 .collect();
-            (entries, owner.sidebar_prefs.hidden_row)
+            let prefs = owner.sidebar_prefs;
+            (entries, prefs.hidden_row, prefs.titles_in_view)
         };
         let mut rows = Vec::new();
-        for (index, (view, title, shown, can)) in entries.into_iter().enumerate() {
+        for (index, (listed, title, shown, can)) in entries.into_iter().enumerate() {
             let Some(id) = IDS.get(index).copied() else {
                 break;
             };
@@ -5658,8 +5616,8 @@ impl SettingsWindow {
                 &title,
                 "",
                 self.toggle_control(t, id, shown, cx, move |n| {
-                    let hidden = n.sidebar_now().is_hidden(view);
-                    n.mark_hidden(view, !hidden);
+                    let hidden = n.sidebar_now().is_hidden(listed);
+                    n.mark_hidden(listed, !hidden);
                 })
                 .spoken(title.clone(), ""),
             ));
@@ -5681,6 +5639,24 @@ impl SettingsWindow {
                 crate::sidebar_prefs::save(prefs);
             },
         );
+        let titles_switch = self.toggle(
+            t,
+            setting!(
+                Appearance,
+                "sidebar-titles",
+                "settings-sidebar-titles",
+                "settings-sidebar-titles-detail",
+                keywords = ["sidebar", "section", "sticky", "folders", "tags"]
+            ),
+            titles_in_view,
+            cx,
+            |n| {
+                let mut prefs = n.sidebar_prefs;
+                prefs.titles_in_view = !prefs.titles_in_view;
+                n.sidebar_prefs = prefs;
+                crate::sidebar_prefs::save(prefs);
+            },
+        );
         vec![
             self.setting_group(
                 t,
@@ -5693,7 +5669,7 @@ impl SettingsWindow {
                 group(t, None, rows),
                 cx,
             ),
-            group(t, None, vec![row_switch]),
+            group(t, None, vec![titles_switch, row_switch]),
         ]
     }
 
@@ -7869,6 +7845,7 @@ impl SettingsWindow {
                         },
                         above: pick.above.iter().filter_map(|a| at(*a)).collect(),
                         parent: pick.parent,
+                        heading: false,
                     });
                 }
                 let selected = match chosen {
@@ -8004,106 +7981,19 @@ impl SettingsWindow {
                 t!("settings-mailbox-use-trash"),
             )
         };
-        let danger = div()
-            .id("confirm-mailbox")
-            .a11y_button(action.clone())
-            .flex()
-            .flex_none()
-            .items_center()
-            .px(dp(14.))
-            .py(dp(6.))
-            .rounded(dp(9.))
-            .bg(t.rose)
-            .text_color(gpui::white())
-            .font_weight(FontWeight::SEMIBOLD)
-            .cursor_pointer()
-            .hover(|s| s.opacity(0.9))
-            .child(action)
-            .on_click(cx.listener(|this, _, _, cx| this.confirm_mailbox(cx)));
-        Some(
-            div()
-                .id("mailbox-dialog-scrim")
-                .absolute()
-                .inset_0()
-                .flex()
-                .items_center()
-                .justify_center()
-                .bg(t.scrim)
-                .occlude()
-                .track_focus(&self.dialog_focus)
-                // Escape is the app's Dismiss (bound before the keys get here): the dialog
-                // takes it first, being deeper than the window's own.
-                .on_action(cx.listener(|this, _: &Dismiss, _, cx| this.cancel_mailbox(cx)))
-                .on_key_down(cx.listener(|this, event: &gpui::KeyDownEvent, window, cx| {
-                    match event.keystroke.key.as_str() {
-                        // Return does the button with the focus: Cancel, or the other.
-                        "enter" if this.dialog_buttons[0].is_focused(window) => {
-                            this.cancel_mailbox(cx)
-                        }
-                        "enter" => this.confirm_mailbox(cx),
-                        _ => {}
-                    }
-                }))
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|this, _, _, cx| this.cancel_mailbox(cx)),
-                )
-                .child(
-                    div()
-                        .id("mailbox-dialog")
-                        .role(gpui::Role::AlertDialog)
-                        .aria_label(title.clone())
-                        .aria_description(t!("settings-mailbox-emptied"))
-                        .w(dp(400.))
-                        .max_w(gpui::relative(0.9))
-                        .flex()
-                        .flex_col()
-                        .gap(dp(10.))
-                        .p(dp(24.))
-                        .rounded(dp(16.))
-                        .bg(t.raised)
-                        .border_1()
-                        .border_color(t.border_strong)
-                        .shadow(vec![shadow(
-                            c(0x000000, if t.dark { 0.6 } else { 0.2 }),
-                            24.,
-                            60.,
-                            -10.,
-                        )])
-                        .own_press()
-                        .child(
-                            div()
-                                .text_size(dp(15.))
-                                .line_height(dp(20.))
-                                .font_weight(FontWeight::SEMIBOLD)
-                                .child(title),
-                        )
-                        .child(
-                            div()
-                                .text_color(t.text2)
-                                .child(t!("settings-mailbox-emptied")),
-                        )
-                        .child(
-                            crate::ui::dialog_buttons(
-                                None,
-                                [
-                                    button(t, ButtonKind::Secondary, &t!("settings-cancel"), None)
-                                        .id("cancel-mailbox")
-                                        .a11y_button(t!("settings-cancel"))
-                                        .map(|b| self.dialog_button(b, 0, t))
-                                        .press_soft()
-                                        .on_click(
-                                            cx.listener(|this, _, _, cx| this.cancel_mailbox(cx)),
-                                        )
-                                        .into_any_element(),
-                                    self.dialog_button(danger, 1, t).into_any_element(),
-                                ],
-                            )
-                            .pt(dp(10.)),
-                        ),
-                )
-                .into_any_element(),
-        )
+        Some(self.question_dialog(
+            t,
+            Question {
+                id: "mailbox",
+                title,
+                detail: Some(t!("settings-mailbox-emptied")),
+                warnings: Vec::new(),
+                confirm: action,
+                on_cancel: Self::cancel_mailbox,
+                on_confirm: Self::confirm_mailbox,
+            },
+            cx,
+        ))
     }
 
     /// The address field is for the account shown, with a placeholder at its domain; what
@@ -10302,6 +10192,7 @@ impl SettingsWindow {
                 "--pad": format!("{}px", 12. - SIG_EDITOR_INSET),
             }));
             editor.placeholder(&t!("settings-signature-placeholder"));
+            editor.label(&t!("compose-signature-a11y"));
             self.sig_editor_dark = Some(dark);
         }
         if self.sig_loaded.as_ref() != Some(&wanted) {
@@ -10484,7 +10375,6 @@ impl SettingsWindow {
             super::menus::remove_popup(handle, cx);
             return;
         }
-        let dark = self.owner.read(cx).dark;
         let chips = std::mem::take(&mut self.list_chips);
         let (left, bottom, width, field) = anchor;
         // The keys start on the item picked, and the folders it is in are open.
@@ -10498,12 +10388,10 @@ impl SettingsWindow {
             .and_then(|tree| tree.get(at))
             .map(|row| row.above.iter().copied().collect())
             .unwrap_or_default();
-        // As tall as the rows shown at first: a folder opened later scrolls.
-        let rows = tree.as_ref().map_or(options.len(), |tree| {
-            tree.iter()
-                .filter(|row| row.above.iter().all(|a| open.contains(a)))
-                .count()
-        });
+        // A tree's window is as tall as all its rows open: its list is drawn as tall as the
+        // rows shown, and grows in it as folders open (`AccountPicker::list_height`), as a
+        // window resized moves on some systems while it redraws.
+        let rows = tree.as_ref().map_or(options.len(), Vec::len);
         let (width, height) = if options.is_empty() {
             (
                 width.max(280.),
@@ -10511,16 +10399,33 @@ impl SettingsWindow {
                     + super::menus::ACCOUNT_LIST_CHROME,
             )
         } else {
-            // As wide as the field, or the longest option with its padding and check.
-            let longest = options
-                .iter()
-                .map(|(label, _)| label_width(cx, label, 13.).ceil())
-                .fold(0., f32::max);
-            // At most MAX_OPTION_ROWS tall; the rest scrolls.
-            (
-                width.max(longest + OPTION_ROW_CHROME),
-                (rows as f32).min(MAX_OPTION_ROWS) * OPTION_ROW + super::menus::ACCOUNT_LIST_CHROME,
-            )
+            // A tree's rows as drawn: their own names, in by their depth, with an arrow on
+            // those with folders inside; and no wider than TREE_LIST_MAX (longer ones end in
+            // "…").
+            match &tree {
+                Some(tree) => {
+                    let longest = tree
+                        .iter()
+                        .map(|row| {
+                            let arrow = if row.parent {
+                                super::sidebar::FOLD_ARROW + 6.
+                            } else {
+                                0.
+                            };
+                            label_width(cx, &row.own, 13.).ceil()
+                                + super::sidebar::LABEL_INDENT * row.depth as f32
+                                + arrow
+                        })
+                        .fold(0., f32::max)
+                        .min(TREE_LIST_MAX - OPTION_ROW_CHROME);
+                    let (_, height) = list_size([], rows, width, cx);
+                    (width.max(longest + OPTION_ROW_CHROME), height)
+                }
+                None => {
+                    let labels = options.iter().map(|(label, _)| label.as_str());
+                    list_size(labels, rows, width, cx)
+                }
+            }
         };
         let margin = super::menus::MENU_MARGIN;
         let origin = window.bounds().origin;
@@ -10541,6 +10446,7 @@ impl SettingsWindow {
                 );
                 (across, down)
             });
+        let over = |top: f32| top < bottom - field;
         let (left, top, height) = match screen {
             Some((across, down)) => {
                 let (top, height) = list_place((bottom - field, bottom), height, down);
@@ -10564,6 +10470,7 @@ impl SettingsWindow {
                 // Closes on any click outside it (`popup::close_on_outside_click`).
                 crate::popup::close_on_outside_click(window, cx, margin, AccountPicker::close);
                 let picker = AccountPicker {
+                    over: over(top),
                     owner,
                     pick,
                     accounts,
@@ -10571,7 +10478,6 @@ impl SettingsWindow {
                     chips,
                     tree,
                     open,
-                    dark,
                     focus: cx.focus_handle(),
                     focused: false,
                     at,
@@ -10595,121 +10501,27 @@ impl SettingsWindow {
             .settings
             .signature(id)
             .is_some_and(|s| s.shared);
-        let danger = div()
-            .id("confirm-delete-signature")
-            .a11y_button(t!("settings-signature-delete-confirm"))
-            .flex()
-            .flex_none()
-            .items_center()
-            .px(dp(14.))
-            .py(dp(6.))
-            .rounded(dp(9.))
-            .bg(t.rose)
-            .text_color(gpui::white())
-            .font_weight(FontWeight::SEMIBOLD)
-            .cursor_pointer()
-            .hover(|s| s.opacity(0.9))
-            .child(t!("settings-signature-delete-confirm"))
-            .on_click(cx.listener(|this, _, _, cx| this.confirm_delete_signature(cx)));
-        Some(
-            div()
-                .id("delete-signature-scrim")
-                .absolute()
-                .inset_0()
-                .flex()
-                .items_center()
-                .justify_center()
-                .bg(t.scrim)
-                .occlude()
-                .track_focus(&self.dialog_focus)
-                // Escape is the app's Dismiss (bound before the keys get here): the dialog
-                // takes it first, being deeper than the window's own.
-                .on_action(cx.listener(|this, _: &Dismiss, _, cx| this.cancel_delete_signature(cx)))
-                .on_key_down(cx.listener(|this, event: &gpui::KeyDownEvent, window, cx| {
-                    match event.keystroke.key.as_str() {
-                        // Return does the button with the focus: Cancel, or the other.
-                        "enter" if this.dialog_buttons[0].is_focused(window) => {
-                            this.cancel_delete_signature(cx)
-                        }
-                        "enter" => this.confirm_delete_signature(cx),
-                        _ => {}
-                    }
-                }))
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|this, _, _, cx| this.cancel_delete_signature(cx)),
-                )
-                .child(
-                    div()
-                        .id("delete-signature")
-                        .role(Role::AlertDialog)
-                        .aria_label(t!(
-                            "settings-signature-delete-title",
-                            name = signature_name(name)
-                        ))
-                        .aria_description(if shared {
-                            t!("settings-signature-delete-shared")
-                        } else {
-                            t!("settings-signature-delete-detail")
-                        })
-                        .w(dp(400.))
-                        .max_w(gpui::relative(0.9))
-                        .flex()
-                        .flex_col()
-                        .gap(dp(10.))
-                        .p(dp(24.))
-                        .rounded(dp(16.))
-                        .bg(t.raised)
-                        .border_1()
-                        .border_color(t.border_strong)
-                        .shadow(vec![shadow(
-                            c(0x000000, if t.dark { 0.6 } else { 0.2 }),
-                            24.,
-                            60.,
-                            -10.,
-                        )])
-                        .own_press()
-                        .child(
-                            div()
-                                .text_size(dp(15.))
-                                .line_height(dp(20.))
-                                .font_weight(FontWeight::SEMIBOLD)
-                                .child(t!(
-                                    "settings-signature-delete-title",
-                                    name = signature_name(name)
-                                )),
-                        )
-                        .child(div().text_color(t.text2).child(if shared {
-                            t!("settings-signature-delete-shared")
-                        } else {
-                            t!("settings-signature-delete-detail")
-                        }))
-                        .child(
-                            crate::ui::dialog_buttons(
-                                None,
-                                [
-                                    (button(
-                                        t,
-                                        ButtonKind::Secondary,
-                                        &t!("settings-cancel"),
-                                        None,
-                                    )
-                                    .id("cancel-delete-signature")
-                                    .a11y_button(t!("settings-cancel"))
-                                    .map(|b| self.dialog_button(b, 0, t))
-                                    .press_soft()
-                                    .on_click(cx.listener(
-                                        |this, _, _, cx| this.cancel_delete_signature(cx),
-                                    )))
-                                    .into_any_element(),
-                                    (self.dialog_button(danger, 1, t)).into_any_element(),
-                                ],
-                            )
-                            .pt(dp(10.)),
-                        ),
-                )
-                .into_any_element(),
-        )
+        let detail = if shared {
+            t!("settings-signature-delete-shared")
+        } else {
+            t!("settings-signature-delete-detail")
+        };
+        Some(self.question_dialog(
+            t,
+            Question {
+                id: "delete-signature",
+                title: t!(
+                    "settings-signature-delete-title",
+                    name = signature_name(name)
+                ),
+                detail: Some(detail),
+                warnings: Vec::new(),
+                confirm: t!("settings-signature-delete-confirm"),
+                on_cancel: Self::cancel_delete_signature,
+                on_confirm: Self::confirm_delete_signature,
+            },
+            cx,
+        ))
     }
 
     /// "Reset all shortcuts?": every key back as Nimbra came, in a dialog like Delete's.
@@ -10746,109 +10558,19 @@ impl SettingsWindow {
                 ),
             )
         };
-        let danger = div()
-            .id("confirm-reset-shortcuts")
-            .a11y_button(action.clone())
-            .flex()
-            .flex_none()
-            .items_center()
-            .px(dp(14.))
-            .py(dp(6.))
-            .rounded(dp(9.))
-            .bg(t.rose)
-            .text_color(gpui::white())
-            .font_weight(FontWeight::SEMIBOLD)
-            .cursor_pointer()
-            .hover(|s| s.opacity(0.9))
-            .child(action)
-            .on_click(cx.listener(|this, _, _, cx| this.reset_all_shortcuts(cx)));
-        Some(
-            div()
-                .id("reset-shortcuts-scrim")
-                .absolute()
-                .inset_0()
-                .flex()
-                .items_center()
-                .justify_center()
-                .bg(t.scrim)
-                .occlude()
-                .track_focus(&self.dialog_focus)
-                // Escape is the app's Dismiss (bound before the keys get here): the dialog
-                // takes it first, being deeper than the window's own.
-                .on_action(cx.listener(|this, _: &Dismiss, _, cx| this.cancel_reset_shortcuts(cx)))
-                .on_key_down(cx.listener(|this, event: &gpui::KeyDownEvent, window, cx| {
-                    match event.keystroke.key.as_str() {
-                        // Return does the button with the focus: Cancel, or the other.
-                        "enter" if this.dialog_buttons[0].is_focused(window) => {
-                            this.cancel_reset_shortcuts(cx)
-                        }
-                        "enter" => this.reset_all_shortcuts(cx),
-                        _ => {}
-                    }
-                }))
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|this, _, _, cx| this.cancel_reset_shortcuts(cx)),
-                )
-                .child(
-                    div()
-                        .id("reset-shortcuts-dialog")
-                        .role(Role::AlertDialog)
-                        .aria_label(title.clone())
-                        .aria_description(detail.clone())
-                        .w(dp(400.))
-                        .max_w(gpui::relative(0.9))
-                        .flex()
-                        .flex_col()
-                        .gap(dp(10.))
-                        .p(dp(24.))
-                        .rounded(dp(16.))
-                        .bg(t.raised)
-                        .border_1()
-                        .border_color(t.border_strong)
-                        .shadow(vec![shadow(
-                            c(0x000000, if t.dark { 0.6 } else { 0.2 }),
-                            24.,
-                            60.,
-                            -10.,
-                        )])
-                        .own_press()
-                        .child(
-                            div()
-                                .text_size(dp(15.))
-                                .line_height(dp(20.))
-                                .font_weight(FontWeight::SEMIBOLD)
-                                .child(title),
-                        )
-                        .child(div().text_color(t.text2).child(detail))
-                        .child(
-                            crate::ui::dialog_buttons(
-                                None,
-                                [
-                                    (button(
-                                        t,
-                                        ButtonKind::Secondary,
-                                        &t!("settings-cancel"),
-                                        None,
-                                    )
-                                    .id("cancel-reset-shortcuts")
-                                    .a11y_button(t!("settings-cancel"))
-                                    .map(|b| self.dialog_button(b, 0, t))
-                                    .press_soft()
-                                    .on_click(
-                                        cx.listener(|this, _, _, cx| {
-                                            this.cancel_reset_shortcuts(cx)
-                                        }),
-                                    ))
-                                    .into_any_element(),
-                                    (self.dialog_button(danger, 1, t)).into_any_element(),
-                                ],
-                            )
-                            .pt(dp(10.)),
-                        ),
-                )
-                .into_any_element(),
-        )
+        Some(self.question_dialog(
+            t,
+            Question {
+                id: "reset-shortcuts",
+                title,
+                detail: Some(detail),
+                warnings: Vec::new(),
+                confirm: action,
+                on_cancel: Self::cancel_reset_shortcuts,
+                on_confirm: Self::reset_all_shortcuts,
+            },
+            cx,
+        ))
     }
 
     fn cancel_reset_shortcuts(&mut self, cx: &mut Context<Self>) {
@@ -11030,6 +10752,16 @@ impl SettingsWindow {
                     |_, _, _| {},
                 )),
             )
+        };
+        // Except: the labels and folders muted, right under it.
+        let about_row = match self.notify_except(t, on, about, cx) {
+            Some(except) => div()
+                .flex()
+                .flex_col()
+                .child(about_row)
+                .child(except)
+                .into_any_element(),
+            None => about_row,
         };
         // "Play a sound", and a button beside it that plays the sound now.
         let hover = t.hover;
@@ -12985,7 +12717,7 @@ fn per_row(count: usize, room: f32, gap: f32, least: f32) -> usize {
         .unwrap_or(counts.last().copied().unwrap_or(1))
 }
 
-fn label_width(cx: &App, text: &str, size: f32) -> f32 {
+pub(super) fn label_width(cx: &App, text: &str, size: f32) -> f32 {
     crate::app::text_width_in(text, size, crate::theme::SANS, FontWeight::MEDIUM, cx)
 }
 
@@ -13254,8 +12986,8 @@ fn address_placeholder(local: &str, email: &str) -> String {
 type OptionPick = std::rc::Rc<dyn Fn(&mut SettingsWindow, usize, &mut Context<SettingsWindow>)>;
 
 /// Where a list field is in the window (left, bottom, width, height), set as it draws.
-type ChoiceAnchorPlace = (f32, f32, f32, f32);
-type ChoiceAnchor = std::rc::Rc<std::cell::Cell<ChoiceAnchorPlace>>;
+pub(super) type ChoiceAnchorPlace = (f32, f32, f32, f32);
+pub(super) type ChoiceAnchor = std::rc::Rc<std::cell::Cell<ChoiceAnchorPlace>>;
 
 /// A row of a choice's list: its height, and what it has besides the label (its padding,
 /// 8 a side, the check, 14, and the gap before it, 10, inside the list's own 4 and 1).
@@ -13264,6 +12996,126 @@ const OPTION_ROW_CHROME: f32 = 2. * 8. + 10. + 14. + 2. * (4. + 1.);
 /// The most rows a choice's list shows at once (the languages are more): the half row
 /// shows it scrolls.
 const MAX_OPTION_ROWS: f32 = 11.5;
+/// The widest a tree of folders' list grows for its names.
+const TREE_LIST_MAX: f32 = 360.;
+
+/// What a field with a list has besides its words: its padding, the gap and the chevron, and
+/// its edges.
+const LIST_FIELD_CHROME: f32 = 12. + 10. + 8. + 14. + 2.;
+
+/// How wide a field with a list is to say the longest of `options` whole.
+pub(super) fn list_field_width(options: &[SharedString], cx: &App) -> f32 {
+    let widths = options.iter().map(|words| label_width(cx, words, 12.5));
+    widths.fold(0., f32::max).ceil() + LIST_FIELD_CHROME
+}
+
+/// A field with a list: what it says (`words`) and a chevron, and its place kept in `place`
+/// for its list to open under. The caller names it, says its value and opens the list.
+pub(super) fn list_field(
+    t: &Theme,
+    id: impl Into<gpui::ElementId>,
+    stop: settings_keys::Stop,
+    words: impl IntoElement,
+    place: ChoiceAnchor,
+) -> Stateful<Div> {
+    let edge = t.border_strong;
+    div()
+        .id(id)
+        .role(Role::ComboBox)
+        .stop(stop, t)
+        .flex()
+        .items_center()
+        .gap(dp(8.))
+        .h(dp(30.))
+        .pl(dp(12.))
+        .pr(dp(10.))
+        .rounded(dp(8.))
+        .bg(t.hover)
+        .border_1()
+        .border_color(t.border)
+        .cursor_pointer()
+        .hover(move |s| s.border_color(edge))
+        .press(t)
+        .text_size(dp(12.5))
+        .font_weight(FontWeight::MEDIUM)
+        .child(words)
+        .child(icon("down", 14., t.text2))
+        .child(
+            gpui::canvas(
+                move |bounds, _, _| {
+                    place.set((
+                        from_screen(bounds.origin.x),
+                        from_screen(bounds.origin.y + bounds.size.height),
+                        from_screen(bounds.size.width),
+                        from_screen(bounds.size.height),
+                    ));
+                },
+                |_, _, _, _| {},
+            )
+            .absolute()
+            .inset_0(),
+        )
+}
+
+/// How an option of a list stands.
+pub(super) struct OptionState {
+    /// The one the field has now.
+    pub(super) picked: bool,
+    /// The one ↑ and ↓ are on.
+    pub(super) at: bool,
+    /// It is lit for that: the keyboard is in use.
+    pub(super) marked: bool,
+}
+
+/// An option of a field's list, named `name`: `contents`, and a check on the one picked.
+/// The caller picks it on a click.
+pub(super) fn option_row(
+    t: &Theme,
+    id: impl Into<gpui::ElementId>,
+    name: impl Into<SharedString>,
+    state: OptionState,
+    contents: impl IntoIterator<Item = AnyElement>,
+) -> Stateful<Div> {
+    let hover = t.hover;
+    div()
+        .id(id)
+        .role(Role::ListBoxOption)
+        .aria_label(name)
+        .aria_selected(state.picked)
+        .when(state.at, |d| d.aria_active_descendant())
+        .flex()
+        .flex_none()
+        .items_center()
+        .gap(dp(10.))
+        .h(dp(OPTION_ROW))
+        .px(dp(8.))
+        .rounded(dp(7.))
+        .cursor_pointer()
+        .hover(move |s| s.bg(hover))
+        .when(state.marked, |d| d.bg(hover))
+        .press(t)
+        .children(contents)
+        .when(state.picked, |d| d.child(icon("done", 14., t.violet)))
+}
+
+/// The width and height of the list of `options` under a field `field_w` wide, showing
+/// `rows` of them: as wide as the field, or the longest option with its padding and check,
+/// and at most `MAX_OPTION_ROWS` tall. The rest scrolls.
+pub(super) fn list_size<'a>(
+    options: impl IntoIterator<Item = &'a str>,
+    rows: usize,
+    field_w: f32,
+    cx: &App,
+) -> (f32, f32) {
+    let longest = options
+        .into_iter()
+        .map(|label| label_width(cx, label, 13.).ceil())
+        .fold(0., f32::max);
+    (
+        field_w.max(longest + OPTION_ROW_CHROME),
+        (rows as f32).min(MAX_OPTION_ROWS) * OPTION_ROW + super::menus::ACCOUNT_LIST_CHROME,
+    )
+}
 
 /// Between a field and its list, and the least there is between the list and the edge of
 /// the screen.
@@ -13274,7 +13126,7 @@ const LIST_EDGE: f32 = 8.;
 /// `screen.0` to `screen.1`: under the field (from `field.0` to `field.1`), or over it when
 /// it fits only there. Where it fits on neither side it takes the roomier one and is as
 /// tall as that is; the rest scrolls.
-fn list_place(field: (f32, f32), height: f32, screen: (f32, f32)) -> (f32, f32) {
+pub(super) fn list_place(field: (f32, f32), height: f32, screen: (f32, f32)) -> (f32, f32) {
     let under = screen.1 - LIST_EDGE - (field.1 + LIST_GAP);
     let over = field.0 - LIST_GAP - (screen.0 + LIST_EDGE);
     // Never less than a row, whatever a window hanging off the screen leaves.
@@ -13289,7 +13141,7 @@ fn list_place(field: (f32, f32), height: f32, screen: (f32, f32)) -> (f32, f32) 
 
 /// Where a list `width` wide starts: with its field, at `left`, or further left where it
 /// would run off a screen seen from `screen.0` to `screen.1`.
-fn list_left(left: f32, width: f32, screen: (f32, f32)) -> f32 {
+pub(super) fn list_left(left: f32, width: f32, screen: (f32, f32)) -> f32 {
     left.min(screen.1 - LIST_EDGE - width)
         .max(left.min(screen.0 + LIST_EDGE))
 }
@@ -13370,12 +13222,17 @@ pub(super) struct OptionTree {
     above: Vec<usize>,
     /// Folders are inside it.
     parent: bool,
+    /// It picks nothing: a heading over those inside it (an account's address), which a
+    /// click opens or folds, or what is picked already.
+    heading: bool,
 }
 
 /// The list under a field in Settings (an account field, or a choice too wide for its row):
 /// a window of its own, like the menus, so it can hang over the signature editor (a native
 /// view).
 pub(super) struct AccountPicker {
+    /// It opened over its field, not under it.
+    over: bool,
     owner: gpui::WeakEntity<SettingsWindow>,
     pick: ListPick,
     accounts: Vec<super::menus::AccountChoice>,
@@ -13387,7 +13244,6 @@ pub(super) struct AccountPicker {
     tree: Option<Vec<OptionTree>>,
     /// The folders whose folders inside show, by option.
     open: std::collections::HashSet<usize>,
-    dark: bool,
     /// The list's keyboard focus (taken as it opens), and the item ↑ and ↓ moved to.
     focus: FocusHandle,
     focused: bool,
@@ -13457,6 +13313,13 @@ impl AccountPicker {
 
     /// The item at `i` picked (a click, or Return on the one marked), and the list closed.
     fn choose(&mut self, i: usize, window: &mut Window, cx: &mut Context<Self>) {
+        if let Some(row) = self.tree.as_ref().and_then(|tree| tree.get(i))
+            && row.heading
+        {
+            let open = self.open.contains(&i);
+            self.fold(i, !open, cx);
+            return;
+        }
         match self.pick.clone() {
             ListPick::Option(pick) => {
                 self.owner
@@ -13492,7 +13355,7 @@ impl Render for AccountPicker {
             self.focused = true;
             window.focus(&self.focus, cx);
         }
-        let t = Theme::of(self.dark);
+        let t = Theme::of(crate::theme::shown_dark());
         let hover = t.hover;
         // The item ↑ and ↓ moved to, once the keyboard is in use.
         let marked = crate::ui::keyboard_focus().then_some(self.at);
@@ -13513,8 +13376,9 @@ impl Render for AccountPicker {
                         div()
                             .id(("picker-fold", i))
                             .flex_none()
-                            .p(dp(4.))
-                            .m(dp(-4.))
+                            // A target bigger than the arrow, as easy to hit as a row is tall.
+                            .p(dp(8.))
+                            .m(dp(-8.))
                             .cursor_pointer()
                             .child(super::sidebar::fold_chevron(
                                 icon("down", super::sidebar::FOLD_ARROW, t.text3)
@@ -13528,47 +13392,43 @@ impl Render for AccountPicker {
                                 this.fold(i, !open, cx)
                             }))
                     });
-                    div()
-                        .id(("picker-option", i))
-                        // An option for a screen reader: picked or not, where it is in the
-                        // tree of folders, and the one ↑ and ↓ are on.
-                        .role(Role::ListBoxOption)
-                        .aria_label(name.clone())
-                        .aria_selected(*on)
+                    let chip = self
+                        .chips
+                        .get(i)
+                        .map(|space| super::spaces::space_chip(&t, space, 20., 14., 6.));
+                    let words = div()
+                        .flex()
+                        .flex_1()
+                        .min_w(dp(0.))
+                        .items_center()
+                        .gap(dp(6.))
+                        .whitespace_nowrap()
+                        .child(
+                            div()
+                                .min_w(dp(0.))
+                                .overflow_hidden()
+                                .text_ellipsis()
+                                .child(name.clone()),
+                        )
+                        .children(arrow);
+                    let state = OptionState {
+                        picked: *on,
+                        at: i == self.at,
+                        marked: marked == Some(i),
+                    };
+                    let contents = chip
+                        .map(IntoElement::into_any_element)
+                        .into_iter()
+                        .chain([words.into_any_element()]);
+                    let idle = row.is_some_and(|row| row.heading && !row.parent);
+                    // Where it is in the tree of folders, too.
+                    option_row(&t, ("picker-option", i), name, state, contents)
                         .when(self.tree.is_some(), |d| d.aria_level(depth + 1))
+                        .when(idle, |d| d.aria_disabled(true).text_color(t.text3))
                         .when_some(row.filter(|row| row.parent), |d, _| {
                             d.aria_expanded(self.open.contains(&i))
                         })
-                        .when(i == self.at, |d| d.aria_active_descendant())
-                        .flex()
-                        .flex_none()
-                        .items_center()
-                        .gap(dp(10.))
-                        .h(dp(OPTION_ROW))
-                        .px(dp(8.))
-                        .rounded(dp(7.))
-                        .cursor_pointer()
-                        .hover(move |s| s.bg(hover))
-                        .when(marked == Some(i), |d| d.bg(hover))
-                        .press(&t)
-                        .children(
-                            self.chips
-                                .get(i)
-                                .map(|space| super::spaces::space_chip(&t, space, 20., 14., 6.)),
-                        )
                         .pl(dp(8. + super::sidebar::LABEL_INDENT * depth as f32))
-                        .child(
-                            div()
-                                .flex()
-                                .flex_1()
-                                .min_w(dp(0.))
-                                .items_center()
-                                .gap(dp(6.))
-                                .whitespace_nowrap()
-                                .child(name)
-                                .children(arrow),
-                        )
-                        .when(*on, |d| d.child(icon("done", 14., t.violet)))
                         .on_click(
                             cx.listener(move |this, _, window, cx| this.choose(i, window, cx)),
                         )
@@ -13591,7 +13451,7 @@ impl Render for AccountPicker {
                 })
                 .collect()
         };
-        super::menus::account_list(&t, &self.scroll, rows)
+        let list = super::menus::account_list(&t, &self.scroll, rows)
             .id("settings-list")
             .role(Role::ListBox)
             .key_context("SettingsList")
@@ -13609,7 +13469,35 @@ impl Render for AccountPicker {
                 let at = this.at;
                 this.choose(at, window, cx)
             }))
-            .on_action(cx.listener(|this, _: &Dismiss, window, cx| this.close(window, cx)))
+            .on_action(cx.listener(|this, _: &Dismiss, window, cx| this.close(window, cx)));
+        // A tree's list as tall as its rows shown; the window's room under it closes it, as
+        // a click outside does.
+        let Some(height) = self.list_height(window) else {
+            return div().size_full().child(list);
+        };
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            // Over its field, the list ends at it.
+            .when(self.over, |d| d.flex_col_reverse())
+            .child(list.flex_none().h(dp(height)))
+            .child(div().flex_1().w_full().on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|this, _, window, cx| this.close(window, cx)),
+            ))
+    }
+}
+
+impl AccountPicker {
+    /// A tree's list's height, with its margin: its rows shown, up to MAX_OPTION_ROWS (the
+    /// rest scroll), and no taller than its window. None for a list of another kind.
+    fn list_height(&self, window: &Window) -> Option<f32> {
+        self.tree.as_ref()?;
+        let rows = (self.shown().len() as f32).min(MAX_OPTION_ROWS);
+        let height =
+            rows * OPTION_ROW + super::menus::ACCOUNT_LIST_CHROME + 2. * super::menus::MENU_MARGIN;
+        Some(height.min(from_screen(window.bounds().size.height)))
     }
 }
 

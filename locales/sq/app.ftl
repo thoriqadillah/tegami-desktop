@@ -49,6 +49,7 @@ app-view-trash = Koshi
 app-view-search = Kërkim
 # A label whose name is not known yet.
 app-view-label = Etiketë
+app-view-blocked = Të bllokuarat
 
 ## Search fields.
 
@@ -94,8 +95,19 @@ app-assistant-send-cc = Cc
 app-assistant-send-bcc = Bcc
 app-assistant-send-subject = Subjekti
 app-assistant-send-files = Skedarët
+app-assistant-delete-title = Të fshihet kjo skicë?
+app-assistant-send-unknown = Nuk i keni shkruar kurrë { $people }.
+app-assistant-send-in = Dërgohet pas { $n } s
 app-assistant-sending = Po dërgohet për { $name }…
 app-assistant-unsent = Nuk u dërgua. Skica është ende te Skicat.
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = Përfundoni ose mbyllni më parë atë që është hapur në Tegami, pastaj redaktoni këtë mesazh.
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = Kjo skicë ka ndryshuar ndërkohë. Këtu e keni siç është tani, pa ndryshimet që bëtë në bisedë.
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = Përgjigju pyetjes së asistentit
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people = { $n } marrës
 app-assistant-filter-title = Ta lejoni { $name } të shtojë një filtër?
 app-assistant-filter-body = { $name } do të shtojë këtë filtër te { $account }. Tani e tutje do të rendisë postën e re atje. Mund ta ndryshoni te Preferencat › Filtrat.
 app-assistant-filter-delete-title = Ta lejoni { $name } të fshijë një filtër?
@@ -225,7 +237,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = E ruajtur deri në { $date }
+app-kept-through = Posta më e vjetër: { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] Po numërohet posta: { $count } bisedë deri tani
@@ -266,13 +278,14 @@ app-loading-slow = Serveri i postës po vonon të përgjigjet: një kuti e madhe
 app-loading-rate-limited = Shërbimi i postës i kërkoi Tegami-së të ngadalësojë për një çast. Vazhdon të provojë vetë; nuk ju duhet të bëni asgjë.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Sinkronizimi i { $account } u pezullua: u arrit kufiri i shërbimit të postës
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = U arrit kufiri i shërbimit të postës: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Riprovim pas { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Po riprovohet…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Sinkronizimi u pezullua
 app-cooldown-body = { $account } arriti kufirin e shërbimit të vet të postës. Tegami riprovon vetë pas { $time }.
 

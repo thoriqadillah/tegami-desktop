@@ -30,12 +30,10 @@ actions-menu-version = Tegami { $version }
 actions-menu-restart = Újraindítás
 actions-menu-update = Frissítés
 actions-menu-updating = Frissítés erre: Tegami { $version }…
-# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
-actions-menu-downloaded = { $size } MB
 actions-menu-checking = Ellenőrzés: Tegami { $version }…
 
 # Notices and the Undo pill.
-actions-menu-dismiss = Elvetés
+actions-menu-dismiss = Bezárás
 actions-notice-in-palette-a11y = A(z) { $action } a parancspalettán is megtalálható, { $key }.
 actions-menu-undo = Visszavonás
 actions-menu-undo-key = { -mod }Z
@@ -61,6 +59,9 @@ actions-menu-nowhere = Még nincs hová áthelyezni.
 actions-menu-copy = Másolás
 actions-menu-open-link = Hivatkozás megnyitása
 actions-menu-copy-link = Hivatkozás másolása
+actions-menu-save-image = Kép mentése másként…
+actions-menu-copy-image = Kép másolása
+actions-menu-open-image = Kép megnyitása
 actions-menu-copy-nimbra-link = Tegami-hivatkozás másolása
 actions-link-copied = Hivatkozás másolva
 actions-address-copied = Cím másolva
@@ -81,6 +82,8 @@ actions-menu-delete-label = Címke törlése…
 actions-menu-delete-tag = Kulcsszó törlése…
 actions-menu-move-up = Feljebb
 actions-menu-move-down = Lejjebb
+actions-menu-mute-notifications = Értesítések némítása
+actions-menu-unmute-notifications = Értesítések némításának feloldása
 
 # A mailbox's right-click menu in the sidebar.
 actions-menu-show-in-sidebar = Megjelenítés az oldalsávban
@@ -91,8 +94,9 @@ actions-menu-hide-from-sidebar = Elrejtés az oldalsávból
 # Puts a sidebar section's mailboxes back in their first order. { $section } is "split" (the Split Inbox), "labels" or another.
 actions-menu-reset-order =
     { $section ->
-        [split] A beérkezett kategóriák sorrendjének visszaállítása
+        [split] A Bejövő-kategóriák sorrendjének visszaállítása
         [labels] A címkék sorrendjének visszaállítása
+        [folders] A mappák sorrendjének visszaállítása
        *[other] A postafiókok sorrendjének visszaállítása
     }
 # Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
@@ -108,6 +112,7 @@ actions-menu-original = Eredeti nézet
 actions-menu-forward-attachment = Továbbítás mellékletként
 actions-menu-print-conversation = Beszélgetés nyomtatása
 actions-menu-print = Nyomtatás
+actions-menu-save-all-attachments = Összes melléklet mentése
 actions-menu-avatar-color = Avatar színe
 actions-menu-always-show-in = Mindig itt jelenjen meg…
 actions-menu-category-automatic = Automatikus
@@ -172,11 +177,19 @@ actions-snooze-next-week = Jövő héten
 actions-snooze-no-reply-three-days = Emlékeztessen, ha 3 napig nincs válasz
 actions-snooze-no-reply-week = Emlékeztessen, ha egy hétig nincs válasz
 
-# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
+# After snoozing. { $when } is when it comes back, as said in a sentence: "today at 9:41 PM",
+# "tomorrow at 9:00 AM", "Mon 9:00 AM" or "Fri, Nov 21, 9:41 PM".
 actions-snoozed-reminder = Ha senki sem válaszol, visszahozom ekkor: { $when }
 actions-snoozed-until = Elhalasztva eddig: { $when }
 # The same, as a notice: { $said } is one of the two above.
 actions-snoozed-notice = { $said }.
+# The server refused a change (Archive, Star, a move). { $error } is its own explanation, often in
+# English; { $back } is "yes" when the conversation had left the list and is in it again.
+actions-change-refused =
+    { $back ->
+        [yes] Nem sikerült módosítani, ezért visszakerült a listára: „{ $subject }”: { $error }
+       *[no] Nem sikerült módosítani: „{ $subject }”: { $error }
+    }
 
 # A snoozed conversation coming back: the notification's title.
 actions-woke-no-reply = Még nincs válasz
@@ -235,6 +248,7 @@ actions-menu-conversation-a11y = Beszélgetés műveletei
 actions-menu-mailbox-a11y = Postafiók műveletei
 actions-menu-account-a11y = Fiók műveletei
 actions-menu-label-a11y = Címke műveletei
+actions-menu-image-a11y = Kép műveletei
 # For screen readers: the arrows beside the month in the Snooze and Send later calendar.
 actions-snooze-previous-month-a11y = Előző hónap
 actions-snooze-next-month-a11y = Következő hónap

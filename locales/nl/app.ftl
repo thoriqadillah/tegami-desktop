@@ -49,6 +49,7 @@ app-view-trash = Prullenmand
 app-view-search = Zoeken
 # A label whose name is not known yet.
 app-view-label = Label
+app-view-blocked = Geblokkeerd
 
 ## Search fields.
 
@@ -80,7 +81,7 @@ app-delete-forever-body = Ze worden definitief van de server verwijderd. Dit kan
 app-delete-forever = Verwijder definitief
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = { $name } toestaan?
-app-allow-assistant-body = { $name } wil de assistenttools van Tegami gebruiken. Het kan alleen de accounts bereiken die je aanzet in Instellingen › Assistenten MCP, en Tegami vraagt het je voordat er iets wordt verstuurd. E-mail die het leest, gaat naar de aanbieder van die assistent.
+app-allow-assistant-body = { $name } wil de assistenttools van Tegami gebruiken. Het kan alleen de accounts bereiken die je aanzet in Instellingen › MCP-assistenten, en Tegami vraagt het je voordat er iets wordt verstuurd. E-mail die het leest, gaat naar de aanbieder van die assistent.
 app-allow-assistant = Sta toe
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Versturen voor { $name }?
@@ -94,8 +95,15 @@ app-assistant-send-cc = Cc
 app-assistant-send-bcc = Bcc
 app-assistant-send-subject = Onderwerp
 app-assistant-send-files = Bestanden
+app-assistant-delete-title = Dit concept verwijderen?
+app-assistant-send-unknown = Je hebt nog nooit geschreven naar { $people }.
+app-assistant-send-in = Wordt over { $n } s verstuurd
 app-assistant-sending = Versturen voor { $name }…
 app-assistant-unsent = Niet verstuurd. Het concept staat nog in Concepten.
+app-assistant-edit-busy = Maak eerst af wat in Tegami openstaat of sluit het, en wijzig dan dit bericht.
+app-assistant-edit-changed = Dit concept is intussen gewijzigd. Hier staat het zoals het nu is, zonder de wijzigingen die je in het gesprek hebt gemaakt.
+app-assistant-answer = Beantwoord de vraag van de assistent
+app-assistant-send-people = { $n } ontvangers
 app-assistant-filter-title = Mag { $name } een filter toevoegen?
 app-assistant-filter-body = { $name } wil dit filter toevoegen aan { $account }. Het sorteert daar vanaf nu nieuwe mail. Je kunt het wijzigen in Instellingen › Filters.
 app-assistant-filter-delete-title = Mag { $name } een filter verwijderen?
@@ -225,7 +233,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Bewaard tot en met { $date }
+app-kept-through = Bewaard vanaf { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] E-mail tellen: tot nu toe { $count } gesprek
@@ -263,13 +271,14 @@ app-loading-slow = De mailserver doet er even over om te antwoorden: een grote p
 app-loading-rate-limited = De maildienst vroeg Tegami om even rustiger aan te doen. Tegami blijft het zelf proberen; je hoeft niets te doen.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Synchronisatie gepauzeerd voor { $account }: limiet van de maildienst bereikt
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Limiet van de maildienst bereikt: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Opnieuw proberen over { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Opnieuw proberen…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Synchronisatie gepauzeerd
 app-cooldown-body = { $account } heeft de limiet van zijn maildienst bereikt. Tegami probeert het zelf opnieuw over { $time }.
 

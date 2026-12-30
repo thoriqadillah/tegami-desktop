@@ -49,6 +49,7 @@ app-view-trash = Кошик
 app-view-search = Пошук
 # A label whose name is not known yet.
 app-view-label = Мітка
+app-view-blocked = Заблоковані
 
 ## Search fields.
 
@@ -96,8 +97,25 @@ app-assistant-send-cc = Копія
 app-assistant-send-bcc = Прихована копія
 app-assistant-send-subject = Тема
 app-assistant-send-files = Файли
+app-assistant-delete-title = Видалити цю чернетку?
+app-assistant-send-unknown = Ви ще ніколи не писали на { $people }.
+app-assistant-send-in = Надсилання через { $n } с
 app-assistant-sending = Надсилання листа від асистента { $name }…
 app-assistant-unsent = Не надіслано. Чернетка залишилася в «Чернетках».
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = Спершу завершіть або закрийте те, що відкрито в Tegami, а потім відредагуйте цей лист.
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = Тим часом цю чернетку змінено. Тут її поточна версія, без змін, які ви внесли в розмові.
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = Відповісти на запитання асистента
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people =
+    { $n ->
+        [one] { $n } одержувач
+        [few] { $n } одержувачі
+        [many] { $n } одержувачів
+       *[other] { $n } одержувача
+    }
 app-assistant-filter-title = Дозволити асистенту { $name } додати фільтр?
 app-assistant-filter-body = Асистент { $name } хоче додати цей фільтр до облікового запису { $account }. Відтепер він сортуватиме там нову пошту. Змінити його можна в розділі «Параметри › Фільтри».
 app-assistant-filter-delete-title = Дозволити асистенту { $name } видалити фільтр?
@@ -275,13 +293,14 @@ app-loading-slow = Поштовий сервер довго відповідає
 app-loading-rate-limited = Поштова служба попросила Tegami на мить пригальмувати. Вона сама продовжує спроби; від вас нічого не потрібно.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Синхронізацію { $account } призупинено: досягнуто ліміту поштової служби
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Досягнуто ліміту поштової служби: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Повтор через { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Повторна спроба…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Синхронізацію призупинено
 app-cooldown-body = { $account } досяг ліміту своєї поштової служби. Tegami сама повторить спробу через { $time }.
 

@@ -49,6 +49,7 @@ app-view-trash = Papperskorg
 app-view-search = Sök
 # A label whose name is not known yet.
 app-view-label = Etikett
+app-view-blocked = Blockerat
 
 ## Search fields.
 
@@ -80,7 +81,7 @@ app-delete-forever-body = De raderas från servern för gott. Det går inte att 
 app-delete-forever = Radera för alltid
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Tillåt { $name }?
-app-allow-assistant-body = { $name } vill använda Tegamis assistentverktyg. Den når bara de konton du slår på i Inställningar › Assistenter MCP, och Tegami frågar dig innan något skickas. E-post som den läser går till assistentens leverantör.
+app-allow-assistant-body = { $name } vill använda Tegamis assistentverktyg. Den når bara de konton du slår på i Inställningar › MCP-assistenter, och Tegami frågar dig innan något skickas. E-post som den läser går till assistentens leverantör.
 app-allow-assistant = Tillåt
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Skicka åt { $name }?
@@ -94,8 +95,19 @@ app-assistant-send-cc = Kopia
 app-assistant-send-bcc = Dold kopia
 app-assistant-send-subject = Ämne
 app-assistant-send-files = Filer
+app-assistant-delete-title = Ta bort det här utkastet?
+app-assistant-send-unknown = Du har aldrig skrivit till { $people }.
+app-assistant-send-in = Skickas om { $n } s
 app-assistant-sending = Skickar åt { $name }…
 app-assistant-unsent = Inte skickat. Utkastet finns kvar i Utkast.
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = Avsluta eller stäng först det som är öppet i Tegami och redigera sedan det här meddelandet.
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = Det här utkastet har ändrats under tiden. Här är det som det ser ut nu, utan ändringarna du gjorde i konversationen.
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = Svara på assistentens fråga
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people = { $n } mottagare
 app-assistant-filter-title = Får { $name } lägga till ett filter?
 app-assistant-filter-body = { $name } vill lägga till det här filtret i { $account }. Det sorterar ny e-post där från och med nu. Du kan ändra det i Inställningar › Filter.
 app-assistant-filter-delete-title = Får { $name } radera ett filter?
@@ -225,7 +237,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Sparad till och med { $date }
+app-kept-through = Sparad från och med { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] Räknar e-post: { $count } konversation hittills
@@ -263,13 +275,14 @@ app-loading-slow = E-postservern tar tid på sig att svara: en stor brevlåda ka
 app-loading-rate-limited = E-posttjänsten bad Tegami att sakta ner en stund. Appen fortsätter försöka själv; du behöver inte göra något.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Synkronisering pausad för { $account }: e-posttjänstens gräns är nådd
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = E-posttjänstens gräns är nådd: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Försöker igen om { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Försöker igen…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Synkronisering pausad
 app-cooldown-body = { $account } har nått sin e-posttjänsts gräns. Tegami försöker igen själv om { $time }.
 

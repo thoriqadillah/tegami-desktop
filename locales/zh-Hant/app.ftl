@@ -49,6 +49,7 @@ app-view-trash = 垃圾桶
 app-view-search = 搜尋
 # A label whose name is not known yet.
 app-view-label = 標籤
+app-view-blocked = 已封鎖
 
 ## Search fields.
 
@@ -80,7 +81,7 @@ app-delete-forever-body = 它們會從伺服器上永久刪除。此動作無法
 app-delete-forever = 永久刪除
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = 要允許 { $name } 嗎？
-app-allow-assistant-body = { $name } 想要使用 Tegami 的助理工具。它只能存取你在「設定 › 助理 MCP」中開啟的帳號，而且在寄出任何郵件之前，Tegami 都會先詢問你。它讀取的郵件會傳送給該助理的供應商。
+app-allow-assistant-body = { $name } 想要使用 Tegami 的助理工具。它只能存取你在「設定 › MCP 助理」中開啟的帳號，而且在寄出任何郵件之前，Tegami 都會先詢問你。它讀取的郵件會傳送給該助理的供應商。
 app-allow-assistant = 允許
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = 要代替 { $name } 寄出嗎？
@@ -94,8 +95,22 @@ app-assistant-send-cc = 副本
 app-assistant-send-bcc = 密件副本
 app-assistant-send-subject = 主旨
 app-assistant-send-files = 檔案
+app-assistant-delete-title = 刪除這份草稿？
+app-assistant-send-unknown = 你從未寫信給 { $people }。
+app-assistant-send-in = { $n } 秒後寄出
 app-assistant-sending = 正在代替 { $name } 寄出…
 app-assistant-unsent = 尚未寄出。草稿仍在「草稿」中。
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = 請先完成或關閉 Tegami 中打開的內容，再編輯這封郵件。
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = 此草稿在此期間已更改。這裡顯示的是目前版本，不包含你在對話中所做的更改。
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = 回答助理的問題
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people =
+    { $n ->
+       *[other] { $n } 位收件人
+    }
 app-assistant-filter-title = 允許 { $name } 加入篩選器嗎？
 app-assistant-filter-body = { $name } 想為 { $account } 加入這個篩選器。從現在起，它會整理那裡的新郵件。你可以在「設定 › 篩選器」中更改。
 app-assistant-filter-delete-title = 允許 { $name } 刪除篩選器嗎？
@@ -223,7 +238,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = 已保存至 { $date }
+app-kept-through = 已保存{ $date }以來的郵件
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
        *[other] 正在計算郵件：目前 { $count } 個對話
@@ -261,13 +276,14 @@ app-loading-slow = 郵件伺服器需要一些時間回應：大型信箱首次�
 app-loading-rate-limited = 郵件服務要求 Tegami 暫時放慢速度。它會自動持續嘗試，你不需要做任何事。
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = { $account } 的同步已暫停：已達到郵件服務的限制
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = 已達到郵件服務的限制：{ $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = { $time } 後重試
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = 正在重試…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = 同步已暫停
 app-cooldown-body = { $account } 已達到其郵件服務的限制。Tegami 會在 { $time } 後自動重試。
 

@@ -147,8 +147,14 @@ impl FiltersPane {
 }
 
 /// What a value typed in a field is as search words for `key` ("from"): one word, or a
-/// phrase in quotes; "a OR b" is either.
+/// phrase in quotes; "a OR b" is either. With brackets that group words, the value as typed
+/// in a pair of them, the key going to each word (`from:({a b})`). A subject that only has
+/// some in it ("Invoice (123)") is a phrase like any other.
 fn keyed(key: &str, value: &str) -> String {
+    let groups = value.starts_with(['(', '{']) || value.contains(" OR ");
+    if groups && paired(value) {
+        return format!("{key}:({value})");
+    }
     value
         .split(" OR ")
         .map(str::trim)
@@ -157,7 +163,7 @@ fn keyed(key: &str, value: &str) -> String {
             // One phrase: a quote inside would end it early.
             let v = v.replace('"', " ");
             let v = v.split_whitespace().collect::<Vec<_>>().join(" ");
-            if v.contains(' ') {
+            if v.contains(' ') || v.starts_with(['(', '{']) {
                 format!("{key}:\"{v}\"")
             } else {
                 format!("{key}:{v}")
@@ -165,6 +171,24 @@ fn keyed(key: &str, value: &str) -> String {
         })
         .collect::<Vec<_>>()
         .join(" OR ")
+}
+
+/// Whether `value` has brackets, each closed by its own kind. Those in quotes are text.
+fn paired(value: &str) -> bool {
+    let (mut open, mut any, mut quoted) = (Vec::new(), false, false);
+    for c in value.chars() {
+        match c {
+            '"' => quoted = !quoted,
+            _ if quoted => {}
+            '(' | '{' => {
+                open.push(if c == '(' { ')' } else { '}' });
+                any = true;
+            }
+            ')' | '}' if open.pop() != Some(c) => return false,
+            _ => {}
+        }
+    }
+    any && open.is_empty() && !quoted
 }
 
 /// The search the form's fields make.
@@ -187,14 +211,25 @@ pub(super) fn search_of(
         parts.push(words.trim().to_string());
     }
     let mut quoted = false;
-    for word in without.split_whitespace() {
+    // With brackets: none of what it says, as typed.
+    let brackets = paired(without);
+    if brackets {
+        parts.push(format!("-{{{}}}", without.trim()));
+    }
+    for word in without.split_whitespace().filter(|_| !brackets) {
         // A phrase in quotes is left out whole.
+        // One left open is not: it would take in all that follows.
+        let word = if quoted {
+            word
+        } else {
+            word.trim_start_matches(['(', '{'])
+        };
         if quoted {
             if let Some(part) = parts.last_mut() {
                 part.push(' ');
                 part.push_str(word);
             }
-        } else if word != "OR" {
+        } else if !word.is_empty() && word != "OR" {
             parts.push(format!("-{word}"));
         }
         if word.matches('"').count() % 2 == 1 {
@@ -223,8 +258,10 @@ pub(super) fn fields_of(search: &str) -> [String; 5] {
         }
         field.push_str(words);
     };
+    // Its own brackets are text: in quotes, they don't group words when it is saved.
+    let bracketed = |v: &str| v.contains(['(', ')', '{', '}']);
     let phrase = |v: &str| {
-        if v.contains(char::is_whitespace) {
+        if v.contains(char::is_whitespace) || bracketed(v) {
             format!("\"{v}\"")
         } else {
             v.to_string()
@@ -248,9 +285,16 @@ pub(super) fn fields_of(search: &str) -> [String; 5] {
             }
         });
         let joined = |values: Vec<String>| {
+            let several = values.len() > 1;
             values
                 .iter()
-                .map(|v| v.as_str())
+                .map(|v| {
+                    if v.starts_with(['(', '{']) || (several && bracketed(v)) {
+                        format!("\"{v}\"")
+                    } else {
+                        v.clone()
+                    }
+                })
                 .collect::<Vec<_>>()
                 .join(" OR ")
         };
@@ -572,6 +616,7 @@ impl SettingsWindow {
                 id: "delete-filter-ask",
                 title: t!("quick-delete-question", name = title),
                 detail: Some(detail.into()),
+                warnings: Vec::new(),
                 confirm: t!("settings-filter-delete"),
                 on_cancel: Self::cancel_delete_filter,
                 on_confirm: Self::confirm_delete_filter,
@@ -915,9 +960,14 @@ impl SettingsWindow {
             t,
             &t!("settings-filter-attachment"),
             "",
-            self.edit_switch(t, "filter-attachment", attachment, cx, |e| {
-                e.attachment = !e.attachment
-            }),
+            self.edit_switch(
+                t,
+                "filter-attachment",
+                t!("settings-filter-attachment"),
+                attachment,
+                cx,
+                |e| e.attachment = !e.attachment,
+            ),
         ));
         out.push(group(t, Some(&t!("settings-filter-matches")), rows));
         let counted = match count {
@@ -948,22 +998,41 @@ impl SettingsWindow {
                 t,
                 &t!("settings-filter-archive"),
                 "",
-                self.edit_switch(t, "filter-archive", archive && !trash, cx, |e| {
-                    e.archive = !e.archive
-                }),
+                self.edit_switch(
+                    t,
+                    "filter-archive",
+                    t!("settings-filter-archive"),
+                    archive && !trash,
+                    cx,
+                    |e| e.archive = !e.archive,
+                ),
             ));
         }
         rows.push(row(
             t,
             &t!("settings-filter-read"),
             "",
-            self.edit_switch(t, "filter-read", read, cx, |e| e.read = !e.read),
+            self.edit_switch(
+                t,
+                "filter-read",
+                t!("settings-filter-read"),
+                read,
+                cx,
+                |e| e.read = !e.read,
+            ),
         ));
         rows.push(row(
             t,
             &t!("settings-filter-star"),
             "",
-            self.edit_switch(t, "filter-star", star, cx, |e| e.star = !e.star),
+            self.edit_switch(
+                t,
+                "filter-star",
+                t!("settings-filter-star"),
+                star,
+                cx,
+                |e| e.star = !e.star,
+            ),
         ));
         let place_label = if folders {
             t!("settings-filter-move")
@@ -987,6 +1056,7 @@ impl SettingsWindow {
                 },
                 above: pick.above.iter().filter_map(|a| at(*a)).collect(),
                 parent: pick.parent,
+                heading: false,
             });
         }
         // One picker per label picked, and one more to add another (a folder: one only),
@@ -1054,7 +1124,14 @@ impl SettingsWindow {
             t,
             &t!("settings-filter-trash"),
             "",
-            self.edit_switch(t, "filter-trash", trash, cx, |e| e.trash = !e.trash),
+            self.edit_switch(
+                t,
+                "filter-trash",
+                t!("settings-filter-trash"),
+                trash,
+                cx,
+                |e| e.trash = !e.trash,
+            ),
         ));
         out.push(group(t, Some(&t!("settings-filter-do")), rows));
 
@@ -1072,7 +1149,9 @@ impl SettingsWindow {
                 t,
                 &also_label,
                 "",
-                self.edit_switch(t, "filter-also", also, cx, |e| e.also = !e.also),
+                self.edit_switch(t, "filter-also", also_label.clone(), also, cx, |e| {
+                    e.also = !e.also
+                }),
             )],
         ));
         let save_label = if new {
@@ -1105,16 +1184,19 @@ impl SettingsWindow {
         out
     }
 
-    /// A switch on the filter's page, flipping part of what is being edited.
+    /// A switch on the filter's page, named as its row for a screen reader, flipping part of
+    /// what is being edited.
     fn edit_switch(
         &self,
         t: &Theme,
         id: &'static str,
+        name: SharedString,
         on: bool,
         cx: &mut Context<Self>,
         flip: fn(&mut Edit),
     ) -> Stateful<Div> {
         switch(t, id, on)
+            .aria_label(name)
             .stop(self.stops.get(id, cx).tab_stop(true).round(10.5), t)
             .on_click(cx.listener(move |this, _, _, cx| {
                 if let Some(edit) = &mut this.filters.edit {
@@ -1212,7 +1294,10 @@ fn refusal(error: &str, long: bool) -> SharedString {
 /// What a filter does, in a line ("Skip the inbox, mark as read, label Deliveries"), and
 /// whether its label or folder is gone.
 pub(in crate::app) fn does_line(filter: &Filter, labels: &[mail::Label]) -> (String, bool) {
-    let name = |id: &str| labels.iter().find(|l| l.id == id).map(|l| l.name.clone());
+    let name = |id: &str| {
+        let label = labels.iter().find(|l| l.id == id)?;
+        Some(crate::keyboard::label_said(&label.name).into_owned())
+    };
     let mut parts: Vec<String> = Vec::new();
     let mut gone = false;
     if filter.trash {
@@ -1241,12 +1326,7 @@ pub(in crate::app) fn does_line(filter: &Filter, labels: &[mail::Label]) -> (Str
     }
     let line = parts.join(", ");
     // Its first word starts the line.
-    let mut chars = line.chars();
-    let line = chars
-        .next()
-        .map(|c| c.to_uppercase().chain(chars).collect())
-        .unwrap_or_default();
-    (line, gone)
+    (crate::i18n::capitalized(&line), gone)
 }
 
 #[cfg(test)]
@@ -1362,6 +1442,45 @@ mod tests {
         assert_eq!(
             search_of("", "", "", "x", "\"black friday\" sale", false),
             "x -\"black friday\" -sale"
+        );
+    }
+
+    #[test]
+    fn brackets_in_a_field_go_to_the_search_as_typed() {
+        let search = search_of(
+            "{amazon ebay}",
+            "",
+            "(invoice receipt)",
+            "",
+            "(a b) c",
+            false,
+        );
+        assert_eq!(
+            search,
+            "from:({amazon ebay}) subject:((invoice receipt)) -{(a b) c}"
+        );
+        assert_eq!(
+            Query::parse(&search).unwrap().to_string(),
+            "from:amazon OR from:ebay subject:invoice subject:receipt -a OR -b -c"
+        );
+        let subject = |typed: &str| search_of("", "", typed, "", "", false);
+        // Not grouping words: a phrase, the same once opened in the form and saved again.
+        for typed in ["Invoice (123)", "Hi :)", "(draft"] {
+            assert_eq!(subject(typed), format!("subject:\"{typed}\""));
+        }
+        // Opened in the form and saved again, a filter is the same.
+        for search in [
+            "subject:\"Invoice (123)\"",
+            "subject:\"(draft) plan\"",
+            "subject:\"Invoice (1)\" OR subject:paid",
+        ] {
+            assert_eq!(subject(&fields_of(search)[2]), search);
+        }
+        assert_eq!(subject("a (b OR c)"), "subject:(a (b OR c))");
+        // One left open never takes in the words after it.
+        assert_eq!(
+            search_of("", "", "", "x", "(a b", true),
+            "x -a -b has:attachment"
         );
     }
 }

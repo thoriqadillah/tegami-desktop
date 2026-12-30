@@ -49,6 +49,7 @@ app-view-trash = Lixeira
 app-view-search = Busca
 # A label whose name is not known yet.
 app-view-label = Marcador
+app-view-blocked = Bloqueados
 
 ## Search fields.
 
@@ -94,8 +95,15 @@ app-assistant-send-cc = Cc
 app-assistant-send-bcc = Cco
 app-assistant-send-subject = Assunto
 app-assistant-send-files = Arquivos
+app-assistant-delete-title = Excluir este rascunho?
+app-assistant-send-unknown = Você nunca escreveu para { $people }.
+app-assistant-send-in = Envio em { $n } s
 app-assistant-sending = Enviando por { $name }…
 app-assistant-unsent = Não enviado. O rascunho continua em Rascunhos.
+app-assistant-edit-busy = Termine ou feche primeiro o que está aberto no Tegami e depois edite esta mensagem.
+app-assistant-edit-changed = Este rascunho mudou nesse meio-tempo. Esta é a versão atual, sem as alterações que você fez na conversa.
+app-assistant-answer = Responder à pergunta do assistente
+app-assistant-send-people = { $n } destinatários
 app-assistant-filter-title = Permitir que { $name } adicione um filtro?
 app-assistant-filter-body = { $name } quer adicionar este filtro a { $account }. A partir de agora, ele vai organizar os novos e-mails de lá. Você pode alterá-lo em Ajustes › Filtros.
 app-assistant-filter-delete-title = Permitir que { $name } exclua um filtro?
@@ -225,7 +233,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Guardados até { $date }
+app-kept-through = Guardados desde { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] Contando e-mails: { $count } conversa até agora
@@ -263,13 +271,14 @@ app-loading-slow = O servidor de e-mail está demorando para responder: uma caix
 app-loading-rate-limited = O serviço de e-mail pediu ao Tegami para ir mais devagar por um momento. Ele continua tentando sozinho; você não precisa fazer nada.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Sincronização pausada para { $account }: limite do serviço de e-mail atingido
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Limite do serviço de e-mail atingido: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Tentando de novo em { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Tentando de novo…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Sincronização pausada
 app-cooldown-body = { $account } atingiu o limite do seu serviço de e-mail. O Tegami tenta de novo sozinho em { $time }.
 

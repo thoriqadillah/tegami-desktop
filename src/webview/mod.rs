@@ -282,11 +282,14 @@ fn navigation(link: &str, clicked: bool, loads: u32) -> Navigation {
 }
 
 /// A followed link: a `mailto:` one opens Nimbra's composer (from `account`, the mail's,
-/// in `window`), any other goes to the system's browser. Only for links `leaves_app` let
-/// through.
+/// in `window`), any other goes to the app, which checks it as a click in the reader's text
+/// is checked (`Event::WebLink`) before the system's browser opens it. Only for links
+/// `leaves_app` let through.
 #[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
 fn follow_link(link: &str, account: Option<String>, window: gpui::AnyWindowHandle) {
-    if !crate::integration::mailto_from_mail(link, account, Some(window)) {
+    if !crate::integration::mailto_from_mail(link, account.clone(), Some(window))
+        && !crate::integration::web_link_from_mail(link, account, window)
+    {
         open_in_browser(link);
     }
 }
@@ -429,9 +432,9 @@ pub fn moves_ahead_while_scrolling() -> bool {
 /// Whether a moved view reaches the screen a frame before the app's drawing around it, so
 /// it is placed where the next frame has the app while a panel slides or a message opens or
 /// folds (`App::pane_lead`, `FoldLead`). Not on the Mac, whose window presents a frame that
-/// moves a view in the commit that moves it.
+/// moves a view in the commit that moves it, nor on Linux, where the app draws the view.
 pub fn placed_a_frame_ahead() -> bool {
-    !cfg!(target_os = "macos")
+    cfg!(target_os = "windows")
 }
 
 // Tests run GPUI's test app off the main thread, where WebKit stops the process: there the

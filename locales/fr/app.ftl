@@ -51,6 +51,7 @@ app-view-trash = Corbeille
 app-view-search = Recherche
 # A label whose name is not known yet.
 app-view-label = Libellé
+app-view-blocked = Bloqués
 
 ## Search fields.
 
@@ -96,8 +97,15 @@ app-assistant-send-cc = Cc
 app-assistant-send-bcc = Cci
 app-assistant-send-subject = Objet
 app-assistant-send-files = Fichiers
+app-assistant-delete-title = Supprimer ce brouillon ?
+app-assistant-send-unknown = Vous n’avez jamais écrit à { $people }.
+app-assistant-send-in = Envoi dans { $n } s
 app-assistant-sending = Envoi pour { $name }…
 app-assistant-unsent = Non envoyé. Le brouillon est toujours dans Brouillons.
+app-assistant-edit-busy = Terminez ou fermez d’abord ce qui est ouvert dans Tegami, puis modifiez ce message.
+app-assistant-edit-changed = Ce brouillon a changé entre-temps. Le voici dans son état actuel, sans les modifications faites dans la conversation.
+app-assistant-answer = Répondre à la question de l’assistant
+app-assistant-send-people = { $n } destinataires
 app-assistant-filter-title = Autoriser { $name } à ajouter un filtre ?
 app-assistant-filter-body = { $name } souhaite ajouter ce filtre à { $account }. Il y triera désormais les nouveaux e-mails. Vous pouvez le modifier dans Réglages › Filtres.
 app-assistant-filter-delete-title = Autoriser { $name } à supprimer un filtre ?
@@ -227,7 +235,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Conservé jusqu’en { $date }
+app-kept-through = Conservé depuis { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] Décompte du courrier : { $count } conversation pour l’instant
@@ -265,13 +273,14 @@ app-loading-slow = Le serveur de messagerie met du temps à répondre : une gra
 app-loading-rate-limited = Le service de messagerie a demandé à Tegami de ralentir un instant. Il continue d’essayer de lui-même ; vous n’avez rien à faire.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Synchronisation suspendue pour { $account } : limite du service de messagerie atteinte
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Limite du service de messagerie atteinte : { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Nouvel essai dans { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Nouvel essai…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Synchronisation suspendue
 app-cooldown-body = { $account } a atteint la limite de son service de messagerie. Tegami réessaie de lui-même dans { $time }.
 

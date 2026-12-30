@@ -133,7 +133,7 @@ impl Nimbra {
             Ok((pending, url)) => {
                 cx.open_url(&url);
                 self.status = Status::SigningIn;
-                self.notice = None;
+                self.mailbox_loaded();
                 cx.spawn(async move |this, cx| {
                     let result = cx
                         .background_executor()
@@ -188,7 +188,7 @@ impl Nimbra {
             Ok((pending, url)) => {
                 cx.open_url(&url);
                 self.status = Status::SigningIn;
-                self.notice = None;
+                self.mailbox_loaded();
                 cx.spawn(async move |this, cx| {
                     let result = cx
                         .background_executor()
@@ -388,8 +388,7 @@ impl Nimbra {
                             this.open_store(cx);
                         }
                         Err(error) => {
-                            this.notice =
-                                Some(t!("accounts-not-added", error = error_text(&error)));
+                            this.say_failure(t!("accounts-not-added", error = error_text(&error)));
                             cx.notify();
                         }
                     })
@@ -402,6 +401,30 @@ impl Nimbra {
         cx.notify();
     }
 
+    /// An account's inbox, in the Space it is in.
+    pub(super) fn open_inbox_of(&mut self, id: &str, cx: &mut Context<Self>) {
+        self.show_space_of(id, cx);
+        if self.account_id != id {
+            self.switch_account(id.to_string(), cx);
+        }
+        // An account comes back on the mailbox it was left on: this is about its inbox.
+        self.select_mailbox_now(View::Inbox, cx);
+    }
+
+    /// An account's row in the sidebar, clicked or opened by the keys: its Inbox when it is
+    /// the account shown, else the account as it was left. One left under every account's
+    /// mailboxes (All inboxes) opens on its Inbox: its row asks for its own mail.
+    pub(super) fn show_account(&mut self, id: String, cx: &mut Context<Self>) {
+        if id == self.account_id {
+            self.select_mailbox(View::Inbox, cx);
+            return;
+        }
+        self.switch_account(id.clone(), cx);
+        if self.account_id == id && self.mailbox.is_every() {
+            self.select_mailbox_now(View::Inbox, cx);
+        }
+    }
+
     /// Shows another of the accounts signed in on this Mac. One connected in the background
     /// (`connect_others`) with its store open is handed over as it is, and comes back as it
     /// was left (`LeftView`), at once; another connects first.
@@ -410,6 +433,7 @@ impl Nimbra {
             self.switch_sample_account(id, cx);
             return;
         }
+        self.leave_subscriptions();
         self.leave_sidebar(cx);
         let reachable = self.config.is_some() || self.not_gmail(&id);
         if !reachable || id == self.account_id || !mail::is_account_id(&id) {
@@ -1241,6 +1265,7 @@ impl Nimbra {
         self.prefetching = false;
         self.loading_more = false;
         self.body_failed.clear();
+        self.body_why.clear();
         self.mailbox = View::Inbox;
         self.mails.clear();
         self.done.clear();
@@ -1898,9 +1923,7 @@ impl Nimbra {
         }
         self.back.clear();
         self.forward.clear();
-        if self.notice != self.must_show {
-            self.notice = None;
-        }
+        self.mailbox_loaded();
         self.loaded();
         self.cache.insert(self.mailbox, self.listed_light());
         self.count_listed();
@@ -2164,6 +2187,7 @@ impl Nimbra {
             return;
         }
         self.abandon_sends(&account);
+        self.forget_subscriptions(&account, cx);
         self.wipe_account(&account, cx);
         nimbra_core::accounts::remove(&mut self.settings, &account);
         crate::gmail_sorting::set(&account, false);
@@ -2386,9 +2410,11 @@ impl Nimbra {
             return;
         }
         self.abandon_sends(&account);
+        self.forget_subscriptions(&account, cx);
         self.wipe_account(&account, cx);
         self.settings.accounts.retain(|a| a.id != account);
         self.settings.muted_accounts.remove(&account);
+        self.settings.muted_labels.remove(&account);
         self.settings.off_accounts.remove(&account);
         crate::gmail_sorting::set(&account, false);
         // The last account on gone, the first one turned off comes on (and is shown below),
@@ -2418,6 +2444,7 @@ impl Nimbra {
             self.tell(t!("accounts-signed-out-other"));
             return;
         }
+        self.leave_subscriptions();
         // No switch_account/reset_account follows the last removal. Invalidate
         // late browser and mailbox callbacks here too.
         self.account_gen += 1;
@@ -2440,6 +2467,7 @@ impl Nimbra {
         self.forget_checked();
         self.cache.clear();
         self.mails.clear();
+        self.row_tints.borrow_mut().forget();
         self.done.clear();
         self.undo_away.clear();
         self.forget_undo();

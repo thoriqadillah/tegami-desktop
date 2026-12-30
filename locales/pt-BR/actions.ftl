@@ -30,8 +30,6 @@ actions-menu-version = Tegami { $version }
 actions-menu-restart = Reiniciar
 actions-menu-update = Atualizar
 actions-menu-updating = Atualizando para o Tegami { $version }…
-# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
-actions-menu-downloaded = { $size } MB
 actions-menu-checking = Verificando o Tegami { $version }…
 
 # Notices and the Undo pill.
@@ -61,6 +59,9 @@ actions-menu-nowhere = Ainda não há para onde mover isto.
 actions-menu-copy = Copiar
 actions-menu-open-link = Abrir link
 actions-menu-copy-link = Copiar link
+actions-menu-save-image = Salvar imagem como…
+actions-menu-copy-image = Copiar imagem
+actions-menu-open-image = Abrir imagem
 actions-menu-copy-nimbra-link = Copiar link do Tegami
 actions-link-copied = Link copiado
 actions-address-copied = Endereço copiado
@@ -81,6 +82,8 @@ actions-menu-delete-label = Excluir marcador…
 actions-menu-delete-tag = Excluir etiqueta…
 actions-menu-move-up = Mover para cima
 actions-menu-move-down = Mover para baixo
+actions-menu-mute-notifications = Silenciar notificações
+actions-menu-unmute-notifications = Reativar notificações
 
 # A mailbox's right-click menu in the sidebar.
 actions-menu-show-in-sidebar = Mostrar na barra lateral
@@ -93,6 +96,7 @@ actions-menu-reset-order =
     { $section ->
         [split] Redefinir ordem das categorias da caixa de entrada
         [labels] Redefinir ordem dos marcadores
+        [folders] Redefinir ordem das pastas
        *[other] Redefinir ordem das caixas
     }
 # Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
@@ -108,6 +112,7 @@ actions-menu-original = Visualização original
 actions-menu-forward-attachment = Encaminhar como anexo
 actions-menu-print-conversation = Imprimir conversa
 actions-menu-print = Imprimir
+actions-menu-save-all-attachments = Salvar todos os anexos
 actions-menu-avatar-color = Cor do avatar
 actions-menu-always-show-in = Sempre mostrar em…
 actions-menu-category-automatic = Automático
@@ -172,11 +177,19 @@ actions-snooze-next-week = Semana que vem
 actions-snooze-no-reply-three-days = Lembrar se não houver resposta em 3 dias
 actions-snooze-no-reply-week = Lembrar se não houver resposta em uma semana
 
-# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
-actions-snoozed-reminder = Vou trazer de volta em { $when } se ninguém responder
+# After snoozing. { $when } is when it comes back, as said in a sentence: "today at 9:41 PM",
+# "tomorrow at 9:00 AM", "Mon 9:00 AM" or "Fri, Nov 21, 9:41 PM".
+actions-snoozed-reminder = Vou trazer de volta { $when } se ninguém responder
 actions-snoozed-until = Adiada até { $when }
 # The same, as a notice: { $said } is one of the two above.
 actions-snoozed-notice = { $said }.
+# The server refused a change (Archive, Star, a move). { $error } is its own explanation, often in
+# English; { $back } is "yes" when the conversation had left the list and is in it again.
+actions-change-refused =
+    { $back ->
+        [yes] Não foi possível alterar “{ $subject }”, que voltou para a lista: { $error }
+       *[no] Não foi possível alterar “{ $subject }”: { $error }
+    }
 
 # A snoozed conversation coming back: the notification's title.
 actions-woke-no-reply = Ainda sem resposta
@@ -235,6 +248,7 @@ actions-menu-conversation-a11y = Ações da conversa
 actions-menu-mailbox-a11y = Ações da caixa de correio
 actions-menu-account-a11y = Ações da conta
 actions-menu-label-a11y = Ações do marcador
+actions-menu-image-a11y = Ações da imagem
 # For screen readers: the arrows beside the month in the Snooze and Send later calendar.
 actions-snooze-previous-month-a11y = Mês anterior
 actions-snooze-next-month-a11y = Próximo mês

@@ -53,6 +53,7 @@ app-view-trash = Cestino
 app-view-search = Ricerca
 # A label whose name is not known yet.
 app-view-label = Etichetta
+app-view-blocked = Bloccati
 
 ## Search fields.
 
@@ -98,8 +99,15 @@ app-assistant-send-cc = Cc
 app-assistant-send-bcc = Ccn
 app-assistant-send-subject = Oggetto
 app-assistant-send-files = File
+app-assistant-delete-title = Eliminare questa bozza?
+app-assistant-send-unknown = Non hai mai scritto a { $people }.
+app-assistant-send-in = Invio tra { $n } s
 app-assistant-sending = Invio per { $name }…
 app-assistant-unsent = Non inviato. La bozza è ancora in Bozze.
+app-assistant-edit-busy = Completa o chiudi prima ciò che è aperto in Tegami, poi modifica questo messaggio.
+app-assistant-edit-changed = Nel frattempo questa bozza è cambiata. Eccola com’è ora, senza le modifiche che hai fatto nella conversazione.
+app-assistant-answer = Rispondi alla domanda dell’assistente
+app-assistant-send-people = { $n } destinatari
 app-assistant-filter-title = Consentire a { $name } di aggiungere un filtro?
 app-assistant-filter-body = { $name } vuole aggiungere questo filtro a { $account }. Da ora in poi ordinerà lì la nuova posta. Puoi modificarlo in Impostazioni › Filtri.
 app-assistant-filter-delete-title = Consentire a { $name } di eliminare un filtro?
@@ -229,7 +237,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Salvata fino a { $date }
+app-kept-through = Salvata da { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] Conteggio della posta: { $count } conversazione finora
@@ -267,13 +275,14 @@ app-loading-slow = Il server di posta ci sta mettendo un po’ a rispondere: la 
 app-loading-rate-limited = Il servizio di posta ha chiesto a Tegami di rallentare per un momento. Continua a provare da solo; non devi fare nulla.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Sincronizzazione in pausa per { $account }: raggiunto il limite del servizio di posta
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Raggiunto il limite del servizio di posta: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Nuovo tentativo tra { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Nuovo tentativo…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Sincronizzazione in pausa
 app-cooldown-body = { $account } ha raggiunto il limite del suo servizio di posta. Tegami riprova da solo tra { $time }.
 

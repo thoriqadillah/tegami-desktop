@@ -30,12 +30,10 @@ actions-menu-version = Tegami { $version }
 actions-menu-restart = Käynnistä uudelleen
 actions-menu-update = Päivitä
 actions-menu-updating = Päivitetään: Tegami { $version }…
-# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
-actions-menu-downloaded = { $size } Mt
 actions-menu-checking = Tarkistetaan: Tegami { $version }…
 
 # Notices and the Undo pill.
-actions-menu-dismiss = Hylkää
+actions-menu-dismiss = Sulje
 actions-notice-in-palette-a11y = { $action } löytyy myös komentopaletista, { $key }.
 actions-menu-undo = Kumoa
 actions-menu-undo-key = { -mod }Z
@@ -61,6 +59,9 @@ actions-menu-nowhere = Tätä ei voi vielä siirtää minnekään.
 actions-menu-copy = Kopioi
 actions-menu-open-link = Avaa linkki
 actions-menu-copy-link = Kopioi linkki
+actions-menu-save-image = Tallenna kuva nimellä…
+actions-menu-copy-image = Kopioi kuva
+actions-menu-open-image = Avaa kuva
 actions-menu-copy-nimbra-link = Kopioi Tegami-linkki
 actions-link-copied = Linkki kopioitu
 actions-address-copied = Osoite kopioitu
@@ -81,6 +82,8 @@ actions-menu-delete-label = Poista tunniste…
 actions-menu-delete-tag = Poista avainsana…
 actions-menu-move-up = Siirrä ylös
 actions-menu-move-down = Siirrä alas
+actions-menu-mute-notifications = Mykistä ilmoitukset
+actions-menu-unmute-notifications = Poista ilmoitusten mykistys
 
 # A mailbox's right-click menu in the sidebar.
 actions-menu-show-in-sidebar = Näytä sivupalkissa
@@ -93,6 +96,7 @@ actions-menu-reset-order =
     { $section ->
         [split] Palauta saapuneiden luokkien järjestys
         [labels] Palauta tunnisteiden järjestys
+        [folders] Palauta kansioiden järjestys
        *[other] Palauta postilaatikoiden järjestys
     }
 # Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
@@ -108,6 +112,7 @@ actions-menu-original = Alkuperäinen näkymä
 actions-menu-forward-attachment = Välitä liitteenä
 actions-menu-print-conversation = Tulosta keskustelu
 actions-menu-print = Tulosta
+actions-menu-save-all-attachments = Tallenna kaikki liitteet
 actions-menu-avatar-color = Avatarin väri
 actions-menu-always-show-in = Näytä aina kohteessa…
 actions-menu-category-automatic = Automaattinen
@@ -172,11 +177,19 @@ actions-snooze-next-week = Ensi viikolla
 actions-snooze-no-reply-three-days = Muistuta, jos ei vastausta 3 päivässä
 actions-snooze-no-reply-week = Muistuta, jos ei vastausta viikossa
 
-# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
+# After snoozing. { $when } is when it comes back, as said in a sentence: "today at 9:41 PM",
+# "tomorrow at 9:00 AM", "Mon 9:00 AM" or "Fri, Nov 21, 9:41 PM".
 actions-snoozed-reminder = Palautan sen { $when }, jos kukaan ei vastaa
 actions-snoozed-until = Torkutettu, palaa { $when }
 # The same, as a notice: { $said } is one of the two above.
 actions-snoozed-notice = { $said }.
+# The server refused a change (Archive, Star, a move). { $error } is its own explanation, often in
+# English; { $back } is "yes" when the conversation had left the list and is in it again.
+actions-change-refused =
+    { $back ->
+        [yes] Viestiä ”{ $subject }” ei voitu muuttaa, ja se on taas luettelossa: { $error }
+       *[no] Viestiä ”{ $subject }” ei voitu muuttaa: { $error }
+    }
 
 # A snoozed conversation coming back: the notification's title.
 actions-woke-no-reply = Ei vielä vastausta
@@ -235,6 +248,7 @@ actions-menu-conversation-a11y = Keskustelun toiminnot
 actions-menu-mailbox-a11y = Postilaatikon toiminnot
 actions-menu-account-a11y = Tilin toiminnot
 actions-menu-label-a11y = Tunnisteen toiminnot
+actions-menu-image-a11y = Kuvan toiminnot
 # For screen readers: the arrows beside the month in the Snooze and Send later calendar.
 actions-snooze-previous-month-a11y = Edellinen kuukausi
 actions-snooze-next-month-a11y = Seuraava kuukausi

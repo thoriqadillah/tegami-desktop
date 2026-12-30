@@ -49,6 +49,7 @@ app-view-trash = Papirkurv
 app-view-search = Søg
 # A label whose name is not known yet.
 app-view-label = Etiket
+app-view-blocked = Blokeret
 
 ## Search fields.
 
@@ -80,7 +81,7 @@ app-delete-forever-body = De slettes permanent fra serveren. Det kan ikke fortry
 app-delete-forever = Slet permanent
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Tillad { $name }?
-app-allow-assistant-body = { $name } vil bruge Tegamis assistentværktøjer. Den kan kun nå de konti, du slår til i Indstillinger › Assistenter MCP, og Tegami spørger dig, før noget sendes. Mail, den læser, går til assistentens udbyder.
+app-allow-assistant-body = { $name } vil bruge Tegamis assistentværktøjer. Den kan kun nå de konti, du slår til i Indstillinger › MCP-assistenter, og Tegami spørger dig, før noget sendes. Mail, den læser, går til assistentens udbyder.
 app-allow-assistant = Tillad
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Send for { $name }?
@@ -94,8 +95,19 @@ app-assistant-send-cc = Cc
 app-assistant-send-bcc = Bcc
 app-assistant-send-subject = Emne
 app-assistant-send-files = Filer
+app-assistant-delete-title = Slet denne kladde?
+app-assistant-send-unknown = Du har aldrig skrevet til { $people }.
+app-assistant-send-in = Sendes om { $n } s
 app-assistant-sending = Sender for { $name }…
 app-assistant-unsent = Ikke sendt. Kladden ligger stadig i Kladder.
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = Gør først det færdigt, der er åbent i Tegami, eller luk det, og rediger så denne besked.
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = Denne kladde er imens blevet ændret. Her er den, som den er nu, uden de ændringer, du lavede i samtalen.
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = Svar på assistentens spørgsmål
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people = { $n } modtagere
 app-assistant-filter-title = Må { $name } tilføje et filter?
 app-assistant-filter-body = { $name } vil føje dette filter til { $account }. Det sorterer ny mail der fra nu af. Du kan ændre det i Indstillinger › Filtre.
 app-assistant-filter-delete-title = Må { $name } slette et filter?
@@ -225,7 +237,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Gemt til og med { $date }
+app-kept-through = Gemt fra og med { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] Tæller mail: { $count } samtale indtil videre
@@ -263,13 +275,14 @@ app-loading-slow = Mailserveren er længe om at svare: en stor postkasse kan tag
 app-loading-rate-limited = Mailtjenesten bad Tegami om at sætte farten ned et øjeblik. Den bliver selv ved med at prøve; du skal ikke gøre noget.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Synkronisering sat på pause for { $account }: mailtjenestens grænse er nået
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Mailtjenestens grænse er nået: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Prøver igen om { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Prøver igen…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Synkronisering sat på pause
 app-cooldown-body = { $account } har nået sin mailtjenestes grænse. Tegami prøver selv igen om { $time }.
 

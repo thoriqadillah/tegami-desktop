@@ -31,8 +31,6 @@ actions-menu-version = Tegami { $version }
 actions-menu-restart = Restart
 actions-menu-update = Update
 actions-menu-updating = Updating to Tegami { $version }…
-# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
-actions-menu-downloaded = { $size } MB
 actions-menu-checking = Checking Tegami { $version }…
 
 # Notices and the Undo pill.
@@ -65,6 +63,10 @@ actions-menu-nowhere = Nowhere to move this to yet.
 actions-menu-copy = Copy
 actions-menu-open-link = Open link
 actions-menu-copy-link = Copy link
+# Right-click on a picture in an email.
+actions-menu-save-image = Save image as…
+actions-menu-copy-image = Copy image
+actions-menu-open-image = Open image
 # A message's ⋯ and a row's right-click menu: its nimbra:// link, which opens it in Nimbra.
 actions-menu-copy-nimbra-link = Copy Tegami link
 # Said once the link to an email (`nimbra://message/…`) is copied.
@@ -88,6 +90,9 @@ actions-menu-delete-label = Delete label…
 actions-menu-delete-tag = Delete tag…
 actions-menu-move-up = Move up
 actions-menu-move-down = Move down
+# New mail with the label, or in the folder, never notifies (Settings › Notifications › Except).
+actions-menu-mute-notifications = Mute notifications
+actions-menu-unmute-notifications = Unmute notifications
 
 # A mailbox's right-click menu in the sidebar.
 actions-menu-show-in-sidebar = Show in sidebar
@@ -96,11 +101,12 @@ actions-menu-show-mailbox = Show { $name }
 actions-menu-show-all-hidden = Show all
 actions-menu-sidebar-settings = Sidebar settings…
 actions-menu-hide-from-sidebar = Hide from sidebar
-# Puts a sidebar section's mailboxes back in their first order. { $section } is "split" (the inbox categories), "labels" or another.
+# Puts a sidebar section's mailboxes back in their first order. { $section } is "split" (the inbox categories), "labels", "folders" (an IMAP account's labels) or another.
 actions-menu-reset-order =
     { $section ->
         [split] Reset inbox categories order
         [labels] Reset Labels order
+        [folders] Reset Folders order
        *[other] Reset Mailbox order
     }
 # Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
@@ -116,6 +122,7 @@ actions-menu-original = Original view
 actions-menu-forward-attachment = Forward as attachment
 actions-menu-print-conversation = Print conversation
 actions-menu-print = Print
+actions-menu-save-all-attachments = Save all attachments
 # Colours the initials of the message's sender, on all their mail.
 actions-menu-avatar-color = Avatar color
 # Opens the inbox categories (People, Notifications, Newsletters, or Important and Other) for the message's sender, on an account whose inbox Nimbra sorts on the device.
@@ -183,11 +190,19 @@ actions-snooze-next-week = Next week
 actions-snooze-no-reply-three-days = Remind me if no reply in 3 days
 actions-snooze-no-reply-week = Remind me if no reply in a week
 
-# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
-actions-snoozed-reminder = I’ll bring it back on { $when } if nobody replies
+# After snoozing. { $when } is when it comes back, as said in a sentence: "today at 9:41 PM",
+# "tomorrow at 9:00 AM", "Mon 9:00 AM" or "Fri, Nov 21, 9:41 PM".
+actions-snoozed-reminder = I’ll bring it back { $when } if nobody replies
 actions-snoozed-until = Snoozed until { $when }
 # The same, as a notice: { $said } is one of the two above.
 actions-snoozed-notice = { $said }.
+# The server refused a change (Archive, Star, a move). { $error } is its own explanation, often in
+# English; { $back } is "yes" when the conversation had left the list and is in it again.
+actions-change-refused =
+    { $back ->
+        [yes] “{ $subject }” could not be changed and is back in the list: { $error }
+       *[no] “{ $subject }” could not be changed: { $error }
+    }
 
 # A snoozed conversation coming back: the notification's title.
 actions-woke-no-reply = No reply yet
@@ -246,6 +261,7 @@ actions-menu-conversation-a11y = Conversation actions
 actions-menu-mailbox-a11y = Mailbox actions
 actions-menu-account-a11y = Account actions
 actions-menu-label-a11y = Label actions
+actions-menu-image-a11y = Image actions
 # For screen readers: the arrows beside the month in the Snooze and Send later calendar.
 actions-snooze-previous-month-a11y = Previous month
 actions-snooze-next-month-a11y = Next month

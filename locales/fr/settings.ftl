@@ -205,6 +205,7 @@ settings-auto-update-detail =
         [windows] Cherche une nouvelle version parmi les publications de Tegami sur GitHub toutes les quelques heures, la télécharge en arrière-plan et vous propose de redémarrer. La vérification n’envoie rien d’autre que la requête.
        *[linux] Cherche une nouvelle version sur nimbra.me toutes les quelques heures et vous la propose. Votre système l’installe depuis le dépôt de paquets de Tegami, puis vous redémarrez. La vérification n’envoie rien d’autre que la requête.
     }
+settings-auto-update-detail-github = Cherche une nouvelle version parmi les publications de Tegami sur GitHub toutes les quelques heures, la télécharge en arrière-plan et vous propose de redémarrer. La vérification n’envoie rien d’autre que la requête.
 settings-mail-app = App de messagerie par défaut
 settings-mail-app-make-default = Définir par défaut
 settings-mail-app-windows = Ouvre les Paramètres de Windows, où vous choisissez Tegami pour les e-mails.
@@ -247,21 +248,21 @@ settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
 settings-colors-jetbrains = JetBrains
-settings-colors-meridian = Méridien
+settings-colors-meridian = Meridian
 settings-colors-catppuccin = Catppuccin
 settings-colors-tokyonight = Tokyo Night
 settings-colors-gruvbox = Gruvbox
 settings-colors-rosepine = Rosé Pine
 settings-colors-custom = Personnalisé
 settings-theme-json = Thème en JSON
-settings-theme-json-detail = Copiez ces couleurs pour les partager, ou collez un thème qu’on vous a partagé
+settings-theme-json-detail = Copiez ces couleurs pour les partager, ou collez un thème qu’on vous a partagé.
 settings-theme-json-copied = Copié. Collez-le où vous voulez pour le partager.
 settings-theme-json-pasted = Le thème collé remplace vos couleurs personnalisées
 settings-theme-json-pasted-name = « { $name } » remplace vos couleurs personnalisées
 settings-theme-json-none = Il n’y a pas de thème dans le presse-papiers. Copiez son JSON, puis collez-le ici.
 settings-theme-json-bad-color = { $field } vaut « { $value } », pas une couleur comme #6e5cf6
 settings-community-themes = Thèmes de la communauté
-settings-community-themes-detail = Une galerie dans votre navigateur : copiez-y un thème, puis collez-le ici
+settings-community-themes-detail = Une galerie dans votre navigateur : copiez-y un thème, puis collez-le ici.
 settings-community-themes-open = Parcourir
 settings-custom-start = Partir de
 settings-custom-start-detail = Copie les couleurs claires et sombres d’un ensemble, à modifier ensuite
@@ -328,7 +329,7 @@ settings-inbox-zero = Inbox Zero
 settings-inbox-zero-daylight = Soleil et lune
 settings-inbox-zero-classic = Classique
 settings-row-buttons = Boutons sur une conversation, jusqu’à quatre
-settings-row-button-done = Marquer comme traité
+settings-row-button-done = Marquer comme terminé
 settings-row-button-snooze = Reporter
 settings-row-button-remind = Me rappeler sans réponse
 settings-row-button-read = Marquer comme lu ou non lu
@@ -540,7 +541,7 @@ settings-signature-delete-confirm = Supprimer
 # { $preset } is a set of keys to start from, named after an app: Nimbra, Gmail, Apple
 # Mail or Outlook.
 
-settings-shortcuts-keys-like = Touches comme
+settings-shortcuts-keys-like = Reprendre les touches de
 # Under "Keys like": how many shortcuts were changed from the preset's.
 settings-shortcuts-changed-from =
     { $n ->
@@ -610,6 +611,13 @@ settings-notify-about = M’avertir pour
 settings-notify-inbox = Boîte de réception
 settings-notify-all-folders = Tous les dossiers
 settings-notify-all-folders-detail = Vos propres dossiers et libellés aussi. Jamais Spam, Corbeille ni Envoyés.
+settings-notify-except = Sauf
+settings-notify-except-detail = Les messages ici ne vous avertissent jamais.
+settings-notify-except-detail-inbox = Les messages ici ne vous avertissent jamais, même dans votre boîte de réception.
+settings-notify-except-add = Ajouter
+settings-notify-unmute = Réactiver les notifications de { $name }
+settings-notify-muted = En sourdine
+settings-notify-except-idle = { $name } ne compte qu’avec Tous les dossiers : les messages classés ici n’avertissent pas de toute façon.
 settings-sound = Émettre un son
 settings-sound-hear = Écouter
 settings-notification-pictures = Afficher la photo des expéditeurs
@@ -816,7 +824,7 @@ settings-account-clear-detail = Libère environ { $size }. Son courrier reste su
 
 settings-assistants-loading = Chargement…
 settings-assistants-on = Laisser les assistants utiliser Tegami
-settings-assistants-on-detail = Claude, Cursor et les autres apps compatibles MCP peuvent accéder aux comptes que vous autorisez ci-dessous. Rien n’est partagé tant que vous n’avez pas choisi le niveau d’un compte.
+settings-assistants-on-detail = Claude, Cursor et les autres apps compatibles MCP peuvent accéder aux comptes que vous autorisez. Rien n’est partagé tant que vous n’avez pas choisi le niveau d’un compte.
 settings-assistants-accounts = Comptes
 settings-assistants-live = Utilisent Tegami en ce moment
 settings-assistants-off = Désactivé
@@ -899,6 +907,8 @@ settings-assistants-fact-injection-title = Un message peut contenir des instruct
 settings-assistants-fact-injection = Un e-mail peut tenter de donner des instructions à un assistant. N’accordez à chaque compte que le niveau dont il a besoin.
 settings-sidebar = Barre latérale
 settings-sidebar-inbox-stays = Avec un seul compte, c’est le chemin vers votre boîte de réception : elle reste.
+settings-sidebar-titles = Garder les titres des sections visibles
+settings-sidebar-titles-detail = Ceux qui sortent de la vue au défilement attendent en haut ou en bas de la barre latérale. Cliquez sur l’un d’eux pour aller à sa section.
 settings-sidebar-hidden-row = Afficher une ligne pour les boîtes masquées
 settings-sidebar-hidden-row-detail = Termine une section par « 4 masquées », pour les afficher un moment. Désactivé, réactivez-les ici.
 settings-smime = S/MIME
@@ -1018,7 +1028,7 @@ settings-filter-words = Contient les mots
 settings-filter-without = Ne contient pas
 settings-filter-attachment = Contient une pièce jointe
 settings-filter-from-placeholder = Nom, adresse ou domaine
-settings-filter-any = Tous
+settings-filter-any = Indifférent
 settings-filter-words-placeholder = Mots ou termes de recherche, comme livraison OR expédié
 settings-filter-none = Aucun
 settings-filter-count =

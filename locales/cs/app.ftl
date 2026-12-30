@@ -57,6 +57,7 @@ app-view-trash = Koš
 app-view-search = Hledání
 # A label whose name is not known yet.
 app-view-label = Štítek
+app-view-blocked = Blokované
 
 ## Search fields.
 
@@ -104,8 +105,25 @@ app-assistant-send-cc = Kopie
 app-assistant-send-bcc = Skrytá kopie
 app-assistant-send-subject = Předmět
 app-assistant-send-files = Soubory
+app-assistant-delete-title = Smazat tento koncept?
+app-assistant-send-unknown = Na adresu { $people } jsi nikdy nepsal(a).
+app-assistant-send-in = Odeslání za { $n } s
 app-assistant-sending = Odesílání zprávy od asistenta { $name }…
 app-assistant-unsent = Neodesláno. Koncept zůstává v Konceptech.
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = Nejdřív dokonči nebo zavři, co je otevřené v Tegami, a pak uprav tuto zprávu.
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = Tento koncept se mezitím změnil. Tady je v aktuální podobě, bez tvých úprav z konverzace.
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = Odpovědět na otázku asistenta
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people =
+    { $n ->
+        [one] { $n } příjemce
+        [few] { $n } příjemci
+        [many] { $n } příjemce
+       *[other] { $n } příjemců
+    }
 app-assistant-filter-title = Povolit asistentovi { $name } přidat filtr?
 app-assistant-filter-body = { $name } chce k účtu { $account } přidat tento filtr. Odteď tam bude třídit novou poštu. Změnit ho můžeš v Nastavení › Filtry.
 app-assistant-filter-delete-title = Povolit asistentovi { $name } smazat filtr?
@@ -253,7 +271,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Uloženo až do: { $date }
+app-kept-through = Nejstarší pošta: { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] Počítání pošty: zatím { $count } konverzace
@@ -297,13 +315,14 @@ app-loading-slow = Poštovnímu serveru odpověď chvíli trvá: velká schránk
 app-loading-rate-limited = Poštovní služba požádala Tegami, aby na chvíli zpomalila. Sama to zkouší dál; od tebe není nic potřeba.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Synchronizace účtu { $account } pozastavena: dosažen limit poštovní služby
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Dosažen limit poštovní služby: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Další pokus za { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Zkouším znovu…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Synchronizace pozastavena
 app-cooldown-body = Účet { $account } dosáhl limitu své poštovní služby. Tegami to sama zkusí znovu za { $time }.
 

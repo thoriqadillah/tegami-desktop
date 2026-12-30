@@ -246,6 +246,12 @@ impl Nimbra {
                         .px(dp(TITLE_PAD.0))
                         .py(dp(TITLE_PAD.1))
                         .rounded(dp(TITLE_RADIUS))
+                        .relative()
+                        .child(super::sidebar_docks::note_top(
+                            key,
+                            self.sidebar_tops.clone(),
+                            self.sidebar_scroll.clone(),
+                        ))
                         .child(
                             overline(label, t.text3)
                                 .group_hover("section", move |s| s.text_color(bright)),
@@ -271,7 +277,7 @@ impl Nimbra {
     }
 
     /// The title of the labels' `section`, taking one of them dropped there back to the top.
-    fn unnest_on(
+    pub(super) fn unnest_on(
         &self,
         title: Stateful<Div>,
         section: &'static str,
@@ -453,6 +459,8 @@ impl Nimbra {
             revealing: &self.revealing,
             scheduled: self.waiting_count() > 0,
             screener: self.screened_count() > 0,
+            subscriptions: !self.in_empty_space(),
+            subscriptions_open: self.subscriptions.is_open(),
             proton: !every && keyboard::on_bridge(&self.labels),
             label_shared: if every {
                 Vec::new()
@@ -461,6 +469,16 @@ impl Nimbra {
             },
             spaces: self.spaces_shown(),
             keeps_tags: !every && self.keeps_tags(&self.account_id),
+            archive_label: (!every)
+                .then(|| {
+                    self.settings
+                        .accounts
+                        .iter()
+                        .find(|a| a.id == self.account_id)
+                })
+                .flatten()
+                .and_then(|a| a.mailboxes.archive.as_deref())
+                .and_then(|id| self.labels.iter().position(|l| l.id == id)),
         }
     }
 
@@ -469,11 +487,11 @@ impl Nimbra {
     pub(super) fn move_in_sidebar(
         &mut self,
         section: &'static str,
-        dragged: View,
-        onto: View,
+        dragged: impl Into<Listed>,
+        onto: impl Into<Listed>,
         cx: &mut Context<Self>,
     ) {
-        self.arrange_sidebar(section, dragged, onto, None, cx);
+        self.arrange_sidebar(section, dragged.into(), onto.into(), None, cx);
     }
 
     /// Puts the label `dragged` just above `onto`, or just `below` it, among those beside it.
@@ -484,7 +502,7 @@ impl Nimbra {
         below: bool,
         cx: &mut Context<Self>,
     ) {
-        self.arrange_sidebar("labels", dragged, onto, Some(below), cx);
+        self.arrange_sidebar("labels", dragged.into(), onto.into(), Some(below), cx);
     }
 
     /// Moves `dragged` in its section's order: to the place of `onto`, or just above or
@@ -492,8 +510,8 @@ impl Nimbra {
     fn arrange_sidebar(
         &mut self,
         section: &'static str,
-        dragged: View,
-        onto: View,
+        dragged: Listed,
+        onto: Listed,
         below: Option<bool>,
         cx: &mut Context<Self>,
     ) {
@@ -505,33 +523,30 @@ impl Nimbra {
         let bar = self.sidebar_now();
         let key = bar.order_key(section);
         // Every mailbox of the section, hidden ones too, so their places are kept.
-        let revealing: Vec<&'static str> = vec![section];
-        let mut views = keyboard::Sidebar {
-            revealing: &revealing,
-            ..bar
-        }
-        .section(section);
-        let name = |view: View| match (view.is_every(), view.base()) {
+        let mut rows = bar.arranged(section);
+        let label = |view: View| match (view.is_every(), view.base()) {
             (true, View::Label(index)) => {
                 self.every_labels.get(index).map(|l| l.name.to_lowercase())
             }
             (false, View::Label(index)) => self.labels.get(index).map(|l| l.id.clone()),
-            (_, view) => keyboard::view_name(view).map(str::to_string),
+            _ => None,
         };
+        let name =
+            |row: Listed| (row.name().map(str::to_string)).or_else(|| row.view().and_then(label));
         let (Some(from), Some(to)) = (
-            views.iter().position(|v| *v == dragged),
-            views.iter().position(|v| *v == onto),
+            rows.iter().position(|r| *r == dragged),
+            rows.iter().position(|r| *r == onto),
         ) else {
             return;
         };
-        let view = views.remove(from);
+        let row = rows.remove(from);
         let to = match below {
             None => to,
             // Where `onto` is with the dragged one gone.
             Some(below) => to - usize::from(from < to) + usize::from(below),
         };
-        views.insert(to, view);
-        let order: Vec<String> = views.into_iter().filter_map(name).collect();
+        rows.insert(to, row);
+        let order: Vec<String> = rows.into_iter().filter_map(name).collect();
         self.settings.sidebar_order.insert(key, order);
         self.save_settings(cx);
         cx.notify();
@@ -546,8 +561,9 @@ impl Nimbra {
         cx: &mut Context<Self>,
     ) {
         let pointer = event.event.position;
+        let (scroll, zoom) = (&self.sidebar_scroll, crate::ui::zoom());
         let scrolls = event.bounds.contains(&pointer)
-            && crate::edge_scroll::scrolls(&self.sidebar_scroll, pointer.y, crate::ui::zoom());
+            && crate::edge_scroll::scrolls(scroll, self.undocked_view(), pointer.y, zoom);
         if !scrolls {
             self.sidebar_edge = None;
         } else if self.sidebar_edge.is_none() {
@@ -564,11 +580,17 @@ impl Nimbra {
     /// (`SIDEBAR_FADE` screen points, which don't zoom; at the bottom only over the Space
     /// switcher), and never nearer than its first item (the search field) and last row rest
     /// with the sidebar at its ends. Within a fade of an end it goes all the way there
-    /// (`side_scroll::revealed_clear`), where that fade is gone.
-    pub(super) fn sidebar_margins(&self) -> (f32, f32) {
+    /// (`side_scroll::revealed_clear`), where that fade is gone. Clear of the section titles
+    /// that may dock there with `row` in view, too (`docked_around`).
+    pub(super) fn sidebar_margins(&self, row: &SidebarRow) -> (f32, f32) {
         let fade = SIDEBAR_FADE / crate::ui::zoom();
-        let bottom = if self.band_shown() { fade } else { 0. };
-        (fade.max(search_clear()), bottom.max(SIDEBAR_END))
+        let (above, below) = self.docked_around(row);
+        let bottom = if self.band_shown() || below > 0. {
+            below + fade
+        } else {
+            0.
+        };
+        ((above + fade).max(search_clear()), bottom.max(SIDEBAR_END))
     }
 
     /// As the sidebar is drawn: a step of its scroll, while something is held near its edge
@@ -579,33 +601,47 @@ impl Nimbra {
         };
         let (now, pointer) = (std::time::Instant::now(), window.mouse_position());
         let zoom = crate::ui::zoom();
-        let moved = crate::edge_scroll::step(&self.sidebar_scroll, pointer.y, zoom, now - edge.at);
+        let (scroll, view) = (&self.sidebar_scroll, self.undocked_view());
+        let moved = crate::edge_scroll::step(scroll, view, pointer.y, zoom, now - edge.at);
         if edge.own {
             crate::glide::scrolled(moved, pointer);
         }
         // At the list's end it is over, until the pointer moves again.
-        if crate::edge_scroll::scrolls(&self.sidebar_scroll, pointer.y, zoom) {
+        if crate::edge_scroll::scrolls(scroll, self.undocked_view(), pointer.y, zoom) {
             self.sidebar_edge = Some(EdgeScroll { at: now, ..edge });
             self.sidebar_frame(window);
         }
     }
 
+    /// What a row of a section says.
+    pub(super) fn listed_title(&self, row: Listed) -> SharedString {
+        match row {
+            Listed::Mailbox(view) => self.title(view),
+            Listed::Subscriptions => t!("subscriptions-title"),
+        }
+    }
+
     /// Hides a mailbox from the sidebar, or shows it again.
-    pub(super) fn set_hidden(&mut self, view: View, hidden: bool, cx: &mut Context<Self>) {
-        self.mark_hidden(view, hidden);
+    pub(super) fn set_hidden(
+        &mut self,
+        row: impl Into<Listed>,
+        hidden: bool,
+        cx: &mut Context<Self>,
+    ) {
+        self.mark_hidden(row, hidden);
         self.save_settings(cx);
         cx.notify();
     }
 
     /// `set_hidden` without saving (Settings saves once it is done). The inbox only while
     /// it can be (`keyboard::Sidebar::can_hide`).
-    pub(super) fn mark_hidden(&mut self, view: View, hidden: bool) {
-        // Every account's is hidden with each account's own.
-        let view = view.base();
-        if !self.sidebar_now().can_hide(view) {
+    pub(super) fn mark_hidden(&mut self, row: impl Into<Listed>, hidden: bool) {
+        let row = row.into();
+        if !self.sidebar_now().can_hide(row) {
             return;
         }
-        let Some(name) = keyboard::view_name(view) else {
+        // Every account's is hidden with each account's own.
+        let Some(name) = row.name() else {
             return;
         };
         self.settings.sidebar_hidden.retain(|h| h != name);
@@ -616,8 +652,8 @@ impl Nimbra {
 
     /// Shows every hidden mailbox of a section again (a right-click on its "4 hidden").
     pub(super) fn show_hidden_in(&mut self, section: &'static str, cx: &mut Context<Self>) {
-        for view in self.sidebar_now().hidden_views(section) {
-            self.mark_hidden(view, false);
+        for row in self.sidebar_now().hidden_rows(section) {
+            self.mark_hidden(row, false);
         }
         self.revealing.retain(|s| *s != section);
         self.save_settings(cx);
@@ -639,17 +675,9 @@ impl Nimbra {
     pub(super) fn reset_sidebar_section(&mut self, section: &'static str, cx: &mut Context<Self>) {
         let bar = self.sidebar_now();
         let key = bar.order_key(section);
-        let all: Vec<&'static str> = {
-            let revealing = vec![section];
-            keyboard::Sidebar {
-                revealing: &revealing,
-                ..bar
-            }
-            .section(section)
-            .into_iter()
-            .filter_map(keyboard::view_name)
-            .collect()
-        };
+        let all: Vec<&'static str> = (bar.arranged(section).into_iter())
+            .filter_map(Listed::name)
+            .collect();
         self.settings.sidebar_order.remove(&key);
         self.settings
             .sidebar_hidden
@@ -722,10 +750,8 @@ impl Nimbra {
             SidebarRow::Search => self.focus_search(cx),
             SidebarRow::AllInboxes => self.select_mailbox(View::ALL_INBOXES, cx),
             SidebarRow::Mailbox(view) => self.select_mailbox(view, cx),
-            SidebarRow::Account(id) if id == self.account_id => {
-                self.select_mailbox(View::Inbox, cx)
-            }
-            SidebarRow::Account(id) => self.switch_account(id, cx),
+            SidebarRow::Subscriptions => self.show_subscriptions(cx),
+            SidebarRow::Account(id) => self.show_account(id, cx),
             SidebarRow::Spaces => self.open_band_item(cx),
             SidebarRow::Settings => self.open_shown_account_settings(cx),
             SidebarRow::Section(key) => self.toggle_fold(key, cx),
@@ -822,6 +848,7 @@ impl Nimbra {
             || self.finder_open
             || self.new_label.is_some()
             || self.space_sheet_here()
+            || self.rule_sheet_here()
             || self.space_menu.is_some()
             || self.home_menu.is_some()
             || self.account_sheet_over_main()
@@ -1088,7 +1115,7 @@ impl Nimbra {
     /// Why (`why_waiting`), and how much is waiting to go out: the shown account's changes
     /// and messages, and the changes of every other account.
     pub(super) fn offline_label(&self) -> String {
-        let waiting = self.outbox.changes.len()
+        let waiting = super::queue::still_waiting(&self.outbox.changes).len()
             + self.mail_to_go()
             + self.drafts_to_go()
             + self.away_changes();
@@ -1331,6 +1358,10 @@ impl Nimbra {
                 .get(index)
                 .and_then(|l| self.shared_folder_name(l))
                 .map_or(label.name.clone(), |name| name.to_string()),
+            // One at the top, not a user's own inside another label or a shared mailbox.
+            None if label.above.len() == usize::from(label.inbox) => {
+                keyboard::label_said(&label.name).into_owned()
+            }
             None => label.name.clone(),
         };
         let selected = self.mailbox == view;
@@ -1356,9 +1387,18 @@ impl Nimbra {
         let under = if section == "shared" { 1. } else { 0. };
         let indent = LABEL_INDENT * (label.depth as f32 + under);
         let arrow = if label.parent { FOLD_ARROW + 4. } else { 0. };
+        // Its new mail never notifies: a bell struck through after its name.
+        let muted = match &id {
+            Some(id) => self.settings.is_label_muted(&self.account_id, id),
+            None => self
+                .every_labels
+                .get(index)
+                .is_some_and(|l| self.label_muted(&l.ids)),
+        };
+        let bell = if muted { MUTED_BELL + 4. } else { 0. };
         let shown = fit_by(
             &name,
-            label_room(self.side_w(), count.as_deref(), cx) - indent - arrow,
+            label_room(self.side_w(), count.as_deref(), cx) - indent - arrow - bell,
             |s| text_width_in(s, 13., crate::theme::SANS, weight, cx),
         );
         // A nested label is in the colour of the one at the top of its branch.
@@ -1407,7 +1447,7 @@ impl Nimbra {
                     selected,
                     tint,
                     indent,
-                    arrow,
+                    muted_after(&t, arrow, muted),
                 )
                 .when(unread, bold)
                 .into_any_element()
@@ -1420,8 +1460,13 @@ impl Nimbra {
             label.parent && !label.folded,
             std::rc::Rc::new(std::cell::Cell::new(gpui::Bounds::default())),
         );
-        let said = count_said(count.as_deref(), unread);
-        let row = nav_in(t, icon_name, &shown, count, selected, tint, indent, fold)
+        let mut said = count_said(count.as_deref(), unread);
+        if muted {
+            let quiet = t!("settings-notify-muted");
+            said = Some(crate::a11y::spoken_join(said.into_iter().chain([quiet])).into());
+        }
+        let after = muted_after(t, fold, muted);
+        let row = nav_in(t, icon_name, &shown, count, selected, tint, indent, after)
             .when(unread, bold)
             .id(("mailbox", view_key(view)))
             .debug_selector(move || format!("sidebar-label-{}", view_key(view)))
@@ -1456,7 +1501,7 @@ impl Nimbra {
             row,
             DraggedView {
                 section: label_list(section),
-                view,
+                row: view.into(),
                 name: self.label_name_of(view).map(str::to_string),
                 look,
                 dark: t.dark,
@@ -1548,26 +1593,27 @@ impl Nimbra {
     fn menu_row(
         &self,
         row: Stateful<Div>,
-        view: View,
+        of: impl Into<Listed>,
         cursor: &Option<SidebarRow>,
         cx: &Context<Self>,
     ) -> Stateful<Div> {
-        let keyed = cursor.as_ref() == Some(&SidebarRow::Mailbox(view));
+        let of = of.into();
+        let keyed = cursor.as_ref() == Some(&of.row());
         row.when(keyed, |d| {
             d.child(super::keyboard_menus::keyed_place(
-                super::keyboard_menus::Keyed::Sidebar(view),
+                super::keyboard_menus::Keyed::Sidebar(of),
             ))
         })
-        .when(self.sidebar_menu(view).is_some(), |d| {
+        .when(self.sidebar_menu(of).is_some(), |d| {
             d.on_mouse_down(
                 MouseButton::Right,
                 cx.listener(move |this, event: &gpui::MouseDownEvent, window, cx| {
-                    this.open_sidebar_menu(view, event.position, window, cx);
+                    this.open_sidebar_menu(of, event.position, window, cx);
                 }),
             )
             .map(|d| {
                 super::keyboard_menus::on_show_menu(d, cx, move |this, window, cx| {
-                    this.open_sidebar_menu_by_keys(view, window, cx)
+                    this.open_sidebar_menu_by_keys(of, window, cx)
                 })
             })
         })
@@ -1639,7 +1685,7 @@ impl Nimbra {
                     reveal(
                         self.sidebar_scroll.clone(),
                         self.reveal_cursor.clone(),
-                        self.sidebar_margins(),
+                        self.sidebar_margins(&SidebarRow::Search),
                     )
                     .top(px(-1.))
                     .bottom(px(-1.)),
@@ -1826,11 +1872,7 @@ impl Nimbra {
                                 .map(|n| mono(n, if shown { t.accent_text } else { t.text3 })),
                         )
                         .on_click(cx.listener(move |this, _, _, cx| {
-                            if id == this.account_id {
-                                this.select_mailbox(View::Inbox, cx);
-                            } else {
-                                this.switch_account(id.clone(), cx);
-                            }
+                            this.show_account(id.clone(), cx);
                         }));
                     let row = self.account_menu_row(row, &account.id, &cursor, cx);
                     // Dragged onto another account, it takes that one's place (as in
@@ -1910,7 +1952,13 @@ impl Nimbra {
                             }),
                         )
                         // Its own conversations dropped here go back to its inbox.
-                        .drag_over::<DraggedThreads>(move |style, _, _, _| style.bg(hover))
+                        .drag_over::<DraggedThreads>(move |style, dragged, _, _| {
+                            if dragged.drafts {
+                                style
+                            } else {
+                                style.bg(hover)
+                            }
+                        })
                         .on_drop(cx.listener({
                             let account = account.id.clone();
                             move |this, dragged: &DraggedThreads, window, cx| {
@@ -2038,7 +2086,8 @@ impl Nimbra {
             let hidden = bar.is_hidden(view);
             let hover = t.hover;
             let title = self.title(view);
-            let selected = self.mailbox == view;
+            // The Subscriptions page is over it: that one's row is lit.
+            let selected = self.mailbox == view && !bar.subscriptions_open;
             // Its count is its unread (not Drafts' or Scheduled's total). Spam keeps
             // its count but not the bold: unread there is almost always junk.
             let unread = count.is_some() && super::mailbox::in_split(view.base());
@@ -2096,7 +2145,7 @@ impl Nimbra {
                 row,
                 DraggedView {
                     section,
-                    view,
+                    row: view.into(),
                     name: None,
                     look,
                     dark: t.dark,
@@ -2115,7 +2164,7 @@ impl Nimbra {
                     t,
                     &cursor,
                     SidebarRow::Mailbox(view),
-                    self.mailbox == view,
+                    selected,
                     NAV_RADIUS,
                 )
                 .into_any_element();
@@ -2163,7 +2212,7 @@ impl Nimbra {
             // Every account's: summed over the accounts (Done has none).
             if view.base() == View::Screener {
                 let waiting = self.new_sender_count();
-                return ("eye", (waiting > 0).then(|| waiting.to_string()));
+                return ("hat-glasses", (waiting > 0).then(|| waiting.to_string()));
             }
             if view.base() == View::Scheduled {
                 return (
@@ -2177,9 +2226,53 @@ impl Nimbra {
             }
             look_own(view.base())
         };
+        // The Subscriptions page's, among the mailboxes.
+        let subscriptions_row = || {
+            let (title, open) = (t!("subscriptions-title"), bar.subscriptions_open);
+            let look: crate::glide::Look = {
+                let (dark, title) = (t.dark, title.clone());
+                std::rc::Rc::new(move || {
+                    nav(&Theme::of(dark), "news", &title, None, open, None).into_any_element()
+                })
+            };
+            let row = nav(t, "news", &title, None, open, None)
+                .id("sidebar-subscriptions")
+                .debug_selector(|| "sidebar-subscriptions".into())
+                .map(|d| tree_item(d, title, level("mailbox"), open, None))
+                .map(|d| self.keyed_row(d, &cursor, &SidebarRow::Subscriptions))
+                .press(t)
+                .when(bar.is_hidden(Listed::Subscriptions), |d| d.opacity(0.5))
+                .on_click(cx.listener(|this, _, _, cx| this.show_subscriptions(cx)))
+                .map(|d| self.menu_row(d, Listed::Subscriptions, &cursor, cx));
+            let row = draggable(
+                row,
+                DraggedView {
+                    section: "mailbox",
+                    row: Listed::Subscriptions,
+                    name: None,
+                    look,
+                    dark: t.dark,
+                },
+                // As the mailboxes around it.
+                holds != Some("mailbox"),
+                None,
+                None,
+                t.hover,
+                cx,
+            );
+            let row = self
+                .cursor_on(row, t, &cursor, SidebarRow::Subscriptions, open, NAV_RADIUS)
+                .into_any_element();
+            // A number of its own among the folding rows: `row_key`'s is too large to add to.
+            self.fold_row("mailbox", open, 931, row)
+        };
         let section_rows = |key: &'static str| -> Vec<AnyElement> {
             let mut rows = Vec::new();
-            for view in bar.section(key) {
+            for row in bar.listed(key) {
+                let Listed::Mailbox(view) = row else {
+                    rows.extend(subscriptions_row());
+                    continue;
+                };
                 let (icon_name, count) = look(view);
                 rows.extend(mailbox(view, icon_name, count));
                 // The labels inside the inbox, under it.
@@ -2193,7 +2286,7 @@ impl Nimbra {
         };
         // "2 hidden": shows the section's hidden mailboxes for now, or hides them again.
         let hidden_row = |key: &'static str, cx: &Context<Self>| -> Option<AnyElement> {
-            let count = bar.hidden_in(key);
+            let count = bar.hidden_rows(key).len();
             // Settings › Appearance › Sidebar can leave it out.
             if count == 0 || !self.section_open(key) || !self.sidebar_prefs.hidden_row {
                 return None;
@@ -2301,7 +2394,13 @@ impl Nimbra {
                     // Conversations dropped here go back to their inboxes.
                     .drag_over::<DraggedThreads>({
                         let hover = t.hover;
-                        move |style, _, _, _| style.bg(hover)
+                        move |style, dragged, _, _| {
+                            if dragged.drafts {
+                                style
+                            } else {
+                                style.bg(hover)
+                            }
+                        }
                     })
                     .on_drop(cx.listener(|this, dragged: &DraggedThreads, window, cx| {
                         crate::glide::landed();
@@ -2499,6 +2598,22 @@ impl Nimbra {
             .child(tree)
             .child(div().flex_1());
 
+        let titles = bar
+            .titles()
+            .into_iter()
+            .map(|key| {
+                let title = match key {
+                    "accounts" => t!("sidebar-section-accounts"),
+                    "split" => t!("sidebar-section-split"),
+                    "labels" if say_folder => t!("sidebar-section-folders"),
+                    "tags" if !proton => t!("sidebar-section-tags"),
+                    "labels" | "tags" => t!("sidebar-section-labels"),
+                    "shared" => t!("sidebar-section-shared"),
+                    _ => t!("sidebar-section-mailbox"),
+                };
+                (key, title)
+            })
+            .collect();
         let page = div()
             .relative()
             .flex()
@@ -2510,38 +2625,9 @@ impl Nimbra {
                 if self.in_empty_space() {
                     d.child(self.empty_space_view(t))
                 } else {
-                    d.child(scrolled)
+                    d.child(self.docked(t, scrolled, titles, cx))
                 }
             })
-            .child(crate::erase::fade(
-                SIDEBAR_FADE,
-                SIDEBAR_CLEAR,
-                t.sidebar,
-                self.sidebar_scroll.clone(),
-            ))
-            // Over the Space switcher, which has no line above it as the footer has: the rows
-            // still below fade out at its top edge, as they do at the top.
-            .when(self.band_shown(), |d| {
-                d.child(crate::erase::fade_at(
-                    crate::erase::Edge::Bottom,
-                    SIDEBAR_FADE,
-                    SIDEBAR_CLEAR,
-                    t.sidebar,
-                    self.sidebar_scroll.clone(),
-                ))
-            });
-        // The desktop picture on both fades too (`wallpaper_windows`).
-        #[cfg(target_os = "windows")]
-        let page = {
-            use crate::erase::Edge;
-            let glass = |edge| {
-                let scroll = self.sidebar_scroll.clone();
-                crate::wallpaper_windows::fade(edge, SIDEBAR_FADE, SIDEBAR_CLEAR, scroll)
-            };
-            page.children(glass(Edge::Top))
-                .when(self.band_shown(), |d| d.children(glass(Edge::Bottom)))
-        };
-        let page = page
             .child(crate::scrollbars::bar(t, &self.sidebar_scroll))
             .into_any_element();
         (page, cursor)
@@ -3072,7 +3158,7 @@ impl Nimbra {
                     .on_mouse_down(MouseButton::Left, drag_or_zoom),
             )
             .child(page)
-            // The switcher, between the rows and the footer: with two Spaces or more, and
+            // The switcher, between the rows and the footer: with Spaces, and
             // before there are any unless hidden (Home and +).
             .children(self.space_switcher(t, cx))
             .child(footer)
@@ -3241,7 +3327,7 @@ type LabelLine = (LabelRow, Option<(bool, usize)>, usize, Option<String>);
 #[derive(Clone)]
 pub(super) struct DraggedView {
     pub(super) section: &'static str,
-    pub(super) view: View,
+    pub(super) row: Listed,
     /// A label's whole name as the drag began: a refresh in between can put another label
     /// at its place in the list, and a drop renames by place (`drag_labels`).
     pub(super) name: Option<String>,
@@ -3310,8 +3396,8 @@ fn draggable(
     hover: Hsla,
     cx: &Context<Nimbra>,
 ) -> Stateful<Div> {
-    let (section, onto) = (dragged.section, dragged.view);
-    let key = view_key(onto) as u64;
+    let (section, onto) = (dragged.section, dragged.row);
+    let key = row_key(onto) as u64;
     let row = crate::glide::slot::<DraggedView>(section, key, row).rounded(dp(NAV_RADIUS));
     let row = if section == "shared" {
         row
@@ -3324,9 +3410,12 @@ fn draggable(
         value
             .downcast_ref::<DraggedView>()
             .is_some_and(|d| d.section == section)
-            || value.downcast_ref::<DraggedThreads>().is_some_and(|d| {
-                drag_threads::accepts(onto, shared.as_deref(), d.shared.as_deref())
-            })
+            || (value.downcast_ref::<DraggedThreads>())
+                .zip(onto.view())
+                .is_some_and(|(d, onto)| {
+                    drag_threads::accepts(onto, shared.as_deref(), d.shared.as_deref())
+                        && (!d.drafts || drag_threads::takes_drafts(onto))
+                })
     })
     // Without room made for it, the row it would take the place of shows.
     .when(!slides && nests.is_none(), |d| {
@@ -3334,9 +3423,9 @@ fn draggable(
     })
     .drag_over::<DraggedThreads>(move |style, _, _, _| style.bg(hover))
     .on_drop(cx.listener(move |this, dragged: &DraggedView, window, cx| {
-        let Some((open, place)) = &nests else {
+        let (Some((open, place)), Some(onto)) = (&nests, onto.view()) else {
             crate::glide::landed();
-            this.move_in_sidebar(section, dragged.view, onto, cx);
+            this.move_in_sidebar(section, dragged.row, onto, cx);
             return;
         };
         let at = (window.mouse_position().y, place.get());
@@ -3346,10 +3435,19 @@ fn draggable(
     }))
     .on_drop(
         cx.listener(move |this, dragged: &DraggedThreads, window, cx| {
+            let Some(onto) = onto.view() else {
+                return;
+            };
             crate::glide::landed();
             this.drop_threads(dragged, onto, None, window, cx);
         }),
     )
+}
+
+/// A stable number per row, for its ids: a mailbox's own (`view_key`), or the Subscriptions
+/// page's, which no mailbox or label can have.
+fn row_key(row: Listed) -> usize {
+    row.view().map_or(usize::MAX, view_key)
 }
 
 pub(super) fn view_key_for_section(key: &str) -> usize {
@@ -3397,6 +3495,25 @@ pub(super) fn folding_row(
             d.h(dp(height * shown)).opacity(shown.powi(3))
         })
         .into_any_element()
+}
+
+/// The ground behind a folding section's heading, fading as its rows do (`folding_row`)
+/// while they fold (`moving`, the fold's id).
+pub(super) fn folding_ground(
+    ground: Div,
+    moving: Option<(&'static str, usize)>,
+    open: bool,
+) -> AnyElement {
+    match moving {
+        Some(id) => ground
+            .with_animation(id, Animation::new(FOLD), move |d, delta| {
+                let eased = super::reading::ease_in_out(delta);
+                let shown = if open { eased } else { 1. - eased };
+                d.opacity(shown.powi(3))
+            })
+            .into_any_element(),
+        None => ground.into_any_element(),
+    }
 }
 
 /// The arrow after a section's title or a label with labels inside: down when open,
@@ -3506,6 +3623,26 @@ pub(super) fn nav_in(
         .children(count.map(|n| mono(n, if selected { t.accent_text } else { t.text3 })))
 }
 
+/// The bell-off icon's size after a muted label's name (`muted_after`).
+const MUTED_BELL: f32 = 13.;
+
+/// What follows a label's name: its fold arrow (`after`), then a bell struck through while
+/// its new mail never notifies (`Settings::muted_labels`).
+fn muted_after(t: &Theme, after: Option<AnyElement>, muted: bool) -> Option<AnyElement> {
+    if !muted {
+        return after;
+    }
+    Some(
+        div()
+            .flex()
+            .items_center()
+            .gap(dp(4.))
+            .children(after)
+            .child(icon("bell-off", MUTED_BELL, t.text3))
+            .into_any_element(),
+    )
+}
+
 /// A sidebar row as a screen reader has it: an item of the sidebar's tree, named `name`
 /// (whole, not cut to fit), `level` deep (1 for a section's title), selected while it is
 /// open, and its count after it (`count_said`).
@@ -3613,11 +3750,6 @@ pub(super) fn active_pill(t: &Theme) -> impl IntoElement {
 fn label_room(sidebar: f32, count: Option<&str>, cx: &App) -> f32 {
     let count = count.map_or(0., |n| text_width(n, 11., crate::theme::MONO, cx) + 10.);
     sidebar - 2. * 12. - 2. * 10. - 18. - 10. - count
-}
-
-/// The text, cut with "…" so that it fits `room` (13 pt, the sidebar's size).
-pub(super) fn fit(text: &str, room: f32, cx: &App) -> String {
-    fit_at(text, room, 13., cx)
 }
 
 /// `text` on one line in `room` points at `size`: whole when it fits, else cut at a

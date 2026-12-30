@@ -49,6 +49,7 @@ app-view-trash = Kuka
 app-view-search = Keresés
 # A label whose name is not known yet.
 app-view-label = Címke
+app-view-blocked = Letiltott
 
 ## Search fields.
 
@@ -80,7 +81,7 @@ app-delete-forever-body = Véglegesen törlődnek a szerverről. Ez nem vonható
 app-delete-forever = Végleges törlés
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = { $name } engedélyezése?
-app-allow-assistant-body = { $name } használni szeretné a Tegami asszisztenseszközeit. Csak azokat a fiókokat érheti el, amelyeket a Beállítások › Asszisztensek MCP részben bekapcsol, és a Tegami minden küldés előtt megkérdezi Önt. Az általa elolvasott levelek az asszisztens szolgáltatójához kerülnek.
+app-allow-assistant-body = { $name } használni szeretné a Tegami asszisztenseszközeit. Csak azokat a fiókokat érheti el, amelyeket a Beállítások › MCP-asszisztensek részben bekapcsol, és a Tegami minden küldés előtt megkérdezi Önt. Az általa elolvasott levelek az asszisztens szolgáltatójához kerülnek.
 app-allow-assistant = Engedélyezés
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Küldés { $name } nevében?
@@ -94,8 +95,19 @@ app-assistant-send-cc = Másolat
 app-assistant-send-bcc = Titkos másolat
 app-assistant-send-subject = Tárgy
 app-assistant-send-files = Fájlok
+app-assistant-delete-title = Törli ezt a piszkozatot?
+app-assistant-send-unknown = Erre a címre még soha nem írt: { $people }.
+app-assistant-send-in = Küldés { $n } mp múlva
 app-assistant-sending = Küldés { $name } nevében…
 app-assistant-unsent = Nincs elküldve. A piszkozat továbbra is a Piszkozatok között van.
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = Előbb fejezze be vagy zárja be, ami a Tegamiban meg van nyitva, majd szerkessze ezt az üzenetet.
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = Ez a piszkozat időközben megváltozott. Itt a jelenlegi állapotában látható, a beszélgetésben végzett módosításai nélkül.
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = Válasz az asszisztens kérdésére
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people = { $n } címzett
 app-assistant-filter-title = { $name } hozzáadhat egy szűrőt?
 app-assistant-filter-body = { $name } hozzá szeretné adni ezt a szűrőt ehhez a fiókhoz: { $account }. Mostantól rendezi ott az új leveleket. A Beállítások › Szűrők részben módosíthatja.
 app-assistant-filter-delete-title = { $name } törölhet egy szűrőt?
@@ -225,7 +237,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Tárolva eddig: { $date }
+app-kept-through = Tárolva ettől: { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] Levelek számlálása: eddig { $count } beszélgetés
@@ -263,13 +275,14 @@ app-loading-slow = A levelezőszerver lassan válaszol: egy nagy postafiók els�
 app-loading-rate-limited = A levelezőszolgáltatás arra kérte a Tegamit, hogy lassítson egy kicsit. Magától próbálkozik tovább; Önnek nincs teendője.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = A(z) { $account } szinkronizálása szünetel: elérte a levelezőszolgáltatás korlátját
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Elérte a levelezőszolgáltatás korlátját: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Újrapróbálkozás { $time } múlva
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Újrapróbálkozás…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = A szinkronizálás szünetel
 app-cooldown-body = A(z) { $account } elérte a levelezőszolgáltatása korlátját. A Tegami { $time } múlva magától újrapróbálkozik.
 

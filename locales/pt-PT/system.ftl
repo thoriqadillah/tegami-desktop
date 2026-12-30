@@ -55,7 +55,7 @@ system-update-error-reaching-packagekit = ao contactar o PackageKit
 # A mailto: link opened from another app.
 system-mailto-invalid = Esta ligação de e-mail não é válida.
 system-mailto-busy = Termine ou feche a mensagem que está a escrever e depois abra a ligação de novo.
-system-link-not-found = O Tegami não encontrou esse email nas suas contas.
+system-link-not-found = O Tegami não encontrou esse e-mail nas suas contas.
 system-link-not-understood = O Tegami não consegue abrir essa ligação.
 system-eml-unreadable = O Tegami não consegue abrir { $name }: não é um e-mail que o Tegami consiga ler.
 system-eml-too-big = { $name } é demasiado grande para abrir como e-mail.

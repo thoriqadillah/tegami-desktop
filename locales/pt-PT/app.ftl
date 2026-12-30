@@ -49,6 +49,7 @@ app-view-trash = Lixo
 app-view-search = Pesquisa
 # A label whose name is not known yet.
 app-view-label = Etiqueta
+app-view-blocked = Bloqueados
 
 ## Search fields.
 
@@ -94,8 +95,15 @@ app-assistant-send-cc = Cc
 app-assistant-send-bcc = Bcc
 app-assistant-send-subject = Assunto
 app-assistant-send-files = Ficheiros
+app-assistant-delete-title = Eliminar este rascunho?
+app-assistant-send-unknown = Nunca escreveu para { $people }.
+app-assistant-send-in = Envio em { $n } s
 app-assistant-sending = A enviar por { $name }…
 app-assistant-unsent = Não enviado. O rascunho continua em Rascunhos.
+app-assistant-edit-busy = Termine ou feche primeiro o que está aberto no Tegami e depois edite esta mensagem.
+app-assistant-edit-changed = Entretanto, este rascunho mudou. Aqui está a versão atual, sem as alterações que fez na conversa.
+app-assistant-answer = Responder à pergunta do assistente
+app-assistant-send-people = { $n } destinatários
 app-assistant-filter-title = Permitir que { $name } adicione um filtro?
 app-assistant-filter-body = { $name } quer adicionar este filtro a { $account }. A partir de agora, vai organizar aí o correio novo. Pode alterá-lo em Definições › Filtros.
 app-assistant-filter-delete-title = Permitir que { $name } elimine um filtro?
@@ -191,7 +199,7 @@ app-mailbox-back-from-snooze = De volta do adiamento
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }: última atualização { $time }
 # The same, when it has not answered since Nimbra started.
-app-mailbox-not-checked = { $account }: não foi possível verificar se há novos emails
+app-mailbox-not-checked = { $account }: não foi possível verificar se há novos e-mails
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = O rascunho não foi eliminado: { $error }
 app-mailbox-account-offline = Essa conta está sem ligação. A alteração é feita quando voltar.
@@ -225,7 +233,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Guardado até { $date }
+app-kept-through = Guardado desde { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] A contar e-mail: { $count } conversa até agora
@@ -263,13 +271,14 @@ app-loading-slow = O servidor de correio está a demorar a responder: uma caixa 
 app-loading-rate-limited = O serviço de correio pediu ao Tegami que abrandasse por um momento. Continua a tentar sozinho; não é preciso fazer nada.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Sincronização em pausa para { $account }: limite do serviço de correio atingido
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Limite do serviço de correio atingido: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Nova tentativa dentro de { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = A tentar novamente…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Sincronização em pausa
 app-cooldown-body = { $account } atingiu o limite do seu serviço de correio. O Tegami tenta novamente sozinho dentro de { $time }.
 

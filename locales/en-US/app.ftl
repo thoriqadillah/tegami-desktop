@@ -53,6 +53,8 @@ app-view-trash = Trash
 app-view-search = Search
 # A label whose name is not known yet.
 app-view-label = Label
+# The label Nimbra keeps the blocked senders' mail under. On the server it stays "Blocked".
+app-view-blocked = Blocked
 
 ## Search fields.
 
@@ -99,8 +101,21 @@ app-assistant-send-cc = Cc
 app-assistant-send-bcc = Bcc
 app-assistant-send-subject = Subject
 app-assistant-send-files = Files
+app-assistant-delete-title = Delete this draft?
+# { $people }: the addresses, with commas between them.
+app-assistant-send-unknown = You have never written to { $people }.
+# Counts down to the message going, beside Undo send. { $n } is the seconds left.
+app-assistant-send-in = Sending in { $n } s
 app-assistant-sending = Sending for { $name }…
 app-assistant-unsent = Not sent. The draft is still in Drafts.
+# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+app-assistant-edit-busy = Finish or close what is open in Tegami first, then edit this message.
+# Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
+app-assistant-edit-changed = This draft changed in the meantime. Here it is as it is now, without the changes you made in the conversation.
+# In the command palette, while an assistant's question waits in its own window: goes to it.
+app-assistant-answer = Answer the assistant’s question
+# How many people a message goes to, over a list too long to show whole. { $n } is 4 or more.
+app-assistant-send-people = { $n } recipients
 # An assistant asks to make or delete a filter, which is shown below. { $name } is the
 # assistant, { $account } the address.
 app-assistant-filter-title = Let { $name } add a filter?
@@ -234,7 +249,7 @@ app-contacts-count = { $n ->
 ## Settings › Privacy, the hint under “Keep mail on this { -device } for”: how far the mail kept is filled in.
 
 # { $date } is a month and year ("March 2025").
-app-kept-through = Kept through { $date }
+app-kept-through = Kept since { $date }
 # { $n } is the count, for the plural; { $count } is the same count as shown ("4,120").
 app-kept-filling = { $n ->
         [one] Counting mail: { $count } conversation so far
@@ -278,13 +293,14 @@ app-loading-slow = The mail server is taking a while to answer: a large mailbox 
 app-loading-rate-limited = The mail service asked Tegami to slow down for a moment. It keeps trying by itself; nothing is needed from you.
 
 # The card at the bottom of the window while an account's mail service holds it back for
-# asking too much (Gmail's bandwidth limit). { $account } is its address.
-app-cooldown-card = Sync paused for { $account }: mail service limit reached
+# asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
+# address.
+app-cooldown-card = Mail service limit reached: { $account }
 # Beside it: when it is checked again. { $time } is minutes and seconds ("4:07").
 app-cooldown-left = Retrying in { $time }
 # The same, once the wait is over and it is being checked.
 app-cooldown-now = Retrying…
-# The notification when that starts.
+# The card's title, and the notification when that starts.
 app-cooldown-title = Sync paused
 app-cooldown-body = { $account } reached its mail service's limit. Tegami retries by itself in { $time }.
 

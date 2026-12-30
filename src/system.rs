@@ -117,6 +117,19 @@ pub fn hide_app() {
     }
 }
 
+/// No Dock icon and no menu bar: for a window shown alone while testing.
+#[cfg(all(target_os = "macos", debug_assertions))]
+pub fn out_of_the_dock() {
+    use objc2::runtime::AnyObject;
+    use objc2::{class, msg_send};
+    // SAFETY: main thread; the shared application exists once it has launched.
+    unsafe {
+        let app: *mut AnyObject = msg_send![class!(NSApplication), sharedApplication];
+        // NSApplicationActivationPolicyAccessory = 1.
+        let _: bool = msg_send![app, setActivationPolicy: 1isize];
+    }
+}
+
 #[cfg(target_os = "linux")]
 pub fn can_open_at_login() -> bool {
     true
@@ -137,6 +150,10 @@ pub fn can_open_at_login() -> bool {
 pub fn opens_at_login() -> bool {
     use objc2::msg_send;
     use objc2::runtime::{AnyClass, AnyObject};
+    // Tests never read the Mac's own login items.
+    if cfg!(test) {
+        return false;
+    }
     let Some(class) = AnyClass::get(c"SMAppService") else {
         return false;
     };

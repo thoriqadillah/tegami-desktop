@@ -68,7 +68,7 @@ quick-step-remove-tags = Címkék eltávolítása
 # Snoozing it: a choice of the snooze menu's times; the first is none.
 quick-step-remind = Emlékeztessen
 quick-no-reminder = Nincs emlékeztető
-quick-remind-detail = Elhagyja a Beérkezett üzeneteket, és akkor visszatér.
+quick-remind-detail = Elhagyja a Bejövőt, és akkor visszatér.
 # A step in the line under its name; { $when } is one of the snooze menu's times.
 quick-sum-snooze = Halasztás: { $when }
 # Where the conversation goes, after the other steps.
@@ -102,3 +102,9 @@ quick-sum-move = Áthelyezés ide: { $folder }
 quick-sheet-more = Továbbiak: Beállítások › Billentyűparancsok
 # Last in the quick actions menu of the toolbar: opens Settings › Shortcuts.
 quick-menu-edit = Gyorsműveletek szerkesztése…
+
+quick-step-copy = Másolás ide is
+quick-copy-detail = Egy második másolat, bárhová kerül is maga a beszélgetés.
+quick-no-copy = Nincs másolat
+quick-sum-copy = Másolás ide: { $folder }
+quick-one-folder = itt: { $accounts }, egy e-mail csak egy mappában lehet, így a másolat áthelyezné

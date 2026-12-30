@@ -79,6 +79,9 @@ reading-save-ask = 保存…
 # { $folder } is a folder's name, such as Downloads.
 reading-saved-to = { $folder }に保存しました
 reading-save-to = { $folder }に保存
+reading-save-all = すべて保存
+reading-save-all-to = すべてを「{ $folder }」に保存
+reading-drag-not-ready = { $name } はまだダウンロード中です。少ししてからもう一度ドラッグしてください。
 # An attachment's kind when its name has no extension.
 reading-attachment-kind-file = ファイル
 reading-attachments-need-account = 添付ファイルを扱うには、接続済みのアカウントが必要です。
@@ -86,6 +89,7 @@ reading-preview-failed = ファイルをプレビューできませんでした�
 reading-save-failed = 添付ファイルを保存できませんでした：{ $error }
 reading-ask-save-failed = 保存先を確認できませんでした：{ $error }
 reading-download-failed = 添付ファイルを取得できませんでした：{ $error }
+reading-image-failed = 画像を取得できませんでした：{ $error }
 reading-open-not-what-it-says = この添付ファイルは名前と中身が一致しないため、開きませんでした。
 # { $folder } is the folder chosen in Settings, which is missing.
 reading-saved-to-downloads = { $folder }が見つからないため、ダウンロードに保存しました。
@@ -172,6 +176,7 @@ reading-images-failed = このメールは送信者の確認に合格しなか�
 reading-image-alt = 画像：{ $alt }
 reading-no-content = 内容なし
 reading-load-failed = このメッセージを読み込めませんでした。
+reading-message-gone = このメッセージはサーバー上にもうありません。
 reading-show-failed = このメッセージを表示できませんでした。
 reading-try-again = もう一度試す
 # The AI summary over a thread, and how many messages it sums up.
@@ -288,3 +293,53 @@ screener-no-tip = ブロック：今後のメールは「ブロック中」に�
 screener-let-in = { $name }からのメールが受信ボックスに届くようになりました
 screener-offline = オフラインです。送信者をブロックするには、接続が必要です。
 screener-not-saved = この設定を変更できませんでした。
+scam-careful = このメールには注意してください。
+scam-title = このメッセージは詐欺の可能性があります
+scam-title-company = { $company } からのメールではない可能性があります
+scam-look-alike = このメッセージは { $domain } から届きました。{ $like } に似ていますが、別のサイトです。
+scam-name-in-domain = このメッセージは { $domain } から届きました。{ $like } の名前を使っていますが、別のサイトです。
+scam-other-ending = このメッセージは { $like } ではなく { $domain } から届きました。
+scam-claims-company = 差出人名は「{ $name }」ですが、メッセージは { $domain } から届きました。
+scam-personal-mailbox = 差出人名は「{ $name }」ですが、メッセージは個人のメールアドレス { $address } から届きました。
+scam-unreadable-sender = 差出人名は「{ $name }」ですが、アドレスを読み取れません。
+scam-hosted-page = リンク先の { $opens } は、誰でもページを作れるサービスです。
+scam-link-mismatch = { $shown } と表示されたリンクが、実際には { $opens } を開きます。
+scam-link-look-alike = { $shown } と表示されたリンクが、実際には { $opens } を開きます。同じサイトに見えるだけです。
+scam-opens-look-alike = { $like } に似せて作られた { $opens } を開くリンクがあります。
+scam-number-link = 数字だけのアドレス { $opens } を開くリンクがあります。
+scam-known-name = { $name } からのメールは通常 { $usual } から届きますが、これは { $address } からです。
+scam-failed-checks = { $domain } からのメッセージとされていますが、それを証明する確認に失敗しました。
+scam-address-in-name = 差出人名に、本人のものではないメールアドレスが表示されています：{ $name }
+scam-risky-file = ファイル { $name } はコンピュータに害を与える可能性があります。
+scam-replies-elsewhere = 返信は別のアドレス { $address } に送られます。
+scam-first-from-domain = { $domain } からメールが届くことは普段ありません。
+scam-nameless = メッセージは { $domain } から届きましたが、リンク先は { $opens } で、本文にはどちらの名前もありません。
+scam-hidden-text = このメッセージには大量のテキストが隠されています。迷惑メールフィルタをすり抜ける手口です。
+scam-impossible-address = 差出人のアドレス { $address } は実在しえないものです。
+scam-odd-letters = 「{ $text }」に、見えない文字や紛らわしい文字が隠されています。
+scam-your-name = 差出人名はあなたの名前 { $name } ですが、メッセージは別の場所から届きました。
+scam-mailbox-notice = あなたのメールボックスに関するメッセージですが、メールプロバイダが送ったことを示すものがありません。
+scam-greets-by-address = あなたの名前ではなく、メールアドレスで呼びかけています。
+scam-only-picture = このメッセージは画像だけで、誰が送ったかを証明するものがありません。
+scam-to-spam = 迷惑メールに移動
+scam-trust = この差出人を信頼
+scam-link-title = このリンクは別の場所を開きます
+scam-link-detail = { $shown } と表示されていますが、リンクは { $opens } を開きます。
+scam-link-stay = 開かない
+scam-link-open = それでも開く
+
+# A person's card, under the sender's name: the last conversations and files with them.
+# Opens it, from the message's ⋯ menu or the name; $name is the person's.
+reading-person-menu = { $name } とのやり取り
+# Beside "Conversations" and beside "Files", each listing the last three.
+reading-person-show-all = すべて表示
+reading-person-none = ほかの会話はありません
+reading-person-about = 差出人について
+reading-person-count =
+    { $n ->
+       *[other] ほかの会話 { $n } 件
+    }
+reading-person-count-over = ほかの会話 { $n } 件以上
+reading-person-show-in = 常に表示する場所
+# The latest message's text, after who wrote it: a first name, or "You".
+reading-person-said = { $name }：{ $text }

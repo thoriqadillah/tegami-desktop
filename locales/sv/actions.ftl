@@ -30,8 +30,6 @@ actions-menu-version = Tegami { $version }
 actions-menu-restart = Starta om
 actions-menu-update = Uppdatera
 actions-menu-updating = Uppdaterar till Tegami { $version }…
-# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
-actions-menu-downloaded = { $size } MB
 actions-menu-checking = Kontrollerar Tegami { $version }…
 
 # Notices and the Undo pill.
@@ -61,6 +59,9 @@ actions-menu-nowhere = Det finns ingenstans att flytta det här än.
 actions-menu-copy = Kopiera
 actions-menu-open-link = Öppna länk
 actions-menu-copy-link = Kopiera länk
+actions-menu-save-image = Spara bild som…
+actions-menu-copy-image = Kopiera bild
+actions-menu-open-image = Öppna bild
 actions-menu-copy-nimbra-link = Kopiera Tegami-länk
 actions-link-copied = Länken har kopierats
 actions-address-copied = Adressen har kopierats
@@ -81,6 +82,8 @@ actions-menu-delete-label = Radera etikett…
 actions-menu-delete-tag = Radera tagg…
 actions-menu-move-up = Flytta upp
 actions-menu-move-down = Flytta ned
+actions-menu-mute-notifications = Stäng av notiser
+actions-menu-unmute-notifications = Slå på notiser
 
 # A mailbox's right-click menu in the sidebar.
 actions-menu-show-in-sidebar = Visa i sidofältet
@@ -93,6 +96,7 @@ actions-menu-reset-order =
     { $section ->
         [split] Återställ ordningen för inkorgskategorier
         [labels] Återställ ordningen för etiketter
+        [folders] Återställ ordningen för mappar
        *[other] Återställ ordningen för brevlådor
     }
 # Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
@@ -108,6 +112,7 @@ actions-menu-original = Originalvy
 actions-menu-forward-attachment = Vidarebefordra som bilaga
 actions-menu-print-conversation = Skriv ut konversationen
 actions-menu-print = Skriv ut
+actions-menu-save-all-attachments = Spara alla bilagor
 actions-menu-avatar-color = Avatarfärg
 actions-menu-always-show-in = Visa alltid i…
 actions-menu-category-automatic = Automatiskt
@@ -172,11 +177,19 @@ actions-snooze-next-week = Nästa vecka
 actions-snooze-no-reply-three-days = Påminn mig om inget svar inom 3 dagar
 actions-snooze-no-reply-week = Påminn mig om inget svar inom en vecka
 
-# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
+# After snoozing. { $when } is when it comes back, as said in a sentence: "today at 9:41 PM",
+# "tomorrow at 9:00 AM", "Mon 9:00 AM" or "Fri, Nov 21, 9:41 PM".
 actions-snoozed-reminder = Jag tar tillbaka den { $when } om ingen svarar
 actions-snoozed-until = Snoozad till { $when }
 # The same, as a notice: { $said } is one of the two above.
 actions-snoozed-notice = { $said }.
+# The server refused a change (Archive, Star, a move). { $error } is its own explanation, often in
+# English; { $back } is "yes" when the conversation had left the list and is in it again.
+actions-change-refused =
+    { $back ->
+        [yes] ”{ $subject }” kunde inte ändras och är tillbaka i listan: { $error }
+       *[no] ”{ $subject }” kunde inte ändras: { $error }
+    }
 
 # A snoozed conversation coming back: the notification's title.
 actions-woke-no-reply = Inget svar än
@@ -235,6 +248,7 @@ actions-menu-conversation-a11y = Åtgärder för konversation
 actions-menu-mailbox-a11y = Åtgärder för brevlåda
 actions-menu-account-a11y = Åtgärder för konto
 actions-menu-label-a11y = Åtgärder för etikett
+actions-menu-image-a11y = Åtgärder för bild
 # For screen readers: the arrows beside the month in the Snooze and Send later calendar.
 actions-snooze-previous-month-a11y = Föregående månad
 actions-snooze-next-month-a11y = Nästa månad
