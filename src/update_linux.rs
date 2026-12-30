@@ -29,6 +29,7 @@
 //! Other copies (Arch's package, which pacman updates, a build of one's own) are
 //! left to their own way (`bundle`).
 
+use std::io::{BufReader, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
@@ -682,7 +683,6 @@ where
     })))
 }
 
-
 /// Tegami's own way, for a release build installed by `install.sh` into ~/.local (its
 /// binary at `<prefix>/bin/nimbra`): the newest release is asked of GitHub, and an update
 /// runs the install script again. A build of one's own (`target/…`) never updates.
@@ -693,23 +693,77 @@ pub(super) fn tegami(exe: &Path) -> bool {
 }
 
 /// Downloads `install.sh` and runs it (`curl … | bash`): it fetches the newest tarball,
-/// checks its SHA-256 and installs it where this one is. Blocking.
+/// checks its SHA-256 and installs it where this one is, saying how far the download has got
+/// in `reporter`. Blocking.
 fn tegami_install(version: &str, reporter: &Reporter) -> Result<()> {
-    let stage = Stage::Downloading { done: 0, total: None };
-    report(reporter, Some(Progress { version: version.to_string(), stage }));
-    let output = Command::new("bash")
+    let progress = |stage| {
+        report(
+            reporter,
+            Some(Progress {
+                version: version.to_string(),
+                stage,
+            }),
+        )
+    };
+    let downloaded = |done: u32| {
+        progress(Stage::Downloading {
+            done: u64::from(done),
+            total: Some(100),
+        });
+        // All there: the script checks it and puts it in place.
+        if done >= 100 {
+            progress(Stage::Verifying);
+        }
+    };
+    downloaded(0);
+    let mut child = Command::new("bash")
         .arg("-c")
         .arg(r#"set -o pipefail; curl -fsSL "$1" | bash"#)
         .arg("tegami-update")
         .arg(TEGAMI_INSTALL_SH)
+        .env("TEGAMI_PROGRESS", "1")
         .stdin(Stdio::null())
-        .output()
+        .stdout(Stdio::null())
+        .stderr(Stdio::piped())
+        .spawn()
         .context("couldn't run the install script")?;
-    if !output.status.success() {
-        let said = String::from_utf8_lossy(&output.stderr);
-        bail!("the install script failed: {}", said.trim());
+    let said = child
+        .stderr
+        .take()
+        .map(|stderr| read_progress(stderr, downloaded))
+        .unwrap_or_default();
+    let status = child.wait().context("couldn't run the install script")?;
+    if !status.success() {
+        bail!("the install script failed: {said}");
     }
     Ok(())
+}
+
+/// Reads what the install script says until it ends: curl's progress bar ("###  42.3%", drawn
+/// over itself with carriage returns) goes to `percent`, and the rest, its errors, is returned.
+fn read_progress(from: impl Read, percent: impl Fn(u32)) -> String {
+    let mut said = Vec::new();
+    let mut line = Vec::new();
+    let mut end_line = |line: &mut Vec<u8>| {
+        let text = String::from_utf8_lossy(line);
+        // An error can follow the bar on its line.
+        let text = text.trim_start_matches(['#', '=', '-', ' ']).trim_end();
+        match text.strip_suffix('%').map(str::parse::<f32>) {
+            Some(Ok(done)) => percent(done.clamp(0., 100.) as u32),
+            // What it draws until it knows the size ("##O#-#"), or nothing.
+            _ if text.chars().all(|c| "#=O- ".contains(c)) => {}
+            _ => said.push(text.to_string()),
+        }
+        line.clear();
+    };
+    for byte in BufReader::new(from).bytes().map_while(Result::ok) {
+        match byte {
+            b'\r' | b'\n' => end_line(&mut line),
+            byte => line.push(byte),
+        }
+    }
+    end_line(&mut line);
+    said.join("\n")
 }
 
 /// Opens the app at `exe` again once this process has quit.
@@ -795,6 +849,20 @@ mod tests {
         use std::os::unix::fs::PermissionsExt as _;
         let mode = if yes { 0o555 } else { 0o755 };
         std::fs::set_permissions(dir, std::fs::Permissions::from_mode(mode)).unwrap();
+    }
+
+    #[test]
+    fn the_install_scripts_progress_is_read_apart_from_its_errors() {
+        let seen = std::cell::RefCell::new(Vec::new());
+        let read = |said: &str| read_progress(said.as_bytes(), |done| seen.borrow_mut().push(done));
+        assert_eq!(
+            read("\r#=#=#   \r##O#-#   \r#####   18.8%\r########  74.3%\r######## 100.0%\n"),
+            ""
+        );
+        assert_eq!(*seen.borrow(), [18, 74, 100]);
+        let error = "curl: (22) The requested URL returned error: 404";
+        assert_eq!(read(&format!("\r#=#=#     {error}\n\n")), error);
+        assert_eq!(seen.borrow().len(), 3, "an error is no progress");
     }
 
     #[test]

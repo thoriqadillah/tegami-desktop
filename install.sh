@@ -35,8 +35,12 @@ base="https://github.com/$REPO/releases/download/$tag"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
+# The download's progress bar goes to a terminal, or to the app's Update (TEGAMI_PROGRESS),
+# which reads how far it has got (src/update_linux.rs).
+bar=--silent
+if [ -t 2 ] || [ -n "${TEGAMI_PROGRESS:-}" ]; then bar=--progress-bar; fi
 echo "Downloading Tegami $tag…"
-curl -fsSL -o "$work/$name" "$base/$name"
+curl -fSL "$bar" -o "$work/$name" "$base/$name"
 curl -fsSL -o "$work/SHA256SUMS.txt" "$base/SHA256SUMS.txt"
 # Only a tarball matching the release's checksum is installed.
 (cd "$work" && grep "  $name\$" SHA256SUMS.txt | sha256sum -c --quiet -) || {
