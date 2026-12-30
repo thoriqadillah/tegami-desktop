@@ -68,6 +68,8 @@ system-notification-trash = Smazat
 system-notification-mark-read-failed = Zprávu nešlo označit jako přečtenou.
 system-notification-archive-failed = Zprávu nešlo archivovat.
 system-notification-trash-failed = Zprávu nešlo smazat.
+system-notification-code-copied = Ověřovací kód zkopírován
+system-notification-code-failed = Kód nešlo zkopírovat.
 
 # Quitting when the unsent mail cannot be saved, because the key it is locked with cannot be read.
 system-quit-would-lose =
@@ -109,3 +111,5 @@ system-checking-too-slow = Poštovní server odpovídal příliš dlouho. Načti
 tray-open = Otevřít Tegami
 tray-check = Zkontrolovat poštu
 tray-quit = Ukončit Tegami
+tray-still-running = Tegami stále běží
+tray-still-running-detail = Kontroluje poštu a upozorní tě. Okno vrátíš, když Tegami znovu otevřeš, a ukončíš ji v něm klávesami { -mod }Q.

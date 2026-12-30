@@ -68,7 +68,7 @@
 - **프라이버시.** 메일은 내 컴퓨터에 암호화되어 오프라인에서도 작동.
 - **[AI 글쓰기 도우미](https://nimbra.me/ai).** 고른 모델로, 원할 때까지 꺼짐.
 - **[어시스턴트](https://nimbra.me/assistants).** Claude, Cursor, MCP 앱을 허용한 계정에서.
-- **라이트와 다크,** 이메일도 어둡게 맞춰 표시.
+- **라이트와 다크 [테마](https://nimbra.me/themes),** 그리고 [커뮤니티 테마](https://themes.nimbra.me/).
 - **내 언어로,** 시스템 언어를 따릅니다.
 - **[모두를 위한 접근성](https://nimbra.me/accessibility).** 스크린 리더와 키보드, 어디서나.
 
@@ -76,7 +76,7 @@
 
 ## 테마
 
-밝은 모드와 어두운 모드를 모두 갖춘 여섯 가지 색 조합, 그리고 원하는 대로 배치하는 목록: 읽기 패널 옆에 두거나 창 전체에 펼칠 수 있고, 밀도는 세 가지입니다. 모두 설정 › 화면 모드에 있습니다. [nimbra.me/themes에서 모두 써 보세요](https://nimbra.me/themes).
+밝은 모드와 어두운 모드를 모두 갖춘 열 가지 색 조합, 그리고 원하는 대로 배치하는 목록: 읽기 패널 옆에 두거나 창 전체에 펼칠 수 있고, 밀도는 세 가지입니다. 모두 설정 › 화면 모드에 있습니다. [nimbra.me/themes에서 모두 써 보세요](https://nimbra.me/themes).
 
 ### 레이아웃
 
@@ -107,54 +107,96 @@
   <tr>
     <th>Nimbra</th>
     <th>Mono</th>
-    <th>One</th>
   </tr>
   <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nimbra-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nimbra-light.webp" alt="Nimbra 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/mono-dark.webp" />
         <img src="https://nimbra.me/readme/themes/mono-light.webp" alt="Mono 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>One</th>
+    <th>Nord</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/one-dark.webp" />
         <img src="https://nimbra.me/readme/themes/one-light.webp" alt="One 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
       </picture>
     </td>
-  </tr>
-  <tr>
-    <th>Nord</th>
-    <th>JetBrains</th>
-    <th>Meridian</th>
-  </tr>
-  <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nord-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nord-light.webp" alt="Nord 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>JetBrains</th>
+    <th>Meridian</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/jetbrains-dark.webp" />
         <img src="https://nimbra.me/readme/themes/jetbrains-light.webp" alt="JetBrains 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/meridian-dark.webp" />
         <img src="https://nimbra.me/readme/themes/meridian-light.webp" alt="Meridian 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
       </picture>
     </td>
   </tr>
+  <tr>
+    <th>Catppuccin</th>
+    <th>Tokyo Night</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/catppuccin-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/catppuccin-light.webp" alt="Catppuccin 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/tokyonight-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/tokyonight-light.webp" alt="Tokyo Night 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <th>Gruvbox</th>
+    <th>Rosé Pine</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/gruvbox-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/gruvbox-light.webp" alt="Gruvbox 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/rosepine-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/rosepine-light.webp" alt="Rosé Pine 색상의 Nimbra: 사이드바, 목록, 열어 둔 뉴스레터." width="100%" />
+      </picture>
+    </td>
+  </tr>
 </table>
+
+더 많은 테마를 원하시나요? [커뮤니티 테마를 둘러보거나](https://themes.nimbra.me/) 직접 만든 테마를 공유해 보세요.
 
 ## 계정
 

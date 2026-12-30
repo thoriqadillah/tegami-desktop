@@ -7,6 +7,7 @@
 use nimbra_core::composing::{self, Answer};
 use nimbra_core::listing::Header;
 use nimbra_core::mail::{self, Message, Outgoing, Person, ReplyTo};
+use nimbra_core::protection::{Encryption, Protection};
 use nimbra_core::settings::{AccountRef, Settings};
 
 /// What kind of message.
@@ -53,10 +54,12 @@ pub struct About<'a> {
     pub date: String,
 }
 
-/// The message to save as a draft.
+/// The message to save as a draft. `defaults`: what the account's new mail asks for (Sign,
+/// Encrypt), as in the composer.
 pub fn outgoing(
     settings: &Settings,
     account: &AccountRef,
+    defaults: Protection,
     asked: &Asked,
     about: Option<&About>,
 ) -> Result<Outgoing, String> {
@@ -136,6 +139,18 @@ pub fn outgoing(
         .default_signature_from(&account.id, from.as_ref().map(|p| p.address.as_str()))
         .map(|s| s.full_html())
         .filter(|html| !html.trim().is_empty());
+    // As the account's new mail asks. An answer to mail that came encrypted goes encrypted
+    // too, in the standard it came in (as the composer has it, Sign kept only within one
+    // standard): it quotes what it answers, and a forward carries its files.
+    let protection = about
+        .filter(|_| asked.kind != Kind::New)
+        .map(|about| &about.message.security)
+        .filter(|security| security.encryption == Encryption::Decrypted)
+        .map_or(defaults, |security| Protection {
+            sign: defaults.sign && defaults.scheme == security.scheme,
+            encrypt: true,
+            scheme: security.scheme,
+        });
     Ok(Outgoing {
         to: to.join(", "),
         cc: cc.join(", "),
@@ -153,7 +168,7 @@ pub fn outgoing(
         reply,
         from,
         reply_to: None,
-        protection: Default::default(),
+        protection,
     })
 }
 
@@ -191,6 +206,11 @@ pub fn rewritten(
         .filter(|html| !html.trim().is_empty());
     let written = body.unwrap_or_else(|| written_part(&draft.body, signature.as_deref()));
     let quoted = draft.quoted.as_deref();
+    // Keep the saved quote block as the composer does, even on a subject-only edit.
+    let quoted_html = quoted
+        .and(draft.html.as_deref())
+        .and_then(composing::draft_parts)
+        .map(|(_, quote)| quote);
     Outgoing {
         to: to
             .map(|list| list.join(", "))
@@ -203,7 +223,12 @@ pub fn rewritten(
             .unwrap_or_else(|| draft.bcc.clone()),
         subject: subject.unwrap_or_else(|| draft.subject.clone()),
         body: text_body(&written, signature.as_deref(), quoted),
-        html: Some(html_body(&written, signature.as_deref(), quoted, None)),
+        html: Some(html_body(
+            &written,
+            signature.as_deref(),
+            quoted,
+            quoted_html.as_deref(),
+        )),
         files: Vec::new(),
         kept: draft.attachments.clone(),
         reply: draft.reply.clone(),
@@ -319,7 +344,14 @@ mod tests {
             subject: Some("Lunch".into()),
             body: "Tomorrow?\n\nBest".into(),
         };
-        let out = outgoing(&Settings::default(), &account(), &asked, None).unwrap();
+        let out = outgoing(
+            &Settings::default(),
+            &account(),
+            Protection::default(),
+            &asked,
+            None,
+        )
+        .unwrap();
         assert_eq!(out.to, "ana@example.com");
         assert_eq!(out.subject, "Lunch");
         assert_eq!(out.body, "Tomorrow?\n\nBest");
@@ -344,12 +376,205 @@ mod tests {
             message: &message,
             date: "Tue".into(),
         };
-        let out = outgoing(&Settings::default(), &account(), &asked, Some(&about)).unwrap();
+        let out = outgoing(
+            &Settings::default(),
+            &account(),
+            Protection::default(),
+            &asked,
+            Some(&about),
+        )
+        .unwrap();
         assert_eq!(out.subject, "Re: Subject t1");
         assert!(out.to.contains("t1@example.com"), "{}", out.to);
         assert_eq!(out.cc, "boss@example.com");
         if !message.message_id.is_empty() {
             assert_eq!(out.reply.as_ref().unwrap().thread_id, "t1");
+        }
+    }
+
+    #[test]
+    fn a_draft_asks_for_what_the_accounts_new_mail_does() {
+        use nimbra_core::protection::Scheme;
+        let mut source = message();
+        let asked = |kind| Asked {
+            kind,
+            to: vec!["ana@example.com".into()],
+            cc: Vec::new(),
+            bcc: Vec::new(),
+            subject: None,
+            body: "Yes".into(),
+        };
+        let written = |source: &Message, defaults, kind| {
+            let about = About {
+                thread_id: "t1",
+                subject: "Plan",
+                message: source,
+                date: "Tue".into(),
+            };
+            let about = (kind != Kind::New).then_some(&about);
+            outgoing(
+                &Settings::default(),
+                &account(),
+                defaults,
+                &asked(kind),
+                about,
+            )
+            .unwrap()
+            .protection
+        };
+        let signs = Protection {
+            sign: true,
+            scheme: Scheme::OpenPgp,
+            ..Default::default()
+        };
+        let both = Protection {
+            encrypt: true,
+            ..signs
+        };
+        for kind in [Kind::New, Kind::Reply, Kind::Forward] {
+            for defaults in [Protection::default(), signs, both] {
+                assert_eq!(written(&source, defaults, kind), defaults, "{kind:?}");
+            }
+        }
+        // Encrypted mail's answer keeps the account's Sign, but not in another standard.
+        source.security.encryption = Encryption::Decrypted;
+        source.security.scheme = Scheme::OpenPgp;
+        assert_eq!(written(&source, signs, Kind::Reply), both);
+        source.security.scheme = Scheme::Smime;
+        let answer = written(&source, signs, Kind::Reply);
+        assert!(answer.encrypt && !answer.sign);
+        assert_eq!(answer.scheme, Scheme::Smime);
+    }
+
+    #[test]
+    fn an_answer_to_encrypted_mail_is_encrypted_as_it_came() {
+        use nimbra_core::protection::Scheme;
+        let mut source = message();
+        let answer = |source: &Message, kind| {
+            let about = About {
+                thread_id: "t1",
+                subject: "Plan",
+                message: source,
+                date: "Tue".into(),
+            };
+            let asked = Asked {
+                kind,
+                to: vec!["ana@example.com".into()],
+                cc: Vec::new(),
+                bcc: Vec::new(),
+                subject: None,
+                body: "Yes".into(),
+            };
+            let out = outgoing(
+                &Settings::default(),
+                &account(),
+                Protection::default(),
+                &asked,
+                Some(&about),
+            )
+            .unwrap();
+            out.protection
+        };
+        for kind in [Kind::Reply, Kind::ReplyAll, Kind::Forward] {
+            source.security.encryption = Encryption::None;
+            assert!(!answer(&source, kind).any());
+            for scheme in [Scheme::Smime, Scheme::OpenPgp] {
+                source.security.encryption = Encryption::Decrypted;
+                source.security.scheme = scheme;
+                let asked = answer(&source, kind);
+                assert!(asked.encrypt, "{kind:?}");
+                assert_eq!(asked.scheme, scheme);
+            }
+        }
+    }
+
+    // Read both alternatives as a saved IMAP draft. The fake provider doesn't split quotes.
+    fn reopen(out: &Outgoing) -> mail::Draft {
+        let raw = format!(
+            "MIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=parts\r\n\r\n\
+             --parts\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n{}\r\n\
+             --parts\r\nContent-Type: text/html; charset=utf-8\r\n\r\n{}\r\n--parts--\r\n",
+            out.body,
+            out.html.as_deref().unwrap(),
+        );
+        nimbra_core::mime::draft(raw.as_bytes(), "d", "m", "t1", &Default::default()).unwrap()
+    }
+
+    fn edit(draft: &mail::Draft, body: Option<&str>) -> Outgoing {
+        rewritten(
+            &Settings::default(),
+            &account(),
+            draft,
+            Rewrite {
+                to: None,
+                cc: None,
+                bcc: None,
+                subject: Some("Edited".into()),
+                body: body.map(str::to_string),
+            },
+        )
+    }
+
+    #[test]
+    fn updating_replies_and_forwards_keeps_the_original_html_quote() {
+        let mut source = message();
+        let html = r#"<a href="https://example.com/plan"><b>Plan</b></a>"#;
+        source.blocks = nimbra_core::rich::from_html(html);
+        source.html = Some(html.into());
+        let about = About {
+            thread_id: "t1",
+            subject: "Plan",
+            message: &source,
+            date: "Tue".into(),
+        };
+        for kind in [Kind::Reply, Kind::ReplyAll, Kind::Forward] {
+            let asked = Asked {
+                kind,
+                to: vec!["ana@example.com".into()],
+                cc: Vec::new(),
+                bcc: Vec::new(),
+                subject: None,
+                body: "First".into(),
+            };
+            let out = outgoing(
+                &Settings::default(),
+                &account(),
+                Protection::default(),
+                &asked,
+                Some(&about),
+            )
+            .unwrap();
+            let mut draft = reopen(&out);
+            let (_, quote) = composing::draft_parts(draft.html.as_deref().unwrap()).unwrap();
+            assert!(quote.contains("https://example.com/plan"));
+            let plain = draft.quoted.clone().unwrap();
+            for body in [Some("Second"), None, Some("Third")] {
+                let updated = edit(&draft, body);
+                let html = updated.html.as_deref().unwrap();
+                assert_eq!(composing::draft_parts(html).unwrap().1, quote, "{kind:?}");
+                let expected = body.unwrap_or("Second");
+                assert_eq!(html.matches("https://example.com/plan").count(), 1);
+                assert_eq!(updated.subject, "Edited");
+                assert_eq!(updated.body, format!("{expected}\n\n{plain}"));
+                assert!(html.contains(expected));
+                draft = reopen(&updated);
+                assert_eq!(draft.quoted.as_ref(), Some(&plain));
+            }
+        }
+    }
+
+    #[test]
+    fn updating_without_a_recognizable_html_quote_falls_back_to_text() {
+        let mut draft = reopen(&Outgoing {
+            body: "Old\n\n> Plain quote".into(),
+            html: Some("<div>Old</div>".into()),
+            ..Default::default()
+        });
+        for html in [draft.html.take(), None] {
+            draft.html = html;
+            let updated = edit(&draft, Some("New"));
+            assert_eq!(updated.body, "New\n\n> Plain quote");
+            assert!(updated.html.unwrap().contains("Plain quote"));
         }
     }
 
@@ -363,7 +588,16 @@ mod tests {
             subject: None,
             body: String::new(),
         };
-        assert!(outgoing(&Settings::default(), &account(), &asked, None).is_err());
+        assert!(
+            outgoing(
+                &Settings::default(),
+                &account(),
+                Protection::default(),
+                &asked,
+                None
+            )
+            .is_err()
+        );
     }
 
     #[test]

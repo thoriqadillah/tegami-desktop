@@ -67,7 +67,7 @@
 - **Приватно.** Почта остаётся на вашем компьютере, зашифрована, и офлайн.
 - **[Помощь в письме с ИИ](https://nimbra.me/ai).** С выбранной вами моделью, выключена, пока не нужна.
 - **[Ассистенты](https://nimbra.me/assistants).** Claude, Cursor или MCP-приложение, в разрешённых аккаунтах.
-- **Светлая и тёмная тема,** письма затемняются под стать.
+- **Светлые и тёмные [темы](https://nimbra.me/themes),** а также [темы сообщества](https://themes.nimbra.me/).
 - **Говорит на вашем языке,** вслед за системой.
 - **[Доступно каждому](https://nimbra.me/accessibility).** Чтение с экрана и клавиатура, везде.
 
@@ -75,7 +75,7 @@
 
 ## Темы
 
-Шесть цветовых наборов, каждый в светлом и тёмном вариантах, и список, расположенный как вам удобно: рядом с областью чтения или на всё окно, в трёх вариантах плотности. Всё это в разделе Настройки › Оформление. [Попробуйте их все на nimbra.me/themes](https://nimbra.me/themes).
+Десять цветовых наборов, каждый в светлом и тёмном вариантах, и список, расположенный как вам удобно: рядом с областью чтения или на всё окно, в трёх вариантах плотности. Всё это в разделе Настройки › Оформление. [Попробуйте их все на nimbra.me/themes](https://nimbra.me/themes).
 
 ### Расположение
 
@@ -106,54 +106,96 @@
   <tr>
     <th>Nimbra</th>
     <th>Mono</th>
-    <th>One</th>
   </tr>
   <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nimbra-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nimbra-light.webp" alt="Nimbra в цветах Nimbra: боковая панель, список и открытая рассылка." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/mono-dark.webp" />
         <img src="https://nimbra.me/readme/themes/mono-light.webp" alt="Nimbra в цветах Mono: боковая панель, список и открытая рассылка." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>One</th>
+    <th>Nord</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/one-dark.webp" />
         <img src="https://nimbra.me/readme/themes/one-light.webp" alt="Nimbra в цветах One: боковая панель, список и открытая рассылка." width="100%" />
       </picture>
     </td>
-  </tr>
-  <tr>
-    <th>Nord</th>
-    <th>JetBrains</th>
-    <th>Meridian</th>
-  </tr>
-  <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nord-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nord-light.webp" alt="Nimbra в цветах Nord: боковая панель, список и открытая рассылка." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>JetBrains</th>
+    <th>Meridian</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/jetbrains-dark.webp" />
         <img src="https://nimbra.me/readme/themes/jetbrains-light.webp" alt="Nimbra в цветах JetBrains: боковая панель, список и открытая рассылка." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/meridian-dark.webp" />
         <img src="https://nimbra.me/readme/themes/meridian-light.webp" alt="Nimbra в цветах Meridian: боковая панель, список и открытая рассылка." width="100%" />
       </picture>
     </td>
   </tr>
+  <tr>
+    <th>Catppuccin</th>
+    <th>Tokyo Night</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/catppuccin-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/catppuccin-light.webp" alt="Nimbra в цветах Catppuccin: боковая панель, список и открытая рассылка." width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/tokyonight-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/tokyonight-light.webp" alt="Nimbra в цветах Tokyo Night: боковая панель, список и открытая рассылка." width="100%" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <th>Gruvbox</th>
+    <th>Rosé Pine</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/gruvbox-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/gruvbox-light.webp" alt="Nimbra в цветах Gruvbox: боковая панель, список и открытая рассылка." width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/rosepine-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/rosepine-light.webp" alt="Nimbra в цветах Rosé Pine: боковая панель, список и открытая рассылка." width="100%" />
+      </picture>
+    </td>
+  </tr>
 </table>
+
+Хотите больше? [Посмотрите темы сообщества](https://themes.nimbra.me/) или поделитесь своей.
 
 ## Аккаунты
 

@@ -35,7 +35,9 @@ app-view-other = Sonstiges
 app-view-starred = Markiert
 app-view-snoozed = Zurückgestellt
 app-view-reminders = Erinnerungen
+app-view-screener = Gatekeeper
 app-view-scheduled = Geplant
+app-view-files = Dateien
 app-view-drafts = Entwürfe
 app-view-sent = Gesendet
 app-view-done = Erledigt
@@ -94,6 +96,10 @@ app-assistant-send-subject = Betreff
 app-assistant-send-files = Dateien
 app-assistant-sending = Wird für { $name } gesendet…
 app-assistant-unsent = Nicht gesendet. Der Entwurf bleibt in den Entwürfen.
+app-assistant-filter-title = Darf { $name } einen Filter hinzufügen?
+app-assistant-filter-body = { $name } möchte diesen Filter zu { $account } hinzufügen. Er sortiert dort ab jetzt neue E-Mails. Du kannst ihn in Einstellungen › Filter ändern.
+app-assistant-filter-delete-title = Darf { $name } einen Filter löschen?
+app-assistant-filter-delete-body = { $name } möchte diesen Filter aus { $account } löschen. Bereits sortierte E-Mails bleiben, wo sie sind.
 app-full-access-title = Noch eine Berechtigung
 app-full-access-body = Endgültiges Löschen braucht den vollen E-Mail-Zugriff bei Google, den Tegami erst anfragt, wenn er nötig ist. Google öffnet sich in deinem Browser, um ihn zu erlauben; bis dahin wird nichts gelöscht.
 app-full-access-continue = Im Browser fortfahren
@@ -121,6 +127,8 @@ app-empty-bin = { $bin ->
 app-delete-label-title = „{ $name }“ löschen?
 app-delete-folder-body = Das ist ein Ordner auf dem Server dieses Kontos: Er wird mit den E-Mails darin gelöscht.
 app-delete-label-body = Das Label wird aus Gmail entfernt. Die E-Mails damit bleiben, wo sie sind.
+# A label of a JMAP account (Fastmail): its server, not Gmail. “Done” is app-view-done.
+app-delete-jmap-label-body = Das Label wird von deinem Mailserver entfernt. E-Mails, die nur dort liegen, kommen nach Erledigt; die übrigen bleiben, wo sie sind.
 app-delete-proton-label-body = Das Label wird aus Proton Mail entfernt. Die E-Mails damit bleiben, wo sie sind.
 app-delete-proton-folder-body = Der Ordner wird aus Proton Mail entfernt. Die E-Mails darin bleiben in „Alle E-Mails“.
 # A tag of an IMAP account (a keyword on its messages).
@@ -179,10 +187,11 @@ app-mailbox-more-new = { $n ->
 # Notification titles for a snoozed conversation coming back.
 app-mailbox-no-reply-yet = Noch keine Antwort
 app-mailbox-back-from-snooze = Wieder da
-app-mailbox-not-checked = { $n ->
-        [one] { $n } Konto konnte nicht abgerufen werden; die anderen werden angezeigt.
-       *[other] { $n } Konten konnten nicht abgerufen werden; die anderen werden angezeigt.
-    }
+# An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
+# is when it last answered: "9:41 PM", with the date when not today.
+app-mailbox-last-updated = { $account }: zuletzt aktualisiert { $time }
+# The same, when it has not answered since Nimbra started.
+app-mailbox-not-checked = { $account }: Prüfen auf neue E-Mails nicht möglich
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = Der Entwurf wurde nicht gelöscht: { $error }
 app-mailbox-account-offline = Dieses Konto ist offline. Die Änderung wird gemacht, sobald es wieder da ist.
@@ -268,3 +277,4 @@ app-cooldown-body = { $account } hat das Limit seines Maildienstes erreicht. Teg
 
 # The list of conversations beside the sidebar.
 app-list-a11y = Konversationen
+app-file-window-failed = Das Dateifenster konnte nicht geöffnet werden: { $error }

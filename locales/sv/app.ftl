@@ -35,7 +35,9 @@ app-view-other = Övrigt
 app-view-starred = Stjärnmärkt
 app-view-snoozed = Snoozat
 app-view-reminders = Påminnelser
+app-view-screener = Gatekeeper
 app-view-scheduled = Schemalagt
+app-view-files = Filer
 app-view-drafts = Utkast
 app-view-sent = Skickat
 app-view-done = Klart
@@ -94,6 +96,10 @@ app-assistant-send-subject = Ämne
 app-assistant-send-files = Filer
 app-assistant-sending = Skickar åt { $name }…
 app-assistant-unsent = Inte skickat. Utkastet finns kvar i Utkast.
+app-assistant-filter-title = Får { $name } lägga till ett filter?
+app-assistant-filter-body = { $name } vill lägga till det här filtret i { $account }. Det sorterar ny e-post där från och med nu. Du kan ändra det i Inställningar › Filter.
+app-assistant-filter-delete-title = Får { $name } radera ett filter?
+app-assistant-filter-delete-body = { $name } vill radera det här filtret från { $account }. E-post som det redan har sorterat ligger kvar där den är.
 app-full-access-title = En behörighet till
 app-full-access-body = Att radera permanent kräver full åtkomst till din e-post hos Google, något Tegami inte ber om förrän det behövs. Google öppnas i webbläsaren så att du kan tillåta det; inget raderas förrän du gör det.
 app-full-access-continue = Fortsätt i webbläsaren
@@ -121,6 +127,8 @@ app-empty-bin = { $bin ->
 app-delete-label-title = Radera ”{ $name }”?
 app-delete-folder-body = Det är en mapp på kontots server: den raderas tillsammans med e-posten i den.
 app-delete-label-body = Etiketten tas bort från Gmail. E-posten som hade den ligger kvar där den är.
+# A label of a JMAP account (Fastmail): its server, not Gmail. “Done” is app-view-done.
+app-delete-jmap-label-body = Etiketten tas bort från din e-postserver. E-post som bara ligger under den flyttas till Klart; resten ligger kvar där den är.
 app-delete-proton-label-body = Etiketten tas bort från Proton Mail. E-posten som hade den ligger kvar där den är.
 app-delete-proton-folder-body = Mappen tas bort från Proton Mail. E-posten i den ligger kvar i ”All post”.
 # A tag of an IMAP account (a keyword on its messages).
@@ -179,10 +187,11 @@ app-mailbox-more-new = { $n ->
 # Notification titles for a snoozed conversation coming back.
 app-mailbox-no-reply-yet = Inget svar än
 app-mailbox-back-from-snooze = Tillbaka från snooze
-app-mailbox-not-checked = { $n ->
-        [one] { $n } konto kunde inte kontrolleras; visar resten.
-       *[other] { $n } konton kunde inte kontrolleras; visar resten.
-    }
+# An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
+# is when it last answered: "9:41 PM", with the date when not today.
+app-mailbox-last-updated = { $account }: senast uppdaterat { $time }
+# The same, when it has not answered since Nimbra started.
+app-mailbox-not-checked = { $account }: kunde inte kontrolleras för ny e-post
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = Utkastet raderades inte: { $error }
 app-mailbox-account-offline = Kontot är offline. Ändringen görs när det är tillbaka.
@@ -268,3 +277,4 @@ app-cooldown-body = { $account } har nått sin e-posttjänsts gräns. Tegami fö
 
 # The list of conversations beside the sidebar.
 app-list-a11y = Konversationer
+app-file-window-failed = Det gick inte att öppna filfönstret: { $error }

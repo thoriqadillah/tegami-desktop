@@ -39,7 +39,9 @@ app-view-other = Altro
 app-view-starred = Speciali
 app-view-snoozed = Posticipati
 app-view-reminders = Promemoria
+app-view-screener = Gatekeeper
 app-view-scheduled = Programmati
+app-view-files = File
 app-view-drafts = Bozze
 app-view-sent = Inviati
 app-view-done = Fatti
@@ -98,6 +100,10 @@ app-assistant-send-subject = Oggetto
 app-assistant-send-files = File
 app-assistant-sending = Invio per { $name }…
 app-assistant-unsent = Non inviato. La bozza è ancora in Bozze.
+app-assistant-filter-title = Consentire a { $name } di aggiungere un filtro?
+app-assistant-filter-body = { $name } vuole aggiungere questo filtro a { $account }. Da ora in poi ordinerà lì la nuova posta. Puoi modificarlo in Impostazioni › Filtri.
+app-assistant-filter-delete-title = Consentire a { $name } di eliminare un filtro?
+app-assistant-filter-delete-body = { $name } vuole eliminare questo filtro da { $account }. La posta già ordinata resta dov’è.
 app-full-access-title = Un’altra autorizzazione
 app-full-access-body = Per eliminare definitivamente serve l’accesso completo alla posta di Google, che Tegami chiede solo quando serve. Google si apre nel browser per consentirlo; non viene eliminato nulla finché non lo fai.
 app-full-access-continue = Continua nel browser
@@ -125,6 +131,8 @@ app-empty-bin = { $bin ->
 app-delete-label-title = Eliminare «{ $name }»?
 app-delete-folder-body = È una cartella sul server di questo account: viene eliminata insieme alla posta che contiene.
 app-delete-label-body = L’etichetta viene rimossa da Gmail. La posta a cui era applicata resta dov’è.
+# A label of a JMAP account (Fastmail): its server, not Gmail. “Done” is app-view-done.
+app-delete-jmap-label-body = L’etichetta viene rimossa dal tuo server di posta. La posta che si trova solo lì passa in Fatti; il resto rimane dov’è.
 app-delete-proton-label-body = L’etichetta viene rimossa da Proton Mail. La posta a cui era applicata resta dov’è.
 app-delete-proton-folder-body = La cartella viene rimossa da Proton Mail. La posta che contiene resta in «Tutti i messaggi».
 # A tag of an IMAP account (a keyword on its messages).
@@ -183,10 +191,11 @@ app-mailbox-more-new = { $n ->
 # Notification titles for a snoozed conversation coming back.
 app-mailbox-no-reply-yet = Ancora nessuna risposta
 app-mailbox-back-from-snooze = Di nuovo qui
-app-mailbox-not-checked = { $n ->
-        [one] Non è stato possibile controllare { $n } account; ecco gli altri.
-       *[other] Non è stato possibile controllare { $n } account; ecco gli altri.
-    }
+# An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
+# is when it last answered: "9:41 PM", with the date when not today.
+app-mailbox-last-updated = { $account }: ultimo aggiornamento { $time }
+# The same, when it has not answered since Nimbra started.
+app-mailbox-not-checked = { $account }: impossibile controllare la nuova posta
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = La bozza non è stata eliminata: { $error }
 app-mailbox-account-offline = Quell’account è offline. La modifica verrà fatta quando torna online.
@@ -272,3 +281,4 @@ app-cooldown-body = { $account } ha raggiunto il limite del suo servizio di post
 
 # The list of conversations beside the sidebar.
 app-list-a11y = Conversazioni
+app-file-window-failed = Impossibile aprire la finestra dei file: { $error }

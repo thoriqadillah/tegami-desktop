@@ -35,7 +35,9 @@ app-view-other = Altele
 app-view-starred = Cu stea
 app-view-snoozed = Amânate
 app-view-reminders = Mementouri
+app-view-screener = Gatekeeper
 app-view-scheduled = Programate
+app-view-files = Fișiere
 app-view-drafts = Ciorne
 app-view-sent = Trimise
 app-view-done = Finalizate
@@ -95,6 +97,10 @@ app-assistant-send-subject = Subiect
 app-assistant-send-files = Fișiere
 app-assistant-sending = Se trimite pentru { $name }…
 app-assistant-unsent = Nu a fost trimis. Ciorna este încă în Ciorne.
+app-assistant-filter-title = Permiteți ca { $name } să adauge un filtru?
+app-assistant-filter-body = { $name } vrea să adauge acest filtru la { $account }. De acum înainte va sorta acolo e-mailurile noi. Îl puteți modifica în Setări › Filtre.
+app-assistant-filter-delete-title = Permiteți ca { $name } să șteargă un filtru?
+app-assistant-filter-delete-body = { $name } vrea să șteargă acest filtru din { $account }. E-mailurile deja sortate rămân unde sunt.
 app-full-access-title = Încă o permisiune
 app-full-access-body = Ștergerea definitivă necesită acces complet la e-mail de la Google, pe care Tegami nu îl cere decât când e nevoie. Google se deschide în browser pentru a-l permite; nu se șterge nimic până nu o faceți.
 app-full-access-continue = Continuă în browser
@@ -124,6 +130,8 @@ app-empty-bin = { $bin ->
 app-delete-label-title = Ștergeți „{ $name }”?
 app-delete-folder-body = Este un dosar de pe serverul acestui cont: se șterge împreună cu mesajele din el.
 app-delete-label-body = Eticheta este eliminată din Gmail. Mesajele care o aveau rămân unde sunt.
+# A label of a JMAP account (Fastmail): its server, not Gmail. “Done” is app-view-done.
+app-delete-jmap-label-body = Eticheta este eliminată de pe serverul de e-mail. Mesajele care sunt doar în ea trec în Finalizate; celelalte rămân unde sunt.
 app-delete-proton-label-body = Eticheta este eliminată din Proton Mail. Mesajele care o aveau rămân unde sunt.
 app-delete-proton-folder-body = Dosarul este eliminat din Proton Mail. Mesajele din el rămân în „Toate mesajele”.
 # A tag of an IMAP account (a keyword on its messages).
@@ -184,11 +192,11 @@ app-mailbox-more-new = { $n ->
 # Notification titles for a snoozed conversation coming back.
 app-mailbox-no-reply-yet = Încă niciun răspuns
 app-mailbox-back-from-snooze = Revenită după amânare
-app-mailbox-not-checked = { $n ->
-        [one] { $n } cont nu a putut fi verificat; se afișează restul.
-        [few] { $n } conturi nu au putut fi verificate; se afișează restul.
-       *[other] { $n } de conturi nu au putut fi verificate; se afișează restul.
-    }
+# An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
+# is when it last answered: "9:41 PM", with the date when not today.
+app-mailbox-last-updated = { $account }: ultima actualizare { $time }
+# The same, when it has not answered since Nimbra started.
+app-mailbox-not-checked = { $account }: nu s-au putut verifica e-mailurile noi
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = Ciorna nu a fost ștearsă: { $error }
 app-mailbox-account-offline = Contul este offline. Modificarea se face când revine.
@@ -278,3 +286,4 @@ app-cooldown-body = { $account } a atins limita serviciului său de e-mail. Tega
 
 # The list of conversations beside the sidebar.
 app-list-a11y = Conversații
+app-file-window-failed = Fereastra de fișiere nu a putut fi deschisă: { $error }

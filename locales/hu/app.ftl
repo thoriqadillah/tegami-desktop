@@ -35,7 +35,9 @@ app-view-other = Egyéb
 app-view-starred = Csillagozott
 app-view-snoozed = Elhalasztott
 app-view-reminders = Emlékeztetők
+app-view-screener = Gatekeeper
 app-view-scheduled = Ütemezett
+app-view-files = Fájlok
 app-view-drafts = Piszkozatok
 app-view-sent = Elküldött
 app-view-done = Kész
@@ -94,6 +96,10 @@ app-assistant-send-subject = Tárgy
 app-assistant-send-files = Fájlok
 app-assistant-sending = Küldés { $name } nevében…
 app-assistant-unsent = Nincs elküldve. A piszkozat továbbra is a Piszkozatok között van.
+app-assistant-filter-title = { $name } hozzáadhat egy szűrőt?
+app-assistant-filter-body = { $name } hozzá szeretné adni ezt a szűrőt ehhez a fiókhoz: { $account }. Mostantól rendezi ott az új leveleket. A Beállítások › Szűrők részben módosíthatja.
+app-assistant-filter-delete-title = { $name } törölhet egy szűrőt?
+app-assistant-filter-delete-body = { $name } törölni szeretné ezt a szűrőt ebből a fiókból: { $account }. A már rendezett levelek a helyükön maradnak.
 app-full-access-title = Még egy engedély
 app-full-access-body = A végleges törléshez a Google teljes levélhozzáférése kell, amit a Tegami csak akkor kér, amikor szükség van rá. Az engedélyezéshez a Google megnyílik a böngészőben; amíg nem engedélyezi, semmi sem törlődik.
 app-full-access-continue = Folytatás a böngészőben
@@ -121,6 +127,8 @@ app-empty-bin = { $bin ->
 app-delete-label-title = Törli ezt: „{ $name }”?
 app-delete-folder-body = Ez egy mappa a fiók szerverén: a benne lévő levelekkel együtt törlődik.
 app-delete-label-body = A címke törlődik a Gmailből. A levelek, amelyeken rajta volt, a helyükön maradnak.
+# A label of a JMAP account (Fastmail): its server, not Gmail. “Done” is app-view-done.
+app-delete-jmap-label-body = A címke törlődik a levelezőszerverről. A csak alatta lévő levelek a Kész mappába kerülnek; a többi a helyén marad.
 app-delete-proton-label-body = A címke törlődik a Proton Mailből. A levelek, amelyeken rajta volt, a helyükön maradnak.
 app-delete-proton-folder-body = A mappa törlődik a Proton Mailből. A benne lévő levelek az „Összes levél” mappában maradnak.
 # A tag of an IMAP account (a keyword on its messages).
@@ -179,10 +187,11 @@ app-mailbox-more-new = { $n ->
 # Notification titles for a snoozed conversation coming back.
 app-mailbox-no-reply-yet = Még nincs válasz
 app-mailbox-back-from-snooze = Visszatért a halasztásból
-app-mailbox-not-checked = { $n ->
-        [one] { $n } fiókot nem sikerült ellenőrizni; a többi látható.
-       *[other] { $n } fiókot nem sikerült ellenőrizni; a többi látható.
-    }
+# An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
+# is when it last answered: "9:41 PM", with the date when not today.
+app-mailbox-last-updated = { $account }: utoljára frissítve { $time }
+# The same, when it has not answered since Nimbra started.
+app-mailbox-not-checked = { $account }: nem sikerült új leveleket keresni
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = A piszkozat nem lett törölve: { $error }
 app-mailbox-account-offline = Ez a fiók offline. A módosítás akkor történik meg, amikor újra elérhető.
@@ -268,3 +277,4 @@ app-cooldown-body = A(z) { $account } elérte a levelezőszolgáltatása korlát
 
 # The list of conversations beside the sidebar.
 app-list-a11y = Beszélgetések
+app-file-window-failed = Nem sikerült megnyitni a fájlablakot: { $error }

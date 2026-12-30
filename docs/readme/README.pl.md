@@ -68,7 +68,7 @@
 - **Prywatna.** Poczta zostaje na twoim komputerze, zaszyfrowana, też offline.
 - **[Pomoc w pisaniu z AI](https://nimbra.me/ai).** Z wybranym modelem, wyłączona, póki jej nie chcesz.
 - **[Asystenci](https://nimbra.me/assistants).** Claude, Cursor lub dowolna aplikacja MCP, na wskazanych kontach.
-- **Jasny i ciemny motyw,** z e-mailami przyciemnionymi do kompletu.
+- **Jasne i ciemne [motywy](https://nimbra.me/themes),** a do tego [motywy społeczności](https://themes.nimbra.me/).
 - **Mówi twoim językiem,** tym samym co system.
 - **[Dostępny dla wszystkich](https://nimbra.me/accessibility).** Czytniki ekranu i klawiatura, wszędzie.
 
@@ -76,7 +76,7 @@
 
 ## Motywy
 
-Sześć zestawów kolorów, każdy w wersji jasnej i ciemnej, oraz lista ułożona po twojemu: obok panelu odczytu albo na całą szerokość okna, w trzech gęstościach. Wszystko znajdziesz w Ustawienia › Wygląd. [Wypróbuj je wszystkie na nimbra.me/themes](https://nimbra.me/themes).
+Dziesięć zestawów kolorów, każdy w wersji jasnej i ciemnej, oraz lista ułożona po twojemu: obok panelu odczytu albo na całą szerokość okna, w trzech gęstościach. Wszystko znajdziesz w Ustawienia › Wygląd. [Wypróbuj je wszystkie na nimbra.me/themes](https://nimbra.me/themes).
 
 ### Układy
 
@@ -107,54 +107,96 @@ Sześć zestawów kolorów, każdy w wersji jasnej i ciemnej, oraz lista ułożo
   <tr>
     <th>Nimbra</th>
     <th>Mono</th>
-    <th>One</th>
   </tr>
   <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nimbra-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nimbra-light.webp" alt="Nimbra w kolorach Nimbra: pasek boczny, lista i otwarty newsletter." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/mono-dark.webp" />
         <img src="https://nimbra.me/readme/themes/mono-light.webp" alt="Nimbra w kolorach Mono: pasek boczny, lista i otwarty newsletter." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>One</th>
+    <th>Nord</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/one-dark.webp" />
         <img src="https://nimbra.me/readme/themes/one-light.webp" alt="Nimbra w kolorach One: pasek boczny, lista i otwarty newsletter." width="100%" />
       </picture>
     </td>
-  </tr>
-  <tr>
-    <th>Nord</th>
-    <th>JetBrains</th>
-    <th>Meridian</th>
-  </tr>
-  <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nord-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nord-light.webp" alt="Nimbra w kolorach Nord: pasek boczny, lista i otwarty newsletter." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>JetBrains</th>
+    <th>Meridian</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/jetbrains-dark.webp" />
         <img src="https://nimbra.me/readme/themes/jetbrains-light.webp" alt="Nimbra w kolorach JetBrains: pasek boczny, lista i otwarty newsletter." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/meridian-dark.webp" />
         <img src="https://nimbra.me/readme/themes/meridian-light.webp" alt="Nimbra w kolorach Meridian: pasek boczny, lista i otwarty newsletter." width="100%" />
       </picture>
     </td>
   </tr>
+  <tr>
+    <th>Catppuccin</th>
+    <th>Tokyo Night</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/catppuccin-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/catppuccin-light.webp" alt="Nimbra w kolorach Catppuccin: pasek boczny, lista i otwarty newsletter." width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/tokyonight-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/tokyonight-light.webp" alt="Nimbra w kolorach Tokyo Night: pasek boczny, lista i otwarty newsletter." width="100%" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <th>Gruvbox</th>
+    <th>Rosé Pine</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/gruvbox-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/gruvbox-light.webp" alt="Nimbra w kolorach Gruvbox: pasek boczny, lista i otwarty newsletter." width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/rosepine-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/rosepine-light.webp" alt="Nimbra w kolorach Rosé Pine: pasek boczny, lista i otwarty newsletter." width="100%" />
+      </picture>
+    </td>
+  </tr>
 </table>
+
+Chcesz więcej? [Przejrzyj motywy społeczności](https://themes.nimbra.me/) albo udostępnij własny.
 
 ## Konta
 

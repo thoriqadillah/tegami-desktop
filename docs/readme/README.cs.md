@@ -68,7 +68,7 @@
 - **Soukromá.** Pošta zůstává ve tvém počítači, šifrovaná, i offline.
 - **[Pomoc při psaní s AI](https://nimbra.me/ai).** S modelem podle tvého výběru, dokud nechceš, vypnutá.
 - **[Asistenti](https://nimbra.me/assistants).** Claude, Cursor či jakákoli aplikace MCP, v povolených účtech.
-- **Světlý i tmavý vzhled,** e-maily se ztmavují také.
+- **Světlé i tmavé [motivy](https://nimbra.me/themes),** a k tomu [motivy komunity](https://themes.nimbra.me/).
 - **Mluví tvým jazykem,** podle systému.
 - **[Přístupná všem](https://nimbra.me/accessibility).** Čtečky obrazovky i klávesnice, všude.
 
@@ -76,7 +76,7 @@
 
 ## Motivy
 
-Šest barevných sad, každá ve světlé i tmavé verzi, a seznam rozložený podle tebe: vedle panelu čtení nebo přes celé okno, ve třech hustotách. Vše najdeš v Nastavení › Vzhled. [Vyzkoušej je všechny na nimbra.me/themes](https://nimbra.me/themes).
+Deset barevných sad, každá ve světlé i tmavé verzi, a seznam rozložený podle tebe: vedle panelu čtení nebo přes celé okno, ve třech hustotách. Vše najdeš v Nastavení › Vzhled. [Vyzkoušej je všechny na nimbra.me/themes](https://nimbra.me/themes).
 
 ### Rozvržení
 
@@ -107,54 +107,96 @@
   <tr>
     <th>Nimbra</th>
     <th>Mono</th>
-    <th>One</th>
   </tr>
   <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nimbra-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nimbra-light.webp" alt="Nimbra v barvách Nimbra: postranní panel, seznam a otevřený newsletter." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/mono-dark.webp" />
         <img src="https://nimbra.me/readme/themes/mono-light.webp" alt="Nimbra v barvách Mono: postranní panel, seznam a otevřený newsletter." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>One</th>
+    <th>Nord</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/one-dark.webp" />
         <img src="https://nimbra.me/readme/themes/one-light.webp" alt="Nimbra v barvách One: postranní panel, seznam a otevřený newsletter." width="100%" />
       </picture>
     </td>
-  </tr>
-  <tr>
-    <th>Nord</th>
-    <th>JetBrains</th>
-    <th>Meridian</th>
-  </tr>
-  <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nord-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nord-light.webp" alt="Nimbra v barvách Nord: postranní panel, seznam a otevřený newsletter." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>JetBrains</th>
+    <th>Meridian</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/jetbrains-dark.webp" />
         <img src="https://nimbra.me/readme/themes/jetbrains-light.webp" alt="Nimbra v barvách JetBrains: postranní panel, seznam a otevřený newsletter." width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/meridian-dark.webp" />
         <img src="https://nimbra.me/readme/themes/meridian-light.webp" alt="Nimbra v barvách Meridian: postranní panel, seznam a otevřený newsletter." width="100%" />
       </picture>
     </td>
   </tr>
+  <tr>
+    <th>Catppuccin</th>
+    <th>Tokyo Night</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/catppuccin-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/catppuccin-light.webp" alt="Nimbra v barvách Catppuccin: postranní panel, seznam a otevřený newsletter." width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/tokyonight-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/tokyonight-light.webp" alt="Nimbra v barvách Tokyo Night: postranní panel, seznam a otevřený newsletter." width="100%" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <th>Gruvbox</th>
+    <th>Rosé Pine</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/gruvbox-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/gruvbox-light.webp" alt="Nimbra v barvách Gruvbox: postranní panel, seznam a otevřený newsletter." width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/rosepine-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/rosepine-light.webp" alt="Nimbra v barvách Rosé Pine: postranní panel, seznam a otevřený newsletter." width="100%" />
+      </picture>
+    </td>
+  </tr>
 </table>
+
+Chceš víc? [Projdi si motivy komunity](https://themes.nimbra.me/), nebo sdílej vlastní.
 
 ## Účty
 

@@ -15,6 +15,7 @@ mod app_icon;
 mod appkit;
 mod arrival;
 mod autohide;
+mod background_copy;
 mod blur;
 mod checking;
 mod codes;
@@ -46,6 +47,7 @@ mod inspiration;
 mod integration;
 mod invite;
 mod keyboard;
+mod link_window;
 mod list_look;
 mod listing;
 mod logging;
@@ -55,12 +57,17 @@ mod mail_app_windows;
 mod mail_views;
 mod mcp;
 mod memory;
+#[cfg(target_os = "windows")]
+mod network_windows;
 mod news;
 mod notes;
 mod notify;
+#[cfg(target_os = "linux")]
+mod omarchy;
 mod one_instance;
 mod paste_media;
 mod pending;
+mod picker;
 mod place;
 mod popup;
 mod print;
@@ -68,6 +75,7 @@ mod print;
 mod print_linux;
 #[cfg(not(target_os = "macos"))]
 mod program;
+mod quick_actions;
 mod quitting;
 mod quoted;
 mod saving;
@@ -95,6 +103,7 @@ mod tally;
 #[cfg(target_os = "windows")]
 mod taskbar;
 mod theme;
+mod theme_json;
 mod toast;
 mod tooltip;
 mod tracking;
@@ -264,8 +273,12 @@ static ICONS: &[(&str, &[u8])] = icons![
     "folder",
     "folder-input",
     "ban",
+    "thumbs-up",
+    "thumbs-down",
     "alert",
     "archive",
+    "funnel",
+    "cloud-off",
     "pulse",
     "eye",
     "lock",
@@ -274,6 +287,7 @@ static ICONS: &[(&str, &[u8])] = icons![
     "printer",
     "download",
     "file-text",
+    "file-plus",
     "sheet",
     "presentation",
     "music",
@@ -337,8 +351,8 @@ pub(crate) fn show_main_window(cx: &mut App) {
 }
 
 /// The main window's close button (the desktop's, or the app's own frame's, `csd`). On a
-/// Mac it hides the window, as ⌘W does: the Dock brings it back. Elsewhere it goes to the
-/// tray when there is one (`tray`), still checking for mail, and otherwise quits, the same
+/// Mac it hides the window, as ⌘W does: the Dock brings it back. Elsewhere Nimbra runs on
+/// without it, still checking for mail (`tray::keeps`), or, with that turned off, quits, the same
 /// way as Ctrl+Q (what has to be finished first still is: `Nimbra::finish_before_quit`).
 pub(crate) fn close_main_window(window: &mut gpui::Window, cx: &mut App) {
     if cfg!(target_os = "macos") {
@@ -409,7 +423,7 @@ fn keep_frame(window: &mut gpui::Window, cx: &mut gpui::Context<Nimbra>) {
 /// The keys that stay as they are, whatever is changed in Settings › Shortcuts: Quit, copy,
 /// zoom, Escape, switching account. Every other key is in `shortcuts::TABLE`.
 pub fn fixed_bindings() -> Vec<KeyBinding> {
-    let bindings = vec![
+    let mut bindings = vec![
         // Copies text selected in the reader.
         crate::shortcuts::fixed("secondary-c", input::Copy, Some("Mail")),
         KeyBinding::new("ctrl-c", input::Copy, Some("Mail")),
@@ -451,6 +465,15 @@ pub fn fixed_bindings() -> Vec<KeyBinding> {
         // link box). Its formatting and the composer's keys come from the table.
         KeyBinding::new("escape", gpui::NoAction, Some("Editor")),
     ];
+    // The search panel's switch had ⌥⇥ before it was a shortcut of the table: it stays on a
+    // Mac. Elsewhere Alt+Tab is the system's, and never comes here.
+    if cfg!(target_os = "macos") {
+        bindings.push(KeyBinding::new(
+            "alt-tab",
+            crate::app::SearchAnywhere,
+            Some(crate::shortcuts::FINDER),
+        ));
+    }
     crate::shortcuts::unique(bindings)
 }
 
@@ -470,6 +493,18 @@ pub fn fixed_keys() -> Vec<(String, SharedString)> {
             (key, fixed_name(binding.action().name()))
         })
         .collect()
+}
+
+/// `fixed_keys`, and the Spaces' while there are any, for a quick action's key: one does not
+/// take the place of a Space's (`spaces::space_key_label`).
+pub fn fixed_in_mail() -> Vec<(String, SharedString)> {
+    let mut keys = fixed_keys();
+    if app::spaces::space_keys_on() {
+        let spaces = app::spaces::space_keys();
+        let own = spaces.iter().filter(|key| !shortcuts::in_table(key));
+        keys.extend(own.map(|key| (key.to_string(), t!("shortcuts-fixed-go-space"))));
+    }
+    keys
 }
 
 /// What a fixed key does, as the conflict prompt says it.
@@ -501,6 +536,7 @@ fn fixed_name(action: &str) -> SharedString {
         "GoNumber" => t!("shortcuts-fixed-go-number"),
         "GoSpace" => t!("shortcuts-fixed-go-space"),
         "HideWindow" => t!("shortcuts-fixed-hide-window"),
+        "SearchAnywhere" => t!("shortcuts-action-search-anywhere"),
         _ => t!("shortcuts-fixed-other"),
     }
 }
@@ -727,6 +763,8 @@ pub fn apply_shortcuts(cx: &mut App) {
     if app::spaces::space_keys_on() {
         cx.bind_keys(app::spaces::space_bindings());
     }
+    // Only those no shortcut has now (`quick_actions::key_of`).
+    cx.bind_keys(quick_actions::bindings());
     cx.bind_keys(shortcuts::bindings(&shortcuts::current()));
     cx.bind_keys(fixed_bindings());
     cx.set_menus(app_menus());
@@ -817,6 +855,12 @@ fn main() {
     update::remove_replaced();
     // Reads the account's sign-in and mail while the app and its window start.
     app::prefetch();
+    // Whether WebKit's sandbox runs here, tried while the window is made: the first web view
+    // waits for the answer.
+    #[cfg(target_os = "linux")]
+    let _ = std::thread::Builder::new()
+        .name("nimbra-sandbox".into())
+        .spawn(webview::wpe::chosen);
     // Assistants, if the user turned them on (`mcp`): their own thread.
     mcp::start_if_on();
     // Open tracking's pixel, for the mail sent from now on (reads the keychain).
@@ -873,8 +917,6 @@ fn main() {
                 ),
             ])
             .expect("bundled fonts should load");
-        // Where Geist's capitals sit in a line, so avatars centre their initials.
-        crate::ui::measure_capitals(cx);
 
         // Arrows and the like go to a web view that has the keyboard, not through GPUI.
         webkeys::install();
@@ -906,6 +948,7 @@ fn main() {
         crate::notify::set_actions(&settings.notification_actions);
         // The keys and the menu bar, with the shortcuts changed on this Mac.
         shortcuts::set_current(shortcuts::load());
+        quick_actions::set_current(quick_actions::load());
         apply_shortcuts(cx);
 
         // The interface zoom and colours, before anything is sized or drawn: the size
@@ -1019,6 +1062,9 @@ pub(crate) fn open_main_window(cx: &mut App, app: Option<gpui::Entity<Nimbra>>) 
                 )
             },
             |window, cx| {
+                // Where Geist's capitals sit in a line, so avatars centre their initials. Not
+                // before the window is made: it waits for the system's fonts (Linux).
+                crate::ui::measure_capitals(cx);
                 blur::apply(window, crate::ui::sidebar_blur());
                 // The desktop switching between light and dark (macOS tells the app
                 // through AppKit, `integration`).

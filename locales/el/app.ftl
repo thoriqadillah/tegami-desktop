@@ -35,7 +35,9 @@ app-view-other = Άλλα
 app-view-starred = Με αστέρι
 app-view-snoozed = Σε αναβολή
 app-view-reminders = Υπενθυμίσεις
+app-view-screener = Gatekeeper
 app-view-scheduled = Προγραμματισμένα
+app-view-files = Αρχεία
 app-view-drafts = Πρόχειρα
 app-view-sent = Απεσταλμένα
 app-view-done = Ολοκληρωμένα
@@ -94,6 +96,10 @@ app-assistant-send-subject = Θέμα
 app-assistant-send-files = Αρχεία
 app-assistant-sending = Αποστολή για το { $name }…
 app-assistant-unsent = Δεν στάλθηκε. Το πρόχειρο είναι ακόμη στα Πρόχειρα.
+app-assistant-filter-title = Να επιτραπεί στο { $name } να προσθέσει ένα φίλτρο;
+app-assistant-filter-body = Το { $name } θέλει να προσθέσει αυτό το φίλτρο στον λογαριασμό { $account }. Από εδώ και πέρα θα ταξινομεί εκεί τα νέα μηνύματα. Μπορείτε να το αλλάξετε στις Ρυθμίσεις › Φίλτρα.
+app-assistant-filter-delete-title = Να επιτραπεί στο { $name } να διαγράψει ένα φίλτρο;
+app-assistant-filter-delete-body = Το { $name } θέλει να διαγράψει αυτό το φίλτρο από τον λογαριασμό { $account }. Τα μηνύματα που έχει ήδη ταξινομήσει μένουν εκεί που είναι.
 app-full-access-title = Μία ακόμη άδεια
 app-full-access-body = Η οριστική διαγραφή χρειάζεται πλήρη πρόσβαση στην αλληλογραφία Google, την οποία το Tegami δεν ζητά μέχρι να χρειαστεί. Η Google ανοίγει στο πρόγραμμα περιήγησης για να την επιτρέψετε· τίποτα δεν διαγράφεται μέχρι να το κάνετε.
 app-full-access-continue = Συνέχεια στο πρόγραμμα περιήγησης
@@ -121,6 +127,8 @@ app-empty-bin = { $bin ->
 app-delete-label-title = Διαγραφή «{ $name }»;
 app-delete-folder-body = Είναι φάκελος στον διακομιστή αυτού του λογαριασμού: διαγράφεται μαζί με τα μηνύματα που περιέχει.
 app-delete-label-body = Η ετικέτα αφαιρείται από το Gmail. Τα μηνύματα που την είχαν μένουν εκεί που είναι.
+# A label of a JMAP account (Fastmail): its server, not Gmail. “Done” is app-view-done.
+app-delete-jmap-label-body = Η ετικέτα αφαιρείται από τον διακομιστή αλληλογραφίας σας. Τα μηνύματα που βρίσκονται μόνο σε αυτήν μεταφέρονται στα Ολοκληρωμένα· τα υπόλοιπα μένουν εκεί που είναι.
 app-delete-proton-label-body = Η ετικέτα αφαιρείται από το Proton Mail. Τα μηνύματα που την είχαν μένουν εκεί που είναι.
 app-delete-proton-folder-body = Ο φάκελος αφαιρείται από το Proton Mail. Τα μηνύματα που περιέχει μένουν στα «Όλα τα μηνύματα».
 # A tag of an IMAP account (a keyword on its messages).
@@ -179,10 +187,11 @@ app-mailbox-more-new = { $n ->
 # Notification titles for a snoozed conversation coming back.
 app-mailbox-no-reply-yet = Καμία απάντηση ακόμη
 app-mailbox-back-from-snooze = Επιστροφή από αναβολή
-app-mailbox-not-checked = { $n ->
-        [one] Δεν ήταν δυνατός ο έλεγχος { $n } λογαριασμού· εμφανίζονται οι υπόλοιποι.
-       *[other] Δεν ήταν δυνατός ο έλεγχος { $n } λογαριασμών· εμφανίζονται οι υπόλοιποι.
-    }
+# An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
+# is when it last answered: "9:41 PM", with the date when not today.
+app-mailbox-last-updated = { $account }: τελευταία ενημέρωση { $time }
+# The same, when it has not answered since Nimbra started.
+app-mailbox-not-checked = { $account }: δεν ήταν δυνατός ο έλεγχος για νέα email
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = Το πρόχειρο δεν διαγράφηκε: { $error }
 app-mailbox-account-offline = Αυτός ο λογαριασμός είναι εκτός σύνδεσης. Η αλλαγή θα γίνει όταν επανέλθει.
@@ -268,3 +277,4 @@ app-cooldown-body = Ο λογαριασμός { $account } έφτασε το ό�
 
 # The list of conversations beside the sidebar.
 app-list-a11y = Συζητήσεις
+app-file-window-failed = Δεν ήταν δυνατό το άνοιγμα του παραθύρου αρχείων: { $error }

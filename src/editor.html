@@ -336,10 +336,21 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
     const rows = table.rows;
     return rows && rows.length === 1 && rows[0].cells.length === 2 ? Array.from(rows[0].cells) : null;
   }
+  // The body of an inert document `html` is parsed in: nothing in it runs or loads. Held
+  // from before, as a picture or form named "body" in the HTML answers to `doc.body` after.
+  // A named form or picture answers in place of the page's own functions
+  // (`document.createElement`), and a named field in place of its form's, `removeAttribute`
+  // among them (so it is called from the prototype): none keeps its name.
+  const NAMED = 'form, img, embed, object, iframe, input, select, textarea, button, fieldset, output';
+  function parsed(html) {
+    const { body } = document.implementation.createHTMLDocument('');
+    body.innerHTML = html;
+    for (const el of body.querySelectorAll(NAMED)) {
+      for (const name of ['name', 'id']) Element.prototype.removeAttribute.call(el, name);
+    }
+    return body;
+  }
   function clean(html, layout = false) {
-    // An inert document: nothing in it runs or loads while it is parsed.
-    const doc = document.implementation.createHTMLDocument('');
-    doc.body.innerHTML = html;
     const out = document.createDocumentFragment();
     const walk = (from, into) => {
       for (const node of Array.from(from.childNodes)) {
@@ -400,7 +411,7 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
         }
       }
     };
-    walk(doc.body, out);
+    walk(parsed(html), out);
     return out;
   }
 
@@ -1754,12 +1765,11 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
   // The signature arrives cleaned by the app (`signature::for_display`). It is parsed
   // inertly all the same, and anything that could run or load is taken out again.
   function showSignature(html, name, edited) {
-    const doc = document.implementation.createHTMLDocument('');
-    doc.body.innerHTML = html || '';
+    const body = parsed(html || '');
     // Pictures are the app's own downloaded copies, as data: images; any other image
     // (anything that would load from the internet) is taken out.
     const PICTURE = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/;
-    for (const node of Array.from(doc.body.querySelectorAll('*'))) {
+    for (const node of Array.from(body.querySelectorAll('*'))) {
       if (node.tagName === 'IMG' && node.classList.contains('nimbra-picture') && PICTURE.test(node.getAttribute('src') || '')) {
         // A signature's own picture stands in the middle of its line, as it is sent
         // (the engine writes it so); of its style, only that is kept.
@@ -1772,10 +1782,10 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
       }
       if (DROP.has(node.tagName.toUpperCase())) { node.remove(); continue; }
       for (const attr of Array.from(node.attributes)) {
-        if (/^on/i.test(attr.name) || (attr.name === 'href' && !safeHref(attr.value))) node.removeAttribute(attr.name);
+        if (/^(on.*|name)$/i.test(attr.name) || (attr.name === 'href' && !safeHref(attr.value))) node.removeAttribute(attr.name);
       }
     }
-    sig.replaceChildren(...Array.from(doc.body.childNodes).map((node) => document.importNode(node, true)));
+    sig.replaceChildren(...Array.from(body.childNodes).map((node) => document.importNode(node, true)));
     forgetSteps(sig);
     const empty = !sig.textContent.trim() && !sig.querySelector('img');
     sigbox.style.display = empty ? 'none' : 'block';
@@ -1808,18 +1818,17 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
   // The signature as the app keeps it: a picture not downloaded yet (a placeholder here)
   // becomes its image again. Built in a document of its own, which loads nothing.
   function signatureHtml() {
-    const doc = document.implementation.createHTMLDocument('');
-    doc.body.innerHTML = sig.innerHTML;
-    doc.body.querySelectorAll(`[${DIM}]`).forEach((el) => el.removeAttribute(DIM));
-    for (const placeholder of Array.from(doc.body.querySelectorAll('span.nimbra-image[data-src]'))) {
-      const img = doc.createElement('img');
+    const body = parsed(sig.innerHTML);
+    body.querySelectorAll(`[${DIM}]`).forEach((el) => el.removeAttribute(DIM));
+    for (const placeholder of Array.from(body.querySelectorAll('span.nimbra-image[data-src]'))) {
+      const img = body.ownerDocument.createElement('img');
       img.setAttribute('src', placeholder.dataset.src);
       img.setAttribute('alt', placeholder.textContent);
       if (placeholder.dataset.w) img.setAttribute('width', placeholder.dataset.w);
       if (placeholder.dataset.h) img.setAttribute('height', placeholder.dataset.h);
       placeholder.replaceWith(img);
     }
-    return doc.body.innerHTML;
+    return body.innerHTML;
   }
   sig.addEventListener('input', () => {
     chip.classList.add('edited');
@@ -1937,10 +1946,9 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
       readable(editor);
       // The quote block as it is sent. Its own styles stay out of the page; nothing in it
       // runs or loads (the Content-Security-Policy).
-      const doc = document.implementation.createHTMLDocument('');
-      doc.body.innerHTML = quoted || '';
-      doc.body.querySelectorAll('script, style, link, meta, title').forEach((el) => el.remove());
-      quote.replaceChildren(...doc.body.childNodes);
+      const body = parsed(quoted || '');
+      body.querySelectorAll('script, style, link, meta, title').forEach((el) => el.remove());
+      quote.replaceChildren(...body.childNodes);
       readable();
       quote.classList.remove('open');
       more.style.display = quoted ? 'inline-block' : 'none';
@@ -2068,6 +2076,43 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
       changed();
       state();
     },
+    // A template (the composer's Templates), through the paste filter: where the message's
+    // cursor was (a selection is replaced), at its end when it never had one, or in place
+    // of a message with nothing written. Never into the signature or the quote; one step.
+    insertTemplate(html) {
+      const empty = editor.textContent.trim() === '' && !editor.querySelector('img');
+      editor.focus();
+      const selection = window.getSelection();
+      const range = document.createRange();
+      if (empty) {
+        range.selectNodeContents(editor);
+      } else if (saved && editor.contains(saved.startContainer)) {
+        range.setStart(saved.startContainer, saved.startOffset);
+        range.setEnd(saved.endContainer, saved.endOffset);
+      } else {
+        range.selectNodeContents(editor);
+        range.collapse(false);
+      }
+      selection.removeAllRanges();
+      selection.addRange(range);
+      const box = document.createElement('div');
+      box.appendChild(clean(String(html), true));
+      // After text on the cursor's line, the template starts a line of its own.
+      let block = range.startContainer;
+      while (block !== editor && !(block.nodeType === 1 && /^(DIV|P|LI|BLOCKQUOTE|H[1-6])$/.test(block.tagName))) {
+        block = block.parentNode;
+      }
+      const before = document.createRange();
+      before.setStart(block, 0);
+      before.setEnd(range.startContainer, range.startOffset);
+      // The editor joins what it puts in to the cursor's line: an empty line first, so a
+      // template put in after text starts a line of its own.
+      const lead = !empty && before.toString().trim() !== '' ? '<div><br></div>' : '';
+      document.execCommand('insertHTML', false, lead + box.innerHTML);
+      aiRange = null;
+      changed();
+      state();
+    },
     // The clipboard's text, from the app, pasted without any formatting (⇧⌘V, ⌥⇧⌘V).
     insertPlain(text) {
       restore();
@@ -2134,7 +2179,7 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
   // it, as in the message.
   sig.addEventListener('focus', () => post({ t: 'focus', s: session }));
   const appKey = (event) => {
-    for (const key of ['send', 'later', 'save', 'attach', 'discard', 'full', 'ai']) {
+    for (const key of ['send', 'later', 'save', 'attach', 'cc', 'discard', 'full', 'ai']) {
       if (is(event, key)) { event.preventDefault(); post({ t: 'key', k: key }); return true; }
     }
     if (event.key === 'Escape') { event.preventDefault(); post({ t: 'key', k: 'esc' }); return true; }
@@ -2233,8 +2278,7 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
   };
   // Whether HTML shows any text (not just an <img>, styles or comments).
   const htmlHasText = (html) => {
-    const body = new DOMParser().parseFromString(html, 'text/html').body;
-    if (!body) return false;
+    const body = parsed(html);
     for (const node of body.querySelectorAll('style, script, title')) node.remove();
     return body.textContent.replace(/ /g, ' ').trim() !== '';
   };
@@ -2301,6 +2345,7 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
     else if (is(event, 'later')) { event.preventDefault(); post({ t: 'key', k: 'later' }); }
     else if (is(event, 'save')) { event.preventDefault(); post({ t: 'key', k: 'save' }); }
     else if (is(event, 'attach')) { event.preventDefault(); post({ t: 'key', k: 'attach' }); }
+    else if (is(event, 'cc')) { event.preventDefault(); post({ t: 'key', k: 'cc' }); }
     else if (is(event, 'discard')) { event.preventDefault(); post({ t: 'key', k: 'discard' }); }
     else if (is(event, 'full')) { event.preventDefault(); post({ t: 'key', k: 'full' }); }
     else if (is(event, 'ai')) { event.preventDefault(); post({ t: 'key', k: 'ai' }); }

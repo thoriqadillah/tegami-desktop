@@ -68,7 +68,7 @@
 - **私密。** 郵件留在你的電腦上，加密儲存，離線可用。
 - **[AI 寫作助手](https://nimbra.me/ai)。** 用你選的模型，不開啟就不用。
 - **[助理](https://nimbra.me/assistants)。** Claude、Cursor 或任何 MCP App，限你允許的帳號。
-- **淺色和深色，** 郵件也跟著變暗。
+- **淺色和深色[主題](https://nimbra.me/themes)，** 還有[社群主題](https://themes.nimbra.me/)。
 - **說你的語言，** 跟隨系統設定。
 - **[人人可用](https://nimbra.me/accessibility)。** 螢幕閱讀器和鍵盤，處處支援。
 
@@ -76,7 +76,7 @@
 
 ## 主題
 
-六組配色，每組都有淺色和深色，列表也能依你的習慣排列：放在閱讀窗格旁邊，或橫跨整個視窗，並有三種密度可選。全部位於設定 › 外觀。[到 nimbra.me/themes 逐一試試](https://nimbra.me/themes)。
+十組配色，每組都有淺色和深色，列表也能依你的習慣排列：放在閱讀窗格旁邊，或橫跨整個視窗，並有三種密度可選。全部位於設定 › 外觀。[到 nimbra.me/themes 逐一試試](https://nimbra.me/themes)。
 
 ### 版面配置
 
@@ -107,54 +107,96 @@
   <tr>
     <th>Nimbra</th>
     <th>Mono</th>
-    <th>One</th>
   </tr>
   <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nimbra-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nimbra-light.webp" alt="Nimbra 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/mono-dark.webp" />
         <img src="https://nimbra.me/readme/themes/mono-light.webp" alt="Mono 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>One</th>
+    <th>Nord</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/one-dark.webp" />
         <img src="https://nimbra.me/readme/themes/one-light.webp" alt="One 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
       </picture>
     </td>
-  </tr>
-  <tr>
-    <th>Nord</th>
-    <th>JetBrains</th>
-    <th>Meridian</th>
-  </tr>
-  <tr>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/nord-dark.webp" />
         <img src="https://nimbra.me/readme/themes/nord-light.webp" alt="Nord 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
       </picture>
     </td>
-    <td width="33%">
+  </tr>
+  <tr>
+    <th>JetBrains</th>
+    <th>Meridian</th>
+  </tr>
+  <tr>
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/jetbrains-dark.webp" />
         <img src="https://nimbra.me/readme/themes/jetbrains-light.webp" alt="JetBrains 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
       </picture>
     </td>
-    <td width="33%">
+    <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/meridian-dark.webp" />
         <img src="https://nimbra.me/readme/themes/meridian-light.webp" alt="Meridian 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
       </picture>
     </td>
   </tr>
+  <tr>
+    <th>Catppuccin</th>
+    <th>Tokyo Night</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/catppuccin-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/catppuccin-light.webp" alt="Catppuccin 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/tokyonight-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/tokyonight-light.webp" alt="Tokyo Night 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <th>Gruvbox</th>
+    <th>Rosé Pine</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/gruvbox-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/gruvbox-light.webp" alt="Gruvbox 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
+      </picture>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://nimbra.me/readme/themes/rosepine-dark.webp" />
+        <img src="https://nimbra.me/readme/themes/rosepine-light.webp" alt="Rosé Pine 配色下的 Nimbra：側邊欄、列表和一封開啟的電子報。" width="100%" />
+      </picture>
+    </td>
+  </tr>
 </table>
+
+還想要更多？[瀏覽社群主題](https://themes.nimbra.me/)，或分享你自己的主題。
 
 ## 帳號
 
